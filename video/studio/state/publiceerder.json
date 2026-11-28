@@ -985,7 +985,34 @@
     },
     "videos/20261202-duurder-niet-beter": {
       "render": {
-        "gestart": "2026-11-28T21:23:48Z"
+        "gestart": "2026-11-28T21:23:48Z",
+        "klaar": "2026-11-28T21:25:39Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261202-duurder-niet-beter-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261202-duurder-niet-beter-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261202-duurder-niet-beter-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261202-duurder-niet-beter-reel-cover.png"
+        },
+        "short": {
+          "name": "20261202-duurder-niet-beter-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261202-duurder-niet-beter-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261202-duurder-niet-beter-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261202-duurder-niet-beter-short-cover.png"
+        },
+        "uitleg": {
+          "name": "20261202-duurder-niet-beter-youtube.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261202-duurder-niet-beter-youtube.mp4"
+        },
+        "uitlegCover": {
+          "name": "20261202-duurder-niet-beter-youtube-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261202-duurder-niet-beter-youtube-cover.png"
+        }
       },
       "fout": null
     }
@@ -996,7 +1023,7 @@
     "gebruikt": 38,
     "grens": 100
   },
-  "wijziging": "bb935962-8e35-4c2d-8a9d-3fb693a2cf26",
+  "wijziging": "912dea15-5dd6-4893-a36f-d01954193c3e",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
