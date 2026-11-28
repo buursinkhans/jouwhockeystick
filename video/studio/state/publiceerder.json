@@ -982,6 +982,12 @@
         }
       },
       "fout": null
+    },
+    "videos/20261202-duurder-niet-beter": {
+      "render": {
+        "gestart": "2026-11-28T21:23:48Z"
+      },
+      "fout": null
     }
   },
   "laatsteRun": "2026-11-28T21:09:54Z",
@@ -990,7 +996,7 @@
     "gebruikt": 38,
     "grens": 100
   },
-  "wijziging": "066b7d96-7553-400a-9679-1374009de794",
+  "wijziging": "bb935962-8e35-4c2d-8a9d-3fb693a2cf26",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
