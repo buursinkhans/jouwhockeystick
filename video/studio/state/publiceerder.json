@@ -1065,7 +1065,17 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261211-junior-zaalsticks-midbow-short-cover.png"
         }
       },
-      "kanalen": {},
+      "kanalen": {
+        "reels": {
+          "bezig": "2026-11-28T21:30:07Z"
+        },
+        "shorts": {
+          "bezig": "2026-11-28T21:30:07Z"
+        },
+        "tiktok": {
+          "bezig": "2026-11-28T21:30:07Z"
+        }
+      },
       "fout": null
     }
   },
@@ -1075,7 +1085,7 @@
     "gebruikt": 11,
     "grens": 100
   },
-  "wijziging": "aa875d66-74e5-4d93-9e25-517390fac4eb",
+  "wijziging": "f25a5caa-1d58-4f7f-a97e-04fe84746f08",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
