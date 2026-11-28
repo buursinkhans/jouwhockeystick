@@ -1044,8 +1044,29 @@
     },
     "videos/20261211-junior-zaalsticks-midbow": {
       "render": {
-        "gestart": "2026-11-28T21:27:02Z"
-      }
+        "gestart": "2026-11-28T21:27:02Z",
+        "klaar": "2026-11-28T21:29:41Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261211-junior-zaalsticks-midbow-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261211-junior-zaalsticks-midbow-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261211-junior-zaalsticks-midbow-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261211-junior-zaalsticks-midbow-reel-cover.png"
+        },
+        "short": {
+          "name": "20261211-junior-zaalsticks-midbow-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261211-junior-zaalsticks-midbow-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261211-junior-zaalsticks-midbow-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261211-junior-zaalsticks-midbow-short-cover.png"
+        }
+      },
+      "kanalen": {},
+      "fout": null
     }
   },
   "laatsteRun": "2026-11-28T21:28:52Z",
@@ -1054,7 +1075,7 @@
     "gebruikt": 11,
     "grens": 100
   },
-  "wijziging": "d62995c6-f2e1-4d62-96cd-5130a5b974ee",
+  "wijziging": "aa875d66-74e5-4d93-9e25-517390fac4eb",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
