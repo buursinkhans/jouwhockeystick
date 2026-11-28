@@ -1014,7 +1014,12 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261202-duurder-niet-beter-youtube-cover.png"
         }
       },
-      "fout": null
+      "fout": null,
+      "kanalen": {
+        "reels": {
+          "bezig": "2026-11-28T21:26:25Z"
+        }
+      }
     }
   },
   "laatsteRun": "2026-11-28T21:09:54Z",
@@ -1023,7 +1028,7 @@
     "gebruikt": 38,
     "grens": 100
   },
-  "wijziging": "912dea15-5dd6-4893-a36f-d01954193c3e",
+  "wijziging": "18193ab7-bfcf-45e1-8d31-d3d43f79bc7d",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
