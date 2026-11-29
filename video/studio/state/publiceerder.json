@@ -793,7 +793,7 @@
     },
     "posts/20261201-geschiedenis-tijdlijn": {
       "render": {
-        "klaar": "2026-11-28T07:09:07Z"
+        "klaar": "2026-11-29T01:08:27Z"
       },
       "media": {
         "slides": [
@@ -819,19 +819,11 @@
           }
         ]
       },
-      "fout": null,
-      "kanalen": {
-        "insta": {
-          "id": 433428082,
-          "uuid": "-5324752117399535049",
-          "moment": "2026-12-01T19:30:00",
-          "op": "2026-11-28T07:09:47Z"
-        }
-      }
+      "fout": null
     },
     "posts/20261130-eerste-zaalseizoen": {
       "render": {
-        "klaar": "2026-11-28T07:09:07Z"
+        "klaar": "2026-11-29T01:08:27Z"
       },
       "media": {
         "slides": [
@@ -841,20 +833,11 @@
           }
         ]
       },
-      "fout": null,
-      "kanalen": {
-        "insta": {
-          "id": 433430094,
-          "uuid": "1191844933249027604",
-          "moment": "2026-11-30T19:30:00",
-          "op": "2026-11-28T07:09:47Z"
-        }
-      }
+      "fout": null
     },
     "posts/20261208-geschiedenis-bow-regels": {
       "render": {
-        "gestart": "2026-11-21T14:58:29Z",
-        "klaar": "2026-11-21T14:58:29Z"
+        "klaar": "2026-11-29T01:08:27Z"
       },
       "media": {
         "slides": [
@@ -880,20 +863,11 @@
           }
         ]
       },
-      "fout": null,
-      "kanalen": {
-        "insta": {
-          "id": 443549594,
-          "uuid": "-2361942060607586168",
-          "moment": "2026-12-08T19:30:00",
-          "op": "2026-11-28T07:09:47Z"
-        }
-      }
+      "fout": null
     },
     "posts/20261215-geschiedenis-kunstgras-1976": {
       "render": {
-        "gestart": "2026-11-21T14:58:50Z",
-        "klaar": "2026-11-21T14:58:50Z"
+        "klaar": "2026-11-29T01:08:27Z"
       },
       "media": {
         "slides": [
@@ -903,23 +877,14 @@
           }
         ]
       },
-      "fout": null,
-      "kanalen": {
-        "insta": {
-          "id": 445265742,
-          "uuid": "8494852462337740520",
-          "moment": "2026-12-15T19:30:00",
-          "op": "2026-11-27T06:09:01Z",
-          "concept": true
-        }
-      }
+      "fout": null
     },
     "posts/20261210-geschiedenis-winkeltermen": {
       "fout": "Dit is een Facebook-linkpost (kanaal: facebook). De Publiceerder plant die niet in; zet het kanaal in de studio na."
     },
     "videos/20261108-zaalstick-3-dingen": {
       "render": {
-        "klaar": "2026-11-25T18:10:41Z"
+        "klaar": "2026-11-29T01:08:27Z"
       },
       "media": {
         "reel": {
@@ -939,31 +904,11 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261108-zaalstick-3-dingen-short-cover.png"
         }
       },
-      "kanalen": {
-        "reels": {
-          "id": 439568308,
-          "uuid": "7262308406210481265",
-          "moment": "2026-12-04T19:30:00",
-          "op": "2026-11-25T18:10:41Z"
-        },
-        "shorts": {
-          "id": 439568406,
-          "uuid": "4980608745431976373",
-          "moment": "2026-12-04T19:30:00",
-          "op": "2026-11-25T18:10:41Z"
-        },
-        "tiktok": {
-          "id": 439568472,
-          "uuid": "2500377135193932762",
-          "moment": "2026-12-04T19:30:00",
-          "op": "2026-11-25T18:10:41Z"
-        }
-      },
       "fout": null
     },
     "posts/20261203-geschiedenis-twee-platte-kanten": {
       "render": {
-        "klaar": "2026-11-25T18:10:41Z"
+        "klaar": "2026-11-29T01:08:27Z"
       },
       "media": {
         "slides": [
@@ -973,20 +918,11 @@
           }
         ]
       },
-      "kanalen": {
-        "insta": {
-          "id": 444702025,
-          "uuid": "-9083972300789561567",
-          "moment": "2026-12-03T19:30:00",
-          "op": "2026-11-28T07:09:47Z"
-        }
-      },
       "fout": null
     },
     "videos/20261202-duurder-niet-beter": {
       "render": {
-        "gestart": "2026-11-28T21:23:48Z",
-        "klaar": "2026-11-28T21:25:39Z"
+        "klaar": "2026-11-29T01:08:27Z"
       },
       "media": {
         "reel": {
@@ -1014,38 +950,11 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261202-duurder-niet-beter-youtube-cover.png"
         }
       },
-      "fout": null,
-      "kanalen": {
-        "reels": {
-          "id": 445836451,
-          "uuid": "-7758903325360632843",
-          "moment": "2026-12-02T19:30:00",
-          "op": "2026-11-28T22:26:00Z"
-        },
-        "shorts": {
-          "id": 445837209,
-          "uuid": "1133896540088255870",
-          "moment": "2026-12-02T19:30:00",
-          "op": "2026-11-28T21:28:43Z"
-        },
-        "tiktok": {
-          "id": 445837486,
-          "uuid": "-753879197912381150",
-          "moment": "2026-12-02T19:30:00",
-          "op": "2026-11-28T21:28:43Z"
-        },
-        "youtube": {
-          "id": 445838033,
-          "uuid": "1808888438263202772",
-          "moment": "2026-12-02T17:00:00",
-          "op": "2026-11-28T21:29:10Z"
-        }
-      }
+      "fout": null
     },
     "videos/20261211-junior-zaalsticks-midbow": {
       "render": {
-        "gestart": "2026-11-28T21:27:02Z",
-        "klaar": "2026-11-28T21:29:41Z"
+        "klaar": "2026-11-29T01:08:27Z"
       },
       "media": {
         "reel": {
@@ -1065,26 +974,6 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261211-junior-zaalsticks-midbow-short-cover.png"
         }
       },
-      "kanalen": {
-        "reels": {
-          "id": 445839463,
-          "uuid": "2602120435505187192",
-          "moment": "2026-12-11T19:30:00",
-          "op": "2026-11-28T21:30:33Z"
-        },
-        "shorts": {
-          "id": 445839778,
-          "uuid": "7450942903091478909",
-          "moment": "2026-12-11T19:30:00",
-          "op": "2026-11-28T21:30:51Z"
-        },
-        "tiktok": {
-          "id": 445840044,
-          "uuid": "7097412680585003473",
-          "moment": "2026-12-11T19:30:00",
-          "op": "2026-11-28T21:31:15Z"
-        }
-      },
       "fout": null
     }
   },
@@ -1094,7 +983,7 @@
     "gebruikt": 38,
     "grens": 100
   },
-  "wijziging": "2169743b-f742-4a8f-8d09-bfb7d9215a9e",
+  "wijziging": "e99e0194-a21e-408e-93df-9abbb351f668",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
