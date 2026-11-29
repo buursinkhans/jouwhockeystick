@@ -819,7 +819,14 @@
           }
         ]
       },
-      "fout": null
+      "fout": null,
+      "kanalen": {
+        "insta": {
+          "id": 433428082,
+          "uuid": "-5324752117399535049",
+          "moment": "2026-12-01T19:30:00"
+        }
+      }
     },
     "posts/20261130-eerste-zaalseizoen": {
       "render": {
@@ -833,7 +840,14 @@
           }
         ]
       },
-      "fout": null
+      "fout": null,
+      "kanalen": {
+        "insta": {
+          "id": 433430094,
+          "uuid": "1191844933249027604",
+          "moment": "2026-11-30T19:30:00"
+        }
+      }
     },
     "posts/20261208-geschiedenis-bow-regels": {
       "render": {
@@ -863,7 +877,14 @@
           }
         ]
       },
-      "fout": null
+      "fout": null,
+      "kanalen": {
+        "insta": {
+          "id": 443549594,
+          "uuid": "-2361942060607586168",
+          "moment": "2026-12-08T19:30:00"
+        }
+      }
     },
     "posts/20261215-geschiedenis-kunstgras-1976": {
       "fout": null
@@ -893,7 +914,24 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261108-zaalstick-3-dingen-short-cover.png"
         }
       },
-      "fout": null
+      "fout": null,
+      "kanalen": {
+        "reels": {
+          "id": 439568308,
+          "uuid": "7262308406210481265",
+          "moment": "2026-12-04T19:30:00"
+        },
+        "shorts": {
+          "id": 439568406,
+          "uuid": "4980608745431976373",
+          "moment": "2026-12-04T19:30:00"
+        },
+        "tiktok": {
+          "id": 439568472,
+          "uuid": "2500377135193932762",
+          "moment": "2026-12-04T19:30:00"
+        }
+      }
     },
     "posts/20261203-geschiedenis-twee-platte-kanten": {
       "render": {
@@ -907,7 +945,14 @@
           }
         ]
       },
-      "fout": null
+      "fout": null,
+      "kanalen": {
+        "insta": {
+          "id": 444702025,
+          "uuid": "-9083972300789561567",
+          "moment": "2026-12-03T19:30:00"
+        }
+      }
     },
     "videos/20261202-duurder-niet-beter": {
       "render": {
@@ -939,7 +984,29 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261202-duurder-niet-beter-youtube-cover.png"
         }
       },
-      "fout": null
+      "fout": null,
+      "kanalen": {
+        "reels": {
+          "id": 445836451,
+          "uuid": "-7758903325360632843",
+          "moment": "2026-12-02T19:30:00"
+        },
+        "shorts": {
+          "id": 445837209,
+          "uuid": "1133896540088255870",
+          "moment": "2026-12-02T19:30:00"
+        },
+        "tiktok": {
+          "id": 445837486,
+          "uuid": "-753879197912381150",
+          "moment": "2026-12-02T19:30:00"
+        },
+        "youtube": {
+          "id": 445838033,
+          "uuid": "1808888438263202772",
+          "moment": "2026-12-02T17:00:00"
+        }
+      }
     },
     "videos/20261211-junior-zaalsticks-midbow": {
       "render": {
@@ -963,7 +1030,24 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261211-junior-zaalsticks-midbow-short-cover.png"
         }
       },
-      "fout": null
+      "fout": null,
+      "kanalen": {
+        "reels": {
+          "id": 445839463,
+          "uuid": "2602120435505187192",
+          "moment": "2026-12-11T19:30:00"
+        },
+        "shorts": {
+          "id": 445839778,
+          "uuid": "7450942903091478909",
+          "moment": "2026-12-11T19:30:00"
+        },
+        "tiktok": {
+          "id": 445840044,
+          "uuid": "7097412680585003473",
+          "moment": "2026-12-11T19:30:00"
+        }
+      }
     }
   },
   "laatsteRun": "2026-11-29T00:08:14Z",
@@ -972,7 +1056,7 @@
     "gebruikt": 38,
     "grens": 100
   },
-  "wijziging": "7edc7741-a9c7-4c2d-9102-e6dfba4e6192",
+  "wijziging": "87b9711d-087a-4922-8dae-a6c1f0203edb",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
