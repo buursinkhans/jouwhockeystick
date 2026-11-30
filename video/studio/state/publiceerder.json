@@ -888,7 +888,7 @@
     },
     "posts/20261215-geschiedenis-kunstgras-1976": {
       "render": {
-        "klaar": "2026-11-30T23:08:16Z"
+        "klaar": "2026-11-30T23:09:03Z"
       },
       "media": {
         "slides": [
@@ -898,7 +898,15 @@
           }
         ]
       },
-      "fout": null
+      "kanalen": {
+        "insta": {
+          "id": 445265742,
+          "uuid": "8494852462337740520",
+          "moment": "2026-12-15T19:30:00",
+          "op": "2026-11-30T23:09:03Z"
+        }
+      },
+      "fout": "Dit bericht staat in Metricool als concept en wordt dus niet automatisch geplaatst; zet het daar op plaatsen."
     },
     "posts/20261210-geschiedenis-winkeltermen": {
       "fout": "Dit is een Facebook-linkpost (kanaal: facebook). De Publiceerder plant die niet in; zet het kanaal in de studio na."
@@ -1062,13 +1070,13 @@
       }
     }
   },
-  "laatsteRun": "2026-11-30T22:09:23Z",
+  "laatsteRun": "2026-11-30T23:09:03Z",
   "tegoed": {
-    "maand": "2026-11",
-    "gebruikt": 38,
+    "maand": "2026-12",
+    "gebruikt": 14,
     "grens": 100
   },
-  "wijziging": "b4f424eb-bf60-4f20-a6cb-0e48ab16a288",
+  "wijziging": "f4a6db66-67b4-4f2f-8c31-e9b9d0efa804",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
