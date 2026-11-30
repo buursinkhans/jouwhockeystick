@@ -6,9 +6,6 @@ import { StickwijzerExplainer } from './StickwijzerExplainer';
 import { MethodBand } from './MethodBand';
 import { FeaturedProducts } from './FeaturedProducts';
 import { SeasonBand } from './SeasonBand';
-import { CampaignBand } from './CampaignBand';
-import { BLACK_FRIDAY_EDITION } from '@/content/blackFriday';
-import { amsterdamDate, showCampaignNote } from '@/lib/campaign';
 import { BuyingIntro } from './BuyingIntro';
 import { InstagramFeed } from './InstagramFeed';
 import { WhyUs } from './WhyUs';
@@ -21,18 +18,15 @@ export function HomePage({ variant }: { variant: HomeIntroVariant }) {
   // The stickwijzer advises field sticks only, from the whole catalog
   // including the PassaHockey import: count exactly those.
   const adviceCount = getCatalogStats().fieldSticks;
-  const campaign = showCampaignNote(BLACK_FRIDAY_EDITION, amsterdamDate(new Date()));
   return (
     <>
       <Hero />
       {/*
-        Under the hero, in this order (owner, 2026-11-18): the compact indoor
-        block, then the Black Friday card. The indoor block no longer depends on
-        the campaign (since #198 the card took its place); it follows the
-        season and the homepage variant.
+        Under the hero (owner, 2026-11-18): the compact indoor block, which
+        follows the season and the homepage variant. The Black Friday card
+        (CampaignBand) left the homepage on 2026-11-30 (owner).
       */}
       {variant === 'season' && isIndoorSeason() && <SeasonBand />}
-      {campaign && <CampaignBand />}
       <QuickFind />
       <ProofStrip />
       {variant === 'buying' && <BuyingIntro />}

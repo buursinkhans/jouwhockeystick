@@ -3718,3 +3718,11 @@ Ook bouwt hij als hij handmatig met "forceer" gestart is.
 - **Na het mergen:** de studio opnieuw publiceren met `kpi.js` en `kpi-tab.js` en de databaseregel voor `targets`, daarna de targets invoeren.
 - **Betrokken bestanden:** `src/kpi/*`, `scripts/{daily-metrics,daily-sales}.ts`, `src/marketing/dailyMetrics.ts`, `social/studio/{index.html,kpi.js,kpi-tab.js,README.md}`, `.github/workflows/dagcijfers.yml`, `docs/marketing/dagbericht.md` en de tests.
 
+
+## 2026-11-30 — Homepage: Black Friday-deel verwijderd
+**Opdracht eigenaar (2026-11-30):** het Black Friday-deel van de homepage halen en de rest omhoog schuiven.
+
+- **Weg van de homepage:** de campagnekaart onder de hero (`CampaignBand`) en de snelkoppeling "Black Friday" in het zoekblok. Het zoekblok volgt nu direct op het zaalblok.
+- **Blijft:** de pagina `/black-friday-hockey`, de campagneconfiguratie en de link in de donkere balk bovenaan op de telefoon. Die balk staat op alle pagina's en verdwijnt vanzelf na 30 november (`lastDay`).
+- **Voor volgend jaar:** de homepage toont de kaart niet meer vanzelf. `CampaignBand` blijft in de code staan en kan met één regel in `HomePage` terug.
+- **Betrokken bestanden:** `src/components/home/{HomePage,QuickFind}.tsx` en `HomePage.zaalblok.test.ts`.

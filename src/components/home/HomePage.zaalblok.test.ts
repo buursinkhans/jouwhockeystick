@@ -40,14 +40,15 @@ describe('SeasonBand (compact indoor block)', () => {
 });
 
 describe('HomePage: placement of the indoor block', () => {
-  it('during the Black Friday campaign: hero, indoor block, campaign card, search block', () => {
+  it('hero, then the indoor block, then the search block; no Black Friday part, also not in the campaign period', () => {
     const html = render('season', '2026-11-20T10:00:00+01:00');
     const hero = html.indexOf('<h1');
     const zaal = html.indexOf('href="/zaalsticks"');
-    const card = html.indexOf('/black-friday-hockey');
+    const search = html.indexOf('Weet je al welk model?');
     expect(hero).toBeGreaterThan(-1);
     expect(zaal).toBeGreaterThan(hero);
-    expect(card).toBeGreaterThan(zaal);
+    expect(search).toBeGreaterThan(zaal);
+    expect(html).not.toContain('/black-friday-hockey');
     expect(html).toContain('href="/kennis/zaalstick-voor-kinderen"');
   });
 
