@@ -11,6 +11,8 @@ export const JUMBO_CONFIRMED: Readonly<Record<string, string>> = {
   'balling-neo-25-lowbow': 'https://www.jumbosports.com/balling-neo-25-lowbow-3453367022',
   'balling-evo-40-lowbow': 'https://www.jumbosports.com/balling-evo-40-lowbow-3453367019',
   'balling-power-97-probow': 'https://www.jumbosports.com/balling-power-97-probow-3453367008',
+  'balling-balance-55-probow': 'https://www.jumbosports.com/balling-balance-55-probow-3453367018',
+  'balling-control-75-lowbow': 'https://www.jumbosports.com/balling-control-75-lowbow-3453367011',
 };
 
 /** Rejected by the owner: no Jumbo Sports button for this slug, whatever the match. */
