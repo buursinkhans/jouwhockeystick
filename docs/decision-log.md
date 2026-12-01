@@ -3769,3 +3769,16 @@ Ook bouwt hij als hij handmatig met "forceer" gestart is.
 - **Gekozen:** de test eist niet meer dat elke gecontroleerde schoen een winkel heeft, alleen dat er nog gecontroleerde schoenen met een winkel zijn. Een uitverkochte schoen toont "We kennen nog geen partnerwinkel die dit model verkoopt" (`ShoeWhereToBuy`), zoals bij sticks.
 - **Bewust niet:** de twee kleurvarianten koppelen (nooit op naam, alleen op EAN), de schoen uit de catalogus halen.
 - **Betrokken bestanden:** `src/catalog/shoes/health.test.ts`.
+
+## 2026-12-01 — Decathlon (Odyssey Partnerships) in het verkooprapport en de dagcijfers
+**Besluit eigenaar (2026-12-01):** Odyssey koppelen als verkoopbron via de Data API, met het GitHub-secret `ODYSSEY_API_TOKEN`. Alleen aantallen: geen bedragen en geen commissie, ook niet in het versleutelde verkoopbestand.
+
+- **Bron:** `GET https://partnerships.odysseyattribution.co/data-api/publishers/{publisher}/advertisers/{advertiser}/per-content?from=dd-mm-yyyy&to=dd-mm-yyyy`, met het token als bearer-token in de header. Het antwoord is per `utm_content` (de plek op de site, zoals het sub-ID bij de andere winkels). Lezer en aannames: `src/analytics-report/odyssey.ts`; de aanroep: `odysseyGet` in `partnerApi.ts`.
+- **Wat telt:** per plek `conversions` min `returned_transactions` (nooit onder nul). Geeft Odyssey losse transacties met een status, dan tellen open en goedgekeurde, en afgewezen, geannuleerde, verwijderde en onbekende niet. Het aantal heet "voorlopig".
+- **Kliks:** niet uit Odyssey. Het rapport zegt "kliks onbekend (zie PostHog)"; de kliks staan in het conversie-rapport.
+- **Rekeningnummers (geen secrets):** publisher-ID 2715 is een aanname: het campagnenummer in elke Decathlon-link, en het voorbeeld van de API zet daar ook het nummer van de publisher. Het adverteerder-account zoekt het script één keer per run op in `/publishers/2715/contracts` (contract 1318, anders decathlon.nl of de naam "Decathlon NL").
+- **Veilig:** het token staat alleen in GitHub Secrets en in de header; een fout noemt alleen "Odyssey gaf HTTP <status>", "Odyssey was niet bereikbaar" of "sleutel ontbreekt". Valt Odyssey uit, dan valt alleen Decathlon uit, met de reden.
+- **Studio:** het tabblad Verkoop toont Decathlon zonder aanpassing (naam uit het bestand). In KPI is `kpi.js` aangepast: de naam "Decathlon" in de partnerlijst (anders stond er "decathlon"), en de bron zegt niet meer "zonder Decathlon". `kpi-tab.js`: de zin "Verkopen zijn zonder Decathlon" weg.
+- **Getest op nagemaakte antwoorden:** leeg, één verkoop, afgewezen, onbekende status, geretourneerd, HTTP 401 en 500, geen secret, niet bereikbaar; het token staat in geen enkele foutmelding of uitvoer. **Niet getest:** de echte API (pas na het mergen, met het secret).
+- **Bewust niet:** bedragen, commissie, kliks uit Odyssey, wijzigingen aan links, `utm_content`, de privacyverklaring of de adviesregels.
+- **Betrokken bestanden:** `src/analytics-report/{odyssey,partnerApi,sales}.ts` (+ `odyssey.test.ts`), `scripts/{daily-sales,sales-report}.ts`, `.github/workflows/{sales-report,dagcijfers}.yml`, `social/studio/{kpi,kpi-tab}.js`, `src/kpi/studioKpi.test.ts`, `docs/analytics.md`, `docs/marketing/dagbericht.md`.

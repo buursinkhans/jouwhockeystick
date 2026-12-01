@@ -1,6 +1,6 @@
 // Daily sales figures per partner (read-only), sealed. For today so far, yesterday, the
 // last 7 days, the 7 before and this month: clicks, orders, order value and
-// commission per partner. The result is sealed with VERKOOP_SLEUTEL
+// commission per partner (Decathlon: orders only). The result is sealed with VERKOOP_SLEUTEL
 // (src/marketing/seal.ts) and written to the path in the first argument; the
 // amounts never appear in plain text outside the runner (the repository is
 // public). Without VERKOOP_SLEUTEL nothing is written. Each partner fails on
@@ -13,10 +13,13 @@ import {
   bolRaw,
   bolToken,
   daisyconRaw,
+  odysseyAdvertiser,
+  odysseyPerContentRaw,
   tradeTrackerCampaignRaw,
   tradeTrackerRaw,
   tradeTrackerSession,
 } from '../src/analytics-report/partnerApi';
+import { odysseyMoney } from '../src/analytics-report/odyssey';
 import { awinClicks, type Period } from '../src/analytics-report/sales';
 import { monthPeriods } from '../src/kpi/months';
 import { awinMoney, bolMoney, daisyconMoney, tradeTrackerCampaignMoney, tradeTrackerMoney, type Money } from '../src/analytics-report/salesMoney';
@@ -138,6 +141,16 @@ async function main() {
       naam: 'Daka',
       periodes: await perPeriod(ps, async () => async (p) => daisyconMoney(await daisyconRaw(p), DAKA_DAISYCON.programId)),
     },
+    {
+      // Odyssey Partnerships (decision log 2026-12-01): the number of sales only, provisional;
+      // no clicks (PostHog has them) and, by the owner's choice, no amounts or commission.
+      id: 'decathlon',
+      naam: 'Decathlon',
+      periodes: await perPeriod(ps, async () => {
+        const advertiserId = await odysseyAdvertiser();
+        return async (p) => odysseyMoney(await odysseyPerContentRaw(advertiserId, p));
+      }),
+    },
   ];
 
   // The months (KPI Performance) travel apart, so the tab Verkoop keeps its five periods.
@@ -154,7 +167,7 @@ async function main() {
     gemaakt: new Date().toISOString(),
     periodes: periods(now),
     partners: split,
-    noot: 'Inclusief orders die de partner nog moet goedkeuren; afgewezen orders tellen niet. Daka geeft geen kliks.',
+    noot: 'Inclusief orders die de partner nog moet goedkeuren; afgewezen orders tellen niet. Daka en Decathlon geven geen kliks (zie PostHog). Bij Decathlon alleen het aantal verkopen (voorlopig), geen bedragen.',
   };
   writeFileSync(process.argv[2] ?? 'verkoop.json', `${JSON.stringify(seal(value, passphrase))}\n`);
 

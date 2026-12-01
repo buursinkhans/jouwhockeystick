@@ -13,7 +13,7 @@
 
   /* Same order as DAY_COLUMNS in src/kpi/data.ts. */
   const DAY_COLUMNS = ['date', 'sessies', 'metKlik', 'klikken', 'vergelijker', 'homepage', 'homepageStart', 'wijzerStart', 'wijzerKlaar', 'resultaat', 'resultaatKlik', 'technisch', 'buitenEuropa'];
-  const PARTNERS = { bol: 'bol.com', passahockey: 'PassaHockey', hockeycity: 'HockeyCity', plutosport: 'Plutosport', daka: 'Daka' };
+  const PARTNERS = { bol: 'bol.com', passahockey: 'PassaHockey', hockeycity: 'HockeyCity', plutosport: 'Plutosport', daka: 'Daka', decathlon: 'Decathlon' };
 
   /* A ratio over fewer cases, or sales figures over fewer orders, get no colour. */
   const MIN_DENOMINATOR = 30;
@@ -22,7 +22,7 @@
 
   const SESSIONS = 'PostHog (dagcijfers), na het bezoekersfilter';
   const GOOGLE = 'Google Search Console (dagcijfers)';
-  const SALES = 'Partnerrapporten (tabblad Verkoop), per maand, zonder Decathlon';
+  const SALES = 'Partnerrapporten (tabblad Verkoop), per maand';
   const OWNER_METRICS = 'scripts/daily-metrics.ts (workflow Dagcijfers)';
   const OWNER_SALES = 'scripts/daily-sales.ts (workflow Dagcijfers)';
   const VISIT = 'Een bezoek is een sessie met minstens één paginaweergave, geteld op de dag waarop die begon.';
@@ -62,14 +62,14 @@
     partnerKlikken: def('Partnerklikken (site)', 'som', 'n', 'sessies', 'klikken naar een winkel', '', SESSIONS, 'Elke klik telt.', 'Wijkt af van de kliks die netwerken registreren.'),
     netwerkKlikken: def('Geregistreerde affiliateklikken', 'som', 'n', 'verkoop', 'kliks volgens de netwerken', '', SALES, 'Zoals de partner rapporteert.', 'Daka geeft geen kliks.'),
     partnerConversie: def('Indicatieve partnerconversie', 'ratio', 'pct', 'gemengd', 'orders', 'bezoeken met een partnerklik', SALES + '; ' + SESSIONS, 'Het rekenmodel achter de targets.', 'Twee databronnen, geen bewezen conversie per bezoeker.'),
-    affiliateConversie: def('Affiliateconversie', 'ratio', 'pct', 'verkoop', 'orders van partners met kliks', 'geregistreerde affiliateklikken', SALES, 'Zonder Daka.', 'Een order kan van een klik in een eerdere maand komen.'),
+    affiliateConversie: def('Affiliateconversie', 'ratio', 'pct', 'verkoop', 'orders van partners met kliks', 'geregistreerde affiliateklikken', SALES, 'Zonder Daka en Decathlon.', 'Een order kan van een klik in een eerdere maand komen.'),
     websiteConversie: def('Indicatieve websiteconversie', 'ratio', 'pct', 'gemengd', 'orders', 'bezoeken', SALES + '; ' + SESSIONS, 'Dezelfde maanden.', 'Twee databronnen, geen bewezen conversie per bezoeker.'),
     winkelomzet: def('Gegenereerde winkelomzet', 'som', 'eur', 'verkoop', 'orderwaarde', '', SALES, PENDING, 'Niet elke partner geeft de orderwaarde.'),
     orderwaarde: def('Gemiddelde orderwaarde', 'ratio', 'eur', 'verkoop', 'orderwaarde', 'orders van partners met orderwaarde', SALES, PENDING, 'Alleen partners die de orderwaarde geven.'),
     commissie: def('Gemiddelde commissie', 'ratio', 'pct', 'verkoop', 'commissie van partners met orderwaarde', 'orderwaarde', SALES, PENDING, 'Alleen partners die de orderwaarde geven.'),
     commissiePerVerkoop: def('Commissie per verkoop', 'ratio', 'eur', 'verkoop', 'commissie', 'orders', SALES, PENDING, 'Kleine aantallen schommelen sterk.'),
     omzetPer1000: def('Omzet per 1.000 bezoeken', 'ratio', 'eur', 'gemengd', 'commissie x 1.000', 'bezoeken', SALES + '; ' + SESSIONS, 'Dezelfde maanden.', 'Twee databronnen.'),
-    epc: def('Verdiensten per klik (EPC)', 'ratio', 'eur', 'verkoop', 'commissie van partners met kliks', 'geregistreerde affiliateklikken', SALES, 'Zonder Daka.', 'Een order kan van een klik in een eerdere maand komen.'),
+    epc: def('Verdiensten per klik (EPC)', 'ratio', 'eur', 'verkoop', 'commissie van partners met kliks', 'geregistreerde affiliateklikken', SALES, 'Zonder Daka en Decathlon.', 'Een order kan van een klik in een eerdere maand komen.'),
   };
   const PRIMARY = ['googleKlikken', 'bezoeken', 'partnerCtr', 'verkopen', 'affiliateOmzet'];
   /* The KPIs a target can be set for, in the order of the form. */

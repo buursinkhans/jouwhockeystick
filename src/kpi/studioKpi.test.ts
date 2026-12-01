@@ -21,6 +21,7 @@ type Model = { sales: Map<string, unknown> };
 type Lib = {
   DEFS: Record<string, { naam: string; formule: string; teller: string; bron: string; frequentie: string; eigenaar: string; aannames: string; beperkingen: string }>;
   PRIMARY: string[];
+  PARTNERS: Record<string, string>;
   TARGETABLE: string[];
   DAY_COLUMNS: string[];
   NO_CONCLUSION: string;
@@ -126,6 +127,18 @@ describe('studio KPI: values', () => {
     expect(K.value(m, 'partnerConversie', '2027-03-01', '2027-03-15').waarde).toBeCloseTo(20);
     expect(K.value(m, 'winkelomzet', '2027-03-01', '2027-03-15').waarde).toBe(0);
     expect(K.value(m, 'orderwaarde', '2027-03-01', '2027-03-15').waarde).toBeNull();
+  });
+
+  it('counts Decathlon orders (counts only, decision log 2026-12-01) and names it where amounts or clicks are missing', () => {
+    const decathlon = { kliks: null, orders: 2, omzet: null, commissie: null };
+    const m = K.model(march, {
+      maanden: [{ maand: '2027-03', from: '2027-03-01', to: '2027-03-15', partners: { bol: money(8, 20, 200), decathlon } }],
+    });
+    expect(K.PARTNERS.decathlon).toBe('Decathlon');
+    expect(K.value(m, 'verkopen', '2027-03-01', '2027-03-15').waarde).toBe(10);
+    expect(K.value(m, 'affiliateOmzet', '2027-03-01', '2027-03-15').reden).toContain('Decathlon zonder commissiebedrag');
+    expect(K.value(m, 'affiliateConversie', '2027-03-01', '2027-03-15').reden).toContain('Decathlon');
+    expect(K.DEFS.verkopen?.bron).not.toContain('zonder Decathlon');
   });
 });
 

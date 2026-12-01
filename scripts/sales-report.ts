@@ -1,12 +1,14 @@
 // Weekly sales report (counts only; the repository is public). Fetches clicks
 // and orders per place on the site from the bol.com Affiliate Reporting API,
-// the TradeTracker reference report, the Awin transactions (Plutosport) and the
-// Daisycon transaction export (Daka), for the last 7 full days and the 7
+// the TradeTracker reference report, the Awin transactions (Plutosport), the
+// Daisycon transaction export (Daka) and the Odyssey Partnerships Data API
+// (Decathlon), for the last 7 full days and the 7
 // before, and prints a Markdown report. Each source fails on its own; secrets
 // are never printed.
 // Needs (GitHub Secrets): BOL_AFFILIATE_CLIENT_ID, BOL_AFFILIATE_CLIENT_SECRET,
 // TRADETRACKER_CUSTOMER_ID, TRADETRACKER_PASSPHRASE, AWIN_API_TOKEN,
-// DAISYCON_EXPORT_URL (the export URL with token and user name, without dates).
+// DAISYCON_EXPORT_URL (the export URL with token and user name, without dates),
+// ODYSSEY_API_TOKEN (bearer token of the Odyssey Partnerships Data API).
 // Run with: npm run sales:report
 import {
   awinClicks,
@@ -33,9 +35,12 @@ import {
   bolRaw,
   bolToken,
   daisyconRaw,
+  odysseyAdvertiser,
+  odysseyPerContentRaw,
   tradeTrackerRaw,
   tradeTrackerSession,
 } from '../src/analytics-report/partnerApi';
+import { odysseySales } from '../src/analytics-report/odyssey';
 
 const DAY = 86_400_000;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
@@ -76,6 +81,8 @@ async function awinClicksReport(period: Period): Promise<number> {
 }
 const daisyconReport = async (period: Period): Promise<PassaRow[]> =>
   daisyconSales(await daisyconRaw(period), DAKA_DAISYCON.programId);
+const odysseyReport = (advertiserId: string) => async (period: Period): Promise<PassaRow[]> =>
+  odysseySales(await odysseyPerContentRaw(advertiserId, period));
 
 // --- run ------------------------------------------------------------------
 
@@ -113,7 +120,7 @@ const { current, previous } = periods(new Date());
 // One TradeTracker login for both campaigns.
 const tradeTracker = tradeTrackerSession();
 tradeTracker.catch(() => undefined);
-const [bol, passa, hockeyCity, plutosport, plutoClicks, daka] = await Promise.all([
+const [bol, passa, hockeyCity, plutosport, plutoClicks, daka, decathlon] = await Promise.all([
   both(
     async () => {
       const token = await bolToken();
@@ -143,6 +150,7 @@ const [bol, passa, hockeyCity, plutosport, plutoClicks, daka] = await Promise.al
   both(async () => awinSalesReport, current, previous),
   Promise.all([counted(() => awinClicksReport(current)), counted(() => awinClicksReport(previous))]),
   both(async () => daisyconReport, current, previous),
+  both(async () => odysseyReport(await odysseyAdvertiser()), current, previous),
 ]);
 
 process.stdout.write(
@@ -154,5 +162,6 @@ process.stdout.write(
     hockeyCity,
     plutosport: { ...plutosport, clicks: { current: plutoClicks[0], previous: plutoClicks[1] } },
     daka,
+    decathlon,
   }),
 );
