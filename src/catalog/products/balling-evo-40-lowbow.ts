@@ -1,11 +1,11 @@
 import type { Product } from '../types';
 
-// Source: Balling Hockey EU (ballinghockey.com, Evo 40 Lowbow Frost), product page seen by the owner
+// Source: Balling Hockey EU (ballinghockey.com, Evo 40 Lowbow Frost Blue), product page seen by the owner
 // on 2026-12-01; lengths, stock and photo from Jumbo Sports (feed and product page of the same day).
 // The page text says "Evo 40 Lowbow Blush" under the title "Evo 40 Lowbow Frost": the facts below are
 // the same for both and come from the text.
 const CHECKED = '2026-12-01';
-const BRAND_URL = 'https://www.ballinghockey.com/products/evo-40-lowbow-frost';
+const BRAND_URL = 'https://www.ballinghockey.com/products/evo-40-lowbow-frost-blue';
 const JUMBO_URL = 'https://www.jumbosports.com/balling-evo-40-lowbow-3453367019';
 
 export const ballingEvo40Lowbow: Product = {

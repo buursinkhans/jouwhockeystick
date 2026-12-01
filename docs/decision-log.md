@@ -3827,3 +3827,8 @@ Ook bouwt hij als hij handmatig met "forceer" gestart is.
 - **Control 75 Lowbow en Evo 40 Lowbow:** de bronvermelding bij het carbonpercentage noemt nu ook dat het getal in de modelnaam het percentage is.
 - **Nog te controleren door de eigenaar:** de adressen van Neo 25 Lowbow en Evo 40 Lowbow. Ze zijn afgeleid van de titel; omdat de adressen een kleurnaam van twee woorden hebben ("aqua-green", "frost-blue"), kloppen ze waarschijnlijk niet.
 - **Betrokken bestanden:** `src/content/brands.ts`, `src/catalog/products/balling-{power-97-probow,control-75-lowbow,evo-40-lowbow}.ts`.
+
+## 2026-12-01 — Balling: bronadressen gecontroleerd
+- **Door de eigenaar bevestigd** met de adressen uit de adresbalk: Neo 25 Lowbow (`neo-25-lowbow-glacier`, onze afgeleide versie klopte), Balance 55 Probow (`balance-55-probow-mauve`), Control 75 Lowbow (`control-75-lowbow-frost-blue`) en Power 97 Probow (`power-97-probow-aqua-green`).
+- **Gecorrigeerd:** Evo 40 Lowbow van `evo-40-lowbow-frost` naar `evo-40-lowbow-frost-blue`.
+- **Betrokken bestanden:** `src/catalog/products/balling-evo-40-lowbow.ts`.
