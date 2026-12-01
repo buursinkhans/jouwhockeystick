@@ -3832,3 +3832,17 @@ Ook bouwt hij als hij handmatig met "forceer" gestart is.
 - **Door de eigenaar bevestigd** met de adressen uit de adresbalk: Neo 25 Lowbow (`neo-25-lowbow-glacier`, onze afgeleide versie klopte), Balance 55 Probow (`balance-55-probow-mauve`), Control 75 Lowbow (`control-75-lowbow-frost-blue`) en Power 97 Probow (`power-97-probow-aqua-green`).
 - **Gecorrigeerd:** Evo 40 Lowbow van `evo-40-lowbow-frost` naar `evo-40-lowbow-frost-blue`.
 - **Betrokken bestanden:** `src/catalog/products/balling-evo-40-lowbow.ts`.
+
+## 2026-12-01 — Homepage: een rustiger hero (UX-review)
+**Opdracht eigenaar (2026-12-01):** de bovenkant van de homepage is rommelig; bekijk hem als UX-designer. Besluiten van de eigenaar: bouwen met de nieuwe inleiding; de tekst "Of kies snel advies in 2 stappen" blijft; **de zin over de partnerwinkels blijft in de hero** (de zeven partnerwinkels moeten juist prominenter worden op de hele site; dat volgt als aparte opdracht).
+
+- **Gevonden problemen:** negen tekstonderdelen onder elkaar, twee zinnen vóór de knop, het sterkste punt ("eerlijk waar je op inlevert") achteraan een zin van 46 woorden, knop en snelle route concurreren in één regel, vijf vinkjes met twee betekenissen (de drie voorbeeldchips onder de foto zeiden niets zonder stick erbij), drie accentkleuren, een alleenstaand "Binnen budget" op een tweede regel.
+- **Wat er veranderd is** (\`src/components/home/Hero.tsx\`):
+  - de inleiding begint met de belofte en houdt de zoekwoorden: "Beantwoord een paar vragen over lengte, ervaring en budget. Je krijgt maximaal drie sticks, met de redenen waarom ze passen en eerlijk waar je op inlevert."
+  - één knop, met de snelle route als tekstlink eronder in plaats van ernaast;
+  - één vertrouwensregel: "Winkelvergoedingen tellen niet mee in het advies. Zo werkt ons advies →" (was: twee vinkjes plus een link op een derde regel); "Bron bij elk gegeven" staat bij elke eigenschap in het advies en is uit de hero gehaald;
+  - de drie voorbeeldchips onder de foto zijn weg.
+- **Ongewijzigd:** de H1, de zin over de partnerwinkels met de prijs incl. verzending, alle drie de links (\`/stickwijzer\`, \`/stickwijzer?snel\`, \`/methodiek\`), de klikmetingen (\`home_block_click\`, blok "hero"), de foto en haar formaat. Titel en metabeschrijving staan elders (\`layout.tsx\`) en veranderen niet.
+- **SEO:** geen verwacht effect (zie de analyse in de chat): H1, links en zoekwoorden blijven; de inleiding blijft binnen de eerste 80 woorden. Controle: Search Console voor de homepage (klikken, vertoningen, positie) een week voor en na, en de klikken op "Start de stickwijzer" per bezoek in PostHog.
+- **Bewust niet:** een voorbeeldresultaat met een stick en prijs in de hero (zou verzonnen gegevens tonen), een andere foto, het prominenter maken van de partnerwinkels (aparte opdracht).
+- **Test:** \`Hero.test.ts\` (één H1, zoekwoorden in de inleiding, de partnerwinkelzin, de drie links, één vertrouwensregel, geen chips).
