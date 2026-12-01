@@ -241,4 +241,28 @@ describe('Plutosport (Awin) and Daka (Daisycon) in the sales report (decision lo
     });
     expect(withBoth).not.toMatch(/€|commissie:|omzet:|99,95|6,5/i);
   });
+
+  it('shows Jumbo Sports from the same Daisycon export as Daka, each only with its own programme', () => {
+    const export_ = [
+      { program_id: 7290, sub_id: 'zaalkeuze', status: 'approved', revenue: 50 },
+      { program_id: 3672, sub_id: 'productpagina', status: 'approved', revenue: 80 },
+      { program_id: 3672, sub_id: 'productpagina', status: 'disapproved', revenue: 80 },
+      { program_id: 3672, sub_id: 'stickwijzer', status: 'pending', revenue: 60 },
+    ];
+    const report = formatSalesReport({
+      ...base,
+      daka: { current: { rows: daisyconSales(export_, '7290') }, previous: { rows: [] } },
+      jumbosports: { current: { rows: daisyconSales(export_, '3672') }, previous: { rows: [] } },
+    });
+    expect(report).toContain('**Daka:** kliks onbekend (de export geeft geen kliks, zie PostHog), 1 verkopen');
+    expect(report).toContain('**Jumbo Sports:** kliks onbekend (de export geeft geen kliks, zie PostHog), 2 verkopen');
+    expect(report).toContain('Daka en Jumbo Sports (Daisycon) geven de verkopen per sub-ID');
+    expect(report).not.toMatch(/€|commissie:|omzet:|\b80\b/);
+  });
+
+  it('keeps Jumbo Sports out of the report without it, and says why when its source fails', () => {
+    expect(formatSalesReport(base)).not.toContain('Jumbo Sports');
+    const failed = formatSalesReport({ ...base, jumbosports: { current: { error: 'export-url ontbreekt in GitHub Secrets' }, previous: { error: 'x' } } });
+    expect(failed).toContain('**Jumbo Sports:** kon niet worden opgehaald (export-url ontbreekt in GitHub Secrets).');
+  });
 });

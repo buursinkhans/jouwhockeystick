@@ -35,7 +35,7 @@
   };
   const STATUS = { groen: 'Op schema', oranje: 'Net onder target', rood: 'Achter op target', grijs: 'Niet beoordeeld' };
   const PLACES = { stickwijzer: 'Stickwijzer', productpagina: 'Productpagina', catalogus: 'Catalogus', vergelijk: 'Vergelijken', zaalkeuze: 'Zaalkeuze', schoenpagina: 'Schoenpagina', schoenencatalogus: 'Schoenencatalogus', schoenwijzer: 'Schoenenwijzer', blackfriday: 'Black Friday', versus: 'Reeksvergelijking', artikel: 'Artikel' };
-  const SHOPS = { bolcom: 'bol.com', passasports: 'PassaHockey', plutosport: 'Plutosport', hockeycity: 'HockeyCity', daka: 'Daka', decathlon: 'Decathlon' };
+  const SHOPS = { bolcom: 'bol.com', passasports: 'PassaHockey', plutosport: 'Plutosport', hockeycity: 'HockeyCity', daka: 'Daka', jumbosports: 'Jumbo Sports', decathlon: 'Decathlon' };
 
   let tab = 'overzicht';
   let periodKind = 'maand';
