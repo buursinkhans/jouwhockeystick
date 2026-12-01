@@ -15,6 +15,7 @@ import { lengthInches } from './hockeyCityFeed';
 import type { JumboStickMatch } from './offers/index';
 import type { FeedStickModel, PlutoStickModel, StickMatch } from './plutosportFeed';
 import { bySize, type ShoeModel } from './shoeFeed';
+import { ADULT_MIN_LENGTH_INCH } from './similar';
 
 export type JumboRow = {
   /** Product page without query, e.g. https://www.jumbosports.com/grays-db-4-3453367183 */
@@ -173,7 +174,9 @@ export type JumboPages = ReadonlyMap<string, ReadonlyMap<string, JumboVariant>>;
 
 /** Words in a title that make it something else than a player stick (bags, grips, clothing, keeper gear, toys). */
 const NOT_A_PLAYER_STICK =
-  /\b(keeper|goalie|gk|mini|pen|sleutelhanger|replica|stickbag|bag|backpack|rugzak|tas|grip|overgrip|ball|bal|tape|cover|handschoen|glove|sock|socks|sok|sokken|shirt|tee|top|short|shorts|skort|hoodie|hooded|pants|tights|jacket|cap|guard|mouthguard)\b/i;
+  /\b(keeper|goalie|gk|mini|pen|sleutelhanger|replica|stickbag|bag|backpack|rugzak|tas|grip|overgrip|ball|bal|tape|cover|handschoen|glove|sock|socks|sok|sokken|shirt|tee|top|short|shorts|skort|hoodie|hooded|pants|tights|jacket|cap|guard|mouthguard|sticker|stickers|pods)\b/i;
+/** PROTOUCH makes stickers for on the stick, no sticks (owner, 2026-12-01). */
+const NOT_A_STICK_BRAND = /^protouch$/i;
 const NOT_A_SHOE = /\b(sock|socks|sok|sokken|veter|veters|schoenverfrisser|verfrisser|slipper|slippers|tas|bag)\b/i;
 const INDOOR_STICK = /zaalhockeystick|zaalstick|indoor ?hockeystick/i;
 const JUNIOR_WORD = /\b(jr|junior|kids|kinder|kinderen|gs)\b/i;
@@ -188,7 +191,7 @@ export function groupByPage(rows: readonly JumboRow[]): JumboRow[][] {
 /** A player stick: the description opens with "hockeystick" or "zaalstick", and the title names nothing else. */
 export function isJumboStick(rows: readonly JumboRow[]): boolean {
   const first = rows[0];
-  if (!first || NOT_A_PLAYER_STICK.test(first.title)) return false;
+  if (!first || NOT_A_PLAYER_STICK.test(first.title) || NOT_A_STICK_BRAND.test(first.brand)) return false;
   return /hockeystick|zaalstick/i.test(first.description.slice(0, 200));
 }
 
@@ -276,9 +279,13 @@ export function jumboImportModel(model: JumboStickModel): PlutoStickModel {
  * The sticks that get a Jumbo Sports button: confirmed by hand first, then the 'zeker' matches
  * (same EAN, or the same brand, model, bow and year); only pages with stock. A confirmed slug
  * whose page is gone or sold out gets nothing, also not a match. 'twijfel' never gets a button.
+ * Jumbo Sports sells junior and senior lengths on one page without saying so, so our junior and
+ * senior sticks both link to it on a shared EAN (owner, 2026-12-01); when our side differs from the
+ * page's, only the lengths of our side are kept (below 36,5 inch is junior, as in
+ * src/catalog/similar.ts), and a stick with none of its lengths in stock gets no button.
  */
 export function jumboStickMatches(
-  matches: readonly { slug: string; match: StickMatch<JumboStickModel> }[],
+  matches: readonly { slug: string; match: StickMatch<JumboStickModel>; /** Our stick is a youth stick. */ junior?: boolean }[],
   sticks: readonly JumboStickModel[],
   confirmed: Readonly<Record<string, string>>,
   /** Rejected by the owner: no button, whatever the match (jumboConfirmed.ts). */
@@ -286,21 +293,24 @@ export function jumboStickMatches(
 ): Record<string, JumboStickMatch> {
   const byUrl = new Map(sticks.map((stick) => [stick.url, stick]));
   const result: Record<string, JumboStickMatch> = {};
-  const entry = (model: JumboStickModel, method: JumboStickMatch['method']): JumboStickMatch | null =>
-    model.inStock && model.inStockPriceMin !== null
-      ? { productUrl: model.url, method, priceEur: model.inStockPriceMin, ...(model.lengths.length && { lengths: model.lengths }) }
-      : null;
-  for (const { slug, match } of [...matches].sort((a, b) => a.slug.localeCompare(b.slug))) {
+  const entry = (model: JumboStickModel, method: JumboStickMatch['method'], junior?: boolean): JumboStickMatch | null => {
+    if (!model.inStock || model.inStockPriceMin === null) return null;
+    const otherSide = junior !== undefined && junior !== model.junior && model.lengths.length > 0;
+    const lengths = otherSide ? model.lengths.filter((length) => (junior ? length < ADULT_MIN_LENGTH_INCH : length >= ADULT_MIN_LENGTH_INCH)) : model.lengths;
+    if (otherSide && lengths.length === 0) return null;
+    return { productUrl: model.url, method, priceEur: model.inStockPriceMin, ...(lengths.length && { lengths }) };
+  };
+  for (const { slug, match, junior } of [...matches].sort((a, b) => a.slug.localeCompare(b.slug))) {
     if (rejected.has(slug)) continue;
     const handPicked = confirmed[slug];
     if (handPicked) {
       const model = byUrl.get(handPicked);
-      const found = model && entry(model, 'handmatig');
+      const found = model && entry(model, 'handmatig', junior);
       if (found) result[slug] = found;
       continue;
     }
     if (match.level === 'zeker' && match.model) {
-      const found = entry(match.model, match.method === 'ean' ? 'ean' : 'naam');
+      const found = entry(match.model, match.method === 'ean' ? 'ean' : 'naam', match.method === 'ean' ? junior : undefined);
       if (found) result[slug] = found;
     }
   }

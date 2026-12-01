@@ -108,15 +108,17 @@ async function readPages(urls: readonly string[]): Promise<PageRun> {
   return run;
 }
 
-type ProductMatch = { product: Product; match: StickMatch<JumboStickModel> };
+type ProductMatch = { product: Product; match: StickMatch<JumboStickModel>; junior: boolean };
 
 function matchAll(products: readonly Product[], sticks: readonly JumboStickModel[], passaByUrl: ReadonlyMap<string, PassaStickModel>): ProductMatch[] {
   return products.map((product) => {
+    const junior = isJunior(product.name) || isJuniorStick(product);
     const passa = product.passaSportsProductUrl ? passaByUrl.get(product.passaSportsProductUrl.split('?')[0] ?? '') : undefined;
     const bow = product.bowProfile?.value;
     const modelYear = getModelYear(product);
     return {
       product,
+      junior,
       match: matchStick(
         {
           slug: product.slug,
@@ -126,10 +128,12 @@ function matchAll(products: readonly Product[], sticks: readonly JumboStickModel
           ...(bow && { bow }),
           ...(modelYear && { modelYear }),
           eans: passa?.eans ?? [],
-          junior: isJunior(product.name) || isJuniorStick(product),
+          junior,
         },
         sticks,
         'Jumbo Sports',
+        // Jumbo Sports puts junior and senior lengths on one page (owner, 2026-12-01).
+        { eanIsEnough: true },
       ),
     };
   });
@@ -335,7 +339,7 @@ async function main() {
   const passaByUrl = new Map((passaModels ?? []).map((m) => [m.url, m]));
   const matches = matchAll(products, sticks, passaByUrl);
   const stickOffers = jumboStickMatches(
-    matches.map(({ product, match }) => ({ slug: product.slug, match })),
+    matches.map(({ product, match, junior }) => ({ slug: product.slug, match, junior })),
     sticks,
     JUMBO_CONFIRMED,
     JUMBO_REJECTED,

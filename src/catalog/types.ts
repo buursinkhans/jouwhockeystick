@@ -91,6 +91,7 @@ export const brandSchema = z.enum([
   'Naked',
   'Korok',
   'Dita',
+  'Balling',
 ]);
 export type Brand = z.infer<typeof brandSchema>;
 

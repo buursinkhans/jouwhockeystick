@@ -3,7 +3,7 @@ import { BOW_LABELS } from './labels';
 import type { BowProfile, ExperienceLevel, Product } from './types';
 
 /** Shortest adult length in the catalog; anything shorter is a junior size. */
-const ADULT_MIN_LENGTH_INCH = 36.5;
+export const ADULT_MIN_LENGTH_INCH = 36.5;
 
 const LEVEL_AUDIENCE: Record<ExperienceLevel, string> = {
   beginner: 'beginnende spelers',

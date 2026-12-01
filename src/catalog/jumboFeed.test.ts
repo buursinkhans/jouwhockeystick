@@ -13,7 +13,7 @@ import {
   parseJumboPage,
   type JumboPages,
 } from './jumboFeed';
-import type { StickMatch } from './plutosportFeed';
+import { matchStick, type StickMatch } from './plutosportFeed';
 import { JUMBO_IMPORT, carbonFromText, toFeedProduct } from './plutosportImport';
 
 // DEMO — GEEN WERKELIJKE DATA: synthetic rows and pages in the shape read on 2026-12-01.
@@ -212,5 +212,43 @@ describe('jumboShoes', () => {
     const [found] = jumboShoes(rows, new Map());
     expect(found).toMatchObject({ sizes: [], sizesInStock: [] });
     expect(found?.eans).toHaveLength(2);
+  });
+});
+
+describe('PROTOUCH is no stick (owner, 2026-12-01)', () => {
+  it('leaves its stickers out, whatever the description says', () => {
+    const feed = parseJumboFeed(row({ brand: 'PROTOUCH', title: 'PROTOUCH Pods', description: 'Sticker voor op je hockeystick.' }));
+    expect(isJumboStick(feed)).toBe(false);
+    expect(isJumboStick(parseJumboFeed(row({ brand: 'Grays', title: 'Grays Stickers Set', description: 'Hockeystick stickers.' })))).toBe(false);
+  });
+});
+
+describe('junior and senior sticks on one page (owner, 2026-12-01)', () => {
+  // A page with lengths 33 (junior) and 36.5 in stock; the page itself counts as senior.
+  const mixed = jumboSticks(rows, pages)[0]!;
+  const ours = (junior: boolean) => ({ slug: 's', junior, eans: [mixed.eans[0]!], name: junior ? 'Grays DB 4 Junior' : 'Grays DB 4', brand: 'Grays', discipline: 'veld' as const });
+  const match = (junior: boolean) => matchStick(ours(junior), [mixed], 'Jumbo Sports', { eanIsEnough: true });
+
+  it('matchStick: an EAN is enough when asked, and still a doubt when not', () => {
+    expect(match(true).level).toBe('zeker');
+    expect(match(false).level).toBe('zeker');
+    expect(matchStick(ours(true), [mixed], 'Jumbo Sports').level).toBe('twijfel');
+  });
+  it('gives a junior stick only the junior lengths and a senior stick the adult lengths of the page', () => {
+    const junior = jumboStickMatches([{ slug: 's', match: match(true), junior: true }], [mixed], {}).s;
+    const senior = jumboStickMatches([{ slug: 's', match: match(false), junior: false }], [mixed], {}).s;
+    expect(junior?.lengths).toEqual([33]);
+    // The page is senior, so a senior stick keeps every length, as before.
+    expect(senior?.lengths).toEqual([33, 36.5]);
+  });
+  it('gives no button to a junior stick when none of the junior lengths is in stock', () => {
+    const [adultOnly] = jumboSticks(rows, new Map([['https://www.jumbosports.com/grays-db-4-3453367183', new Map([['3453367183_0004', { lengthInches: 36.5 }]])]]));
+    const found = jumboStickMatches([{ slug: 's', match: { ...match(true), model: adultOnly }, junior: true }], [adultOnly!], {}).s;
+    expect(found).toBeUndefined();
+  });
+  it('keeps a button without lengths when the page names none', () => {
+    const [unknown] = jumboSticks(rows, new Map());
+    const found = jumboStickMatches([{ slug: 's', match: { ...match(true), model: unknown }, junior: true }], [unknown!], {}).s;
+    expect(found).toEqual({ productUrl: unknown!.url, method: 'ean', priceEur: 71.99 });
   });
 });
