@@ -3928,3 +3928,19 @@ Ook bouwt hij als hij handmatig met "forceer" gestart is.
 
 ## 2026-12-02 — Prijsvergelijker: wit vlak onder de kop weg
 Onder de kop van `/prijsvergelijker` stond een groot wit vlak: de eerste sectie had een eigen bovenmarge (`mt-10`) bovenop de opvulling van `PageBody`. De eerste sectie heeft die marge niet meer; de overige secties houden hem. Alleen opmaak, geen tekst of gegevens gewijzigd.
+
+## 2026-12-02 — Homepage: foto in de hero omhoog
+De foto in de hero stond verticaal gecentreerd en begon daardoor boven de regel "Eerlijk stickadvies op maat". Op schermen vanaf `md` staat de foto nu bovenaan de kolom, met 10 px marge, zodat de bovenrand op één lijn ligt met de bovenkant van die regel. Op mobiel (één kolom) niets veranderd. Alleen opmaak.
+
+## 2026-12-02 — Homepage: volgorde in de hero
+De knoppen "Start de stickwijzer" en "Of kies snel advies in 2 stappen" staan nu boven de tekst over de winkels. Die tekst is samengevoegd met de belofte om te vergelijken tot één alinea: "Per stick zie je bij welke van onze 7 partnerwinkels hij te koop is, met de prijs incl. verzending. Prijzen naast elkaar van [namen]. Zo vergelijken we →". Het aantal en de namen komen nog steeds uit data; de meting `hero_strip` blijft op de link. Alleen volgorde en opmaak, de tekst is niet veranderd.
+
+## 2026-12-02 — Homepage: hero opnieuw ingedeeld (tweede ronde)
+Besluiten van de eigenaar over de hero:
+1. **Twee knoppen naast elkaar:** "Start de stickwijzer" (oranje) en "Snel advies in 2 stappen" (wit met blauwe rand, de bestaande secundaire knop, zodat de oranje knop de hoofdactie blijft). Op mobiel staan ze onder elkaar. De tekstlink "Of kies snel advies in 2 stappen" is daarmee vervallen; de link blijft naar `/stickwijzer?snel`.
+2. **"Zo werkt ons advies →"** staat direct onder de knoppen.
+3. **De zin "Winkelvergoedingen tellen niet mee in het advies." is uit de hero gehaald.** De uitleg staat nog op `/methodiek`, bij elke winkelknop (partnerlink-vermelding) en in de footer.
+4. **De link heet "Zo vergelijken we prijzen →"** (was "Zo vergelijken we"), staat vóór de tekst en meet nog als `hero_strip`.
+5. **De tekst "Per stick zie je ... Prijzen naast elkaar van [namen]." is smaller (maximaal 24 rem breed)**, zodat het blok vierkanter oogt.
+
+**Hero, derde ronde (2026-12-02):** "Zo werkt ons advies →" heeft dezelfde lettergrootte als "Zo vergelijken we prijzen →" (beide `text-base`), zodat de twee tekstlinks gelijk ogen. De tekst "Per stick zie je ..." is breder (maximaal 33 rem) en staat op desktop en tablet op drie regels, zodat het blok boven de vouw blijft. Op mobiel loopt de tekst door op vijf regels omdat de breedte van het scherm beperkt is.
