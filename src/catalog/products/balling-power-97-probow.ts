@@ -1,10 +1,10 @@
 import type { Product } from '../types';
 
-// Source: Balling Hockey EU (ballinghockey.com, Power 97 Probow Aqua), product page seen by the owner on
-// 2026-12-01. The Balling page names no carbon percentage (its category says "100% Carbon"); the 97%
-// comes from Jumbo Sports, which also gives the lengths, stock and photo (feed and product page of the same day).
+// Source: Balling Hockey EU (ballinghockey.com, Power 97 Probow Aqua Green), product page seen by the owner
+// on 2026-12-01. The number in a Balling model name is its carbon percentage (owner, 2026-12-01), so 97%;
+// Jumbo Sports says 97% too and gives the lengths, stock and photo (feed and product page of the same day).
 const CHECKED = '2026-12-01';
-const BRAND_URL = 'https://www.ballinghockey.com/products/power-97-probow-aqua';
+const BRAND_URL = 'https://www.ballinghockey.com/products/power-97-probow-aqua-green';
 const JUMBO_URL = 'https://www.jumbosports.com/balling-power-97-probow-3453367008';
 
 export const ballingPower97Probow: Product = {
@@ -43,9 +43,10 @@ export const ballingPower97Probow: Product = {
   },
   carbonPercentage: {
     value: 97,
-    source: 'partner-shop',
-    sourceLabel: 'Jumbo Sports vermeldt 97% carbon in de omschrijving. De Balling-pagina noemt het percentage niet; die plaatst de stick in de categorie "100% Carbon".',
-    sourceUrl: JUMBO_URL,
+    source: 'brand-website',
+    sourceLabel:
+      'Het getal in de modelnaam van Balling is het carbonpercentage (Power 97 is 97%). Jumbo Sports vermeldt ook 97%. De Balling-pagina plaatst de stick in de categorie "100% Carbon".',
+    sourceUrl: BRAND_URL,
     lastVerifiedAt: CHECKED,
   },
   lengthsInches: {
@@ -84,7 +85,7 @@ export const ballingPower97Probow: Product = {
   pointsOfAttention: {
     value: [
       'Veel carbon is minder vergevingsgezind bij het aannemen; voor beginners meestal niet de eerste keuze',
-      'Het carbonpercentage staat niet op de Balling-pagina zelf, maar komt van Jumbo Sports',
+      'De tekst van de Balling-pagina noemt het carbonpercentage niet; het zit in de modelnaam',
       'Bij Jumbo Sports nu in één lengte (36,5 inch) op voorraad; controleer de maat bij de winkel',
     ],
     source: 'editorial-estimate',

@@ -3818,3 +3818,12 @@ Ook bouwt hij als hij handmatig met "forceer" gestart is.
 - **Bronadressen:** de echte adressen van de twee nieuwe pagina's staan in een adresbalk (`balance-55-probow-mauve`, `control-75-lowbow-frost-blue`). Die van de eerste drie (Neo 25, Evo 40, Power 97) zijn afgeleid van de titel; bij Control 75 blijkt de kleur in het adres anders te heten dan in de titel ("Frost" tegenover "frost-blue"), dus die drie kunnen afwijken. De eigenaar controleert ze.
 - **Bewust niet:** de Latebow-sticks (nog geen latebow in de bow-lijst), Bloom 97 (geen carbonpercentage), een tekst over Balling-spelers (de site noemt ze, maar zegt niet dat het ambassadeurs zijn).
 - **Betrokken bestanden:** `src/catalog/products/balling-{balance-55-probow,control-75-lowbow}.ts`, `src/catalog/{index,brandPageDefinitions}.ts`, `src/catalog/offers/{jumbo,jumboConfirmed}.ts`, `src/catalog/imported/jumbo.ts`, `src/content/brands.ts`.
+
+## 2026-12-01 — Balling: het getal in de modelnaam is het carbonpercentage
+**Opmerking eigenaar (2026-12-01):** "De getallen in de naam van de stick is het carbonpercentage. Pas de tekst hierop aan." De eigenaar gaf ook de adressen van drie Power 97-pagina's (Lowbow Frost Blue, Probow Aqua Green, Latebow Blush Violet).
+
+- **Merkprofiel:** de zin dat de betekenis van de getallen niet bekend is, is vervangen door: dat getal is het carbonpercentage (Balance 55 is 55%, Control 75 75%, Power 97 97%).
+- **Power 97 Probow:** het carbonpercentage staat nu als gegeven van het merk (modelnaam), niet meer als gegeven van de winkel. Jumbo Sports vermeldt ook 97%, en de Balling-pagina plaatst de stick in de categorie "100% Carbon"; beide staan bij de bron. Het bronadres is gecorrigeerd naar `power-97-probow-aqua-green` (het adres bevat dus een kleurnaam van twee woorden).
+- **Control 75 Lowbow en Evo 40 Lowbow:** de bronvermelding bij het carbonpercentage noemt nu ook dat het getal in de modelnaam het percentage is.
+- **Nog te controleren door de eigenaar:** de adressen van Neo 25 Lowbow en Evo 40 Lowbow. Ze zijn afgeleid van de titel; omdat de adressen een kleurnaam van twee woorden hebben ("aqua-green", "frost-blue"), kloppen ze waarschijnlijk niet.
+- **Betrokken bestanden:** `src/content/brands.ts`, `src/catalog/products/balling-{power-97-probow,control-75-lowbow,evo-40-lowbow}.ts`.
