@@ -11,7 +11,7 @@ export const VERGELIJKEN = {
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-12-01',
   /** The title leads with the question; the site suffix is added by pageMetadata (and dropped when the title would be too long). */
-  metaTitle: 'Hockeystick prijsvergelijker: zo vergelijken we winkels',
+  metaTitle: 'Hockeystick Prijzen Vergelijken bij Partnerwinkels',
   h1: 'Hockeystick prijsvergelijker',
   breadcrumb: 'Zo vergelijken we',
 } as const;
