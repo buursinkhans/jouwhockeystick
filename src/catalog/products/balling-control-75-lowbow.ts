@@ -2,8 +2,8 @@ import type { Product } from '../types';
 
 // Source: Balling Hockey EU (ballinghockey.com, Control 75 Lowbow Frost), product page seen by the owner
 // on 2026-12-01; lengths, stock and photo from Jumbo Sports (feed and product page of the same day).
-// The Balling page names no carbon percentage in its text; it files the stick under "75% Carbon", and
-// Jumbo Sports states 75% too.
+// The number in a Balling model name is its carbon percentage (owner, 2026-12-01), so 75%; the page also
+// files the stick under "75% Carbon", and Jumbo Sports states 75% too.
 const CHECKED = '2026-12-01';
 const BRAND_URL = 'https://www.ballinghockey.com/products/control-75-lowbow-frost-blue';
 const JUMBO_URL = 'https://www.jumbosports.com/balling-control-75-lowbow-3453367011';
@@ -46,7 +46,7 @@ export const ballingControl75Lowbow: Product = {
     value: 75,
     source: 'brand-website',
     sourceLabel:
-      'Balling plaatst deze stick in de categorie "75% Carbon" (modelnaam Control 75); de tekst noemt het percentage niet. Jumbo Sports vermeldt ook 75%.',
+      'Het getal in de modelnaam van Balling is het carbonpercentage (Control 75 is 75%). De Balling-pagina plaatst de stick ook in de categorie "75% Carbon", en Jumbo Sports vermeldt ook 75%.',
     sourceUrl: BRAND_URL,
     lastVerifiedAt: CHECKED,
   },

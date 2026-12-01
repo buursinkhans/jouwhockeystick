@@ -47,7 +47,7 @@ export const ballingEvo40Lowbow: Product = {
   carbonPercentage: {
     value: 40,
     source: 'brand-website',
-    sourceLabel: 'Balling vermeldt 40% carbon (categorie "40% Carbon" en modelnaam Evo 40).',
+    sourceLabel: 'Het getal in de modelnaam van Balling is het carbonpercentage (Evo 40 is 40%); de pagina plaatst de stick ook in de categorie "40% Carbon".',
     sourceUrl: BRAND_URL,
     lastVerifiedAt: CHECKED,
   },
