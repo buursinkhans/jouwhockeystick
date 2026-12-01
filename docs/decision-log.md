@@ -3763,3 +3763,9 @@ Ook bouwt hij als hij handmatig met "forceer" gestart is.
 - **Gevolg voor de lopende sync:** PR #343 bevat de foute percentages en niveaus. Volgorde: deze PR mergen, #343 sluiten zonder te mergen, de synctak van die PR weggooien en de workflow "PassaHockey-sync" opnieuw starten.
 - **Test:** `jumboFeed.test.ts` (percentage met een woord ertussen, vergelijking, ander materiaal).
 - **Betrokken bestanden:** `src/catalog/jumboFeed.ts` (+ test).
+
+## 2026-12-01 — Schoentest: een uitverkochte schoen mag geen winkel hebben
+- **Aanleiding:** de kwaliteitscontrole van de sync-PR faalde op `shoes/health.test.ts`: "osaka-furo-court: expected 0 to be greater than 0". De test eiste dat elke met de hand gecontroleerde schoen minstens één winkel heeft. Deze week staat de kleurvariant die wij kennen (EAN's `5404041544…`) in geen enkele feed meer: de feeds noemen alleen wat op voorraad is. Jumbo Sports verkoopt een andere kleurvariant van Furo Court (EAN's `5404033289…`), en koppelen gebeurt alleen op EAN. De fout stond al in de eerste sync van vandaag en komt dus niet door Jumbo Sports of de carbonfix.
+- **Gekozen:** de test eist niet meer dat elke gecontroleerde schoen een winkel heeft, alleen dat er nog gecontroleerde schoenen met een winkel zijn. Een uitverkochte schoen toont "We kennen nog geen partnerwinkel die dit model verkoopt" (`ShoeWhereToBuy`), zoals bij sticks.
+- **Bewust niet:** de twee kleurvarianten koppelen (nooit op naam, alleen op EAN), de schoen uit de catalogus halen.
+- **Betrokken bestanden:** `src/catalog/shoes/health.test.ts`.
