@@ -13,6 +13,9 @@ export const adidasEstro10Indoor: Product = {
   name: 'adidas Estro .10 Zaalhockeystick',
   dataStatus: 'verified',
   bolProductUrl: SOURCE,
+  // Also sold at PassaHockey (checked 2026-12-01): second shop button.
+  passaSportsProductUrl:
+    'https://www.passasports.nl/adidas-estro-10-indoor-km1378',
   imageAlt: 'adidas Estro .10 Zaalhockeystick',
   imageUrl: 'https://media.s-bol.com/lrVDBmK9pvGl/46YKlg1/550x557.jpg',
   imageSourceUrl: SOURCE,
