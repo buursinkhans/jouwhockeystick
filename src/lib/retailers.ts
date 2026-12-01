@@ -553,6 +553,15 @@ export const SHIPPING: Record<RetailerId, ShippingTerms> = {
   jumbosports: JUMBO_SHIPPING,
 };
 
+/**
+ * The names of all partner shops, alphabetical and case-insensitive: the one order every strip and list of
+ * names uses (decision log 2026-12-01). Read from RETAILERS, so a new shop appears everywhere at once.
+ */
+export const retailerNames = (): string[] =>
+  Object.values(RETAILERS)
+    .map((retailer) => retailer.label)
+    .sort((a, b) => a.localeCompare(b, 'nl', { sensitivity: 'base' }));
+
 /** Shipping for an order of one item at this price; null when unknown. */
 export function shippingCostEur(terms: ShippingTerms, priceEur: number): number | null {
   for (const tier of terms.tiers) {

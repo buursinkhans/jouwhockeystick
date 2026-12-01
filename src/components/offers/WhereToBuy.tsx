@@ -6,6 +6,7 @@ import { RETAILERS, type RetailerPlacement } from '@/lib/retailers';
 import { OFFER_TEXT, inch, readLine, sizeStockLine } from '@/content/offers';
 import { AlertIcon, CheckIcon } from '@/components/ui/icons';
 import { PARTNER_LINK_LABEL, PARTNER_LINK_URL } from '@/content/partnerLinks';
+import { TrackedCompareLink } from '@/components/compare/TrackedCompareLink';
 import { OfferBlockView } from './OfferBlockView';
 import { OfferRows } from './OfferRows';
 import { OfferCardSummary } from './OfferCardSummary';
@@ -60,6 +61,11 @@ export function OfferFoot({
         </summary>
         <p className="text-inkt/80">{item === 'schoen' ? OFFER_TEXT.howWeCompareTextShoe : OFFER_TEXT.howWeCompareText}</p>
         <p className="mt-1.5 text-inkt/80">{OFFER_TEXT.seller}</p>
+        <p className="mt-1.5">
+          <TrackedCompareLink placement="how_we_compare" className="inline-flex min-h-8 items-center font-semibold text-veld hover:underline">
+            {OFFER_TEXT.howWeCompareMore}
+          </TrackedCompareLink>
+        </p>
       </details>
     </>
   );

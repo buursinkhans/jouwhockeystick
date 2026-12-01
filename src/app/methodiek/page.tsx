@@ -19,6 +19,7 @@ import { methodeJsonLd } from '@/lib/methodeJsonLd';
 import { GROWTH_WARNING, formatInch } from '@/content/stickwijzer/resultCopy';
 import { ButtonLink } from '@/components/ui/Button';
 import { PromiseList } from '@/components/trust/PromiseList';
+import { TrackedCompareLink } from '@/components/compare/TrackedCompareLink';
 import { PageBody, PageHeader } from '@/components/ui/PageHeader';
 
 // The method name leads the title (decision log 2026-11-11). The old question
@@ -236,12 +237,17 @@ export default function MethodiekPage() {
           Partnerlinks
         </h2>
         <p className="mt-3 text-inkt/80">{METHODIEK.partnerLinks}</p>
+        {/* How the shops and prices are compared lives on /prijsvergelijker (decision log 2026-12-01): this page points there instead of repeating it. */}
         <p className="mt-2 text-inkt/80">
+          <TrackedCompareLink placement="methodiek" className="font-semibold text-veld hover:underline">
+            Zo vergelijken we winkels en prijzen
+          </TrackedCompareLink>
+          {' · '}
           <Link
             href="/kennis/waar-koop-je-een-hockeystick"
             className="font-semibold text-veld hover:underline"
           >
-            Het verschil tussen bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports
+            Het verschil tussen de winkels
           </Link>
         </p>
 

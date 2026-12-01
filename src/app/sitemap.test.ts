@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { getAllArticles } from '@/content';
 import { VELD } from '@/content/veld';
+import { getFeedReadDates } from '@/catalog/feedDates';
 import sitemap from './sitemap';
 
 describe('sitemap', () => {
@@ -11,6 +12,11 @@ describe('sitemap', () => {
     expect(at('/sticks')?.lastModified).toBe(VELD.updatedAt);
     const newest = getAllArticles().map((a) => a.updatedAt).sort().pop();
     expect(at('/kennis')?.lastModified).toBe(newest);
+  });
+
+  it('lists /prijsvergelijker, dated as the page itself: the last feed read in the repository (2026-12-01)', () => {
+    expect(at('/prijsvergelijker')).toBeDefined();
+    expect(at('/prijsvergelijker')?.lastModified).toBe(getFeedReadDates()?.to);
   });
 
   it('leaves pages without a real date without lastmod, and lists every URL once', () => {

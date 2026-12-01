@@ -3882,3 +3882,46 @@ Ook bouwt hij als hij handmatig met "forceer" gestart is.
 **Bewust niet:** logo's, de pagina `/vergelijken`, de hero-regel, de footer, wijzigingen aan de privacyverklaring, `netlify.toml`, de adviesscore of `ruleSetVersion`, nieuwe verzoeken, cookies of opslag.
 
 **Betrokken bestanden:** `src/catalog/offers/{sort,index}.ts`, `src/content/offers.ts`, `src/components/offers/{OfferCardSummary,WhereToBuy,StickyCompareBar}.tsx`, `src/components/catalog/ProductDetail.tsx`, `src/catalog/trustFacts.ts`, `src/components/trust/ProofFacts.tsx`, `src/lib/retailers.ts`, `src/analytics-report/sales.ts`, `CLAUDE.md`, `docs/{analytics,designsysteem}.md` en de tests.
+
+## 2026-12-01 — Vergelijken, fase 2: de pagina /prijsvergelijker en de belofte in hero, footer en links
+**Opdracht eigenaar (2026-12-01):** de belofte "eerst de stick die bij je past, dan de winkel met de laagste totaalprijs" terugbrengen in een uitlegpagina, de hero en de footer. **Besluit: de belofte staat vooraan en de winkels worden met namen genoemd, niet met logo's** (het Decathlon-contract verbiedt het aanpassen van hun logo; de logoregels van de andere programma's zijn niet nagekeken). Alleen waar iets te vergelijken valt wordt dat beloofd.
+
+**Waar de belofte nu staat:**
+1. **`/prijsvergelijker`** ("Zo vergelijken we hockeysticks"), in de sitemap met als `lastmod` de datum van de laatste feedlezing.
+2. **Hero van de homepage:** onder de twee knoppen "Prijzen naast elkaar van [namen]. Zo vergelijken we →" (`hero_strip`).
+3. **Footer:** een regel met dezelfde namen en een link "Zo vergelijken we", boven de ongewijzigde partnervermelding (`footer_strip`).
+4. **Uitklapper "Hoe we vergelijken"** bij "Waar te koop" (`how_we_compare`).
+5. **Balk met kerngetallen**, het label bij "7 partnerwinkels" (`facts_bar`).
+6. **`/methodiek`**, met een verwijzing in plaats van een kopie (`methodiek`); de pagina is korter dan voorheen (test op 12.677 tekens).
+
+**Hoe de pagina is gebouwd:** de tekst is die van de eigenaar (`src/content/vergelijken.ts`); elk getal, elke naam en elke datum komt uit data (`src/catalog/comparePage.ts`): het aantal winkels en de namen uit `src/lib/retailers.ts` (alfabetisch, hoofdletterongevoelig, `retailerNames()`), de sticks per winkel uit de aanbiedingen, het tarief en de bron en de controledatum uit `SHIPPING`, "X van de Y sticks" met dezelfde telling als de balk, "Laatste update" is de datum van de laatste feedlezing in de repository, nooit vandaag. Geen logo's, geen link naar een winkel (de bron van een tarief staat als tekst). Titel zonder het achtervoegsel van de site, omdat de titel anders langer dan 60 tekens wordt (dat doet `pageMetadata` vanzelf). Structured data: een WebPage met datums, zoals bij `/methodiek`.
+
+**Afgeweken van de tekst, met reden** (elk met "Changed:" in de code):
+1. **Kopjes in vraagvorm** ("Hoe werkt het?" in plaats van "Zo werkt het"), omdat de opdracht dat voor SEO vraagt; de woorden zijn die van de eigenaar.
+2. **"Bij gelijke totaalprijs staan winkels alfabetisch"** is aangepast: bij gelijke totaalprijs staat de winkel waarvan we de prijs het laatst lazen bovenaan, daarna alfabetisch (`sortOffers`). Anders klopte de tekst niet met de pagina's.
+3. **"in jouw lengte"** wordt "in jouw lengte voor zover de feed die noemt": niet elke feed noemt lengtes, en dan staat er "maat kiezen bij de winkel".
+4. **"op EAN-code of op merk, model en modeljaar"** kreeg "of na handmatige controle": er zijn met de hand bevestigde koppelingen.
+5. **Eén zin erbij over Daka, met het aantal uit data:** bij Daka koppelen we ook op merk en model als het modeljaar in de feed ontbreekt en er maar één kandidaat is (besluit eigenaar 2026-11-04, nu 8 sticks). Dat past niet bij "we gokken niet"; de zin zegt het eerlijk. **Besluit voor de eigenaar:** de uitzondering laten staan en benoemen, of afschaffen (dan vervallen die koppelingen).
+6. **De test op verboden woorden** (beste prijs, korting, commissie, %) slaat het kopje "Wat doen we niet?" over, want de lijst noemt "beste prijs" en "kortingsbedragen" juist om ze uit te sluiten.
+7. **Het adres `/interesse`** staat als link met de tekst "het contactformulier".
+
+**Niet gecontroleerd:**
+- **"We corrigeren het in de eerstvolgende weekupdate"** is een belofte die we niet kunnen waarmaken als een koppeling code vraagt: de sync draait woensdag en de eigenaar merget. De tekst staat er zoals gevraagd; overweeg "zo snel mogelijk, in elk geval in de eerstvolgende weekupdate".
+- Hoe elke winkel verzending berekent buiten de vaste bedragen in `SHIPPING` (meerdere items, ander land). Bij Decathlon rekent de site €3,95 en niet de gratis verzending voor Members.
+- De logoregels van de andere programma's.
+- **Twee bijna gelijke adressen:** `/vergelijk` (sticks naast elkaar zetten) en `/prijsvergelijker` (deze uitleg). Voor bezoekers en zoekmachines kan dat verwarren; overweeg later een andere naam voor een van de twee.
+
+**Meting:** `compare_page_click` met plek `hero_strip`, `footer_strip`, `how_we_compare`, `facts_bar` of `methodiek`, en `compare_page_view` met plek `vergelijken_page`. Alleen kliks naar de pagina; er staat geen winkellink op. Zie `docs/analytics.md`.
+
+**Bewust niet:** logo's, artikelblokken, wijzigingen aan de privacyverklaring, `netlify.toml`, de adviesscore, `ruleSetVersion`, nieuwe verzoeken, cookies of opslag.
+
+**Betrokken bestanden:** `src/app/prijsvergelijker/page.tsx`, `src/content/vergelijken.ts`, `src/catalog/comparePage.ts`, `src/lib/vergelijkenJsonLd.ts`, `src/components/compare/*`, `src/lib/retailers.ts`, `src/lib/analytics/events.ts`, `src/components/{home/Hero,layout/Footer,offers/WhereToBuy,trust/ProofFacts}.tsx`, `src/content/offers.ts`, `src/app/{methodiek/page.tsx,sitemap.ts}`, `src/seo/indexnow.ts`, `docs/analytics.md` en de tests.
+
+**Besluiten eigenaar na de eerste PR (2026-12-01):**
+1. De Daka-uitzondering (koppelen op merk en model zonder modeljaar bij één kandidaat) blijft staan en wordt op de pagina benoemd.
+2. De zin in "Fout gezien?" is nu "We corrigeren het zo snel mogelijk." in plaats van een belofte voor de eerstvolgende weekupdate.
+3. De pagina heet `/prijsvergelijker` (niet `/vergelijken`), om verwarring met `/vergelijk` te voorkomen. De pagina stond nog niet live, dus er is geen redirect nodig. De bestanden `src/content/vergelijken.ts`, `src/catalog/comparePage.ts` en de plekcode `vergelijken_page` behouden hun naam; de route staat in `src/app/prijsvergelijker/`.
+
+**H1, titel en metabeschrijving van `/prijsvergelijker` (besluit eigenaar, 2026-12-01):** H1 "Hockeystick prijsvergelijker" (de vorige H1 hoorde bij `/vergelijk`). Titel "Hockeystick prijsvergelijker: zo vergelijken we winkels". Metabeschrijving: "Bekijk in één overzicht wat jouw favoriete hockeystick kost. Vergelijk prijzen en verzendkosten van 7 partnerwinkels, zonder invloed van vergoedingen." **Afgeweken van de tekst van de eigenaar:** "het goedkoopst is" werd "wat ... kost" (geen "goedkoopst"-claim, zie CLAUDE.md), en "levertijden" is weggelaten, omdat de feeds die niet betrouwbaar geven en de site ze niet vergelijkt. "Betrouwbare" is weggelaten omdat dat een oordeel is dat we niet kunnen onderbouwen.
+
+**SEO-titel van `/prijsvergelijker` (besluit eigenaar, 2026-12-02):** "Hockeystick Prijzen Vergelijken bij Partnerwinkels". De eigenaar vroeg "Hockeystick Prijzen Vergelijken bij alle Aanbieders | JouwHockeystick". **Afgeweken:** "alle aanbieders" werd "Partnerwinkels", omdat we zeven partnerwinkels vergelijken en de pagina zelf zegt dat het een selectie is en niet de hele markt. Het achtervoegsel "| jouwhockeystick.nl" komt automatisch uit `pageMetadata` en valt weg bij titels die samen langer zijn dan 60 tekens; dat is hier het geval (50 + 20 tekens), dus de titel staat zonder achtervoegsel.
