@@ -84,13 +84,13 @@ describe('"Waar te koop": the four states', () => {
   });
 });
 
-describe('from "Hoe we vergelijken" to /vergelijken (decision log 2026-12-01)', () => {
+describe('from "Hoe we vergelijken" to /prijsvergelijker (decision log 2026-12-01)', () => {
   it('has a link in the foldout under every "Waar te koop"', () => {
     const product = withState('many')!;
     const html = render(product, 'full');
     const foldout = html.slice(html.indexOf('<details'), html.indexOf('</details>'));
     expect(foldout).toContain(OFFER_TEXT.howWeCompare);
-    expect(foldout).toMatch(/href="\/vergelijken"[^>]*>\s*Zo vergelijken we/);
+    expect(foldout).toMatch(/href="\/prijsvergelijker"[^>]*>\s*Zo vergelijken we/);
   });
 });
 

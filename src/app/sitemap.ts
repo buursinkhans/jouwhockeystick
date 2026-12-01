@@ -28,7 +28,7 @@ const STATIC_PATHS = [
   '/kennis',
   '/merken',
   '/vergelijk',
-  '/vergelijken',
+  '/prijsvergelijker',
   '/blog',
   '/over-ons',
   '/clubs',

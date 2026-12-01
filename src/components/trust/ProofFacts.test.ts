@@ -26,9 +26,9 @@ describe('ProofFacts: partner shops and comparable sticks', () => {
     expect(value('sticks bij 2 of meer winkels te vergelijken')).toBe(String(counted));
   });
 
-  it('links the label of the partner shops to /vergelijken, and no other label', () => {
-    expect(html).toMatch(/<dt[^>]*><a [^>]*href="\/vergelijken"[^>]*>partnerwinkels naast elkaar<\/a><\/dt>/);
-    expect(html.match(/href="\/vergelijken"/g)).toHaveLength(1);
+  it('links the label of the partner shops to /prijsvergelijker, and no other label', () => {
+    expect(html).toMatch(/<dt[^>]*><a [^>]*href="\/prijsvergelijker"[^>]*>partnerwinkels naast elkaar<\/a><\/dt>/);
+    expect(html.match(/href="\/prijsvergelijker"/g)).toHaveLength(1);
   });
 
   it('never counts more comparable sticks than there are sticks, and says when the prices were read', () => {

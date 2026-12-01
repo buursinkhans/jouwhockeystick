@@ -4,7 +4,7 @@ import { buildComparePage, describeShipping, sourceText } from './comparePage';
 import type { Offer } from './offers/sort';
 import type { Product } from './types';
 
-// Every number and name on /vergelijken comes from data: here from a made-up catalog (decision log 2026-12-01).
+// Every number and name on /prijsvergelijker comes from data: here from a made-up catalog (decision log 2026-12-01).
 const now = new Date('2026-12-01T12:00:00Z');
 const product = (slug: string) => ({ slug }) as unknown as Product;
 const offer = (retailer: RetailerId, over: Partial<Offer> = {}): Offer => ({

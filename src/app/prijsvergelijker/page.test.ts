@@ -6,7 +6,7 @@ import type { Offer } from '@/catalog/offers/sort';
 import { RETAILERS, SHIPPING, retailerNames } from '@/lib/retailers';
 import { INTRO, VERGELIJKEN } from '@/content/vergelijken';
 
-// /vergelijken (decision log 2026-12-01, phase 2). The page reads a made-up catalog here, so every number
+// /prijsvergelijker (decision log 2026-12-01, phase 2). The page reads a made-up catalog here, so every number
 // on it has to come from data: three sticks, two shops, a known date of the last feed read.
 const today = new Date().toISOString().slice(0, 10);
 const FAKE = ['a', 'b', 'c'].map((slug) => ({ slug }) as unknown as Product);

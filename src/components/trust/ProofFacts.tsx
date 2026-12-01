@@ -13,7 +13,7 @@ export function ProofFacts({ facts }: { facts: TrustFacts }) {
     { value: String(facts.fieldSticks), label: 'veldsticks vergeleken' },
     // The hero counts field brands only ("540 veldsticks van 20 merken"); say which count this is.
     { value: String(facts.brands), label: 'merken, veld en zaal' },
-    // The label links to /vergelijken (2026-12-01): the number invites the question "hoe vergelijken jullie?".
+    // The label links to /prijsvergelijker (2026-12-01): the number invites the question "hoe vergelijken jullie?".
     { value: String(facts.shops), label: 'partnerwinkels naast elkaar', compare: true },
     { value: String(facts.comparableSticks), label: 'sticks bij 2 of meer winkels te vergelijken' },
   ];

@@ -2,7 +2,7 @@ import { VERGELIJKEN, vergelijkenMetaDescription } from '@/content/vergelijken';
 import { SITE_URL, absoluteUrl } from '@/lib/site';
 
 /**
- * Structured data for /vergelijken: the page, the same kind that /methodiek has (WebPage with its dates),
+ * Structured data for /prijsvergelijker: the page, the same kind that /methodiek has (WebPage with its dates),
  * and nothing else. Every value is text a visitor can read on the page.
  */
 export function vergelijkenJsonLd({ shopCount, updatedOn }: { shopCount: number; updatedOn: string }) {

@@ -14,9 +14,9 @@ describe('sitemap', () => {
     expect(at('/kennis')?.lastModified).toBe(newest);
   });
 
-  it('lists /vergelijken, dated as the page itself: the last feed read in the repository (2026-12-01)', () => {
-    expect(at('/vergelijken')).toBeDefined();
-    expect(at('/vergelijken')?.lastModified).toBe(getFeedReadDates()?.to);
+  it('lists /prijsvergelijker, dated as the page itself: the last feed read in the repository (2026-12-01)', () => {
+    expect(at('/prijsvergelijker')).toBeDefined();
+    expect(at('/prijsvergelijker')?.lastModified).toBe(getFeedReadDates()?.to);
   });
 
   it('leaves pages without a real date without lastmod, and lists every URL once', () => {

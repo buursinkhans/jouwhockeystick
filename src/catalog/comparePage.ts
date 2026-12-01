@@ -3,7 +3,7 @@ import { isComparable, type Offer } from './offers/sort';
 import type { Product } from './types';
 
 /**
- * Everything /vergelijken says with a number, a name or a date (decision log 2026-12-01, phase 2):
+ * Everything /prijsvergelijker says with a number, a name or a date (decision log 2026-12-01, phase 2):
  * counted or read from data, never typed. A pure function, so a test can feed it a made-up catalog.
  * The page calls it with the real catalog, the real offers and the real date of the last feed read.
  */

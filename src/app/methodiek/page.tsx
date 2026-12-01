@@ -237,7 +237,7 @@ export default function MethodiekPage() {
           Partnerlinks
         </h2>
         <p className="mt-3 text-inkt/80">{METHODIEK.partnerLinks}</p>
-        {/* How the shops and prices are compared lives on /vergelijken (decision log 2026-12-01): this page points there instead of repeating it. */}
+        {/* How the shops and prices are compared lives on /prijsvergelijker (decision log 2026-12-01): this page points there instead of repeating it. */}
         <p className="mt-2 text-inkt/80">
           <TrackedCompareLink placement="methodiek" className="font-semibold text-veld hover:underline">
             Zo vergelijken we winkels en prijzen

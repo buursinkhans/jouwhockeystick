@@ -3883,11 +3883,11 @@ Ook bouwt hij als hij handmatig met "forceer" gestart is.
 
 **Betrokken bestanden:** `src/catalog/offers/{sort,index}.ts`, `src/content/offers.ts`, `src/components/offers/{OfferCardSummary,WhereToBuy,StickyCompareBar}.tsx`, `src/components/catalog/ProductDetail.tsx`, `src/catalog/trustFacts.ts`, `src/components/trust/ProofFacts.tsx`, `src/lib/retailers.ts`, `src/analytics-report/sales.ts`, `CLAUDE.md`, `docs/{analytics,designsysteem}.md` en de tests.
 
-## 2026-12-01 — Vergelijken, fase 2: de pagina /vergelijken en de belofte in hero, footer en links
+## 2026-12-01 — Vergelijken, fase 2: de pagina /prijsvergelijker en de belofte in hero, footer en links
 **Opdracht eigenaar (2026-12-01):** de belofte "eerst de stick die bij je past, dan de winkel met de laagste totaalprijs" terugbrengen in een uitlegpagina, de hero en de footer. **Besluit: de belofte staat vooraan en de winkels worden met namen genoemd, niet met logo's** (het Decathlon-contract verbiedt het aanpassen van hun logo; de logoregels van de andere programma's zijn niet nagekeken). Alleen waar iets te vergelijken valt wordt dat beloofd.
 
 **Waar de belofte nu staat:**
-1. **`/vergelijken`** ("Zo vergelijken we hockeysticks"), in de sitemap met als `lastmod` de datum van de laatste feedlezing.
+1. **`/prijsvergelijker`** ("Zo vergelijken we hockeysticks"), in de sitemap met als `lastmod` de datum van de laatste feedlezing.
 2. **Hero van de homepage:** onder de twee knoppen "Prijzen naast elkaar van [namen]. Zo vergelijken we →" (`hero_strip`).
 3. **Footer:** een regel met dezelfde namen en een link "Zo vergelijken we", boven de ongewijzigde partnervermelding (`footer_strip`).
 4. **Uitklapper "Hoe we vergelijken"** bij "Waar te koop" (`how_we_compare`).
@@ -3909,10 +3909,15 @@ Ook bouwt hij als hij handmatig met "forceer" gestart is.
 - **"We corrigeren het in de eerstvolgende weekupdate"** is een belofte die we niet kunnen waarmaken als een koppeling code vraagt: de sync draait woensdag en de eigenaar merget. De tekst staat er zoals gevraagd; overweeg "zo snel mogelijk, in elk geval in de eerstvolgende weekupdate".
 - Hoe elke winkel verzending berekent buiten de vaste bedragen in `SHIPPING` (meerdere items, ander land). Bij Decathlon rekent de site €3,95 en niet de gratis verzending voor Members.
 - De logoregels van de andere programma's.
-- **Twee bijna gelijke adressen:** `/vergelijk` (sticks naast elkaar zetten) en `/vergelijken` (deze uitleg). Voor bezoekers en zoekmachines kan dat verwarren; overweeg later een andere naam voor een van de twee.
+- **Twee bijna gelijke adressen:** `/vergelijk` (sticks naast elkaar zetten) en `/prijsvergelijker` (deze uitleg). Voor bezoekers en zoekmachines kan dat verwarren; overweeg later een andere naam voor een van de twee.
 
 **Meting:** `compare_page_click` met plek `hero_strip`, `footer_strip`, `how_we_compare`, `facts_bar` of `methodiek`, en `compare_page_view` met plek `vergelijken_page`. Alleen kliks naar de pagina; er staat geen winkellink op. Zie `docs/analytics.md`.
 
 **Bewust niet:** logo's, artikelblokken, wijzigingen aan de privacyverklaring, `netlify.toml`, de adviesscore, `ruleSetVersion`, nieuwe verzoeken, cookies of opslag.
 
-**Betrokken bestanden:** `src/app/vergelijken/page.tsx`, `src/content/vergelijken.ts`, `src/catalog/comparePage.ts`, `src/lib/vergelijkenJsonLd.ts`, `src/components/compare/*`, `src/lib/retailers.ts`, `src/lib/analytics/events.ts`, `src/components/{home/Hero,layout/Footer,offers/WhereToBuy,trust/ProofFacts}.tsx`, `src/content/offers.ts`, `src/app/{methodiek/page.tsx,sitemap.ts}`, `src/seo/indexnow.ts`, `docs/analytics.md` en de tests.
+**Betrokken bestanden:** `src/app/prijsvergelijker/page.tsx`, `src/content/vergelijken.ts`, `src/catalog/comparePage.ts`, `src/lib/vergelijkenJsonLd.ts`, `src/components/compare/*`, `src/lib/retailers.ts`, `src/lib/analytics/events.ts`, `src/components/{home/Hero,layout/Footer,offers/WhereToBuy,trust/ProofFacts}.tsx`, `src/content/offers.ts`, `src/app/{methodiek/page.tsx,sitemap.ts}`, `src/seo/indexnow.ts`, `docs/analytics.md` en de tests.
+
+**Besluiten eigenaar na de eerste PR (2026-12-01):**
+1. De Daka-uitzondering (koppelen op merk en model zonder modeljaar bij één kandidaat) blijft staan en wordt op de pagina benoemd.
+2. De zin in "Fout gezien?" is nu "We corrigeren het zo snel mogelijk." in plaats van een belofte voor de eerstvolgende weekupdate.
+3. De pagina heet `/prijsvergelijker` (niet `/vergelijken`), om verwarring met `/vergelijk` te voorkomen. De pagina stond nog niet live, dus er is geen redirect nodig. De bestanden `src/content/vergelijken.ts`, `src/catalog/comparePage.ts` en de plekcode `vergelijken_page` behouden hun naam; de route staat in `src/app/prijsvergelijker/`.

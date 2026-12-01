@@ -86,7 +86,7 @@ function SectionView({ section }: { section: Section }) {
 }
 
 /**
- * /vergelijken: how we compare sticks and shop prices (decision log 2026-12-01, phase 2). The text is the
+ * /prijsvergelijker: how we compare sticks and shop prices (decision log 2026-12-01, phase 2). The text is the
  * owner's, in src/content/vergelijken.ts; every number, name and date on it is read from data
  * (src/catalog/comparePage.ts). Shop names only as text: no logos, and no link to any shop.
  */

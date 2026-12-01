@@ -1,13 +1,13 @@
 import type { ComparePageData } from '@/catalog/comparePage';
 
 /**
- * The text of /vergelijken ("Zo vergelijken we hockeysticks", decision log 2026-12-01, phase 2), as the
+ * The text of /prijsvergelijker ("Zo vergelijken we hockeysticks", decision log 2026-12-01, phase 2), as the
  * owner wrote it, with the fields filled from data (ComparePageData, never typed in). Only where the
  * text and what the site really does differ is it changed; each change is marked below with "Changed:"
  * and listed in the decision log. Content lives here, not in the page component.
  */
 export const VERGELIJKEN = {
-  path: '/vergelijken',
+  path: '/prijsvergelijker',
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-12-01',
   /** The title leads with the question; the site suffix is added by pageMetadata (and dropped when the title would be too long). */
@@ -158,7 +158,7 @@ export function reportSection(email: string): Section {
         { link: '/interesse', label: 'het contactformulier' },
         ' of ',
         { link: `mailto:${email}`, label: email },
-        '. We corrigeren het in de eerstvolgende weekupdate.',
+        '. We corrigeren het zo snel mogelijk.',
       ],
     ],
   };

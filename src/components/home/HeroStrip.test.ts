@@ -17,7 +17,7 @@ describe('the promise in the hero (decision log 2026-12-01)', () => {
     expect(names).toHaveLength(Object.keys(RETAILERS).length);
     expect([...names].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase(), 'nl'))).toEqual(names);
     expect(text).toContain(`Prijzen naast elkaar van ${listNames(names)}.`);
-    expect(html).toMatch(/href="\/vergelijken"[^>]*>\s*Zo vergelijken we/);
+    expect(html).toMatch(/href="\/prijsvergelijker"[^>]*>\s*Zo vergelijken we/);
     // Under both buttons, before the trust line.
     expect(html.indexOf('Of kies snel advies in 2 stappen')).toBeLessThan(html.indexOf('Prijzen naast elkaar van'));
     expect(html.indexOf('Prijzen naast elkaar van')).toBeLessThan(html.indexOf('Winkelvergoedingen tellen niet mee'));
