@@ -3931,3 +3931,11 @@ De foto in de hero stond verticaal gecentreerd en begon daardoor boven de regel 
 
 ## 2026-12-02 — Homepage: volgorde in de hero
 De knoppen "Start de stickwijzer" en "Of kies snel advies in 2 stappen" staan nu boven de tekst over de winkels. Die tekst is samengevoegd met de belofte om te vergelijken tot één alinea: "Per stick zie je bij welke van onze 7 partnerwinkels hij te koop is, met de prijs incl. verzending. Prijzen naast elkaar van [namen]. Zo vergelijken we →". Het aantal en de namen komen nog steeds uit data; de meting `hero_strip` blijft op de link. Alleen volgorde en opmaak, de tekst is niet veranderd.
+
+## 2026-12-02 — Homepage: hero opnieuw ingedeeld (tweede ronde)
+Besluiten van de eigenaar over de hero:
+1. **Twee knoppen naast elkaar:** "Start de stickwijzer" (oranje) en "Snel advies in 2 stappen" (wit met blauwe rand, de bestaande secundaire knop, zodat de oranje knop de hoofdactie blijft). Op mobiel staan ze onder elkaar. De tekstlink "Of kies snel advies in 2 stappen" is daarmee vervallen; de link blijft naar `/stickwijzer?snel`.
+2. **"Zo werkt ons advies →"** staat direct onder de knoppen.
+3. **De zin "Winkelvergoedingen tellen niet mee in het advies." is uit de hero gehaald.** De uitleg staat nog op `/methodiek`, bij elke winkelknop (partnerlink-vermelding) en in de footer.
+4. **De link heet "Zo vergelijken we prijzen →"** (was "Zo vergelijken we"), staat vóór de tekst en meet nog als `hero_strip`.
+5. **De tekst "Per stick zie je ... Prijzen naast elkaar van [namen]." is smaller (maximaal 24 rem breed)**, zodat het blok vierkanter oogt.
