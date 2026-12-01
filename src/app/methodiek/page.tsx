@@ -241,7 +241,7 @@ export default function MethodiekPage() {
             href="/kennis/waar-koop-je-een-hockeystick"
             className="font-semibold text-veld hover:underline"
           >
-            Het verschil tussen bol.com, PassaHockey, Plutosport, HockeyCity, Daka en Decathlon
+            Het verschil tussen bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports
           </Link>
         </p>
 

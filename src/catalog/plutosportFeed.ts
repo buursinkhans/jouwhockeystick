@@ -512,13 +512,24 @@ const nameKey = (model: FeedStickModel) =>
     .join(' ');
 
 /** Matches one catalog stick with a shop's models; `shop` names the shop in the notes. */
-export function matchStick<M extends FeedStickModel>(stick: CatalogStick, models: readonly M[], shop = 'Plutosport'): StickMatch<M> {
+export function matchStick<M extends FeedStickModel>(
+  stick: CatalogStick,
+  models: readonly M[],
+  shop = 'Plutosport',
+  /**
+   * `eanIsEnough`: an EAN shared with the shop is a certain match even when the shop does not call
+   * the stick junior while we do (a shop that sells junior and senior lengths on one page and says
+   * nothing about it; Jumbo Sports, owner's decision 2026-12-01). The shop's code then keeps only
+   * the lengths of our side.
+   */
+  { eanIsEnough = false }: { eanIsEnough?: boolean } = {},
+): StickMatch<M> {
   const ours = new Set(stick.eans);
   const byEan = models.filter((model) => model.eans.some((ean) => ours.has(ean))).sort(preferred);
   const [eanHit] = byEan;
   if (eanHit) {
     // PassaHockey puts junior and senior lengths on one page; Plutosport may split them.
-    return (stick.junior ?? isJunior(stick.name)) === eanHit.junior
+    return eanIsEnough || (stick.junior ?? isJunior(stick.name)) === eanHit.junior
       ? { slug: stick.slug, level: 'zeker', method: 'ean', model: eanHit, note: 'EAN gelijk aan die bij PassaHockey' }
       : {
           slug: stick.slug,

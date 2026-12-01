@@ -14,6 +14,7 @@ import { BOL_PRICES } from './bolPrices';
 import { DAKA_OFFERS } from './daka';
 import { DECATHLON_OFFERS } from './decathlon';
 import { HOCKEYCITY_OFFERS } from './hockeyCity';
+import { JUMBO_OFFERS } from './jumbo';
 import { PLUTOSPORT_MATCHES } from './matches';
 import type { Offer } from './sort';
 
@@ -119,6 +120,32 @@ export type DecathlonOffers = {
   shoes: Readonly<Record<string, ShoeListing>>;
 };
 
+/** A stick at Jumbo Sports: price and stock from the feed, lengths from the product page. */
+export type JumboStickMatch = {
+  /** Product page on jumbosports.com without query; the tracking link is built in src/lib/retailers.ts. */
+  productUrl: string;
+  /** 'ean': the same EAN as the PassaHockey stick; 'naam': brand, model, bow and year the same; 'handmatig': confirmed by the owner (jumboConfirmed.ts). */
+  method: 'ean' | 'naam' | 'handmatig';
+  /** Lowest price of a variant in stock, incl. btw (never a from-price or an old price). */
+  priceEur: number;
+  /** Lengths in inches in stock; left out when the product page does not say. */
+  lengths?: readonly number[];
+};
+
+export type JumboOffers = {
+  /** YYYY-MM-DD: when the feed was read. */
+  date: string;
+  sticks: Readonly<Record<string, JumboStickMatch>>;
+  /** Shoe models with a Jumbo Sports page of the same EAN, and the shoes only Jumbo Sports sells. */
+  shoes: Readonly<Record<string, ShoeListing>>;
+};
+
+/** Adds the Jumbo Sports page to a stick that has a match. */
+export function withJumbo(product: Product, jumbo: JumboOffers): Product {
+  const match = jumbo.sticks[product.slug];
+  return match ? { ...product, jumboProductUrl: match.productUrl } : product;
+}
+
 /** Adds the Decathlon page to a stick that has a match. */
 export function withDecathlon(product: Product, decathlon: DecathlonOffers): Product {
   const match = decathlon.sticks[product.slug];
@@ -222,6 +249,18 @@ export function getOffers(product: Product): Offer[] {
       // Only pages with a length that is not out of stock are matched (scripts/decathlon-feed.ts); lengths from the feed rows.
       const match = DECATHLON_OFFERS.sticks[slug];
       offers.push(offer('decathlon', product.decathlonProductUrl, match?.priceEur ?? null, DECATHLON_OFFERS.date, true, match?.lengths));
+    }
+  }
+
+  if (product.jumboProductUrl) {
+    if (product.feedImport?.feed === 'jumbosports') {
+      offers.push(
+        offer('jumbosports', product.jumboProductUrl, product.priceIndicativeEur.value, product.feedImport.importedAt, true, product.lengthsInches.value),
+      );
+    } else {
+      // Only pages with stock are matched (scripts/jumbo-feed.ts); lengths from the product page, when it names them.
+      const match = JUMBO_OFFERS.sticks[slug];
+      offers.push(offer('jumbosports', product.jumboProductUrl, match?.priceEur ?? null, JUMBO_OFFERS.date, true, match?.lengths));
     }
   }
   return offers;

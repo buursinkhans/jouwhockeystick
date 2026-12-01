@@ -4,9 +4,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Footer } from './Footer';
 
 describe('Footer', () => {
-  it('names the six partner shops, says the shop is the seller, and how current prices are', () => {
+  it('names the partner shops, says the shop is the seller, and how current prices are', () => {
     const html = renderToStaticMarkup(createElement(Footer));
-    expect(html).toContain('bol.com, PassaHockey, Plutosport, HockeyCity, Daka en Decathlon; de winkel is de verkoper');
+    expect(html).toContain('bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports; de winkel is de verkoper');
     expect(html).toMatch(/Winkelprijzen werken we wekelijks bij/);
     expect(html).not.toMatch(/bol\.com of PassaHockey\./);
   });

@@ -1,4 +1,4 @@
-export type RetailerId = 'bolcom' | 'passasports' | 'plutosport' | 'hockeycity' | 'daka' | 'decathlon';
+export type RetailerId = 'bolcom' | 'passasports' | 'plutosport' | 'hockeycity' | 'daka' | 'decathlon' | 'jumbosports';
 
 /** Where on the site a shop link sits; sent as bol.com sub-ID to see which pages convert. */
 export type RetailerPlacement =
@@ -299,6 +299,55 @@ export function decathlonTrackingUrl(productUrl: string, placement: string): str
 }
 
 /**
+ * Jumbo Sports (Jumbo Golf & Hockey) affiliate programme via Daisycon (programme 3672, media
+ * 441384, approved 2026-12-01; decision log 2026-12-01). Not secrets: they are part of every
+ * tracking link. Format taken from the links in the shop's Daisycon product feed on 2026-12-01,
+ * without the feed's per-product `pid` and its `channable` query:
+ * ds1.nl/c/?si=<programme>&li=<link>&wi=<media>&ws=<sub id>&dl=<path>
+ */
+export const JUMBO_DAISYCON = {
+  programId: '3672',
+  linkId: '1483374',
+  mediaId: '441384',
+} as const;
+
+const JUMBO_HOST = 'www.jumbosports.com';
+
+/** Product pages only (/<name>-<ten-digit article number>), no query: never a search or category page. */
+export function isJumboProductPage(url: URL): boolean {
+  return (
+    url.hostname === JUMBO_HOST &&
+    url.protocol === 'https:' &&
+    url.search === '' &&
+    /^\/[a-z0-9-]+-\d{10}$/.test(url.pathname)
+  );
+}
+
+/**
+ * Wraps a Jumbo Sports product page in a Daisycon deeplink: `ws` (the sub id) says where on our
+ * site the link sits, like the placement at the other shops; `dl` is the page path without the
+ * leading slash, as in the feed.
+ */
+export function jumboTrackingUrl(productUrl: string, placement: string): string | null {
+  let target: URL;
+  try {
+    target = new URL(productUrl);
+  } catch {
+    return null;
+  }
+  if (!isJumboProductPage(target)) return null;
+  const { programId, linkId, mediaId } = JUMBO_DAISYCON;
+  const params = new URLSearchParams({
+    si: programId,
+    li: linkId,
+    wi: mediaId,
+    ws: placement,
+    dl: target.pathname.slice(1),
+  });
+  return `https://ds1.nl/c/?${params.toString()}`;
+}
+
+/**
  * A tracked link to a shop's own action or sale page (not a product), for the
  * shop overview on /black-friday-hockey (decision log 2026-11-10). Same link
  * formats and IDs as the product links above, only the page check is the
@@ -362,6 +411,18 @@ export function shopPageTrackingUrl(
       const params = new URLSearchParams({ utm_source: source, utm_medium: medium, utm_campaign: campaign, utm_content: placement });
       // The page's own query is dropped: the feed's links carry only the UTM tags.
       return `${target.origin}${target.pathname}?${params.toString()}`;
+    }
+    case 'jumbosports': {
+      if (host !== JUMBO_HOST) return null;
+      const { programId, linkId, mediaId } = JUMBO_DAISYCON;
+      const params = new URLSearchParams({
+        si: programId,
+        li: linkId,
+        wi: mediaId,
+        ws: placement,
+        dl: `${target.pathname.slice(1)}${target.search}`,
+      });
+      return `https://ds1.nl/c/?${params.toString()}`;
     }
   }
 }
@@ -467,6 +528,17 @@ export const DECATHLON_SHIPPING: ShippingTerms = {
   note: 'Verzending €3,95 (productfeed van Decathlon); gratis voor Members vanaf €60 en gratis retourneren, volgens de productpagina. De verzendpagina van Decathlon was niet te lezen.',
 };
 
+/** "Tot en met €40" pays €4,99, above that free; the shop's page and its feed agree (2026-12-01). */
+export const JUMBO_SHIPPING: ShippingTerms = {
+  tiers: [
+    { belowEur: 40, inclusive: true, costEur: 4.99 },
+    { belowEur: null, costEur: 0 },
+  ],
+  sourceUrl: 'https://www.jumbosports.com/verzenden-en-levertijd',
+  checkedAt: '2026-12-01',
+  note: 'Bezorging via PostNL: €4,99 tot en met €40, gratis daarboven (Nederland, België en Duitsland).',
+};
+
 export const SHIPPING: Record<RetailerId, ShippingTerms> = {
   bolcom: BOL_SHIPPING,
   passasports: PASSASPORTS_SHIPPING,
@@ -474,6 +546,7 @@ export const SHIPPING: Record<RetailerId, ShippingTerms> = {
   hockeycity: HOCKEYCITY_SHIPPING,
   daka: DAKA_SHIPPING,
   decathlon: DECATHLON_SHIPPING,
+  jumbosports: JUMBO_SHIPPING,
 };
 
 /** Shipping for an order of one item at this price; null when unknown. */
@@ -560,5 +633,12 @@ export const RETAILERS: Record<RetailerId, Retailer> = {
     // Only direct product links: never a Decathlon search.
     getUrl: ({ placement, productUrl }) =>
       productUrl ? decathlonTrackingUrl(productUrl, placement) : null,
+  },
+  jumbosports: {
+    id: 'jumbosports',
+    label: 'Jumbo Sports',
+    // Only direct product links: never a search on the shop's site.
+    getUrl: ({ placement, productUrl }) =>
+      productUrl ? jumboTrackingUrl(productUrl, placement) : null,
   },
 };

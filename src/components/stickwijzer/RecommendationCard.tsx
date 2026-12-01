@@ -285,6 +285,7 @@ export function RecommendationCard({
             alsoAtHockeyCity={product.hockeyCityProductUrl !== undefined}
             alsoAtDaka={product.dakaProductUrl !== undefined}
             alsoAtDecathlon={product.decathlonProductUrl !== undefined}
+            alsoAtJumbo={product.jumboProductUrl !== undefined}
           />
         </div>
       )}

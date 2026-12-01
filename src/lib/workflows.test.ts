@@ -37,4 +37,11 @@ describe('GitHub workflows', () => {
     expect(text).toMatch(/decathlon:feed -- proefrun\.md/);
     expect(text).not.toMatch(/--write/);
   });
+
+  it('runs the Jumbo Sports step after Decathlon, and lets its shoe file and report into the PR', () => {
+    const text = readFileSync(`${DIR}/passa-sync.yml`, 'utf8');
+    expect(text.indexOf('jumbo:feed')).toBeGreaterThan(text.indexOf('decathlon:feed'));
+    expect(text.match(/src\/catalog\/shoes\/importedJumbo\.ts/g)?.length).toBe(3);
+    expect(text).toMatch(/cat "\$RUNNER_TEMP\/jumbosports\.md"/);
+  });
 });

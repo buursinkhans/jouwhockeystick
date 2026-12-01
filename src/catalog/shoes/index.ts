@@ -1,11 +1,13 @@
 import { DAKA_OFFERS } from '../offers/daka';
 import { DECATHLON_OFFERS } from '../offers/decathlon';
 import { HOCKEYCITY_OFFERS } from '../offers/hockeyCity';
+import { JUMBO_OFFERS } from '../offers/jumbo';
 import { mergeListings } from './feedImport';
 import { IMPORTED_SHOES, SHOE_IMPORT_DATE, SHOE_LISTINGS } from './imported';
 import { DAKA_SHOES } from './importedDaka';
 import { DECATHLON_SHOES } from './importedDecathlon';
 import { HOCKEYCITY_SHOES } from './importedHockeyCity';
+import { JUMBO_SHOES } from './importedJumbo';
 import { CURATED_SHOES } from './products';
 import type { Shoe, ShoeListing } from './types';
 
@@ -28,7 +30,7 @@ const curatedSlugOf = (shoe: Shoe) => shoe.eans.map((ean) => curatedByEan.get(ea
  * imported.ts, a feed model sharing an EAN with a checked one is hidden here
  * and its listings go to the checked model, so no shoe shows twice.
  */
-const FEED_SHOES: readonly Shoe[] = [...IMPORTED_SHOES, ...HOCKEYCITY_SHOES, ...DAKA_SHOES, ...DECATHLON_SHOES];
+const FEED_SHOES: readonly Shoe[] = [...IMPORTED_SHOES, ...HOCKEYCITY_SHOES, ...DAKA_SHOES, ...DECATHLON_SHOES, ...JUMBO_SHOES];
 const VISIBLE_IMPORTED: readonly Shoe[] = FEED_SHOES.filter((shoe) => !curatedSlugOf(shoe));
 
 const LISTINGS: Record<string, readonly ShoeListing[]> = (() => {
@@ -41,8 +43,10 @@ const LISTINGS: Record<string, readonly ShoeListing[]> = (() => {
     const withImage = listings.map((l) => (l.imageUrl || !image ? l : { ...l, imageUrl: image }));
     result[target] = [...(result[target] ?? []), ...withImage];
   }
-  // HockeyCity, Daka and Decathlon, linked on EAN by their feed scripts, and their own models (decision log 2026-11-03, 2026-11-04, 2026-11-26).
-  for (const [slug, listing] of [...Object.entries(HOCKEYCITY_OFFERS.shoes), ...Object.entries(DAKA_OFFERS.shoes), ...Object.entries(DECATHLON_OFFERS.shoes)]) {
+  // HockeyCity, Daka, Decathlon and Jumbo Sports, linked on EAN by their feed scripts, and their own
+  // models (decision log 2026-11-03, 2026-11-04, 2026-11-26, 2026-12-01).
+  const shopShoes = [HOCKEYCITY_OFFERS.shoes, DAKA_OFFERS.shoes, DECATHLON_OFFERS.shoes, JUMBO_OFFERS.shoes];
+  for (const [slug, listing] of shopShoes.flatMap((shoes) => Object.entries(shoes))) {
     const imported = FEED_SHOES.find((shoe) => shoe.slug === slug);
     const target = (imported && curatedSlugOf(imported)) ?? slug;
     result[target] = [...(result[target] ?? []), listing];

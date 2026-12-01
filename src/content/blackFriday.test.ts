@@ -52,6 +52,7 @@ describe('homepage Black Friday card, with the data as checked (10 November, Plu
       expect(all).not.toContain('HockeyCity');
       expect(all).not.toContain('Daka');
       expect(all).not.toContain('Decathlon');
+      expect(all).not.toContain('Jumbo');
       expect(all).not.toContain('partnerwinkel');
     }
   });
@@ -95,6 +96,7 @@ describe('status per shop on /black-friday-hockey', () => {
       plutosport: 'Nu bezig',
       daka: 'Geen actie gevonden',
       decathlon: 'Nog niet nagekeken',
+      jumbosports: 'Nog niet nagekeken',
     });
   });
 

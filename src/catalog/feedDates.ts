@@ -4,10 +4,12 @@ import { PLUTOSPORT_IMPORT_DATE } from './imported/plutosport';
 import { HOCKEYCITY_IMPORT_DATE } from './imported/hockeycity';
 import { DAKA_IMPORT_DATE } from './imported/daka';
 import { DECATHLON_IMPORT_DATE } from './imported/decathlon';
+import { JUMBO_IMPORT_DATE } from './imported/jumbo';
 import { BOL_PRICES } from './offers/bolPrices';
 import { HOCKEYCITY_OFFERS } from './offers/hockeyCity';
 import { DAKA_OFFERS } from './offers/daka';
 import { DECATHLON_OFFERS } from './offers/decathlon';
+import { JUMBO_OFFERS } from './offers/jumbo';
 import { PLUTOSPORT_MATCHES } from './offers/matches';
 
 /** First and last day on which the shop feeds behind the offer and prices were read. */
@@ -32,6 +34,8 @@ export const FEED_READ_DATES: readonly string[] = [
   DAKA_IMPORT_DATE,
   DECATHLON_OFFERS.date,
   DECATHLON_IMPORT_DATE,
+  JUMBO_OFFERS.date,
+  JUMBO_IMPORT_DATE,
   BOL_PRICES.date,
 ];
 

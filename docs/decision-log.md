@@ -3726,3 +3726,32 @@ Ook bouwt hij als hij handmatig met "forceer" gestart is.
 - **Blijft:** de pagina `/black-friday-hockey`, de campagneconfiguratie en de link in de donkere balk bovenaan op de telefoon. Die balk staat op alle pagina's en verdwijnt vanzelf na 30 november (`lastDay`).
 - **Voor volgend jaar:** de homepage toont de kaart niet meer vanzelf. `CampaignBand` blijft in de code staan en kan met één regel in `HomePage` terug.
 - **Betrokken bestanden:** `src/components/home/{HomePage,QuickFind}.tsx` en `HomePage.zaalblok.test.ts`.
+
+## 2026-12-01 — Jumbo Sports als zevende partnerwinkel (Daisycon)
+
+**Opdracht eigenaar (2026-12-01):** Jumbo Sports koppelen via Daisycon, "opzet is gelijk aan Daka". Programma 3672, vandaag goedgekeurd; accountnummer 490679; dezelfde voorwaarden als bij Daka. Besluiten van de eigenaar: de maten van de productpagina's lezen (optie B) en akkoord met de privacytekst.
+
+1. **Links:** het Daisycon-deeplinkformaat uit de feed, `ds1.nl/c/?si=3672&li=1483374&wi=441384&ws=<plek>&dl=<pad>`, zonder de `pid` per product en zonder de `channable`-parameter. Alleen productpagina's (`/<naam>-<artikelnummer van 10 cijfers>`). Geen geheim: de feed-URL en de ID's staan in elke link.
+2. **Feed (standaard 1; de Fashion-variant bestaat voor dit programma niet, HTTP 204):** 6.758 regels, waarvan 3.112 hockey, allemaal in één categorie "Hockey en lacrosse". Per variant prijs, voorraad met aantal, EAN en verzendkosten. **Geen lengte of maat en geen modeljaar.** `price_old` en de kortingsvelden lezen we niet.
+3. **Maten van de productpagina:** de pagina bevat per artikelnummer de lengte of schoenmaat. robots.txt sluit alleen zoek-, account- en filterpagina's uit; in de algemene voorwaarden, retourpagina en disclaimer (gelezen op 2026-12-01) staat niets over automatisch uitlezen. Het script leest alleen pagina's van sticks en schoenen met varianten, één per seconde. Faalt meer dan 20%, dan wordt niets bijgewerkt. Een maat die de pagina niet noemt blijft onbekend; de omschrijving is geen bron.
+4. **Herkennen** (`src/catalog/jumboFeed.ts`, geijkt op de feed van 2026-12-01): een stick als de omschrijving opent met "hockeystick" of "zaalstick" en de titel geen tas, grip, kleding, speelgoed of keeperartikel noemt; zaal als titel of omschrijving dat zegt. Een schoen als de omschrijving een hockeyschoen noemt en het product maatvarianten heeft; veld of zaal alleen uit de titel, anders onbekend.
+5. **Koppelen:** sticks op EAN (via de PassaHockey-EAN's) of naam, alleen 'zeker' of met de hand bevestigd. Schoenen alleen op EAN. De Daka-uitzondering voor een onbekend modeljaar geldt niet. Een stick met een zekere koppeling zonder bekende lengte krijgt de knop zonder lengtes.
+6. **Alleen bij Jumbo Sports** (`noindex`): dezelfde import als bij de andere winkels; een stick zonder bekende lengte komt niet binnen.
+7. **Verzendkosten:** €4,99 tot en met €40, daarboven gratis (verzendpagina van de winkel, bevestigd door de feed). Retour: 30 dagen, gratis in een winkel, per post betaalt de winkel een deel.
+8. **Wekelijkse sync:** de stap `jumbo:feed` draait na Decathlon; `src/catalog/shoes/importedJumbo.ts` en het rapport gaan mee in de PR. De tijdslimiet van de workflow ging van 30 naar 45 minuten door de pagina's.
+9. **Teksten:** footer, partnervermelding, Over ons, methodiek, clubs, catalogus, veld en zaal, ProductNotice, de `nofollow`-lijst (`ds1.nl`), het artikel "Waar koop je een hockeystick?" (zevende kolom; ook de verouderde zin "die vijf" rechtgezet) en de Black Friday-lijst ("nog niet nagekeken").
+10. **Privacyverklaring 1.9** (akkoord eigenaar): Jumbo Sports bij de winkels voor productfoto's en doorklikken, en een alinea over Daisycon en `ds1.nl`.
+
+**Bewust niet:** het verkooprapport, oude prijzen of levertijden, veld of zaal bij schoenen uit de omschrijving. Merkprofiel en juniorsticks: zie de entry hieronder.
+
+**Betrokken bestanden:** `src/lib/retailers.ts`, `src/catalog/jumboFeed.ts` (+ test), `scripts/jumbo-feed.ts`, `package.json`, `src/catalog/{index,types,feedDates,plutosportImport,shoeFeed}.ts`, `src/catalog/offers/{index,jumbo,jumboConfirmed}.ts`, `src/catalog/imported/jumbo.ts`, `src/catalog/shoes/{feedImport,index,types,importedJumbo}.ts`, de teksten en tests, `.github/workflows/passa-sync.yml`, `CLAUDE.md` en `docs/analytics.md`.
+
+## 2026-12-01 — Jumbo Sports: juniorsticks koppelen, Balling erbij, PROTOUCH geen stick
+**Opdracht eigenaar (2026-12-01):** "ja, koppel ook de junior sticks"; Balling opnemen met de info van ballinghockey.com; PROTOUCH is geen stick maar een sticker voor op de stick.
+
+- **Juniorsticks:** Jumbo Sports verkoopt junior- en seniorlengtes op één pagina en noemt dat niet. De proefrun gaf 14 van de eerste 40 twijfelgevallen met "EAN gelijk, maar Jumbo noemt hem senior en wij niet". Voor Jumbo Sports telt een gedeeld EAN nu als zeker, ook als alleen de leeftijd verschilt (`matchStick`, optie `eanIsEnough`; andere winkels ongewijzigd). Past onze kant niet bij de pagina, dan houdt de knop alleen de lengtes van onze kant (onder 36,5 inch is junior, zoals in `similar.ts`). Staat er geen lengte van onze kant op voorraad, dan komt er geen knop. Een pagina zonder bekende lengtes geeft een knop zonder lengtes.
+- **Balling:** nieuw merk in de lijst (`Balling`) met een profiel op `/merken`. De officiële site gaf maar twee pagina's (homepage en veelgestelde vragen; de collectiepagina gaf HTTP 429 en is niet opnieuw geprobeerd). Daaruit overgenomen: wat Balling maakt (veld, zaal, keeper), de vijf niveaus, de bows, de carbonpercentages in het menu, de lijnnamen en de tagline als citaat. Niet overgenomen, omdat het er niet staat: oprichting, herkomst, wat de getallen in de modelnamen betekenen en carbon per model. Het profiel zegt dat eerlijk en noemt Jumbo Sports als bron van de gegevens.
+- **Geen eigen merkpagina** `/merken/balling`: die zou leeg en `noindex` zijn, want de poort tegen dunne pagina's (besluit 2026-11-23) telt alleen met de hand gecontroleerde sticks met bow, carbon, lengtes en foto. Elke Balling-stick krijgt wel zijn eigen stickpagina (`noindex`, zoals alle feedsticks). Een merkpagina volgt zodra er vijf sticks met de hand zijn gecontroleerd.
+- **PROTOUCH:** sticker voor op de stick, geen stick. Merk en titels als "Pods" en "Sticker" tellen niet meer als stick.
+- **Test:** `jumboFeed.test.ts` (juniorkant, geen knop zonder lengte aan onze kant, PROTOUCH).
+- **Betrokken bestanden:** `src/catalog/{plutosportFeed,jumboFeed,similar,types}.ts`, `scripts/jumbo-feed.ts`, `src/content/brands.ts` en de tests.

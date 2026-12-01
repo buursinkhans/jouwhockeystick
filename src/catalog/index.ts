@@ -5,12 +5,14 @@ import { PLUTOSPORT_PRODUCTS } from './imported/plutosport';
 import { HOCKEYCITY_PRODUCTS } from './imported/hockeycity';
 import { PASSAHOCKEY_LIVE_PRICES } from './imported/passaPrices';
 import { withLivePrice } from './livePrice';
-import { withDaka, withDecathlon, withHockeyCity, withPlutosport } from './offers';
+import { withDaka, withDecathlon, withHockeyCity, withJumbo, withPlutosport } from './offers';
 import { HOCKEYCITY_OFFERS } from './offers/hockeyCity';
 import { DAKA_OFFERS } from './offers/daka';
 import { DAKA_PRODUCTS } from './imported/daka';
 import { DECATHLON_OFFERS } from './offers/decathlon';
 import { DECATHLON_PRODUCTS } from './imported/decathlon';
+import { JUMBO_OFFERS } from './offers/jumbo';
+import { JUMBO_PRODUCTS } from './imported/jumbo';
 import { PLUTOSPORT_MATCHES } from './offers/matches';
 
 export { getDiscipline };
@@ -299,6 +301,11 @@ export function getDecathlonImportedProducts(): readonly Product[] {
   return DECATHLON_PRODUCTS;
 }
 
+/** Sticks imported from the Jumbo Sports feed that no other shop sells (generated). */
+export function getJumboImportedProducts(): readonly Product[] {
+  return JUMBO_PRODUCTS;
+}
+
 /** True for a stick from the bulk feed import: noindex page, not in the sitemap or articles. */
 export function isFeedImport(product: Product): boolean {
   return product.feedImport !== undefined;
@@ -319,18 +326,21 @@ export type ProductQuery = {
  * HockeyCity page where the match is 'zeker' or confirmed by hand.
  */
 const CURATED_WITH_LIVE_PRICES: Product[] = ALL_PRODUCTS.map((product) =>
-  withDecathlon(
-    withDaka(
-      withHockeyCity(
-        withPlutosport(
-          withLivePrice(product, PASSAHOCKEY_LIVE_PRICES),
-          PLUTOSPORT_MATCHES,
+  withJumbo(
+    withDecathlon(
+      withDaka(
+        withHockeyCity(
+          withPlutosport(
+            withLivePrice(product, PASSAHOCKEY_LIVE_PRICES),
+            PLUTOSPORT_MATCHES,
+          ),
+          HOCKEYCITY_OFFERS,
         ),
-        HOCKEYCITY_OFFERS,
+        DAKA_OFFERS,
       ),
-      DAKA_OFFERS,
+      DECATHLON_OFFERS,
     ),
-    DECATHLON_OFFERS,
+    JUMBO_OFFERS,
   ),
 );
 
@@ -340,7 +350,8 @@ const CURATED_WITH_LIVE_PRICES: Product[] = ALL_PRODUCTS.map((product) =>
  * sell; both with the HockeyCity page where there is one; then the
  * HockeyCity sticks that no other shop sells; all with the Daka page where
  * there is one; then the Daka sticks that no other shop sells; all with the Decathlon
- * page where there is one; then the Decathlon sticks that no other shop sells.
+ * page where there is one; then the Decathlon sticks that no other shop sells; all with the
+ * Jumbo Sports page where there is one; then the Jumbo Sports sticks that no other shop sells.
  */
 const IMPORTED_WITH_OFFERS: Product[] = [
   ...[
@@ -352,7 +363,9 @@ const IMPORTED_WITH_OFFERS: Product[] = [
   .map((product) => withDaka(product, DAKA_OFFERS))
   .concat(DAKA_PRODUCTS)
   .map((product) => withDecathlon(product, DECATHLON_OFFERS))
-  .concat(DECATHLON_PRODUCTS);
+  .concat(DECATHLON_PRODUCTS)
+  .map((product) => withJumbo(product, JUMBO_OFFERS))
+  .concat(JUMBO_PRODUCTS);
 
 export function getAllProducts(
   now: Date = new Date(),

@@ -422,6 +422,22 @@ export const BRAND_PROFILES: BrandProfile[] = [
     characteristicsSourceUrl: 'https://www.decathlon-united.media/media/decathlon-hockey-dita',
     hasCatalogProducts: true,
   },
+  {
+    brand: 'Balling',
+    logoBackground: 'light',
+    characteristics:
+      'Balling Hockey maakt hockeysticks voor veld, zaal en keepers. Op de eigen website staan vijf niveaus (Elite, Advanced, Performance, Development en Starter) en de bows Lowbow, Midbow, Latebow, Probow, Ultralow en Ultralow Groove. In het menu staan carbonpercentages van 5 tot 100 procent. De modellen heten naar een lijn en een getal, zoals Balance 55, Control 75, Power 97 en Bloom 97; wat die getallen betekenen en welk model hoeveel carbon heeft, staat op de pagina\'s die we konden lezen niet. Over de oprichting en herkomst van het merk zegt de site niets. De Balling-sticks in onze catalogus en hun gegevens komen uit de productfeed en de productpagina\'s van Jumbo Sports, onze partnerwinkel.',
+    characteristicsSourceUrl: 'https://www.ballinghockey.com/',
+    quotes: [
+      {
+        quote: 'Balling is the excuse we made up to develop the products we have always dreamt of.',
+        attribution: 'Balling Hockey, op de homepage',
+        language: 'Engelstalig citaat, zoals gepubliceerd op de officiële Balling-website',
+        sourceUrl: 'https://www.ballinghockey.com/',
+      },
+    ],
+    hasCatalogProducts: true,
+  },
 ];
 
 /** The id of a brand's card on /merken, e.g. "merk-grays"; also the anchor articles link to. */

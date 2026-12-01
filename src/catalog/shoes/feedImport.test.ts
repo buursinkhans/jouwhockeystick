@@ -234,3 +234,25 @@ describe('shoe feed import: Decathlon (decision log 2026-11-26)', () => {
     expect(result.shoes[0]).toMatchObject({ hockeyCityProductUrl: 'https://www.hockeycity.nl/grays-stealth-black-orange', decathlonProductUrl: URL, feedImport: { feeds: ['hockeycity', 'decathlon'] } });
   });
 });
+
+describe('shoe feed import: Jumbo Sports (decision log 2026-12-01)', () => {
+  const URL = 'https://www.jumbosports.com/adidas-hockeystar-3453361988';
+  const jumbo = page({ shop: 'JumboSports', brand: 'adidas', url: URL, name: 'adidas Hockeystar', discipline: 'onbekend', categories: [], sizes: ['38'], sizesInStock: ['38'], eans: ['4069987210808'] });
+
+  it('imports a shoe only Jumbo Sports sells as an unknown model, with the product page as size source', () => {
+    const result = buildShoeImport({ passa: [], pluto: [], jumbo: [jumbo] }, [], DATE);
+    expect(result.shoes[0]).toMatchObject({ jumboProductUrl: URL, feedImport: { feeds: ['jumbosports'] }, category: { value: 'onbekend' } });
+    expect(JSON.stringify(result.shoes[0]?.sizesAndWidths)).toMatch(/productpagina van Jumbo Sports/);
+    expect(result.listings[result.shoes[0]!.slug]).toMatchObject([{ shop: 'jumbosports', url: URL }]);
+  });
+
+  it('links on a shared EAN only; the same name without it is reported, not imported', () => {
+    const linked = buildShoeImport({ passa: [], pluto: [], jumbo: [jumbo] }, [{ slug: 'adidas-hockeystar', eans: ['4069987210808'] }], DATE);
+    expect(linked.shoes).toEqual([]);
+    expect(linked.listings['adidas-hockeystar']).toMatchObject([{ shop: 'jumbosports' }]);
+    const known = new Set([modelKey({ name: 'adidas Hockeystar', brand: 'adidas' })]);
+    const named = buildShoeImport({ passa: [], pluto: [], jumbo: [jumbo] }, [], DATE, known);
+    expect(named.shoes).toEqual([]);
+    expect(named.jumboNameOnly).toEqual([{ name: 'adidas Hockeystar', url: URL }]);
+  });
+});

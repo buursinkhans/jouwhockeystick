@@ -6,7 +6,7 @@
 export const PARTNER_LINK_LABEL = 'Partnerlink';
 
 export const PARTNER_LINK_NOTE =
-  'Links naar bol.com, PassaHockey, Plutosport, HockeyCity, Daka en Decathlon zijn partnerlinks: we kunnen een vergoeding krijgen als je via zo’n link koopt.';
+  'Links naar bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports zijn partnerlinks: we kunnen een vergoeding krijgen als je via zo’n link koopt.';
 
 export const PARTNER_LINK_URL = '/methodiek#partnerlinks';
 
@@ -17,6 +17,7 @@ export const SHOP_SELLER_NAMES = {
   hockeycity: 'HockeyCity',
   daka: 'Daka',
   decathlon: 'Decathlon',
+  jumbosports: 'Jumbo Sports',
 } as const;
 
 const joinShops = (shops: readonly string[]) =>

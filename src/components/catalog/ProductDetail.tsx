@@ -186,6 +186,7 @@ export function ProductDetail({ product }: { product: Product }) {
                     alsoAtHockeyCity={product.hockeyCityProductUrl !== undefined}
                     alsoAtDaka={product.dakaProductUrl !== undefined}
                     alsoAtDecathlon={product.decathlonProductUrl !== undefined}
+                    alsoAtJumbo={product.jumboProductUrl !== undefined}
                   />
                 </div>
               </>
