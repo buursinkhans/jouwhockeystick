@@ -248,6 +248,15 @@ export function jumboSticks(rows: readonly JumboRow[], pages: JumboPages): Jumbo
     });
 }
 
+/**
+ * The shop's descriptions are marketing texts that name the model's carbon share with a word in
+ * between ("70% Toray carbon", "70% raw carbon") and also compare ("meer stijfheid dan een 50% carbon
+ * stick", "puur 100% carbon sticks"). The carbon reader only sees "70% carbon", so it would take the
+ * comparison for the stick's own figure. Writing "70% Toray carbon" as "70% carbon" makes both visible:
+ * the reader finds two different figures and then says nothing, which is better than a wrong one.
+ */
+export const plainCarbon = (text: string) => text.replace(/(\d{1,3})\s*%\s*(?:[\p{L}-]+\s+){1,2}carbon\b/giu, '$1% carbon');
+
 /** A Jumbo Sports stick in the shape of the shared feed import (src/catalog/plutosportImport.ts). */
 export function jumboImportModel(model: JumboStickModel): PlutoStickModel {
   const sizes = model.lengths.map(String);
@@ -271,7 +280,7 @@ export function jumboImportModel(model: JumboStickModel): PlutoStickModel {
     inStock: model.inStock,
     categories: [],
     ...(model.imageUrl && { imageUrl: model.imageUrl }),
-    description: model.description,
+    description: plainCarbon(model.description),
   };
 }
 
