@@ -900,15 +900,13 @@
       },
       "kanalen": {
         "insta": {
-          "id": 445265742,
+          "id": 448945676,
           "uuid": "8494852462337740520",
           "moment": "2026-12-15T19:30:00",
-          "op": "2026-11-30T23:09:03Z",
-          "concept": true,
-          "bezig": "2026-12-01T07:09:06.824Z"
+          "op": "2026-11-30T23:09:03Z"
         }
       },
-      "fout": "Dit bericht staat in Metricool als concept en wordt dus niet automatisch geplaatst; zet het daar op plaatsen."
+      "fout": null
     },
     "posts/20261210-geschiedenis-winkeltermen": {
       "fout": "Dit is een Facebook-linkpost (kanaal: facebook). De Publiceerder plant die niet in; zet het kanaal in de studio na."
@@ -1072,13 +1070,13 @@
       }
     }
   },
-  "laatsteRun": "2026-12-01T06:08:46Z",
+  "laatsteRun": "2026-12-01T07:09:43Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 14,
     "grens": 100
   },
-  "wijziging": "464c732d-cecc-420f-ae02-2eea594860c7",
+  "wijziging": "de641df6-6035-463e-928a-f3136b87a8b1",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
