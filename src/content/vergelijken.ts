@@ -11,8 +11,8 @@ export const VERGELIJKEN = {
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-12-01',
   /** The title leads with the question; the site suffix is added by pageMetadata (and dropped when the title would be too long). */
-  metaTitle: 'Zo vergelijken we hockeysticks en winkelprijzen',
-  h1: 'Zo vergelijken we hockeysticks',
+  metaTitle: 'Hockeystick prijsvergelijker: zo vergelijken we winkels',
+  h1: 'Hockeystick prijsvergelijker',
   breadcrumb: 'Zo vergelijken we',
 } as const;
 
@@ -22,7 +22,7 @@ export function listNames(names: readonly string[]): string {
 }
 
 export const vergelijkenMetaDescription = (shopCount: number) =>
-  `Zo vergelijken we hockeysticks: prijs plus verzending bij ${shopCount} partnerwinkels, alleen waar meerdere winkels dezelfde stick hebben. Vergoedingen spelen geen rol.`;
+  `Bekijk in één overzicht wat jouw favoriete hockeystick kost. Vergelijk prijzen en verzendkosten van ${shopCount} partnerwinkels, zonder invloed van vergoedingen.`;
 
 /** 2026-12-01 → "1 december 2026" */
 export const longDate = (isoDate: string) =>
