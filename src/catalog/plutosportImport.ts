@@ -73,12 +73,14 @@ export function plutosportGaps(models: readonly PlutoStickModel[], matchedKeys: 
 
 /** The shop a feed-only stick comes from: Plutosport or HockeyCity (decision log 2026-11-03). */
 export type ImportShop = {
-  feed: 'plutosport' | 'hockeycity' | 'daka' | 'decathlon';
+  feed: 'plutosport' | 'hockeycity' | 'daka' | 'decathlon' | 'jumbosports';
   label: string;
   /** Where the lengths come from, for the source of `lengthsInches`. */
   lengthsFrom: string;
   /** The catalog slug of a page; HockeyCity's page names leave the brand out. */
   slug: (model: PlutoStickModel, brand: string) => string;
+  /** The source sentence for field or indoor, for a shop that files all sticks in one category. */
+  disciplineSource?: (discipline: 'veld' | 'zaal') => string;
 };
 
 export const PLUTOSPORT_IMPORT: ImportShop = {
@@ -119,6 +121,22 @@ export const DECATHLON_IMPORT: ImportShop = {
     const brandSlug = brand.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     return page.startsWith(brandSlug) ? page : `${brandSlug}-${page}`;
   },
+};
+
+/** Jumbo Sports page paths end in the ten-digit article number; the catalog slug leaves that out and starts with the brand. */
+export const JUMBO_IMPORT: ImportShop = {
+  feed: 'jumbosports',
+  label: 'Jumbo Sports',
+  lengthsFrom: 'volgens de productpagina van Jumbo Sports bij de varianten horen die de productfeed op de controledatum op voorraad noemde',
+  slug: (model, brand) => {
+    const page = new URL(model.url).pathname.slice(1).replace(/-\d{10}$/, '');
+    const brandSlug = brand.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return page.startsWith(brandSlug) ? page : `${brandSlug}-${page}`;
+  },
+  disciplineSource: (discipline) =>
+    discipline === 'zaal'
+      ? 'Jumbo Sports noemt dit in de productnaam of omschrijving een zaalstick.'
+      : 'Jumbo Sports omschrijft dit als hockeystick en noemt het geen zaalstick.',
 };
 
 export const HOCKEYCITY_IMPORT: ImportShop = {
@@ -209,12 +227,17 @@ export function toFeedProduct(
         ? { dakaProductUrl: model.url }
         : shop.feed === 'decathlon'
           ? { decathlonProductUrl: model.url }
-          : { hockeyCityProductUrl: model.url }),
+          : shop.feed === 'jumbosports'
+            ? { jumboProductUrl: model.url }
+            : { hockeyCityProductUrl: model.url }),
     imageAlt: `${model.name}`,
     ...(model.imageUrl && { imageUrl: model.imageUrl, imageSourceUrl: model.url }),
     discipline: {
       value: model.discipline,
-      ...fact(`${label} plaatst deze stick bij ${model.discipline === 'zaal' ? 'de zaalhockeysticks' : 'de veldhockeysticks'}.`),
+      ...fact(
+        shop.disciplineSource?.(model.discipline) ??
+          `${label} plaatst deze stick bij ${model.discipline === 'zaal' ? 'de zaalhockeysticks' : 'de veldhockeysticks'}.`,
+      ),
     },
     experienceLevel: {
       value: estimateLevel(carbon, price, junior, bow),

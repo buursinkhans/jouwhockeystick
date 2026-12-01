@@ -14,6 +14,7 @@ export function ProductNotice({
   alsoAtHockeyCity = false,
   alsoAtDaka = false,
   alsoAtDecathlon = false,
+  alsoAtJumbo = false,
 }: {
   /** bol.com does not sell this model, so there is no price to check there. */
   notSoldAtBol?: boolean;
@@ -29,6 +30,8 @@ export function ProductNotice({
   alsoAtDaka?: boolean;
   /** Sold at Decathlon (with or without bol.com). */
   alsoAtDecathlon?: boolean;
+  /** Sold at Jumbo Sports (with or without bol.com). */
+  alsoAtJumbo?: boolean;
 }) {
   const shops = [
     ...(notSoldAtBol ? [] : ['bol.com']),
@@ -37,6 +40,7 @@ export function ProductNotice({
     ...(alsoAtHockeyCity ? ['HockeyCity'] : []),
     ...(alsoAtDaka ? ['Daka'] : []),
     ...(alsoAtDecathlon ? ['Decathlon'] : []),
+    ...(alsoAtJumbo ? ['Jumbo Sports'] : []),
   ];
   const where =
     shops.length <= 1

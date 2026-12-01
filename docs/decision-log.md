@@ -3726,3 +3726,22 @@ Ook bouwt hij als hij handmatig met "forceer" gestart is.
 - **Blijft:** de pagina `/black-friday-hockey`, de campagneconfiguratie en de link in de donkere balk bovenaan op de telefoon. Die balk staat op alle pagina's en verdwijnt vanzelf na 30 november (`lastDay`).
 - **Voor volgend jaar:** de homepage toont de kaart niet meer vanzelf. `CampaignBand` blijft in de code staan en kan met één regel in `HomePage` terug.
 - **Betrokken bestanden:** `src/components/home/{HomePage,QuickFind}.tsx` en `HomePage.zaalblok.test.ts`.
+
+## 2026-12-01 — Jumbo Sports als zevende partnerwinkel (Daisycon)
+
+**Opdracht eigenaar (2026-12-01):** Jumbo Sports koppelen via Daisycon, "opzet is gelijk aan Daka". Programma 3672, vandaag goedgekeurd; accountnummer 490679; dezelfde voorwaarden als bij Daka. Besluiten van de eigenaar: de maten van de productpagina's lezen (optie B) en akkoord met de privacytekst.
+
+1. **Links:** het Daisycon-deeplinkformaat uit de feed, `ds1.nl/c/?si=3672&li=1483374&wi=441384&ws=<plek>&dl=<pad>`, zonder de `pid` per product en zonder de `channable`-parameter. Alleen productpagina's (`/<naam>-<artikelnummer van 10 cijfers>`). Geen geheim: de feed-URL en de ID's staan in elke link.
+2. **Feed (standaard 1; de Fashion-variant bestaat voor dit programma niet, HTTP 204):** 6.758 regels, waarvan 3.112 hockey, allemaal in één categorie "Hockey en lacrosse". Per variant prijs, voorraad met aantal, EAN en verzendkosten. **Geen lengte of maat en geen modeljaar.** `price_old` en de kortingsvelden lezen we niet.
+3. **Maten van de productpagina:** de pagina bevat per artikelnummer de lengte of schoenmaat. robots.txt sluit alleen zoek-, account- en filterpagina's uit; in de algemene voorwaarden, retourpagina en disclaimer (gelezen op 2026-12-01) staat niets over automatisch uitlezen. Het script leest alleen pagina's van sticks en schoenen met varianten, één per seconde. Faalt meer dan 20%, dan wordt niets bijgewerkt. Een maat die de pagina niet noemt blijft onbekend; de omschrijving is geen bron.
+4. **Herkennen** (`src/catalog/jumboFeed.ts`, geijkt op de feed van 2026-12-01): een stick als de omschrijving opent met "hockeystick" of "zaalstick" en de titel geen tas, grip, kleding, speelgoed of keeperartikel noemt; zaal als titel of omschrijving dat zegt. Een schoen als de omschrijving een hockeyschoen noemt en het product maatvarianten heeft; veld of zaal alleen uit de titel, anders onbekend.
+5. **Koppelen:** sticks op EAN (via de PassaHockey-EAN's) of naam, alleen 'zeker' of met de hand bevestigd. Schoenen alleen op EAN. De Daka-uitzondering voor een onbekend modeljaar geldt niet. Een stick met een zekere koppeling zonder bekende lengte krijgt de knop zonder lengtes.
+6. **Alleen bij Jumbo Sports** (`noindex`): dezelfde import als bij de andere winkels; een stick zonder bekende lengte komt niet binnen.
+7. **Verzendkosten:** €4,99 tot en met €40, daarboven gratis (verzendpagina van de winkel, bevestigd door de feed). Retour: 30 dagen, gratis in een winkel, per post betaalt de winkel een deel.
+8. **Wekelijkse sync:** de stap `jumbo:feed` draait na Decathlon; `src/catalog/shoes/importedJumbo.ts` en het rapport gaan mee in de PR. De tijdslimiet van de workflow ging van 30 naar 45 minuten door de pagina's.
+9. **Teksten:** footer, partnervermelding, Over ons, methodiek, clubs, catalogus, veld en zaal, ProductNotice, de `nofollow`-lijst (`ds1.nl`), het artikel "Waar koop je een hockeystick?" (zevende kolom; ook de verouderde zin "die vijf" rechtgezet) en de Black Friday-lijst ("nog niet nagekeken").
+10. **Privacyverklaring 1.9** (akkoord eigenaar): Jumbo Sports bij de winkels voor productfoto's en doorklikken, en een alinea over Daisycon en `ds1.nl`.
+
+**Bewust niet:** merkprofielen voor nieuwe merken (volgen na de eerste run, als bekend is welke sticks echt binnenkomen), het verkooprapport, oude prijzen of levertijden, veld of zaal bij schoenen uit de omschrijving.
+
+**Betrokken bestanden:** `src/lib/retailers.ts`, `src/catalog/jumboFeed.ts` (+ test), `scripts/jumbo-feed.ts`, `package.json`, `src/catalog/{index,types,feedDates,plutosportImport,shoeFeed}.ts`, `src/catalog/offers/{index,jumbo,jumboConfirmed}.ts`, `src/catalog/imported/jumbo.ts`, `src/catalog/shoes/{feedImport,index,types,importedJumbo}.ts`, de teksten en tests, `.github/workflows/passa-sync.yml`, `CLAUDE.md` en `docs/analytics.md`.

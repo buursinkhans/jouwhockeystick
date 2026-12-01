@@ -16,6 +16,7 @@ const NOFOLLOW_HOSTS = [
   'hockeycity.nl',
   'daka.nl',
   'decathlon.nl',
+  'ds1.nl',
   'jumbosports.com',
   'de-hockeywinkel.nl',
 ];
