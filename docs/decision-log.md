@@ -3928,3 +3928,6 @@ Ook bouwt hij als hij handmatig met "forceer" gestart is.
 
 ## 2026-12-02 — Homepage: foto in de hero omhoog
 De foto in de hero stond verticaal gecentreerd en begon daardoor boven de regel "Eerlijk stickadvies op maat". Op schermen vanaf `md` staat de foto nu bovenaan de kolom, met 10 px marge, zodat de bovenrand op één lijn ligt met de bovenkant van die regel. Op mobiel (één kolom) niets veranderd. Alleen opmaak.
+
+## 2026-12-02 — Homepage: volgorde in de hero
+De knoppen "Start de stickwijzer" en "Of kies snel advies in 2 stappen" staan nu boven de tekst over de winkels. Die tekst is samengevoegd met de belofte om te vergelijken tot één alinea: "Per stick zie je bij welke van onze 7 partnerwinkels hij te koop is, met de prijs incl. verzending. Prijzen naast elkaar van [namen]. Zo vergelijken we →". Het aantal en de namen komen nog steeds uit data; de meting `hero_strip` blijft op de link. Alleen volgorde en opmaak, de tekst is niet veranderd.

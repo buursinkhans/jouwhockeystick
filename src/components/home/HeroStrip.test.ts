@@ -23,6 +23,14 @@ describe('the promise in the hero (decision log 2026-12-01)', () => {
     expect(html.indexOf('Prijzen naast elkaar van')).toBeLessThan(html.indexOf('Winkelvergoedingen tellen niet mee'));
   });
 
+  it('puts the buttons above one paragraph that holds the shop count and the names (2026-12-02)', () => {
+    expect(text).toMatch(/Per stick zie je bij welke van onze \d+ partnerwinkels hij te koop is, met de prijs incl\. verzending\. Prijzen naast elkaar van /);
+    expect(html.indexOf('Start de stickwijzer')).toBeLessThan(html.indexOf('Per stick zie je'));
+    expect(html.indexOf('Of kies snel advies in 2 stappen')).toBeLessThan(html.indexOf('Per stick zie je'));
+    expect(html.indexOf('Per stick zie je')).toBeLessThan(html.indexOf('Zo vergelijken we'));
+    expect(html.match(/Prijzen naast elkaar van/g)).toHaveLength(1);
+  });
+
   it('sorts without caring about capitals: bol.com comes before Daka, HockeyCity before Jumbo Sports', () => {
     const names = retailerNames();
     expect(names.indexOf('bol.com')).toBeLessThan(names.indexOf('Daka'));

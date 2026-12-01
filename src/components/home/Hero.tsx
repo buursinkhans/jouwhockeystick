@@ -66,11 +66,6 @@ export function Hero() {
             krijgt maximaal drie sticks, met de redenen waarom ze passen en
             eerlijk waar je op inlevert.
           </p>
-          {/* Stays in the hero: the seven partner shops are part of the offer (owner, 2026-12-01). */}
-          <p className="mt-3 text-base leading-relaxed text-inkt/80">
-            Per stick zie je bij welke van onze {shops} partnerwinkels hij te
-            koop is, met de prijs incl. verzending.
-          </p>
           {/* One action, with the quick route as a quiet link under it, not next to it. */}
           <div className="mt-8 flex flex-col items-start gap-1">
             <ButtonLink href="/stickwijzer" variant="accent" className="min-h-12 px-7 text-base">
@@ -85,9 +80,9 @@ export function Hero() {
               Of kies snel advies in 2 stappen →
             </HomeBlockLink>
           </div>
-          {/* The promise, one small line under the two actions: the names come from retailers.ts, alphabetical (decision log 2026-12-01). */}
-          <p className="mt-4 text-sm text-inkt/80">
-            Prijzen naast elkaar van {listNames(retailerNames())}.{' '}
+          {/* Stays in the hero: the seven partner shops are part of the offer (owner, 2026-12-01). One paragraph with the promise to compare: the names come from retailers.ts, alphabetical (decision log 2026-12-01 and 2026-12-02). */}
+          <p className="mt-6 text-base leading-relaxed text-inkt/80">
+            Per stick zie je bij welke van onze {shops} partnerwinkels hij te koop is, met de prijs incl. verzending. Prijzen naast elkaar van {listNames(retailerNames())}.{' '}
             <TrackedCompareLink placement="hero_strip" className="inline-flex min-h-6 items-center font-semibold text-veld hover:underline">
               Zo vergelijken we →
             </TrackedCompareLink>
