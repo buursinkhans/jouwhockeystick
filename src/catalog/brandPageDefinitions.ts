@@ -20,6 +20,8 @@ export const BRAND_PAGES: readonly BrandPageDefinition[] = [
   { slug: 'princess', brand: 'Princess' },
   { slug: 'jdh', brand: 'JDH' },
   { slug: 'osaka', brand: 'Osaka' },
+  // Balling: batch 2, after five sticks were checked by hand on 2026-12-01 (decision log 2026-12-01).
+  { slug: 'balling', brand: 'Balling' },
 ];
 
 export const brandPagePath = (slug: string) => `/merken/${slug}`;

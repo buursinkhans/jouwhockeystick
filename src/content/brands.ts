@@ -426,7 +426,7 @@ export const BRAND_PROFILES: BrandProfile[] = [
     brand: 'Balling',
     logoBackground: 'light',
     characteristics:
-      'Balling Hockey maakt hockeysticks voor veld, zaal en keepers. Op de eigen website staan vijf niveaus (Elite, Advanced, Performance, Development en Starter) en de bows Lowbow, Midbow, Latebow, Probow, Ultralow en Ultralow Groove. In het menu staan carbonpercentages van 5 tot 100 procent. De modellen heten naar een lijn en een getal, zoals Balance 55, Control 75, Power 97 en Bloom 97; wat die getallen betekenen en welk model hoeveel carbon heeft, staat op de pagina\'s die we konden lezen niet. Over de oprichting en herkomst van het merk zegt de site niets. De Balling-sticks in onze catalogus en hun gegevens komen uit de productfeed en de productpagina\'s van Jumbo Sports, onze partnerwinkel.',
+      'Balling Hockey maakt hockeysticks voor veld, zaal en keepers. Op de eigen website staan vijf niveaus (Elite, Advanced, Performance, Development en Starter) en de bows Lowbow, Midbow, Latebow, Probow, Ultralow en Ultralow Groove. In het menu staan carbonpercentages van 5 tot 100 procent. De modellen heten naar een lijn en een getal, zoals Balance 55, Control 75, Power 97 en Bloom 97. Op de productpagina\'s van Balance 55, Neo 25 en Evo 40 is dat getal het carbonpercentage; bij sommige modellen noemt Balling ook de kromming in millimeters, bijvoorbeeld 24 mm op 200, 220 of 250 mm. Over de oprichting en herkomst van het merk zegt de site niets. De Balling-sticks in onze catalogus en hun gegevens komen uit de productfeed en de productpagina\'s van Jumbo Sports, onze partnerwinkel.',
     characteristicsSourceUrl: 'https://www.ballinghockey.com/',
     quotes: [
       {

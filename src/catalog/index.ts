@@ -130,6 +130,8 @@ import { indianMaharadjaMoveIndoor } from './products/indian-maharadja-move-indo
 import { ballingNeo25Lowbow } from './products/balling-neo-25-lowbow';
 import { ballingEvo40Lowbow } from './products/balling-evo-40-lowbow';
 import { ballingPower97Probow } from './products/balling-power-97-probow';
+import { ballingBalance55Probow } from './products/balling-balance-55-probow';
+import { ballingControl75Lowbow } from './products/balling-control-75-lowbow';
 
 const ALL_PRODUCTS: Product[] = [
   graysJb6Composite,
@@ -246,6 +248,8 @@ const ALL_PRODUCTS: Product[] = [
   ballingNeo25Lowbow,
   ballingEvo40Lowbow,
   ballingPower97Probow,
+  ballingBalance55Probow,
+  ballingControl75Lowbow,
 ];
 
 /**

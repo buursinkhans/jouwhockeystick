@@ -52,9 +52,9 @@ describe('the search index', () => {
     }
   });
 
-  it('gives the five brands with a page their own address', () => {
+  it('gives the six brands with a page their own address', () => {
     const pages = index.items.filter((item) => item.type === 'brand' && item.hasPage).map((item) => item.path);
-    expect(pages.sort()).toEqual(['/merken/brabo', '/merken/grays', '/merken/jdh', '/merken/osaka', '/merken/princess']);
+    expect(pages.sort()).toEqual(['/merken/balling', '/merken/brabo', '/merken/grays', '/merken/jdh', '/merken/osaka', '/merken/princess']);
   });
 
   it('stays small: a light file for a lazy load', () => {

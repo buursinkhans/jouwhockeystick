@@ -100,9 +100,9 @@ describe('the gate against thin brand pages', () => {
 });
 
 describe('the brand pages in the catalog today', () => {
-  it('has the five brands of batch 1, all indexable', () => {
-    expect(BRAND_PAGES.map((b) => b.slug)).toEqual(['grays', 'brabo', 'princess', 'jdh', 'osaka']);
-    expect(indexableBrandPages().map((e) => e.definition.slug)).toEqual(['grays', 'brabo', 'princess', 'jdh', 'osaka']);
+  it('has the five brands of batch 1 and Balling, all indexable', () => {
+    expect(BRAND_PAGES.map((b) => b.slug)).toEqual(['grays', 'brabo', 'princess', 'jdh', 'osaka', 'balling']);
+    expect(indexableBrandPages().map((e) => e.definition.slug)).toEqual(['grays', 'brabo', 'princess', 'jdh', 'osaka', 'balling']);
   });
 
   it('has no page for a brand that is not in the list, and one for JDH and Osaka', () => {
