@@ -127,6 +127,9 @@ import { graysDynabow6Junior23274 } from './products/grays-dynabow-6-junior-2327
 import { indianMaharadjaIronBlueIndoor } from './products/indian-maharadja-iron-blue-indoor';
 import { indianMaharadjaFlowJuniorIndoor } from './products/indian-maharadja-flow-junior-indoor';
 import { indianMaharadjaMoveIndoor } from './products/indian-maharadja-move-indoor';
+import { ballingNeo25Lowbow } from './products/balling-neo-25-lowbow';
+import { ballingEvo40Lowbow } from './products/balling-evo-40-lowbow';
+import { ballingPower97Probow } from './products/balling-power-97-probow';
 
 const ALL_PRODUCTS: Product[] = [
   graysJb6Composite,
@@ -240,6 +243,9 @@ const ALL_PRODUCTS: Product[] = [
   osakaMidbow10,
   osakaFuturelab40Probow,
   osakaFuturelab70Lowbow,
+  ballingNeo25Lowbow,
+  ballingEvo40Lowbow,
+  ballingPower97Probow,
 ];
 
 /**

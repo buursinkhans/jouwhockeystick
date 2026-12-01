@@ -47,7 +47,7 @@ export type SalesData = {
   };
   /** Daka via Daisycon (decision log 2026-11-12): sales per sub id (`ws`, the placement) from the export; no clicks. */
   daka?: { current: Source<PassaRow>; previous: Source<PassaRow> };
-  /** Jumbo Sports via Daisycon (decision log 2026-12-02): like Daka, from the same export (programme 3672). */
+  /** Jumbo Sports via Daisycon (decision log 2026-12-01): like Daka, from the same export (programme 3672). */
   jumbosports?: { current: Source<PassaRow>; previous: Source<PassaRow> };
   /**
    * Decathlon via Odyssey Partnerships (decision log 2026-12-01): sales per `utm_content` (the

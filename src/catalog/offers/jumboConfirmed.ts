@@ -6,7 +6,12 @@
  * here. A confirmed page gets a button only while the feed lists stock (scripts/jumbo-feed.ts).
  * Edited by hand, never by the sync.
  */
-export const JUMBO_CONFIRMED: Readonly<Record<string, string>> = {};
+export const JUMBO_CONFIRMED: Readonly<Record<string, string>> = {
+  // The Balling sticks checked by hand on 2026-12-01 (Jumbo Sports names no model year, so no name match is certain).
+  'balling-neo-25-lowbow': 'https://www.jumbosports.com/balling-neo-25-lowbow-3453367022',
+  'balling-evo-40-lowbow': 'https://www.jumbosports.com/balling-evo-40-lowbow-3453367019',
+  'balling-power-97-probow': 'https://www.jumbosports.com/balling-power-97-probow-3453367008',
+};
 
 /** Rejected by the owner: no Jumbo Sports button for this slug, whatever the match. */
 export const JUMBO_REJECTED: ReadonlySet<string> = new Set<string>();
