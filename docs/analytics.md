@@ -106,7 +106,7 @@ Open de site eenmaal op elk eigen apparaat met `?intern=aan`, bijvoorbeeld `http
 
 ## Verkooprapport: wat het toont en wat nog ontbreekt
 
-Het verkooprapport (`sales-report.yml`, maandag 05:41 UTC, issue met label `verkoop`) telt alleen aantallen, nooit bedragen: de repository is openbaar. Sinds 2026-11-11 staan er vijf winkels in.
+Het verkooprapport (`sales-report.yml`, maandag 05:41 UTC, issue met label `verkoop`) telt alleen aantallen, nooit bedragen: de repository is openbaar. Sinds 2026-11-11 staan er vijf winkels in, sinds 2026-12-01 zes (Decathlon).
 
 | Winkel | Bron | Sleutel in de link | Kliks | Verkopen |
 |---|---|---|---|---|
@@ -114,7 +114,7 @@ Het verkooprapport (`sales-report.yml`, maandag 05:41 UTC, issue met label `verk
 | PassaHockey, HockeyCity | TradeTracker, referentierapport | referentie (de plek) | per plek | per plek |
 | Plutosport | Awin, publisher-API | `clickref` (de plek) | alleen in totaal (rapport per adverteerder) | per plek (transacties) |
 | Daka | Daisycon, transactie-export (URL met vast token) | `ws` (de plek, het sub-ID) | niet in de export, zie PostHog | per plek |
-| Decathlon | **Nog niet in het rapport** (besluit 2026-11-26): Odyssey heeft een Data API met een bearer-token (rapportage per `utm_content`, de plek); dat token zou een GitHub-secret worden en is een apart besluit | `utm_content` (de plek) | zie PostHog | per plek, zodra de API is gekoppeld |
+| Decathlon | Odyssey Partnerships, Data API (`per-content`, bearer-token), sinds 2026-12-01; zie "Odyssey (Decathlon)" hieronder | `utm_content` (de plek) | niet uit Odyssey, zie PostHog | per plek, voorlopig |
 | Jumbo Sports | **Nog niet in het rapport** (besluit 2026-12-01): zoals Daka via Daisycon, dat een eigen login of API-sleutel vraagt | `ws` (de plek) | zie PostHog | per plek, zodra de Daisycon-rapportage er is |
 
 **Eerste echte run (2026-11-11, week 4 t/m 10 november):** bol.com, PassaHockey en HockeyCity werken (bol.com 11 kliks en 1 bestelling, PassaHockey 127 kliks en 2 verkopen). Plutosport: de Awin-token werkt, maar het rapport per adverteerder had geen rij voor adverteerder 8342, waarschijnlijk omdat er geen klik was (het conversie-rapport van PostHog toont ook geen Plutosport-klik). Daka: nog niet opgehaald.
@@ -132,6 +132,7 @@ Het verkooprapport (`sales-report.yml`, maandag 05:41 UTC, issue met label `verk
 | `AWIN_API_TOKEN` | Plutosport | Nieuw |
 | `BOL_AFFILIATE_CLIENT_ID`, `BOL_AFFILIATE_CLIENT_SECRET`, `AWIN_API_TOKEN` | bol.com, Plutosport | Staan er sinds 2026-11-11 |
 | `DAISYCON_EXPORT_URL` | Daka | Staat er sinds 2026-11-11 (de export-URL met token en gebruikersnaam, zonder datums) |
+| `ODYSSEY_API_TOKEN` | Decathlon | Staat er sinds 2026-12-01 (bearer-token van de Data API van Odyssey Partnerships) |
 
 **Hoe de eigenaar de nieuwe sleutels maakt**
 - **Awin:** ui.awin.com/awin-api (of "API Credentials" in het gebruikersmenu), wachtwoord invullen, "Show my API token". Het token hoort bij de eigen gebruiker en vraagt beheerrechten op het uitgeversaccount. De documentatie noemt geen verlooptijd. Zet het als `AWIN_API_TOKEN`.
@@ -152,6 +153,21 @@ Bron: de hulppagina's van Daisycon voor uitgevers ("API Authentication with OAut
 - **Gevolg:** de code in `scripts/sales-report.ts` (één vast refresh-token in een secret) werkt maar één keer. Een workflow kan zelf geen nieuw secret opslaan zonder een tweede, zeer krachtig token met schrijfrechten op de secrets, en de repo is openbaar, dus het token kan niet in de repo staan. Die route is daarom niet geschikt voor een wekelijks rapport.
 - **Betere route: een export-URL met een vast token.** Daisycon biedt URL-exports (`export.daisycon.com/publishers/{id}/transactions/json?token=...&username=...&start_date=...&end_date=...`) zonder OAuth. Het token blijft geldig tot je alle export-tokens ongeldig maakt. De export geeft **verkopen per sub-ID** (transacties), geen kliks; voor kliks gebruiken we PostHog (zie hierboven). De velden van de export zijn niet gedocumenteerd, dus de eerste keer is een voorbeeld van de veldnamen nodig voordat de code ze leest.
 - **Gebouwd (2026-11-12):** het rapport leest de export-URL uit het secret `DAISYCON_EXPORT_URL` (naar het voorbeeld van `AWIN_PLUTOSPORT_FEED_URL`) en voegt zelf de datums toe. De URL komt nooit in een melding. Kliks staan niet in de export: in het rapport staat "kliks onbekend (zie PostHog)", en de kliks van Daka zie je in het conversie-rapport.
+
+### Odyssey (Decathlon)
+
+Sinds 2026-12-01 (besluit eigenaar) staat Decathlon in het verkooprapport en in de versleutelde dagcijfers (tabblad Verkoop en KPI, Omzet). **Alleen het aantal verkopen**: geen orderwaarde en geen commissie, ook niet versleuteld.
+
+- **Bron:** de Data API van Odyssey Partnerships (`partnerships.odysseyattribution.co/data-api/`, documentatie op partnerships-docs.odysseyattribution.co, gelezen 2026-12-01). Het rapport gebruikt `GET /publishers/{publisher}/advertisers/{advertiser}/per-content` met `from` en `to` als dd-mm-yyyy. Dat antwoord is een object per `utm_content`-label, met onder meer `conversions` en `returned_transactions`. Een datumfilter is er (`from`, `to`); paginering noemt de documentatie niet.
+- **Token:** `ODYSSEY_API_TOKEN` (GitHub-secret), als `Authorization: Bearer` in de header, nooit in de URL. Een fout noemt alleen de HTTP-status.
+- **Rekeningnummers:** publisher-ID **2715** (aanname: het campagnenummer in onze links), adverteerder via `GET /publishers/2715/contracts`, gezocht op contract 1318, decathlon.nl of de naam "Decathlon NL".
+- **Wat telt:** per plek `conversions` min `returned_transactions`. Krijgen we toch losse transacties met een status, dan tellen open (`pending`, `open`) en goedgekeurde (`approved`, `accepted`), en afgewezen, geannuleerde, verwijderde en onbekende niet. **Voorlopig**: de stand kan nog veranderen.
+- **Kliks:** niet uit Odyssey (de API heeft `/clicks`, maar we houden de kliks bij PostHog, zoals bij Daka). In het rapport: "kliks onbekend (zie PostHog)".
+
+**Onzeker, te controleren na de eerste echte run**
+- Of 2715 echt het publisher-ID is. Geeft Odyssey HTTP 403 of 404, kijk dan in het portaal (adres van het dashboard of de accountinstellingen) welk nummer het account heeft, en pas `ODYSSEY_ACCOUNT.publisherId` in `partnerApi.ts` aan.
+- Of het contractenoverzicht het adverteerder-ID geeft. Staat er "contract 1318 niet gevonden bij Odyssey", dan heeft het antwoord een andere vorm; het adverteerder-ID kan dan als vast nummer in `ODYSSEY_ACCOUNT`.
+- Of `conversions` afgewezen verkopen al weglaat. De documentatie definieert het veld niet. Vergelijk het aantal per plek met het portaal.
 
 ## Van klik naar omzet: voorstel voor latere analyse (niet gebouwd)
 

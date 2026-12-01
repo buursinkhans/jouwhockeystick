@@ -84,6 +84,7 @@ jobs:
           TRADETRACKER_PASSPHRASE: ${{ secrets.TRADETRACKER_PASSPHRASE }}
           AWIN_API_TOKEN: ${{ secrets.AWIN_API_TOKEN }}
           DAISYCON_EXPORT_URL: ${{ secrets.DAISYCON_EXPORT_URL }}
+          ODYSSEY_API_TOKEN: ${{ secrets.ODYSSEY_API_TOKEN }}
         run: |
           set +e
           npm run --silent sales:daily -- "$RUNNER_TEMP/verkoop.json"

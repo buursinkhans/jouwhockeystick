@@ -1,12 +1,14 @@
 /**
  * Weekly sales report (counts only): clicks and orders per place on the site
  * and per stick, from the bol.com Affiliate Reporting API, the TradeTracker
- * reference report, the Awin transactions (Plutosport) and the Daisycon
- * transaction export (Daka). The repository is public, so this report never contains
+ * reference report, the Awin transactions (Plutosport), the Daisycon
+ * transaction export (Daka) and the Odyssey Partnerships Data API (Decathlon,
+ * src/analytics-report/odyssey.ts). The repository is public, so this report never contains
  * revenue or commission (owner's choice, 2026-10-18). Pure functions; the
  * network calls live in scripts/sales-report.ts.
  */
 import type { RetailerPlacement } from '@/lib/retailers';
+import { ODYSSEY_CLICKS_NOTE } from './odyssey';
 
 export type Period = { from: string; to: string };
 
@@ -45,6 +47,11 @@ export type SalesData = {
   };
   /** Daka via Daisycon (decision log 2026-11-12): sales per sub id (`ws`, the placement) from the export; no clicks. */
   daka?: { current: Source<PassaRow>; previous: Source<PassaRow> };
+  /**
+   * Decathlon via Odyssey Partnerships (decision log 2026-12-01): sales per `utm_content` (the
+   * placement), provisional; no clicks from Odyssey, those come from PostHog.
+   */
+  decathlon?: { current: Source<PassaRow>; previous: Source<PassaRow> };
 };
 
 const PLACEMENT_LABELS: Record<RetailerPlacement, string> = {
@@ -235,7 +242,7 @@ export function formatSalesReport(data: SalesData): string {
     '',
     `Week **${data.current.from} t/m ${data.current.to}**, vergeleken met ${data.previous.from} t/m ${data.previous.to}.`,
     '',
-    '_Alleen aantallen: de repository is openbaar. Omzet en commissie zie je in het bol.com Partnerprogramma, TradeTracker, Awin en Daisycon._',
+    '_Alleen aantallen: de repository is openbaar. Omzet en commissie zie je in het bol.com Partnerprogramma, TradeTracker, Awin, Daisycon en Odyssey Partnerships._',
     '',
   ];
 
@@ -262,6 +269,8 @@ export function formatSalesReport(data: SalesData): string {
     unit: string;
     /** Shops that count clicks only in total (Awin): the per-place click cells stay "-". */
     totalClicks?: { now: Counted; before: Counted };
+    /** The count still changes (open transactions count): "(voorlopig)" in the summary. */
+    provisional?: boolean;
   }[] = [
     {
       name: 'bol.com',
@@ -293,6 +302,15 @@ export function formatSalesReport(data: SalesData): string {
           },
         ]
       : []),
+    ...(data.decathlon
+      ? [
+          {
+            ...tradeTracker('Decathlon', data.decathlon),
+            totalClicks: { now: { error: ODYSSEY_CLICKS_NOTE }, before: { error: ODYSSEY_CLICKS_NOTE } },
+            provisional: true,
+          },
+        ]
+      : []),
   ];
 
   lines.push('## Samenvatting', '');
@@ -313,7 +331,7 @@ export function formatSalesReport(data: SalesData): string {
           ? `kliks onbekend (${clicksNow.error})`
           : `${clicksNow.value} kliks (alle plekken)${'value' in clicksBefore ? change(clicksNow.value, clicksBefore.value) : ''}`;
       lines.push(
-        `- **${shop.name}:** ${clicksText}, ${now.orders} ${shop.unit}${before ? change(now.orders, before.orders) : ''}.`,
+        `- **${shop.name}:** ${clicksText}, ${now.orders} ${shop.unit}${shop.provisional ? ' (voorlopig)' : ''}${before ? change(now.orders, before.orders) : ''}.`,
       );
       continue;
     }
@@ -376,6 +394,12 @@ export function formatSalesReport(data: SalesData): string {
     lines.push(
       '',
       '_Plutosport (Awin) geeft kliks alleen in totaal; de verkopen staan per plek, via de `clickref` van de link. Daka (Daisycon) geeft de verkopen per sub-ID, dat is de plek op de site, maar geen kliks: die staan in PostHog. Verkopen zijn zonder afgewezen transacties._',
+    );
+  }
+  if (data.decathlon) {
+    lines.push(
+      '',
+      '_Decathlon (Odyssey Partnerships) geeft de verkopen per `utm_content`, dat is de plek op de site; kliks staan in PostHog. Het aantal is voorlopig: open en goedgekeurde verkopen tellen mee, afgewezen, geannuleerde en geretourneerde niet._',
     );
   }
 

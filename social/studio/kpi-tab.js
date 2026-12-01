@@ -145,7 +145,7 @@
     return '<div class="td-card"><h3>Stand van de data</h3><table class="td-table"><thead><tr><th>Bron</th><th>Laatste cijfers</th><th>Gebruikt voor</th></tr></thead><tbody>' +
       rows.map((r) => '<tr>' + r.map((v) => '<td>' + esc(v) + '</td>').join('') + '</tr>').join('') + '</tbody></table>' +
       m.errors.map((e) => '<p class="vk-err">' + esc(e.bron + ' niet gelezen: ' + e.reden) + '</p>').join('') +
-      (m.days.size ? '<span class="sub">Niet meegeteld in deze periode: ' + nf.format(technisch) + ' bezoeken met kenmerken van een bot, ' + nf.format(buiten) + ' van buiten Europa. Verkopen zijn zonder Decathlon.</span>' : '') +
+      (m.days.size ? '<span class="sub">Niet meegeteld in deze periode: ' + nf.format(technisch) + ' bezoeken met kenmerken van een bot, ' + nf.format(buiten) + ' van buiten Europa.</span>' : '') +
       '</div>';
   }
 

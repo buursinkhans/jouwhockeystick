@@ -1,9 +1,10 @@
 // Read-only calls to the partner networks: bol.com Affiliate Reporting API,
-// TradeTracker (PassaHockey, HockeyCity), Awin (Plutosport) and the Daisycon
-// export (Daka). They return the raw answers; the parsing lives in sales.ts
+// TradeTracker (PassaHockey, HockeyCity), Awin (Plutosport), the Daisycon
+// export (Daka) and the Odyssey Partnerships Data API (Decathlon). They return the raw answers; the parsing lives in sales.ts
 // (counts, weekly report) and salesMoney.ts (amounts, daily figures, sealed).
 // Secrets come from the environment and never reach a message.
-import { PLUTOSPORT_AWIN } from '../lib/retailers';
+import { DECATHLON_ODYSSEY, PLUTOSPORT_AWIN } from '../lib/retailers';
+import { odysseyAdvertiserId, odysseyDate } from './odyssey';
 import type { Period } from './sales';
 
 // --- bol.com Affiliate Reporting API (OAuth client credentials) ----------
@@ -206,4 +207,70 @@ export async function daisyconRaw(period: Period): Promise<unknown> {
     throw new Error('Daisycon-export gaf geen JSON');
   }
   return body;
+}
+
+// --- Odyssey Partnerships Data API (Decathlon; a static bearer token) -------
+
+const ODYSSEY_API = 'https://partnerships.odysseyattribution.co/data-api/';
+
+/**
+ * Our account at Odyssey (decision log 2026-12-01). Not secrets. The publisher id is an
+ * assumption: the campaign number the URL Builder writes in every Decathlon link (2715); the
+ * API's own link example also puts the publisher's number there. The advertiser account is
+ * looked up from our contracts (contract 1318, Decathlon NL), once per run.
+ */
+export const ODYSSEY_ACCOUNT = {
+  publisherId: DECATHLON_ODYSSEY.campaign,
+  contractId: DECATHLON_ODYSSEY.contractId,
+  advertiserHost: 'www.decathlon.nl',
+  advertiserName: 'Decathlon NL',
+} as const;
+
+/**
+ * GET with the token from ODYSSEY_API_TOKEN in the Authorization header, never in the URL.
+ * An error names only the HTTP status: never the token, the URL or the answer.
+ */
+export async function odysseyGet(path: string, params: Record<string, string> = {}): Promise<unknown> {
+  const token = process.env.ODYSSEY_API_TOKEN;
+  if (!token || !token.trim()) throw new Error('sleutel ontbreekt in GitHub Secrets');
+  const url = new URL(path.replace(/^\//, ''), ODYSSEY_API);
+  for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
+  let response: Response;
+  try {
+    response = await fetch(url, { headers: { Accept: 'application/json', Authorization: `Bearer ${token.trim()}` } });
+  } catch {
+    throw new Error('Odyssey was niet bereikbaar');
+  }
+  if (!response.ok) throw new Error(`Odyssey gaf HTTP ${response.status}`);
+  try {
+    return await response.json();
+  } catch {
+    throw new Error('Odyssey gaf geen JSON');
+  }
+}
+
+let odysseyAdvertiserCache: Promise<string> | null = null;
+
+/** The advertiser account of Decathlon NL, from our contracts; looked up once per run. */
+export function odysseyAdvertiser(): Promise<string> {
+  odysseyAdvertiserCache ??= (async () => {
+    const { publisherId, contractId, advertiserHost, advertiserName } = ODYSSEY_ACCOUNT;
+    const contracts = await odysseyGet(`publishers/${publisherId}/contracts`, { account: publisherId });
+    const id = odysseyAdvertiserId(contracts, contractId, advertiserHost, advertiserName);
+    if (!id) throw new Error(`contract ${contractId} niet gevonden bij Odyssey`);
+    return id;
+  })();
+  odysseyAdvertiserCache.catch(() => {
+    odysseyAdvertiserCache = null;
+  });
+  return odysseyAdvertiserCache;
+}
+
+/** Sales per utm_content of a period (raw): `GET /publishers/{p}/advertisers/{a}/per-content`. */
+export async function odysseyPerContentRaw(advertiserId: string, period: Period): Promise<unknown> {
+  const { publisherId } = ODYSSEY_ACCOUNT;
+  return odysseyGet(`publishers/${publisherId}/advertisers/${advertiserId}/per-content`, {
+    from: odysseyDate(period.from),
+    to: odysseyDate(period.to),
+  });
 }
