@@ -252,3 +252,22 @@ describe('junior and senior sticks on one page (owner, 2026-12-01)', () => {
     expect(found).toEqual({ productUrl: unknown!.url, method: 'ean', priceEur: 71.99 });
   });
 });
+
+describe('carbon of a Jumbo Sports stick: a comparison never counts as the figure (decision log 2026-12-01)', () => {
+  const carbon = (description: string) => {
+    const [stick] = jumboSticks(parseJumboFeed(row({ description })), new Map());
+    const model = jumboImportModel(stick!);
+    return carbonFromText(`${model.specText} | ${model.description}`);
+  };
+  it('reads the percentage in the heading, also with a word in between', () => {
+    expect(carbon('Y1 MR X Natural Carbon Hockeystick – 95% carbon middenvelder Thin Low Bow De Y1 MR X is een stick.')).toBe(95);
+    expect(carbon('Naked Supreme 70 hockeystick – 70% Toray carbon voor kracht en touch. Met 70% Japans Toray carbon geeft hij stijfheid.')).toBe(70);
+  });
+  it('says nothing when a comparison names another figure than the stick’s own', () => {
+    expect(carbon('Naked Supreme 70 hockeystick low bow – 70% Toray carbon. Het behoudt wat puur 100% carbon sticks soms missen.')).toBeNull();
+    expect(carbon('Naked Supernova 70 hockeystick – 70% raw carbon. Meer stijfheid dan een 50% carbon stick.')).toBeNull();
+  });
+  it('does not read a figure of another material for carbon', () => {
+    expect(carbon('TK P4 hockeystick – 30% carbon, 60% glasvezel en 10% aramide.')).toBe(30);
+  });
+});

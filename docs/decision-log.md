@@ -3755,3 +3755,11 @@ Ook bouwt hij als hij handmatig met "forceer" gestart is.
 - **PROTOUCH:** sticker voor op de stick, geen stick. Merk en titels als "Pods" en "Sticker" tellen niet meer als stick.
 - **Test:** `jumboFeed.test.ts` (juniorkant, geen knop zonder lengte aan onze kant, PROTOUCH).
 - **Betrokken bestanden:** `src/catalog/{plutosportFeed,jumboFeed,similar,types}.ts`, `scripts/jumbo-feed.ts`, `src/content/brands.ts` en de tests.
+
+## 2026-12-01 — Jumbo Sports: carbonpercentage ("70% Toray carbon") goed lezen (gevonden in de eerste sync)
+- **Aanleiding:** bij de controle van de eerste Jumbo-sync (PR #343) kreeg NAKED Supreme 70 een carbonpercentage van 100% en Supernova 70 van 50%. De omschrijvingen van Jumbo zijn marketingteksten. Ze noemen het eigen percentage met een woord ertussen ("70% Toray carbon", "70% raw carbon"), en vergelijken met andere sticks ("wat puur 100% carbon sticks soms missen", "meer dan een 50% carbon stick"). De carbonlezer zag alleen "100% carbon" en "50% carbon" en nam de vergelijking voor het eigen percentage. Dat geeft ook een verkeerd niveau.
+- **Gekozen:** voor Jumbo wordt "70% Toray carbon" vóór het lezen "70% carbon" (`plainCarbon`, hooguit twee woorden ertussen). Staan er dan twee verschillende percentages in de tekst, dan zegt de lezer niets (onbekend, het niveau volgt dan de prijs, zoals bij alle sticks zonder percentage). Eén percentage blijft één percentage.
+- **Effect op de echte feed (316 stickpagina's):** 278 ongewijzigd, 36 sticks krijgen een percentage dat eerder onbekend was (steekproef gecontroleerd in de omschrijvingen: onder meer Balling Power 97 = 97%, Y1 LB X.2 = 80%, Stag Pro 75 = 75%, NAKED Supernova Plus = 100%), 2 foute percentages zijn nu onbekend.
+- **Gevolg voor de lopende sync:** PR #343 bevat de foute percentages en niveaus. Volgorde: deze PR mergen, #343 sluiten zonder te mergen, de synctak van die PR weggooien en de workflow "PassaHockey-sync" opnieuw starten.
+- **Test:** `jumboFeed.test.ts` (percentage met een woord ertussen, vergelijking, ander materiaal).
+- **Betrokken bestanden:** `src/catalog/jumboFeed.ts` (+ test).
