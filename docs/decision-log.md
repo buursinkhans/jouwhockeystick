@@ -3939,3 +3939,5 @@ Besluiten van de eigenaar over de hero:
 3. **De zin "Winkelvergoedingen tellen niet mee in het advies." is uit de hero gehaald.** De uitleg staat nog op `/methodiek`, bij elke winkelknop (partnerlink-vermelding) en in de footer.
 4. **De link heet "Zo vergelijken we prijzen →"** (was "Zo vergelijken we"), staat vóór de tekst en meet nog als `hero_strip`.
 5. **De tekst "Per stick zie je ... Prijzen naast elkaar van [namen]." is smaller (maximaal 24 rem breed)**, zodat het blok vierkanter oogt.
+
+**Hero, derde ronde (2026-12-02):** "Zo werkt ons advies →" heeft dezelfde lettergrootte als "Zo vergelijken we prijzen →" (beide `text-base`), zodat de twee tekstlinks gelijk ogen. De tekst "Per stick zie je ..." is breder (maximaal 33 rem) en staat op desktop en tablet op drie regels, zodat het blok boven de vouw blijft. Op mobiel loopt de tekst door op vijf regels omdat de breedte van het scherm beperkt is.

@@ -64,7 +64,7 @@ export function Hero() {
             </HomeBlockLink>
           </div>
           {/* The link to how the advice works sits right under the buttons (owner, 2026-12-02); the fee sentence left the hero. */}
-          <p className="mt-4 text-sm">
+          <p className="mt-4 text-base">
             <Link href="/methodiek" className="inline-flex min-h-6 items-center font-semibold text-veld hover:underline">
               Zo werkt ons advies →
             </Link>
@@ -74,7 +74,7 @@ export function Hero() {
             <TrackedCompareLink placement="hero_strip" className="inline-flex min-h-6 items-center text-base font-semibold text-veld hover:underline">
               Zo vergelijken we prijzen →
             </TrackedCompareLink>
-            <p className="mt-1 max-w-sm text-base leading-relaxed text-inkt/80">
+            <p className="mt-1 max-w-[33rem] text-base leading-relaxed text-inkt/80">
               Per stick zie je bij welke van onze {shops} partnerwinkels hij te koop is, met de prijs incl. verzending. Prijzen naast elkaar van {listNames(retailerNames())}.
             </p>
           </div>
