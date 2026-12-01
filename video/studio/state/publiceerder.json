@@ -903,7 +903,8 @@
           "id": 445265742,
           "uuid": "8494852462337740520",
           "moment": "2026-12-15T19:30:00",
-          "op": "2026-11-30T23:09:03Z"
+          "op": "2026-11-30T23:09:03Z",
+          "concept": true
         }
       },
       "fout": "Dit bericht staat in Metricool als concept en wordt dus niet automatisch geplaatst; zet het daar op plaatsen."
@@ -1070,13 +1071,13 @@
       }
     }
   },
-  "laatsteRun": "2026-11-30T23:09:03Z",
+  "laatsteRun": "2026-12-01T00:08:42.701Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 14,
     "grens": 100
   },
-  "wijziging": "f4a6db66-67b4-4f2f-8c31-e9b9d0efa804",
+  "wijziging": "b087381c-69dc-4a62-b7cd-7726d4f20299",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
