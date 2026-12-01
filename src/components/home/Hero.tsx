@@ -22,7 +22,7 @@ function HeroVisual() {
       href="/stickwijzer"
       aria-hidden="true"
       tabIndex={-1}
-      className="relative mx-auto block w-full max-w-sm"
+      className="relative mx-auto block w-full max-w-sm md:mt-2.5"
     >
       <HeroPhotos />
     </HomeBlockLink>
@@ -53,7 +53,7 @@ export function Hero() {
     // Fase 7: a calm krijt-to-white field without the pattern, a larger title
     // with a short lead, and the photo as the one strong image.
     <section className="bg-gradient-to-b from-krijt to-white">
-      <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 pt-8 pb-12 sm:px-6 sm:pt-12 sm:pb-12 md:grid-cols-[1.2fr_0.8fr] md:gap-14">
+      <div className="mx-auto grid max-w-5xl items-center md:items-start gap-10 px-4 pt-8 pb-12 sm:px-6 sm:pt-12 sm:pb-12 md:grid-cols-[1.2fr_0.8fr] md:gap-14">
         <div>
           {/* One type scale (owner, 2026-11-12): the shared eyebrow, the title, the lead, one body grey and one link style. */}
           <p className="eyebrow">{BRAND_PAYOFF}</p>
