@@ -23,7 +23,7 @@ import { odysseyMoney } from '../src/analytics-report/odyssey';
 import { awinClicks, type Period } from '../src/analytics-report/sales';
 import { monthPeriods } from '../src/kpi/months';
 import { awinMoney, bolMoney, daisyconMoney, tradeTrackerCampaignMoney, tradeTrackerMoney, type Money } from '../src/analytics-report/salesMoney';
-import { DAKA_DAISYCON, HOCKEYCITY_TRADETRACKER, PASSASPORTS_TRADETRACKER, PLUTOSPORT_AWIN } from '../src/lib/retailers';
+import { DAKA_DAISYCON, HOCKEYCITY_TRADETRACKER, JUMBO_DAISYCON, PASSASPORTS_TRADETRACKER, PLUTOSPORT_AWIN } from '../src/lib/retailers';
 import { seal } from '../src/marketing/seal';
 
 const DAY = 86_400_000;
@@ -142,6 +142,12 @@ async function main() {
       periodes: await perPeriod(ps, async () => async (p) => daisyconMoney(await daisyconRaw(p), DAKA_DAISYCON.programId)),
     },
     {
+      // Same Daisycon export as Daka, filtered on Jumbo Sports' programme (decision log 2026-12-02).
+      id: 'jumbosports',
+      naam: 'Jumbo Sports',
+      periodes: await perPeriod(ps, async () => async (p) => daisyconMoney(await daisyconRaw(p), JUMBO_DAISYCON.programId)),
+    },
+    {
       // Odyssey Partnerships (decision log 2026-12-01): the number of sales only, provisional;
       // no clicks (PostHog has them) and, by the owner's choice, no amounts or commission.
       id: 'decathlon',
@@ -167,7 +173,7 @@ async function main() {
     gemaakt: new Date().toISOString(),
     periodes: periods(now),
     partners: split,
-    noot: 'Inclusief orders die de partner nog moet goedkeuren; afgewezen orders tellen niet. Daka en Decathlon geven geen kliks (zie PostHog). Bij Decathlon alleen het aantal verkopen (voorlopig), geen bedragen.',
+    noot: 'Inclusief orders die de partner nog moet goedkeuren; afgewezen orders tellen niet. Daka, Jumbo Sports en Decathlon geven geen kliks (zie PostHog). Bij Decathlon alleen het aantal verkopen (voorlopig), geen bedragen.',
   };
   writeFileSync(process.argv[2] ?? 'verkoop.json', `${JSON.stringify(seal(value, passphrase))}\n`);
 

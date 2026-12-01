@@ -3782,3 +3782,12 @@ Ook bouwt hij als hij handmatig met "forceer" gestart is.
 - **Getest op nagemaakte antwoorden:** leeg, één verkoop, afgewezen, onbekende status, geretourneerd, HTTP 401 en 500, geen secret, niet bereikbaar; het token staat in geen enkele foutmelding of uitvoer. **Niet getest:** de echte API (pas na het mergen, met het secret).
 - **Bewust niet:** bedragen, commissie, kliks uit Odyssey, wijzigingen aan links, `utm_content`, de privacyverklaring of de adviesregels.
 - **Betrokken bestanden:** `src/analytics-report/{odyssey,partnerApi,sales}.ts` (+ `odyssey.test.ts`), `scripts/{daily-sales,sales-report}.ts`, `.github/workflows/{sales-report,dagcijfers}.yml`, `social/studio/{kpi,kpi-tab}.js`, `src/kpi/studioKpi.test.ts`, `docs/analytics.md`, `docs/marketing/dagbericht.md`.
+
+## 2026-12-02 — Verkoop: Jumbo Sports in het verkooprapport en de dagcijfers
+**Opdracht eigenaar (2026-12-02):** na de koppeling met Daisycon ook Jumbo Sports in de rapportage ("doe beide").
+
+- **Wat:** het weekrapport (`scripts/sales-report.ts`) en de dagcijfers (`scripts/daily-sales.ts`, tabblad Verkoop en KPI in de studio) krijgen Jumbo Sports naast Daka. Beide komen uit dezelfde Daisycon-export (`DAISYCON_EXPORT_URL`); de lezer filtert op het programmanummer (Daka 7290, Jumbo Sports 3672). Verkopen per plek (`ws`), zonder afgewezen transacties; geen kliks, die staan in PostHog.
+- **Wat de eigenaar nog moet controleren:** dat de export in Daisycon alle programma's van de publisher bevat (niet alleen Daka). Staat Jumbo niet in de export, dan blijft het aantal nul, zonder foutmelding, omdat een export zonder programma-informatie niet te onderscheiden is van "nog geen verkopen".
+- **Bewust niet:** bedragen of commissie in het openbare rapport (blijft zoals bij de andere partners), kliks uit Daisycon.
+- **Test:** `sales.test.ts` (Jumbo naast Daka uit één export, elk met het eigen programma; zonder Jumbo ongewijzigd; foutmelding bij een mislukte bron).
+- **Betrokken bestanden:** `src/analytics-report/sales.ts` (+ test), `scripts/{sales-report,daily-sales}.ts`, `social/studio/{kpi,kpi-tab}.js`, `docs/analytics.md`.

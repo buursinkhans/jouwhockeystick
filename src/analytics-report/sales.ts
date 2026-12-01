@@ -47,6 +47,8 @@ export type SalesData = {
   };
   /** Daka via Daisycon (decision log 2026-11-12): sales per sub id (`ws`, the placement) from the export; no clicks. */
   daka?: { current: Source<PassaRow>; previous: Source<PassaRow> };
+  /** Jumbo Sports via Daisycon (decision log 2026-12-02): like Daka, from the same export (programme 3672). */
+  jumbosports?: { current: Source<PassaRow>; previous: Source<PassaRow> };
   /**
    * Decathlon via Odyssey Partnerships (decision log 2026-12-01): sales per `utm_content` (the
    * placement), provisional; no clicks from Odyssey, those come from PostHog.
@@ -302,6 +304,14 @@ export function formatSalesReport(data: SalesData): string {
           },
         ]
       : []),
+    ...(data.jumbosports
+      ? [
+          {
+            ...tradeTracker('Jumbo Sports', data.jumbosports),
+            totalClicks: { now: { error: DAKA_CLICKS_NOTE }, before: { error: DAKA_CLICKS_NOTE } },
+          },
+        ]
+      : []),
     ...(data.decathlon
       ? [
           {
@@ -390,10 +400,10 @@ export function formatSalesReport(data: SalesData): string {
     );
   }
 
-  if (data.plutosport || data.daka) {
+  if (data.plutosport || data.daka || data.jumbosports) {
     lines.push(
       '',
-      '_Plutosport (Awin) geeft kliks alleen in totaal; de verkopen staan per plek, via de `clickref` van de link. Daka (Daisycon) geeft de verkopen per sub-ID, dat is de plek op de site, maar geen kliks: die staan in PostHog. Verkopen zijn zonder afgewezen transacties._',
+      '_Plutosport (Awin) geeft kliks alleen in totaal; de verkopen staan per plek, via de `clickref` van de link. Daka en Jumbo Sports (Daisycon) geven de verkopen per sub-ID, dat is de plek op de site, maar geen kliks: die staan in PostHog. Verkopen zijn zonder afgewezen transacties._',
     );
   }
   if (data.decathlon) {

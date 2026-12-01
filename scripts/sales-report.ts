@@ -1,7 +1,7 @@
 // Weekly sales report (counts only; the repository is public). Fetches clicks
 // and orders per place on the site from the bol.com Affiliate Reporting API,
 // the TradeTracker reference report, the Awin transactions (Plutosport), the
-// Daisycon transaction export (Daka) and the Odyssey Partnerships Data API
+// Daisycon transaction export (Daka and Jumbo Sports) and the Odyssey Partnerships Data API
 // (Decathlon), for the last 7 full days and the 7
 // before, and prints a Markdown report. Each source fails on its own; secrets
 // are never printed.
@@ -25,6 +25,7 @@ import {
 } from '../src/analytics-report/sales';
 import {
   DAKA_DAISYCON,
+  JUMBO_DAISYCON,
   HOCKEYCITY_TRADETRACKER,
   PASSASPORTS_TRADETRACKER,
   PLUTOSPORT_AWIN,
@@ -81,6 +82,8 @@ async function awinClicksReport(period: Period): Promise<number> {
 }
 const daisyconReport = async (period: Period): Promise<PassaRow[]> =>
   daisyconSales(await daisyconRaw(period), DAKA_DAISYCON.programId);
+const jumboReport = async (period: Period): Promise<PassaRow[]> =>
+  daisyconSales(await daisyconRaw(period), JUMBO_DAISYCON.programId);
 const odysseyReport = (advertiserId: string) => async (period: Period): Promise<PassaRow[]> =>
   odysseySales(await odysseyPerContentRaw(advertiserId, period));
 
@@ -120,7 +123,7 @@ const { current, previous } = periods(new Date());
 // One TradeTracker login for both campaigns.
 const tradeTracker = tradeTrackerSession();
 tradeTracker.catch(() => undefined);
-const [bol, passa, hockeyCity, plutosport, plutoClicks, daka, decathlon] = await Promise.all([
+const [bol, passa, hockeyCity, plutosport, plutoClicks, daka, jumbosports, decathlon] = await Promise.all([
   both(
     async () => {
       const token = await bolToken();
@@ -150,6 +153,7 @@ const [bol, passa, hockeyCity, plutosport, plutoClicks, daka, decathlon] = await
   both(async () => awinSalesReport, current, previous),
   Promise.all([counted(() => awinClicksReport(current)), counted(() => awinClicksReport(previous))]),
   both(async () => daisyconReport, current, previous),
+  both(async () => jumboReport, current, previous),
   both(async () => odysseyReport(await odysseyAdvertiser()), current, previous),
 ]);
 
@@ -162,6 +166,7 @@ process.stdout.write(
     hockeyCity,
     plutosport: { ...plutosport, clicks: { current: plutoClicks[0], previous: plutoClicks[1] } },
     daka,
+    jumbosports,
     decathlon,
   }),
 );
