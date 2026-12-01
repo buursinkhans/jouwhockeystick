@@ -3783,11 +3783,27 @@ Ook bouwt hij als hij handmatig met "forceer" gestart is.
 - **Bewust niet:** bedragen, commissie, kliks uit Odyssey, wijzigingen aan links, `utm_content`, de privacyverklaring of de adviesregels.
 - **Betrokken bestanden:** `src/analytics-report/{odyssey,partnerApi,sales}.ts` (+ `odyssey.test.ts`), `scripts/{daily-sales,sales-report}.ts`, `.github/workflows/{sales-report,dagcijfers}.yml`, `social/studio/{kpi,kpi-tab}.js`, `src/kpi/studioKpi.test.ts`, `docs/analytics.md`, `docs/marketing/dagbericht.md`.
 
-## 2026-12-02 — Verkoop: Jumbo Sports in het verkooprapport en de dagcijfers
-**Opdracht eigenaar (2026-12-02):** na de koppeling met Daisycon ook Jumbo Sports in de rapportage ("doe beide").
+## 2026-12-01 — Verkoop: Jumbo Sports in het verkooprapport en de dagcijfers
+**Opdracht eigenaar (2026-12-01):** na de koppeling met Daisycon ook Jumbo Sports in de rapportage ("doe beide").
 
 - **Wat:** het weekrapport (`scripts/sales-report.ts`) en de dagcijfers (`scripts/daily-sales.ts`, tabblad Verkoop en KPI in de studio) krijgen Jumbo Sports naast Daka. Beide komen uit dezelfde Daisycon-export (`DAISYCON_EXPORT_URL`); de lezer filtert op het programmanummer (Daka 7290, Jumbo Sports 3672). Verkopen per plek (`ws`), zonder afgewezen transacties; geen kliks, die staan in PostHog.
 - **Wat de eigenaar nog moet controleren:** dat de export in Daisycon alle programma's van de publisher bevat (niet alleen Daka). Staat Jumbo niet in de export, dan blijft het aantal nul, zonder foutmelding, omdat een export zonder programma-informatie niet te onderscheiden is van "nog geen verkopen".
 - **Bewust niet:** bedragen of commissie in het openbare rapport (blijft zoals bij de andere partners), kliks uit Daisycon.
 - **Test:** `sales.test.ts` (Jumbo naast Daka uit één export, elk met het eigen programma; zonder Jumbo ongewijzigd; foutmelding bij een mislukte bron).
 - **Betrokken bestanden:** `src/analytics-report/sales.ts` (+ test), `scripts/{sales-report,daily-sales}.ts`, `social/studio/{kpi,kpi-tab}.js`, `docs/analytics.md`.
+
+## 2026-12-01 — Balling: drie gecontroleerde sticks (deel 1)
+**Opdracht eigenaar (2026-12-01):** een Balling-pagina maken. De Balling-site was voor ons niet leesbaar (HTTP 429, daarna geweigerd), dus de eigenaar stuurde schermafbeeldingen van zes productpagina's (Balance 55 Latebow Umber, Control 75 Latebow Opal, Power 97 Probow Aqua, Bloom 97 Lowbow Marigold, Neo 25 Lowbow Glacier, Evo 40 Lowbow Frost).
+
+- **Gecontroleerd en in de catalogus** (`src/catalog/products/balling-*.ts`): Neo 25 Lowbow, Evo 40 Lowbow en Power 97 Probow. Specificaties van de Balling-pagina (bow, kromming, carbonpercentage, prijs); lengtes, voorraad en foto van Jumbo Sports, met die bron erbij. Elke stick heeft een Jumbo Sports-knop via `jumboConfirmed.ts`, want Jumbo noemt geen modeljaar en een naamkoppeling is dan nooit zeker.
+- **Niet opgenomen:**
+  - **Balance 55 Latebow en Control 75 Latebow:** onze bow-lijst (`bowProfile`) kent geen latebow. Een latebow onder een andere bow zetten zou een claim zijn die niet op de pagina staat. Ze blijven feedsticks tot de lijst een latebow kent of de eigenaar anders beslist.
+  - **Bloom 97 Lowbow:** de Balling-pagina noemt geen carbonpercentage ("100% Carbon" is alleen de categorie) en Jumbo verkoopt hem niet; zonder percentage geen gecontroleerde stick.
+- **Power 97 Probow:** het percentage (97%) komt van Jumbo Sports, niet van Balling; dat staat zo bij de stick.
+- **Neo 25 Lowbow:** Balling noemt spelers die hun eerste stappen zetten. Onze regel (eigenaar, 2026-11-15) zegt dat een stick met lowbow nooit een beginnersstick is, dus het niveau is "gevorderd", als schatting met die uitleg.
+- **Prijs:** de reguliere prijs op de Balling-pagina, nooit de actieprijs (Black Week). Een doorgestreepte prijs of kortingspercentage wordt niet overgenomen.
+- **Evo 40:** de tekst op de pagina zegt "Evo 40 Lowbow Blush" onder de titel "Evo 40 Lowbow Frost". De feiten zijn dezelfde; dit staat in de code vermeld.
+- **Merkpagina `/merken/balling` nog niet:** daarvoor zijn vijf gecontroleerde sticks nodig (besluit 2026-11-23) en er zijn er nu drie. Zodra er twee bij zijn (bijvoorbeeld Balance 55 Probow en Control 75 Lowbow) komt de pagina.
+- **Bronadressen:** de adressen van de Balling-productpagina's zijn afgeleid van de producttitels (Shopify-adres). Alleen `balance-55-latebow-umber` stond zichtbaar in de adresbalk van een schermafbeelding. De eigenaar controleert de drie adressen in de PR.
+- **Opgeschoond:** de Jumbo-import (`imported/jumbo.ts`) is opnieuw gegenereerd, zodat de drie sticks niet dubbel staan. Daarnaast de datum van de verkoop-entry rechtgezet (2026-12-02 was een vergissing; het is 2026-12-01).
+- **Betrokken bestanden:** `src/catalog/products/balling-{neo-25-lowbow,evo-40-lowbow,power-97-probow}.ts`, `src/catalog/index.ts`, `src/catalog/offers/{jumbo,jumboConfirmed}.ts`, `src/catalog/imported/jumbo.ts`, `src/catalog/shoes/importedJumbo.ts`.

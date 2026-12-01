@@ -115,7 +115,7 @@ Het verkooprapport (`sales-report.yml`, maandag 05:41 UTC, issue met label `verk
 | Plutosport | Awin, publisher-API | `clickref` (de plek) | alleen in totaal (rapport per adverteerder) | per plek (transacties) |
 | Daka | Daisycon, transactie-export (URL met vast token) | `ws` (de plek, het sub-ID) | niet in de export, zie PostHog | per plek |
 | Decathlon | Odyssey Partnerships, Data API (`per-content`, bearer-token), sinds 2026-12-01; zie "Odyssey (Decathlon)" hieronder | `utm_content` (de plek) | niet uit Odyssey, zie PostHog | per plek, voorlopig |
-| Jumbo Sports | Daisycon, dezelfde transactie-export als Daka, gefilterd op programma 3672 (besluit 2026-12-02) | `ws` (de plek, het sub-ID) | niet in de export, zie PostHog | per plek |
+| Jumbo Sports | Daisycon, dezelfde transactie-export als Daka, gefilterd op programma 3672 (besluit 2026-12-01) | `ws` (de plek, het sub-ID) | niet in de export, zie PostHog | per plek |
 
 **Eerste echte run (2026-11-11, week 4 t/m 10 november):** bol.com, PassaHockey en HockeyCity werken (bol.com 11 kliks en 1 bestelling, PassaHockey 127 kliks en 2 verkopen). Plutosport: de Awin-token werkt, maar het rapport per adverteerder had geen rij voor adverteerder 8342, waarschijnlijk omdat er geen klik was (het conversie-rapport van PostHog toont ook geen Plutosport-klik). Daka: nog niet opgehaald.
 

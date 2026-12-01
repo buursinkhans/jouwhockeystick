@@ -142,7 +142,7 @@ async function main() {
       periodes: await perPeriod(ps, async () => async (p) => daisyconMoney(await daisyconRaw(p), DAKA_DAISYCON.programId)),
     },
     {
-      // Same Daisycon export as Daka, filtered on Jumbo Sports' programme (decision log 2026-12-02).
+      // Same Daisycon export as Daka, filtered on Jumbo Sports' programme (decision log 2026-12-01).
       id: 'jumbosports',
       naam: 'Jumbo Sports',
       periodes: await perPeriod(ps, async () => async (p) => daisyconMoney(await daisyconRaw(p), JUMBO_DAISYCON.programId)),
