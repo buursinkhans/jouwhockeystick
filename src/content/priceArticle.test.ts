@@ -89,7 +89,7 @@ describe('Wat kost een hockeystick? (decision log 2026-11-13)', () => {
   });
 
   it('makes no forbidden claim and follows the house style', () => {
-    expect(text).not.toMatch(/\bbeste\b|korting|onafhankelijk|objectief|goedkoopst|scherpste prijs|laagste prijs|gegarandeerd|bewezen/i);
+    expect(text).not.toMatch(/\bbeste\b|korting|onafhankelijk|objectief|goedkoopst|scherpste prijs|laagste (totaal)?prijs|gegarandeerd|bewezen/i);
     expect(text).not.toMatch(/[—–]/);
     expect(text.replace(/!==|!\w/g, '')).not.toContain('!');
     expect((text.match(/\bniet\b[^.]*\bmaar\b/g) ?? []).length).toBeLessThanOrEqual(1);

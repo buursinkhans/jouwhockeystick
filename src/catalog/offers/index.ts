@@ -19,7 +19,8 @@ import { PLUTOSPORT_MATCHES } from './matches';
 import type { Offer } from './sort';
 
 export type { CardPrice, Offer, SizeStock } from './sort';
-export { MAX_PRICE_AGE_DAYS, cardPrice, hasLength, isPriceFresh, lowestTotal, sizeStock, sortOffers, totalPrice } from './sort';
+export { MAX_PRICE_AGE_DAYS, cardPrice, hasLength, isComparable, isPriceFresh, lowestTotal, offerState, pricedOffers, pricedShopNames, sizeStock, sortOffers, totalPrice } from './sort';
+export type { OfferState } from './sort';
 
 export type PlutosportMatch = {
   /** Product page on plutosport.nl; the tracking link is built in src/lib/retailers.ts. */

@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { getOffers, isPriceFresh, sizeStock, type Offer } from '@/catalog/offers';
+import { getOffers, isPriceFresh, offerState, pricedOffers, sizeStock, type Offer } from '@/catalog/offers';
 import { productPath } from '@/catalog/paths';
 import type { Product } from '@/catalog/types';
-import type { RetailerPlacement } from '@/lib/retailers';
+import { RETAILERS, type RetailerPlacement } from '@/lib/retailers';
 import { OFFER_TEXT, inch, readLine, sizeStockLine } from '@/content/offers';
 import { AlertIcon, CheckIcon } from '@/components/ui/icons';
 import { PARTNER_LINK_LABEL, PARTNER_LINK_URL } from '@/content/partnerLinks';
@@ -62,6 +62,24 @@ export function OfferFoot({
         <p className="mt-1.5 text-inkt/80">{OFFER_TEXT.seller}</p>
       </details>
     </>
+  );
+}
+
+/**
+ * One shop with a current price (decision log 2026-12-01): nothing to compare, and the block says so
+ * plainly, with the reason, instead of looking like a comparison of one. Other shops that sell the
+ * stick without a current price keep their rows below, so the wording says what is known.
+ */
+function OneShopNote({ offers, now }: { offers: readonly Offer[]; now: Date }) {
+  if (offerState(offers, now) !== 'one') return null;
+  const [only] = pricedOffers(offers, now);
+  if (!only) return null;
+  const shop = RETAILERS[only.retailer].label;
+  return (
+    <p className="mt-2 text-sm text-inkt/80">
+      <span className="font-semibold text-inkt">{offers.length === 1 ? OFFER_TEXT.onlyAt(shop) : OFFER_TEXT.onlyPriceAt(shop)}.</span>{' '}
+      {OFFER_TEXT.compareOnlyWhere}
+    </p>
   );
 }
 
@@ -136,6 +154,7 @@ export function WhereToBuy({
             <p className="mt-2 text-sm text-inkt/80">{OFFER_TEXT.none}</p>
           ) : (
             <>
+              <OneShopNote offers={offers} now={now} />
               <OfferRows
                 brand={product.brand}
                 productName={product.name}
@@ -169,6 +188,7 @@ export function WhereToBuy({
           <p className="mt-2 text-inkt/80">{OFFER_TEXT.noneOnPage}</p>
         ) : (
           <>
+            <OneShopNote offers={offers} now={now} />
             <OfferRows
               brand={product.brand}
               productName={product.name}

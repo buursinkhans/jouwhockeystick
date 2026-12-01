@@ -109,7 +109,7 @@ describe('the Black Friday config', () => {
 
   it('makes no discount, price or superlative claims (CLAUDE.md, Commerce)', () => {
     const all = JSON.stringify({ BLACK_FRIDAY, BLACK_FRIDAY_PROMOS });
-    expect(all).not.toMatch(/\d\s?%|procent|€\s?\d|goedkoopst|beste prijs|scherpste prijs|laagste prijs|beste deal|meest populair|nog \d+ beschikbaar/i);
+    expect(all).not.toMatch(/\d\s?%|procent|€\s?\d|goedkoopst|beste prijs|scherpste prijs|laagste (totaal)?prijs|beste deal|meest populair|nog \d+ beschikbaar/i);
     expect(all).not.toMatch(/[—–!]/);
   });
 

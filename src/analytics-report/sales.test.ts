@@ -52,7 +52,7 @@ describe('formatSalesReport with HockeyCity (decision log 2026-11-03)', () => {
     expect(report).toContain(
       '| Plek | bol.com kliks | bol.com bestellingen | PassaHockey kliks | PassaHockey verkopen | HockeyCity kliks | HockeyCity verkopen |',
     );
-    expect(report).toContain('| Stickpagina | 0 | 0 | 0 | 0 | 3 | 1 |');
+    expect(report).toContain('| Stickpagina (oude plek, tot 1 dec) | 0 | 0 | 0 | 0 | 3 | 1 |');
   });
 });
 

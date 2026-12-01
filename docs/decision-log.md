@@ -3846,3 +3846,39 @@ Ook bouwt hij als hij handmatig met "forceer" gestart is.
 - **SEO:** geen verwacht effect (zie de analyse in de chat): H1, links en zoekwoorden blijven; de inleiding blijft binnen de eerste 80 woorden. Controle: Search Console voor de homepage (klikken, vertoningen, positie) een week voor en na, en de klikken op "Start de stickwijzer" per bezoek in PostHog.
 - **Bewust niet:** een voorbeeldresultaat met een stick en prijs in de hero (zou verzonnen gegevens tonen), een andere foto, het prominenter maken van de partnerwinkels (aparte opdracht).
 - **Test:** \`Hero.test.ts\` (één H1, zoekwoorden in de inleiding, de partnerwinkelzin, de drie links, één vertrouwensregel, geen chips).
+
+## 2026-12-01 — Vergelijken: fase 0 (datacheck) en fase 1 (vier toestanden, kaarten, balk, meting)
+**Opdracht eigenaar (2026-12-01):** vergelijken wordt een kernonderdeel van de belofte ("eerst de stick die bij je past, dan de winkel met de laagste totaalprijs"), maar alleen waar er echt iets te vergelijken valt. Winkels alleen als tekst, geen logo's (het Decathlon-contract verbiedt het aanpassen van hun logo; de logoregels van de andere programma's zijn nog niet nagekeken). De pagina `/vergelijken`, de hero-regel en de footer zijn fase 2.
+
+**Fase 0, de datacheck** (818 sticks incl. feedsticks, actuele prijs = niet ouder dan 14 dagen, `isPriceFresh`):
+
+| Winkels met een actuele prijs | Veld | Zaal |
+|---|---|---|
+| 0 | 7 | 13 |
+| 1 | 431 | 104 |
+| 2 | 161 | 23 |
+| 3 of meer | 73 | 6 |
+
+- **Te vergelijken (twee of meer winkels): 263 sticks, 234 veld en 29 zaal.** Dat is een derde van de catalogus; 535 sticks hebben maar één winkel met een actuele prijs. De belofte "vergelijken" geldt dus voor een deel van de sticks, en de site zegt dat nu waar het niet geldt.
+- Sticks met een knop per winkel (met een actuele prijs): bol.com 81 (66), PassaHockey 485 (469), Plutosport 46 (46), HockeyCity 93 (93), Daka 227 (227), Decathlon 20 (20), Jumbo Sports 230 (230).
+- Homepage, de drie uitgelichte sticks: Grays JB6 (2 winkels), Grays JB10 (4), Brabo Elite Five (2). Alle drie te vergelijken.
+
+**Gebouwd:**
+1. **Vier toestanden** (`offerState` in `src/catalog/offers/sort.ts`, op `isPriceFresh`): drie of meer, twee, één en geen winkels met een actuele prijs. Bij één winkel: "Alleen bij [winkel] gevonden." en de zin "We vergelijken alleen waar meerdere partnerwinkels dezelfde stick hebben." In het blok en in de advieskaart. Staan er andere winkels zonder actuele prijs bij, dan staat er "Alleen bij [winkel] een actuele prijs gevonden." en blijven alle winkelrijen staan: de tekst zegt wat we weten. Zonder actuele prijs blijft het zoals het was (de richtprijs met bron en datum, en de winkelknoppen).
+2. **De badge heet "Laagste totaalprijs"** (was "Laagste prijs"): de prijs is inclusief verzending. De regel is ongewijzigd: alleen als de bovenste rij bekende verzendkosten heeft en strikt lager is dan alle andere; een gelijke prijs geeft niets. Dat staat in CLAUDE.md.
+3. **Stickkaarten:** onder de prijs "Bij N winkels: [namen op alfabet]" (alleen winkels met een actuele prijs, vanaf twee). De knop naar de winkel met de laagste totaalprijs zegt "Laagste totaalprijs: [winkel]" alleen als die strikt de laagste is, anders "Direct naar [winkel]". Het label boven de prijs is "Prijs"; "Prijs incl. verzending" was niet waar bij onbekende verzendkosten. Onder de knoppen: "Partnerlink, de winkel is de verkoper". Geldt ook voor schoenkaarten (zelfde component).
+4. **Balk met kerngetallen op de homepage:** "7 partnerwinkels naast elkaar" (`Object.keys(RETAILERS).length`, al zo) en nieuw "263 sticks bij 2 of meer winkels te vergelijken", geteld met dezelfde regel als het blok. Het vierde vak ("Wekelijks, prijzen bijgewerkt") is een regel onder de balk geworden: "Prijzen wekelijks bijgewerkt, laatst [datum]".
+5. **Balk onderaan de stickpagina op een telefoon:** "Vergelijk N winkels", alleen bij twee of meer winkels met een actuele prijs, springt naar "Waar te koop" en verdwijnt zolang dat blok in beeld is. Geen cookie, geen opslag.
+6. **Meting:** nieuwe plekken `compare_table` (de rijen op de stickpagina, was `productpagina`) en `card_chips` (de winkelknop op een kaart). Het verkooprapport kent ze (`productpagina` blijft als "oude plek"). Zie `docs/analytics.md`.
+7. **Bovenaan de stickpagina** stond "vanaf €X bij N partnerwinkels" met het aantal alle winkels; dat is nu het aantal met een actuele prijs.
+
+**Afgeweken van de opdracht, met reden:**
+- **Geen plek `trust_bar`:** in de balk met kerngetallen staat geen winkellink, dus er is niets te meten; de plek zou alleen een lege rij in het verkooprapport geven.
+- **"Prijs incl. verzending" als label boven de prijs** liet ik vallen (zie 3).
+- **De datum in deze entry is 2026-12-01**, de datum van vandaag (de opdracht noemde 2026-12-02).
+
+**Niet gecontroleerd:** hoe elke winkel verzending berekent boven de vaste bedragen in `SHIPPING` (bijvoorbeeld bij meerdere items of een ander land); de totaalprijs is voor één stick naar Nederland, volgens de openbare voorwaarden die in `src/lib/retailers.ts` staan. Bij Decathlon rekenen we €3,95 en niet de gratis verzending voor Members, dus de totaalprijs daar kan te hoog zijn. De logoregels van de andere winkelprogramma's.
+
+**Bewust niet:** logo's, de pagina `/vergelijken`, de hero-regel, de footer, wijzigingen aan de privacyverklaring, `netlify.toml`, de adviesscore of `ruleSetVersion`, nieuwe verzoeken, cookies of opslag.
+
+**Betrokken bestanden:** `src/catalog/offers/{sort,index}.ts`, `src/content/offers.ts`, `src/components/offers/{OfferCardSummary,WhereToBuy,StickyCompareBar}.tsx`, `src/components/catalog/ProductDetail.tsx`, `src/catalog/trustFacts.ts`, `src/components/trust/ProofFacts.tsx`, `src/lib/retailers.ts`, `src/analytics-report/sales.ts`, `CLAUDE.md`, `docs/{analytics,designsysteem}.md` en de tests.
