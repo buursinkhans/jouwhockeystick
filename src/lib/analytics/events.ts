@@ -125,6 +125,19 @@ export type AnalyticsEvent =
       count: number;
     }
   | {
+      /**
+       * A click on a link to /vergelijken (decision log 2026-12-01, phase 2): where on the site it sat.
+       * Only clicks to that page are counted; there is no shop link on it.
+       */
+      name: 'compare_page_click';
+      placement: 'hero_strip' | 'footer_strip' | 'how_we_compare' | 'facts_bar' | 'methodiek';
+    }
+  | {
+      /** /vergelijken was opened. */
+      name: 'compare_page_view';
+      placement: 'vergelijken_page';
+    }
+  | {
       /** A click in a homepage block under the hero, to see what it adds to the funnel. */
       name: 'home_block_click';
       /**

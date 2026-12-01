@@ -84,6 +84,16 @@ describe('"Waar te koop": the four states', () => {
   });
 });
 
+describe('from "Hoe we vergelijken" to /vergelijken (decision log 2026-12-01)', () => {
+  it('has a link in the foldout under every "Waar te koop"', () => {
+    const product = withState('many')!;
+    const html = render(product, 'full');
+    const foldout = html.slice(html.indexOf('<details'), html.indexOf('</details>'));
+    expect(foldout).toContain(OFFER_TEXT.howWeCompare);
+    expect(foldout).toMatch(/href="\/vergelijken"[^>]*>\s*Zo vergelijken we/);
+  });
+});
+
 describe('the same look for every shop button', () => {
   const URLS: Record<RetailerId, string> = {
     bolcom: 'https://www.bol.com/nl/nl/p/x/9300000000000001/',

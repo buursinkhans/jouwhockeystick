@@ -3,6 +3,9 @@ import { HomeBlockLink } from './HomeBlockLink';
 import { ButtonLink } from '@/components/ui/Button';
 import Link from 'next/link';
 import { getTrustFacts } from '@/catalog/trustFacts';
+import { TrackedCompareLink } from '@/components/compare/TrackedCompareLink';
+import { listNames } from '@/content/vergelijken';
+import { retailerNames } from '@/lib/retailers';
 import { BRAND_PAYOFF } from '@/lib/site';
 
 /**
@@ -82,6 +85,13 @@ export function Hero() {
               Of kies snel advies in 2 stappen →
             </HomeBlockLink>
           </div>
+          {/* The promise, one small line under the two actions: the names come from retailers.ts, alphabetical (decision log 2026-12-01). */}
+          <p className="mt-4 text-sm text-inkt/80">
+            Prijzen naast elkaar van {listNames(retailerNames())}.{' '}
+            <TrackedCompareLink placement="hero_strip" className="inline-flex min-h-6 items-center font-semibold text-veld hover:underline">
+              Zo vergelijken we →
+            </TrackedCompareLink>
+          </p>
           <TrustLine />
         </div>
         <HeroVisual />

@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { Logo } from '@/components/brand/Logo';
+import { TrackedCompareLink } from '@/components/compare/TrackedCompareLink';
+import { retailerNames } from '@/lib/retailers';
 import { CONTACT_EMAIL, SITE_NAME } from '@/lib/site';
 import { INSTAGRAM } from '@/content/social';
 import { InstagramIcon } from '@/components/ui/icons';
@@ -48,6 +50,12 @@ export function Footer() {
           <div>
             <Logo variant="wordmark-negative" size={30} tagline />
             <p className="mt-6 max-w-sm">
+              <span className="font-semibold text-white">Prijzen naast elkaar van</span> {retailerNames().join(' · ')}.{' '}
+              <TrackedCompareLink placement="footer_strip" className="inline-flex min-h-8 items-center font-semibold text-white underline hover:no-underline">
+                Zo vergelijken we
+              </TrackedCompareLink>
+            </p>
+            <p className="mt-4 max-w-sm">
               Aankopen verlopen via onze partnerwinkels bol.com, PassaHockey,
               Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports; de winkel is de verkoper. Winkelprijzen werken we
               wekelijks bij en richtprijzen zijn een indicatie: de actuele prijs

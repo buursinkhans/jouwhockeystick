@@ -10,7 +10,9 @@ import { getAllArticles } from '@/content';
 import { getAllBlogPosts } from '@/content/blog';
 import { BLACK_FRIDAY } from '@/content/blackFriday';
 import { HOCKEYSCHOENEN } from '@/content/hockeyschoenen';
+import { getFeedReadDates } from '@/catalog/feedDates';
 import { METHODIEK } from '@/content/methodiek';
+import { VERGELIJKEN } from '@/content/vergelijken';
 import { PRIVACY } from '@/content/privacy';
 import { VELD } from '@/content/veld';
 import { ZAAL } from '@/content/zaal';
@@ -26,6 +28,7 @@ const STATIC_PATHS = [
   '/kennis',
   '/merken',
   '/vergelijk',
+  '/vergelijken',
   '/blog',
   '/over-ons',
   '/clubs',
@@ -50,6 +53,8 @@ function hubLastModified(): Record<string, string> {
     '/blog': latest(getAllBlogPosts().map((p) => p.updatedAt)),
     '/privacy': PRIVACY.updatedAt,
     [BLACK_FRIDAY.path]: BLACK_FRIDAY.updatedAt,
+    // The page shows "Laatste update" = the last feed read in the repository (2026-12-01).
+    [VERGELIJKEN.path]: getFeedReadDates()?.to ?? VERGELIJKEN.publishedAt,
   };
 }
 

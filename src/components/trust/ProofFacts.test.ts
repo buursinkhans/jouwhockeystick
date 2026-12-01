@@ -11,7 +11,7 @@ import { ProofFacts } from './ProofFacts';
 const now = new Date();
 const facts = getTrustFacts(now);
 const html = renderToStaticMarkup(createElement(ProofFacts, { facts }));
-const value = (label: string) => new RegExp(`<dt[^>]*>${label}</dt><dd[^>]*>(\\d+)</dd>`).exec(html)?.[1];
+const value = (label: string) => new RegExp(`<dt[^>]*>(?:<a[^>]*>)?${label}(?:</a>)?</dt><dd[^>]*>(\\d+)</dd>`).exec(html)?.[1];
 
 describe('ProofFacts: partner shops and comparable sticks', () => {
   it('counts the partner shops from src/lib/retailers.ts', () => {
@@ -24,6 +24,11 @@ describe('ProofFacts: partner shops and comparable sticks', () => {
     expect(facts.comparableSticks).toBe(counted);
     expect(counted).toBeGreaterThan(0);
     expect(value('sticks bij 2 of meer winkels te vergelijken')).toBe(String(counted));
+  });
+
+  it('links the label of the partner shops to /vergelijken, and no other label', () => {
+    expect(html).toMatch(/<dt[^>]*><a [^>]*href="\/vergelijken"[^>]*>partnerwinkels naast elkaar<\/a><\/dt>/);
+    expect(html.match(/href="\/vergelijken"/g)).toHaveLength(1);
   });
 
   it('never counts more comparable sticks than there are sticks, and says when the prices were read', () => {
