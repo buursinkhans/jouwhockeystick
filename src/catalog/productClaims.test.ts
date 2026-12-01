@@ -5,10 +5,10 @@ import { describe, expect, it } from 'vitest';
 /**
  * No price claims in the hand-written product texts (CLAUDE.md, Commerce; the
  * same rule as the articles test, extended to the catalog on 2026-11-09).
- * "Laagste prijs" belongs only to the computed badge and card label, never
+ * "Laagste totaalprijs" (until 2026-12-01 "Laagste prijs") belongs only to the computed badge and card button, never
  * to a fixed sentence that goes stale when prices change.
  */
-const CLAIMS = /goedkoopst|beste prijs|scherpste prijs|laagste (advies)?prijs/i;
+const CLAIMS = /goedkoopst|beste prijs|scherpste prijs|laagste (advies|totaal)?prijs/i;
 const dir = join(process.cwd(), 'src/catalog/products');
 const files = readdirSync(dir).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts'));
 

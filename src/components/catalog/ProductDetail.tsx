@@ -4,10 +4,11 @@ import { productMetaDescription } from '@/catalog/metaDescription';
 import { STICK_SEO_OVERRIDES } from '@/catalog/seoOverrides';
 import type { Product } from '@/catalog/types';
 import { isPassaSportsOnly, isSoldAtBol } from '@/catalog/shop';
-import { getOffers, isPriceFresh, lowestTotal } from '@/catalog/offers';
+import { getOffers, isPriceFresh, lowestTotal, pricedOffers } from '@/catalog/offers';
 import { RETAILERS } from '@/lib/retailers';
 import { euro, shopCount } from '@/content/offers';
 import { OFFER_ANCHOR, WhereToBuy } from '@/components/offers/WhereToBuy';
+import { StickyCompareBar } from '@/components/offers/StickyCompareBar';
 import { pageMetadata } from '@/lib/site';
 import Link from 'next/link';
 import { getAllProducts, getDiscipline, isFeedImport } from '@/catalog';
@@ -59,6 +60,7 @@ export function ProductDetail({ product }: { product: Product }) {
   const now = new Date();
   const offers = getOffers(product);
   const lowest = lowestTotal(offers, { size: null, now });
+  const comparableCount = pricedOffers(offers, now).length;
   // The last gap ("niet zelf in de hand gehad") is already in "Bronnen en methode" on this page.
   const gaps = evidenceGaps(product, getModelYear(product) ?? null).slice(0, -1);
   // Offers only for prices visible in "Waar te koop" and at most 14 days old
@@ -168,7 +170,7 @@ export function ProductDetail({ product }: { product: Product }) {
                   vanaf {euro(lowest)}
                 </a>{' '}
                 <span className="text-base font-normal text-inkt/75 lg:block lg:text-sm">
-                  bij {shopCount(offers.length)}, incl. verzending
+                  bij {shopCount(pricedOffers(offers, now).length)}, incl. verzending
                 </span>
               </p>
             ) : (
@@ -192,7 +194,7 @@ export function ProductDetail({ product }: { product: Product }) {
               </>
             )}
 
-            <WhereToBuy product={product} placement="productpagina" variant="full" />
+            <WhereToBuy product={product} placement="compare_table" variant="full" />
 
             <div className="mt-6">
               <ButtonLink
@@ -259,6 +261,13 @@ export function ProductDetail({ product }: { product: Product }) {
           </p>
         </div>
       </div>
+      {/* A phone only, and only with something to compare: at least two shops with a current price (decision log 2026-12-01). */}
+      {comparableCount >= 2 && (
+        <>
+          <StickyCompareBar count={comparableCount} targetId={OFFER_ANCHOR} placement="sticky_bar" />
+          <div aria-hidden="true" className="h-16 lg:hidden" />
+        </>
+      )}
     </div>
   );
 }

@@ -9,8 +9,8 @@ export const OFFER_TEXT = {
   /** On a stick page there is no advice to keep. */
   noneOnPage: 'We kennen nog geen partnerwinkel die deze stick verkoopt. Vraag ernaar bij je hockeywinkel.',
   sortNote: 'op prijs incl. verzending',
-  /** Badge on the top row when it is strictly the lowest total (hasLowestBadge); never "goedkoopst" or "beste prijs". */
-  lowestBadge: 'Laagste prijs',
+  /** Badge on the top row when it is strictly the lowest total (hasLowestBadge); never "goedkoopst" or "beste prijs". Since 2026-12-01 "Laagste totaalprijs": the price includes shipping. */
+  lowestBadge: 'Laagste totaalprijs',
   sizeLegend: 'Jouw maat',
   noCurrentPrice: 'prijs niet actueel',
   checkPrice: 'Bekijk de actuele prijs',
@@ -27,17 +27,28 @@ export const OFFER_TEXT = {
    * "goedkoopst" or "beste prijs". The line under the price says what the
    * shipping is, or that it is unknown.
    */
-  cardLowest: 'Laagste prijs',
-  /** One shop with a current price, or unknown shipping: nothing to call "laagste" (2026-11-09). */
+  /** The label over the price of a shop. The line under it says what the price includes; "Laagste totaalprijs" is only said on the button, and only when it is strictly the lowest (2026-12-01). */
   cardPrice: 'Prijs',
+  /** The button to the shop of the lowest total, only when it is strictly the lowest (isStrictlyLowest). */
+  cardLowestAt: (shop: string) => `Laagste totaalprijs: ${shop}`,
+  /** The same link when there is a tie, or when the shipping of the first is unknown: no claim. */
+  cardDirect: (shop: string) => `Direct naar ${shop}`,
+  /** Under the price when at least two shops have a current price: who they are, alphabetical. */
+  cardAtShops: (names: readonly string[]) => `Bij ${names.length} winkels: ${names.join(', ')}`,
   /** The card's main action, to the shops on the stick page; the count stands top right. */
   cardCompareShops: 'Bekijk maten en prijzen',
   cardIndicative: 'Richtprijs',
   cardNoCurrentPrice: 'geen actuele winkelprijs op voorraad',
   cardNoShop: 'nog geen partnerwinkel bekend',
-  cardPartnerNote: 'Partnerlink bij doorklikken naar winkels',
   /** One shop: the line where the direct link stands on other cards, so prices stay level. */
   cardOnlyShop: (shop: string) => `Alleen bij ${shop} gevonden`,
+  /** In "Waar te koop" with one shop that has a current price (2026-12-01). */
+  onlyAt: (shop: string) => `Alleen bij ${shop} gevonden`,
+  /** The same when other shops sell the stick but have no current price: we say what we know. */
+  onlyPriceAt: (shop: string) => `Alleen bij ${shop} een actuele prijs gevonden`,
+  compareOnlyWhere: 'We vergelijken alleen waar meerdere partnerwinkels dezelfde stick hebben.',
+  /** The bar at the bottom of a stick page on a phone, only with at least two shops that have a current price. */
+  stickyCompare: (count: number) => `Vergelijk ${count} winkels`,
 } as const;
 
 /** What the lowest price includes, and where: "incl. €4,95 verzending · bij Daka". */

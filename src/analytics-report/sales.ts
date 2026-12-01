@@ -58,7 +58,9 @@ export type SalesData = {
 
 const PLACEMENT_LABELS: Record<RetailerPlacement, string> = {
   stickwijzer: 'Stickwijzer',
-  productpagina: 'Stickpagina',
+  productpagina: 'Stickpagina (oude plek, tot 1 dec)',
+  compare_table: 'Stickpagina: vergelijkingsblok',
+  card_chips: 'Stickkaart: winkelknop',
   catalogus: 'Catalogus',
   vergelijk: 'Vergelijken',
   zaalkeuze: 'Zaalkeuze',

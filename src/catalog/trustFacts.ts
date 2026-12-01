@@ -1,4 +1,5 @@
-import { getCatalogProducts } from './index';
+import { getAllProducts, getCatalogProducts } from './index';
+import { getOffers, isComparable } from './offers';
 import { getFeedReadDates } from './feedDates';
 import { getCatalogStats } from './stats';
 import { RETAILERS } from '@/lib/retailers';
@@ -15,6 +16,11 @@ export type TrustFacts = {
   brands: number;
   /** Partner shops with an approved programme (src/lib/retailers.ts). */
   shops: number;
+  /**
+   * Sticks with a current price (at most 14 days old) at two or more partner shops: the ones the
+   * site can really compare (decision log 2026-12-01). Counted with the same rule as "Waar te koop".
+   */
+  comparableSticks: number;
   /** Sticks whose specs we checked by hand against the brand's own site. */
   checkedSticks: number;
   /** YYYY-MM-DD: the most recent day the shop feeds were read; null without feeds. */
@@ -27,6 +33,7 @@ export function getTrustFacts(now: Date = new Date()): TrustFacts {
     fieldSticks: stats.fieldSticks,
     brands: stats.brands.length,
     shops: Object.keys(RETAILERS).length,
+    comparableSticks: getAllProducts(now, { includeImported: true }).filter((product) => isComparable(getOffers(product), now)).length,
     checkedSticks: getCatalogProducts().length,
     pricesReadOn: getFeedReadDates()?.to ?? null,
   };

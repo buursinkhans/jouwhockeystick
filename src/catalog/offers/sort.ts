@@ -152,3 +152,28 @@ export function cardPrice(offers: readonly Offer[], indicativeEur: number | null
   if (!first) return { kind: 'indicative', totalEur: indicativeEur };
   return { kind: 'shop', offer: first, totalEur: totalPrice(first), lowest: isStrictlyLowest(current) };
 }
+
+/** The shops with a current price (read at most MAX_PRICE_AGE_DAYS ago): the ones a visitor can compare. */
+export const pricedOffers = (offers: readonly Offer[], now: Date): Offer[] => offers.filter((o) => isPriceFresh(o, now));
+
+/**
+ * What "Waar te koop" and the card can honestly say about one stick (decision log 2026-12-01),
+ * by the number of shops with a current price: 'many' (3 or more) and 'two' are compared, 'one'
+ * has nothing to compare with, 'none' has shops without a current price, or no shop at all.
+ */
+export type OfferState = 'many' | 'two' | 'one' | 'none';
+
+export function offerState(offers: readonly Offer[], now: Date): OfferState {
+  const count = pricedOffers(offers, now).length;
+  return count >= 3 ? 'many' : count === 2 ? 'two' : count === 1 ? 'one' : 'none';
+}
+
+/** The names of the shops with a current price, alphabetical: never in an order that suggests a preference. */
+export function pricedShopNames(offers: readonly Offer[], now: Date): string[] {
+  return pricedOffers(offers, now)
+    .map((o) => RETAILERS[o.retailer].label)
+    .sort((a, b) => a.localeCompare(b, 'nl', { sensitivity: 'base' }));
+}
+
+/** True when the stick can be compared: at least two shops with a current price. */
+export const isComparable = (offers: readonly Offer[], now: Date): boolean => pricedOffers(offers, now).length >= 2;

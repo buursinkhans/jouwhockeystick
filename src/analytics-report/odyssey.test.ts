@@ -151,7 +151,7 @@ describe('formatSalesReport with Decathlon (decision log 2026-12-01)', () => {
     });
     expect(report).toContain('- **Decathlon:** kliks onbekend (zie PostHog), 1 verkopen (voorlopig) (nieuw).');
     expect(report).toContain('Decathlon kliks | Decathlon verkopen');
-    expect(report).toMatch(/\| Stickpagina \| 0 \| 0 \| 0 \| 0 \| – \| 1 \|/);
+    expect(report).toMatch(/\| Stickpagina \(oude plek, tot 1 dec\) \| 0 \| 0 \| 0 \| 0 \| – \| 1 \|/);
   });
 
   it('lets only Decathlon fail, with the reason', () => {

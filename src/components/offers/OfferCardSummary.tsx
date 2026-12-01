@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { cardPrice, sortOffers, type Offer } from '@/catalog/offers/sort';
+import { cardPrice, pricedShopNames, sortOffers, type Offer } from '@/catalog/offers/sort';
 import { RETAILERS, type RetailerPlacement } from '@/lib/retailers';
 import { OFFER_TEXT, euro, shippingAt } from '@/content/offers';
-import { PARTNER_LINK_URL } from '@/content/partnerLinks';
+import { PARTNER_LINK_LABEL, PARTNER_LINK_URL } from '@/content/partnerLinks';
 import { RetailerLink } from '@/components/ui/RetailerLink';
 import { CompareLink } from './CompareLink';
 
@@ -27,11 +27,14 @@ function Arrow({ external = false }: { external?: boolean }) {
 
 /**
  * The bottom of every product card (2026-11-05): the comparison is the hero,
- * not the shop. The lowest current total of the shops in stock, how many
- * shops we compare, "Bekijk maten en prijzen" (until 2026-11-09 "Vergelijk prijzen") as the main action and the shop of
- * that price as a quiet direct link. Same order and price rules as "Waar te
- * koop" (docs/spec/prijsvergelijking.md); without a current price the
- * indicative price, marked as such. Server-rendered: the price is in the HTML.
+ * not the shop. The lowest current total of the shops in stock, who the shops are
+ * (at least two with a current price, alphabetical: 2026-12-01), "Bekijk maten en
+ * prijzen" as the main action and the shop of that price as a direct link. The
+ * link says "Laagste totaalprijs: [winkel]" only when it is strictly the lowest
+ * (isStrictlyLowest, price only, never fee); with a tie or an unknown shipping it
+ * says "Direct naar [winkel]". Same order and price rules as "Waar te koop"
+ * (docs/spec/prijsvergelijking.md); without a current price the indicative price,
+ * marked as such. Server-rendered: the price is in the HTML.
  */
 export function OfferCardSummary({
   brand,
@@ -58,25 +61,22 @@ export function OfferCardSummary({
   // The direct link goes to the shop of the lowest price, else to the first in the comparison order.
   const direct = lowest ?? sorted[0] ?? null;
   const count = offers.length;
-  // "Laagste prijs" only with something to compare (2026-11-09); one shop or unknown shipping: "Prijs".
-  const label = price.kind === 'shop' ? (price.lowest ? OFFER_TEXT.cardLowest : OFFER_TEXT.cardPrice) : OFFER_TEXT.cardIndicative;
+  // The shops with a current price: only these are named, so the line says what the card compares.
+  const names = pricedShopNames(offers, now);
+  const label = price.kind === 'shop' ? OFFER_TEXT.cardPrice : OFFER_TEXT.cardIndicative;
+  // "Laagste totaalprijs" with something to compare (2026-11-09); one shop or unknown shipping: no claim.
+  const strictLowest = price.kind === 'shop' && price.lowest;
 
   return (
     <div>
-      <div className="flex items-baseline justify-between gap-3">
-        <p className="text-xs font-semibold tracking-[0.04em] text-lijngrijs uppercase">{label}</p>
-        {count > 0 && (
-          <p className="shrink-0 text-xs text-lijngrijs">
-            {count} {count === 1 ? 'winkel' : 'winkels'}
-          </p>
-        )}
-      </div>
+      <p className="text-xs font-semibold tracking-[0.04em] text-lijngrijs uppercase">{label}</p>
       {lowest ? (
         <>
           <p className="mt-1 font-heading text-[1.75rem] leading-tight font-extrabold text-inkt tabular-nums">
             {euro(price.totalEur ?? 0)}
           </p>
           <p className="text-sm text-inkt/75">{shippingAt(lowest.shippingEur, RETAILERS[lowest.retailer].label)}</p>
+          {names.length >= 2 && <p className="mt-0.5 text-sm text-inkt/75">{OFFER_TEXT.cardAtShops(names)}</p>}
         </>
       ) : (
         <>
@@ -103,12 +103,12 @@ export function OfferCardSummary({
                 retailer={direct.retailer}
                 brand={brand}
                 productName={productName}
-                placement={placement}
+                placement="card_chips"
                 productUrl={direct.productUrl}
                 offer={{ position: 1, offerCount: count, priceShown: lowest !== null }}
                 className="mx-auto inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-sm font-semibold text-veld hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-veld"
               >
-                Direct naar {RETAILERS[direct.retailer].label}
+                {strictLowest ? OFFER_TEXT.cardLowestAt(RETAILERS[direct.retailer].label) : OFFER_TEXT.cardDirect(RETAILERS[direct.retailer].label)}
                 <Arrow external />
               </RetailerLink>
             </>
@@ -118,7 +118,7 @@ export function OfferCardSummary({
                 retailer={direct.retailer}
                 brand={brand}
                 productName={productName}
-                placement={placement}
+                placement="card_chips"
                 productUrl={direct.productUrl}
                 offer={{ position: 1, offerCount: 1, priceShown: lowest !== null }}
                 variant="primary"
@@ -134,8 +134,9 @@ export function OfferCardSummary({
           )}
           <p className="mt-1 text-center text-xs text-lijngrijs">
             <Link href={PARTNER_LINK_URL} className="underline hover:text-veld">
-              {OFFER_TEXT.cardPartnerNote}
+              {PARTNER_LINK_LABEL}
             </Link>
+            , de winkel is de verkoper
           </p>
         </div>
       )}

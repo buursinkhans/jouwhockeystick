@@ -16,7 +16,11 @@ export type RetailerPlacement =
   /** A series comparison under /vergelijk/<reeks> (decision log 2026-11-22). */
   | 'versus'
   /** The shop prices in a knowledge article (decision log 2026-11-22). */
-  | 'artikel';
+  | 'artikel'
+  /** The rows of "Waar te koop" on a stick page (decision log 2026-12-01; was 'productpagina'). */
+  | 'compare_table'
+  /** The direct link to a shop on a stick card (2026-12-01; the card keeps its own place for the compare click). */
+  | 'card_chips';
 
 /**
  * bol.com Partnerprogramma site ID of jouwhockeystick.nl. Not a secret — it is
