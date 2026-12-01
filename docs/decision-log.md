@@ -3926,6 +3926,9 @@ Ook bouwt hij als hij handmatig met "forceer" gestart is.
 
 **SEO-titel van `/prijsvergelijker` (besluit eigenaar, 2026-12-02):** "Hockeystick Prijzen Vergelijken bij Partnerwinkels". De eigenaar vroeg "Hockeystick Prijzen Vergelijken bij alle Aanbieders | JouwHockeystick". **Afgeweken:** "alle aanbieders" werd "Partnerwinkels", omdat we zeven partnerwinkels vergelijken en de pagina zelf zegt dat het een selectie is en niet de hele markt. Het achtervoegsel "| jouwhockeystick.nl" komt automatisch uit `pageMetadata` en valt weg bij titels die samen langer zijn dan 60 tekens; dat is hier het geval (50 + 20 tekens), dus de titel staat zonder achtervoegsel.
 
+## 2026-12-02 — Prijsvergelijker: wit vlak onder de kop weg
+Onder de kop van `/prijsvergelijker` stond een groot wit vlak: de eerste sectie had een eigen bovenmarge (`mt-10`) bovenop de opvulling van `PageBody`. De eerste sectie heeft die marge niet meer; de overige secties houden hem. Alleen opmaak, geen tekst of gegevens gewijzigd.
+
 ## 2026-12-02 — Homepage: foto in de hero omhoog
 De foto in de hero stond verticaal gecentreerd en begon daardoor boven de regel "Eerlijk stickadvies op maat". Op schermen vanaf `md` staat de foto nu bovenaan de kolom, met 10 px marge, zodat de bovenrand op één lijn ligt met de bovenkant van die regel. Op mobiel (één kolom) niets veranderd. Alleen opmaak.
 

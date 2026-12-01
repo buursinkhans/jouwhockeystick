@@ -53,9 +53,10 @@ function Parts({ parts }: { parts: readonly TextPart[] }) {
   );
 }
 
-function SectionView({ section }: { section: Section }) {
+function SectionView({ section, first = false }: { section: Section; first?: boolean }) {
   return (
-    <section id={section.id} aria-labelledby={`${section.id}-kop`} className="mt-10 scroll-mt-24">
+    // The first section sits right under the page body's own top padding: no extra margin there.
+    <section id={section.id} aria-labelledby={`${section.id}-kop`} className={`${first ? '' : 'mt-10 '}scroll-mt-24`}>
       <h2 id={`${section.id}-kop`} className="text-xl font-bold">
         {section.heading}
       </h2>
@@ -123,8 +124,8 @@ export default function VergelijkenPage() {
       </PageHeader>
 
       <PageBody width="lezen">
-        {sectionsBeforeShops(data).map((section) => (
-          <SectionView key={section.id} section={section} />
+        {sectionsBeforeShops(data).map((section, index) => (
+          <SectionView key={section.id} section={section} first={index === 0} />
         ))}
 
         <section id="winkels" aria-labelledby="winkels-kop" className="mt-10 scroll-mt-24">
