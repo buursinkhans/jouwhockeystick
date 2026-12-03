@@ -62,6 +62,10 @@ export function parseCatalogFilters(
   };
 }
 
+/** True when the address has no filter field at all (not even an empty "Alle ..."): the form has not been used. */
+export const isUntouched = (params: Record<string, string | string[] | undefined>) =>
+  Object.keys(filterSchema.shape).every((key) => params[key] === undefined);
+
 export const hasFilters = (filters: CatalogFilters) => Object.keys(filters).length > 0;
 
 /**

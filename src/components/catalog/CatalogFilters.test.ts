@@ -1,29 +1,43 @@
 import { describe, expect, it } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { isUntouched, type CatalogFilters as Filters } from '@/catalog/filters';
 import { CatalogFilters } from './CatalogFilters';
 
-// The length list opens around the adult lengths (decision log 2026-12-03).
+// Preselected length and budget on a form that was not used yet (decision log 2026-12-03).
 const lengths = [18, 32, 36, 36.5, 37.5, 38.5];
-const render = (lengte?: number) =>
-  renderToStaticMarkup(
-    createElement(CatalogFilters, { action: '/sticks', filters: lengte ? { lengte } : {}, brands: [], bows: [], lengths }),
-  );
-const optionsOf = (html: string) => {
-  const select = /<select id="filter-lengte"[\s\S]*?<\/select>/.exec(html)?.[0] ?? '';
+const render = (filters: Filters = {}, untouched = true) =>
+  renderToStaticMarkup(createElement(CatalogFilters, { action: '/sticks', filters, brands: [], bows: [], lengths, untouched }));
+const optionsOf = (html: string, id: string) => {
+  const select = new RegExp(`<select id="${id}"[^]*?</select>`).exec(html)?.[0] ?? '';
   return [...select.matchAll(/<option value="([^"]*)"( selected="")?/g)].map((m) => ({ value: m[1], selected: Boolean(m[2]) }));
 };
+const chosen = (html: string, id: string) => optionsOf(html, id).find((o) => o.selected)?.value;
 
-describe('the length filter', () => {
-  it('has "Alle lengtes" just before 36,5", with every length still offered in rising order', () => {
-    expect(optionsOf(render()).map((o) => o.value)).toEqual(['18', '32', '36', '', '36.5', '37.5', '38.5']);
+describe('the length and budget filters', () => {
+  it('keeps "Alle lengtes" and "Elk budget" at the top, with the lengths in rising order', () => {
+    expect(optionsOf(render(), 'filter-lengte').map((o) => o.value)).toEqual(['', '18', '32', '36', '36.5', '37.5', '38.5']);
+    expect(optionsOf(render(), 'filter-budget')[0]?.value).toBe('');
   });
 
-  it('selects "Alle lengtes" when no length is chosen, although it is not the first option', () => {
-    expect(optionsOf(render()).filter((o) => o.selected)).toEqual([{ value: '', selected: true }]);
+  it('preselects 36,5 inch and up to 100 euro on an unused form, and says that nothing is filtered yet', () => {
+    const html = render();
+    expect(chosen(html, 'filter-lengte')).toBe('36.5');
+    expect(chosen(html, 'filter-budget')).toBe('100');
+    expect(html).toContain('De lijst filtert pas na');
   });
 
-  it('selects the chosen length', () => {
-    expect(optionsOf(render(37.5)).filter((o) => o.selected)).toEqual([{ value: '37.5', selected: true }]);
+  it('shows what the visitor chose, also "Alle lengtes" and "Elk budget", after the form was used', () => {
+    expect(chosen(render({ lengte: 37.5 }, false), 'filter-lengte')).toBe('37.5');
+    const all = render({}, false);
+    expect(chosen(all, 'filter-lengte')).toBe('');
+    expect(chosen(all, 'filter-budget')).toBe('');
+    expect(all).not.toContain('De lijst filtert pas na');
+  });
+
+  it('counts a form as used as soon as the address has a filter field, even an empty one', () => {
+    expect(isUntouched({})).toBe(true);
+    expect(isUntouched({ pagina: '2' })).toBe(true);
+    expect(isUntouched({ lengte: '', budget: '', brand: '', niveau: '', bow: '' })).toBe(false);
   });
 });

@@ -6,7 +6,7 @@ import { getFeedReadDates } from '@/catalog/feedDates';
 import { pickVaried } from '@/catalog/picks';
 import { BOW_LABELS } from '@/catalog/labels';
 import type { BowProfile } from '@/catalog/types';
-import { applyCatalogFilters, filterQuery, hasFilters, parseCatalogFilters } from '@/catalog/filters';
+import { applyCatalogFilters, filterQuery, hasFilters, isUntouched, parseCatalogFilters } from '@/catalog/filters';
 import { CatalogFilters } from '@/components/catalog/CatalogFilters';
 
 /** Bows from straight to strongly curved, as the filter lists them. */
@@ -115,7 +115,7 @@ export default async function SticksPage({
         </TrackedBlock>
 
         <div className="mt-8">
-          <CatalogFilters action="/sticks" filters={filters} brands={brands} bows={bows} lengths={lengths} />
+          <CatalogFilters action="/sticks" filters={filters} brands={brands} bows={bows} lengths={lengths} untouched={isUntouched(params)} />
         </div>
         <CampaignNote page="sticks" />
       </PageHeader>

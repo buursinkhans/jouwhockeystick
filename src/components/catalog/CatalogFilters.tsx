@@ -7,11 +7,11 @@ import { buttonBaseClasses, buttonVariantClasses } from '@/components/ui/Button'
 const inch = (n: number) => `${String(n).replace('.', ',')}"`;
 
 /**
- * The length list opens around the common adult lengths (owner, 2026-12-03): "Alle lengtes" sits just
- * before this length instead of at the top. A native select scrolls to the selected option, so shorter
- * lengths are above it and longer ones below, without any JavaScript.
+ * Preselected while the visitor has not used the form (owner, 2026-12-03): the most chosen adult length
+ * and budget, so the opened list shows at once that there is something above and below. The list on the
+ * page stays unfiltered until "Toon sticks", and a note under the form says so.
  */
-const LIST_START_INCH = 36.5;
+export const PRESELECTED = { lengte: 36.5, budget: 100 } as const;
 
 /**
  * Filter form above the catalog (redesign fase 2): a plain GET form, so it
@@ -24,22 +24,24 @@ export function CatalogFilters({
   brands,
   bows,
   lengths,
+  untouched = false,
 }: {
   action: string;
   filters: Filters;
   brands: readonly Brand[];
   bows: readonly BowProfile[];
   lengths: readonly number[];
+  /** True while the address carries no filter field at all: only then the preselection applies, so a chosen "Alle lengtes" stays. */
+  untouched?: boolean;
 }) {
-  const lengthOption = (length: number) => (
-    <option key={length} value={length}>
-      {inch(length)}
-    </option>
-  );
+  const length = filters.lengte ?? (untouched && lengths.includes(PRESELECTED.lengte) ? PRESELECTED.lengte : undefined);
+  const budget = filters.budget ?? (untouched ? PRESELECTED.budget : undefined);
   const field = 'block w-full min-h-11 rounded-xl border border-rand bg-white px-3 text-sm text-inkt';
   const label = 'block text-xs font-semibold tracking-wide text-lijngrijs uppercase';
   return (
     <form
+      // New values after a client-side navigation ("Wis filters") need new selects: they are uncontrolled.
+      key={`${untouched}-${JSON.stringify(filters)}`}
       method="get"
       action={`${action}#alle-veldsticks`}
       role="search"
@@ -64,17 +66,20 @@ export function CatalogFilters({
           <label htmlFor="filter-lengte" className={label}>
             Lengte
           </label>
-          <select id="filter-lengte" name="lengte" defaultValue={filters.lengte?.toString() ?? ''} className={`mt-1 ${field}`}>
-            {lengths.filter((length) => length < LIST_START_INCH).map(lengthOption)}
+          <select id="filter-lengte" name="lengte" defaultValue={length?.toString() ?? ''} className={`mt-1 ${field}`}>
             <option value="">Alle lengtes</option>
-            {lengths.filter((length) => length >= LIST_START_INCH).map(lengthOption)}
+            {lengths.map((option) => (
+              <option key={option} value={option}>
+                {inch(option)}
+              </option>
+            ))}
           </select>
         </div>
         <div>
           <label htmlFor="filter-budget" className={label}>
             Budget
           </label>
-          <select id="filter-budget" name="budget" defaultValue={filters.budget?.toString() ?? ''} className={`mt-1 ${field}`}>
+          <select id="filter-budget" name="budget" defaultValue={budget?.toString() ?? ''} className={`mt-1 ${field}`}>
             <option value="">Elk budget</option>
             {BUDGET_STEPS.map((step) => (
               <option key={step} value={step}>
@@ -118,6 +123,11 @@ export function CatalogFilters({
           <Link href={action} className="text-sm font-semibold text-veld hover:underline">
             Wis filters
           </Link>
+        )}
+        {untouched && (
+          <p className="text-xs text-inkt/80">
+            36,5&quot; en tot €{PRESELECTED.budget} staan alvast klaar. De lijst filtert pas na &quot;Toon sticks&quot;.
+          </p>
         )}
         <p className="text-xs text-lijngrijs">
           Budget telt de laagste actuele winkelprijs incl. verzending, of de richtprijs als er geen actuele prijs is.
