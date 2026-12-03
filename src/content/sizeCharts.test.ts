@@ -13,7 +13,7 @@ describe('size charts of other sources (decision log 2026-11-13)', () => {
     for (const c of SIZE_CHARTS) {
       expect(c.url).toMatch(/^https:\/\//);
       expect(c.readOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(article.sources.some((s) => s.url === c.url && /gelezen op \d+ \w+ \d{4}/.test(s.label)), c.id).toBe(true);
+      expect(article.sources.some((s) => s.url === c.url && /gelezen op \d{2}-\d{2}-\d{4}/.test(s.label)), c.id).toBe(true);
     }
   });
 

@@ -3981,3 +3981,16 @@ Besluiten van de eigenaar over de hero:
 **Niet gecontroleerd:** hoe ver elke browser de lijst precies doorscrolt; dat bepaalt de browser zelf.
 
 **Herzien dezelfde dag (eigenaar):** het was niet duidelijk dat je ook omhoog en omlaag kunt kiezen, en "Alle lengtes" midden in de lijst wil niemand. "Alle lengtes" staat weer bovenaan. Zolang het formulier niet is gebruikt (geen enkel filterveld in het adres), staan 36,5" en "Tot €100" alvast geselecteerd, zodat de uitgeklapte lijst daar opent. De lijst op de pagina blijft ongefilterd tot "Toon sticks"; een regel onder het formulier zegt dat. **Gevolg:** wie alleen een merk kiest en op "Toon sticks" klikt, filtert ook op 36,5" en tot €100, tenzij die op "Alle lengtes" en "Elk budget" worden gezet. Na gebruik van het formulier tonen de velden precies wat gekozen is. Canonical, de ongefilterde pagina en de URL's van bestaande filters zijn niet gewijzigd. Alleen `/sticks`.
+
+## 2026-12-03 — Datums als dd-mm-jjjj; auteursregel weg op /sticks
+**Opdracht eigenaar:** de regel "Door Redactie jouwhockeystick.nl · gepubliceerd op ... · bijgewerkt op ..." op `/sticks` weg, en op de hele site de datumnotatie dd-mm-jjjj.
+
+**Wat:**
+- `src/lib/dates.ts`: `nlDate` (voor datums uit data) en `datesInText` (voor opgeslagen bronteksten met een datum erin). Alle zichtbare volledige datums, ook "3 dec" en "4 november 2026", staan als dd-mm-jjjj.
+- Ongewijzigd (voor zoekmachines en data): `<time dateTime>`, structured data, sitemap, catalogusvelden en versiecodes zoals `adviesregels v15-2026-11-15`.
+- Bewust niet omgezet: dagen zonder jaartal die geen gegeven zijn ("5 december" voor pakjesavond) en letterlijke citaten van een winkel ("Uiterlijk 24 november in huis").
+- Op `/privacy` is alleen de weergave van de wijzigingsdatum veranderd, niet de tekst of de versie.
+- `/sticks` toont geen auteur en bewerkdatum meer. "Aanbod en winkelprijzen gelezen ..." blijft. **Dit wijkt af van de GEO/SEO-regel in `CLAUDE.md`** (auteur en datum op inhoudelijke pagina's), op uitdrukkelijk verzoek en alleen voor `/sticks`; de sitemap houdt de bewerkdatum als `lastmod`.
+- Het conversie- en contentoverzicht voor de eigenaar dat `formatDutchDate` gebruikt, schrijft datums nu ook zo.
+
+**Gecontroleerd:** de 177 gebouwde pagina's doorzocht op andere datumnotaties.

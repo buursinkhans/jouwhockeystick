@@ -22,12 +22,12 @@ const JUMBO_DELIVERY = 'https://www.jumbosports.com/verzenden-en-levertijd';
 const JUMBO_RETURNS = 'https://www.jumbosports.com/retour-en-annuleren';
 
 /** Shop terms below were checked on these dates; they can change. */
-const TERMS_CHECKED = '16 oktober 2026';
-const PLUTO_TERMS_CHECKED = '29 oktober 2026';
-const HOCKEYCITY_TERMS_CHECKED = '3 november 2026';
-const DAKA_TERMS_CHECKED = '4 november 2026';
-const DECATHLON_TERMS_CHECKED = '26 november 2026';
-const JUMBO_TERMS_CHECKED = '1 december 2026';
+const TERMS_CHECKED = '16-10-2026';
+const PLUTO_TERMS_CHECKED = '29-10-2026';
+const HOCKEYCITY_TERMS_CHECKED = '03-11-2026';
+const DAKA_TERMS_CHECKED = '04-11-2026';
+const DECATHLON_TERMS_CHECKED = '26-11-2026';
+const JUMBO_TERMS_CHECKED = '01-12-2026';
 
 // Counted from the catalog, so the numbers stay right when it changes.
 const products = getAllProducts();
@@ -189,8 +189,8 @@ export const waarKoopJeEenHockeystick: Article = {
     { label: 'HockeyCity: Verzenden en retourneren', url: HOCKEYCITY_RETURNS },
     { label: 'HockeyCity: Over HockeyCity', url: HOCKEYCITY_ABOUT },
     { label: 'Daisycon: Campagne Daka.nl (verzendkosten)', url: DAKA_CAMPAIGN },
-    { label: 'Daka: Productfeed via Daisycon (verzendkosten en bezorging per product), gelezen op 4 november 2026' },
-    { label: 'Decathlon: Wat zijn de verzendkosten van mijn bestelling? (niet te lezen voor ons; de productpagina en de productfeed van 26 november 2026 zijn gebruikt)', url: DECATHLON_SHIPPING_PAGE },
+    { label: 'Daka: Productfeed via Daisycon (verzendkosten en bezorging per product), gelezen op 04-11-2026' },
+    { label: 'Decathlon: Wat zijn de verzendkosten van mijn bestelling? (niet te lezen voor ons; de productpagina en de productfeed van 26-11-2026 zijn gebruikt)', url: DECATHLON_SHIPPING_PAGE },
     { label: 'Jumbo Sports: Verzenden en levertijd', url: JUMBO_DELIVERY },
     { label: 'Jumbo Sports: Retour en annuleren', url: JUMBO_RETURNS },
     {

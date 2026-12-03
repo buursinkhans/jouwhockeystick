@@ -33,7 +33,7 @@ describe('ProofFacts: partner shops and comparable sticks', () => {
 
   it('never counts more comparable sticks than there are sticks, and says when the prices were read', () => {
     expect(facts.comparableSticks).toBeLessThanOrEqual(getAllProducts(now, { includeImported: true }).length);
-    expect(html).toMatch(/Prijzen wekelijks bijgewerkt, laatst \d+ \w+/);
+    expect(html).toMatch(/Prijzen wekelijks bijgewerkt, laatst \d{2}-\d{2}-\d{4}/);
   });
 
   it('makes no claim the data does not carry: no reviews, ratings or "beste"', () => {

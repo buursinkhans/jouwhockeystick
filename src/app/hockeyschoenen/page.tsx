@@ -13,6 +13,7 @@ import { CampaignNote } from '@/components/campaign/CampaignNote';
 import { ButtonLink } from '@/components/ui/Button';
 import { CERTAINTY_TEXT, HOCKEYSCHOENEN, intentFactLine, intentFacts } from '@/content/hockeyschoenen';
 import { pageMetadata } from '@/lib/site';
+import { nlDate } from '@/lib/dates';
 
 export const metadata = pageMetadata({
   title: HOCKEYSCHOENEN.seoTitle,
@@ -77,8 +78,8 @@ export default async function HockeyschoenenPage({
       >
         <p className="text-sm text-lijngrijs">
           Door {HOCKEYSCHOENEN.author} · gepubliceerd op{' '}
-          <time dateTime={HOCKEYSCHOENEN.publishedAt}>{HOCKEYSCHOENEN.publishedAt}</time> · bijgewerkt op{' '}
-          <time dateTime={HOCKEYSCHOENEN.updatedAt}>{HOCKEYSCHOENEN.updatedAt}</time>
+          <time dateTime={HOCKEYSCHOENEN.publishedAt}>{nlDate(HOCKEYSCHOENEN.publishedAt)}</time> · bijgewerkt op{' '}
+          <time dateTime={HOCKEYSCHOENEN.updatedAt}>{nlDate(HOCKEYSCHOENEN.updatedAt)}</time>
         </p>
         <TrackedBlock page="hockeyschoenen" block="intro">
           <p className="mt-5 lead">

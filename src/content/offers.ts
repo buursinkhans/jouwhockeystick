@@ -1,3 +1,5 @@
+import { nlDate } from '../lib/dates';
+
 /**
  * Texts of "Waar te koop" (docs/spec/prijsvergelijking.md §2). Only the
  * current feed price with its date: no old or "from" prices, no discounts,
@@ -64,8 +66,7 @@ const MONTHS = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', '
 
 /** "26 okt" from 2026-10-26. */
 export function shortDate(isoDate: string): string {
-  const [, month, day] = isoDate.split('-').map(Number);
-  return `${day} ${MONTHS[(month ?? 1) - 1]}`;
+  return nlDate(isoDate);
 }
 
 /** €125,90 */

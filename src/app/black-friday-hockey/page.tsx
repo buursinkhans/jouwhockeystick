@@ -19,6 +19,7 @@ import { amsterdamDate, campaignPhase, promoTiming, sortShopPromos, type PromoSt
 import { itemListJsonLd, jsonLdHtml } from '@/lib/jsonLd';
 import { RETAILERS } from '@/lib/retailers';
 import { absoluteUrl, pageMetadata, SITE_NAME } from '@/lib/site';
+import { nlDate } from '@/lib/dates';
 
 export const metadata = pageMetadata({
   title: BLACK_FRIDAY.seoTitle,
@@ -116,8 +117,8 @@ export default function BlackFridayPage() {
         </ul>
         <p className="mt-5 border-l-4 border-veld pl-4 font-semibold text-inkt">{BLACK_FRIDAY.promise}</p>
         <p className="mt-5 text-sm text-lijngrijs">
-          Door {BLACK_FRIDAY.author} · gepubliceerd op <time dateTime={BLACK_FRIDAY.publishedAt}>{BLACK_FRIDAY.publishedAt}</time> · bijgewerkt op{' '}
-          <time dateTime={BLACK_FRIDAY.updatedAt}>{BLACK_FRIDAY.updatedAt}</time>
+          Door {BLACK_FRIDAY.author} · gepubliceerd op <time dateTime={BLACK_FRIDAY.publishedAt}>{nlDate(BLACK_FRIDAY.publishedAt)}</time> · bijgewerkt op{' '}
+          <time dateTime={BLACK_FRIDAY.updatedAt}>{nlDate(BLACK_FRIDAY.updatedAt)}</time>
         </p>
       </PageHeader>
 

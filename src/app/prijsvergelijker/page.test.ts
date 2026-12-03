@@ -84,7 +84,7 @@ describe('the page: every number, name and date comes from data', () => {
   });
 
   it('shows the date of the last feed read, in the header, in the line at the end and in the data', () => {
-    expect(text).toContain('Laatste update: 30 november 2026.');
+    expect(text).toContain('Laatste update: 30-11-2026.');
     expect(html).toContain('dateTime="2026-11-30"');
   });
 

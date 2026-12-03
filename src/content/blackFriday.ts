@@ -1,5 +1,6 @@
 import type { CampaignCard, CampaignEdition, PromoTiming, ShopPromo } from '@/lib/campaign';
 import type { RetailerId } from '@/lib/retailers';
+import { nlDate } from '../lib/dates';
 
 /**
  * /black-friday-hockey: one URL that comes back every year (decision log
@@ -67,7 +68,7 @@ export const BLACK_FRIDAY_PROMOS: readonly ShopPromo[] = [
     startsAt: '2026-11-20',
     endsAt: null,
     verifiedAt: '2026-11-10',
-    summary: 'PassaHockey kondigt Black Friday-aanbiedingen aan vanaf vrijdag 20 november. Welke producten meedoen en tot wanneer, staat er nog niet bij.',
+    summary: 'PassaHockey kondigt Black Friday-aanbiedingen aan vanaf vrijdag 20-11-2026. Welke producten meedoen en tot wanneer, staat er nog niet bij.',
     conditions: 'Wie de nieuwsbrief van PassaSports heeft, krijgt de aanbiedingen volgens de winkel als eerste te zien.',
     sourceUrl: 'https://www.passasports.nl/hockey/Blackfriday',
     url: 'https://www.passasports.nl/hockey/Blackfriday',
@@ -142,9 +143,6 @@ export const BLACK_FRIDAY_PROMOS: readonly ShopPromo[] = [
     url: 'https://www.jumbosports.com/',
   },
 ];
-
-const nlDate = (date: string) =>
-  new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
 
 export const formatNlDate = nlDate;
 
@@ -259,7 +257,7 @@ export const BLACK_FRIDAY = {
       },
       {
         question: 'Wanneer beginnen de Black Friday-aanbiedingen voor hockey?',
-        answer: 'Dat verschilt per winkel. Plutosport heeft sinds kort een Black Week-actie. PassaHockey kondigt zijn Black Friday-aanbiedingen aan vanaf vrijdag 20 november. bol.com had zijn Black Friday-pagina op 10 november al online, zonder begin- en einddatum. Bij de andere winkels noemen we een datum zodra de winkel die zelf vermeldt en we die hebben nagekeken.',
+        answer: 'Dat verschilt per winkel. Plutosport heeft sinds kort een Black Week-actie. PassaHockey kondigt zijn Black Friday-aanbiedingen aan vanaf vrijdag 20-11-2026. bol.com had zijn Black Friday-pagina op 10-11-2026 al online, zonder begin- en einddatum. Bij de andere winkels noemen we een datum zodra de winkel die zelf vermeldt en we die hebben nagekeken.',
       },
       {
         question: 'Zijn hockeysticks tijdens Black Friday echt goedkoper?',
@@ -292,9 +290,9 @@ export const BLACK_FRIDAY = {
   campaignNote: `Black Friday is op ${nlDate(day)}: zie welke hockeywinkels een actie hebben.`,
   /** The band under the homepage hero (CampaignBand) and the links in the search block and the top bar. */
   homeBand: {
-    eyebrow: { bezig: 'Black Friday · nu al bezig', datum: `Black Friday · ${nlDate(day).replace(` ${year}`, '')}` },
+    eyebrow: { bezig: 'Black Friday · nu al bezig', datum: `Black Friday · ${nlDate(day)}` },
     /** Without a current Black Friday action (or without a check of the last 14 days). */
-    emptyHeading: `Black Friday is op ${nlDate(day).replace(` ${year}`, '')}`,
+    emptyHeading: `Black Friday is op ${nlDate(day)}`,
     emptyLine: 'Zie per winkel of er een actie is, en vergelijk hockeysticks en hockeyschoenen op prijs.',
     cta: 'Bekijk de acties',
     stickwijzer: { prefix: 'Eerst weten welke stick je nodig hebt?', label: 'Doe de stickwijzer' },
@@ -305,22 +303,14 @@ export const BLACK_FRIDAY = {
 
 /* ---------- dynamic texts (decision log 2026-11-10, second version) ---------- */
 
-const MONTHS_SHORT = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
-const shortDate = (date: string) => `${Number(date.slice(8, 10))} ${MONTHS_SHORT[Number(date.slice(5, 7)) - 1]}`;
-const dayMonth = (date: string) => nlDate(date).replace(/ \d{4}$/, '');
-
 /**
- * "Nagekeken op 10 november", or "Nagekeken tussen 10 en 17 november" when the
+ * "Nagekeken op 10-11-2026", or "Nagekeken tussen 10-11-2026 en 17-11-2026" when the
  * shops were checked on different days: a newer check of one shop must not make
  * the others look as fresh (2026-11-17).
  */
 export function checkedPhrase(first: string, last: string): { lead: 'op' | 'tussen'; text: string } {
   if (first === last) return { lead: 'op', text: nlDate(first) };
-  const sameMonth = first.slice(0, 7) === last.slice(0, 7);
-  return {
-    lead: 'tussen',
-    text: sameMonth ? `${Number(first.slice(8, 10))} en ${nlDate(last)}` : `${dayMonth(first)} en ${nlDate(last)}`,
-  };
+  return { lead: 'tussen', text: `${nlDate(first)} en ${nlDate(last)}` };
 }
 
 /** "Plutosport Black Week", or the shop alone without a name of its own. */
@@ -345,9 +335,9 @@ export function cardTimingText(timing: CampaignCard['urgent'][number]['timing'])
     case 'laatste-dag':
       return 'laatste dag';
     case 'stopt':
-      return timing.days === 1 ? 'stopt morgen' : `stopt over ${timing.days} dagen (t/m ${shortDate(timing.endsAt)})`;
+      return timing.days === 1 ? 'stopt morgen' : `stopt over ${timing.days} dagen (t/m ${nlDate(timing.endsAt)})`;
     case 'begint':
-      return timing.days === 1 ? 'begint morgen' : `begint ${shortDate(timing.startsAt)}`;
+      return timing.days === 1 ? 'begint morgen' : `begint ${nlDate(timing.startsAt)}`;
   }
 }
 
@@ -387,7 +377,7 @@ export function cardText(card: CampaignCard, label: (retailer: RetailerId) => st
     eyebrow: card.running > 0 ? band.eyebrow.bezig : band.eyebrow.datum,
     heading,
     lines: urgent.length ? [urgent[0] ?? '', ...urgent.slice(1, 2), shopLine] : [shopLine],
-    checked: `Nagekeken ${checked.lead} ${checked.text.replace(/ \d{4}$/, '')} bij de winkels zelf.`,
+    checked: `Nagekeken ${checked.lead} ${checked.text} bij de winkels zelf.`,
   };
 }
 
@@ -397,11 +387,11 @@ export function pageTimingText(timing: PromoTiming): string {
     case 'laatste-dag':
       return 'Nu bezig, laatste dag';
     case 'stopt':
-      return `Nu bezig, stopt ${timing.days === 1 ? 'morgen' : `over ${timing.days} dagen`} (t/m ${dayMonth(timing.endsAt)})`;
+      return `Nu bezig, stopt ${timing.days === 1 ? 'morgen' : `over ${timing.days} dagen`} (t/m ${nlDate(timing.endsAt)})`;
     case 'loopt':
       return 'Nu bezig';
     case 'begint':
-      return timing.days === 1 ? 'Begint morgen' : `Begint op ${dayMonth(timing.startsAt)}`;
+      return timing.days === 1 ? 'Begint morgen' : `Begint op ${nlDate(timing.startsAt)}`;
     case 'aangekondigd':
       return 'Aangekondigd';
     case 'afgelopen':

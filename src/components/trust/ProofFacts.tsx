@@ -1,7 +1,7 @@
 import type { TrustFacts } from '@/catalog/trustFacts';
 import { TrackedCompareLink } from '@/components/compare/TrackedCompareLink';
+import { nlDate } from '@/lib/dates';
 
-const DUTCH_DATE = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
 /**
  * Four counted facts in a row (two on a phone); every number comes from getTrustFacts. The number of
@@ -17,7 +17,7 @@ export function ProofFacts({ facts }: { facts: TrustFacts }) {
     { value: String(facts.shops), label: 'partnerwinkels naast elkaar', compare: true },
     { value: String(facts.comparableSticks), label: 'sticks bij 2 of meer winkels te vergelijken' },
   ];
-  const readOn = facts.pricesReadOn ? DUTCH_DATE.format(new Date(`${facts.pricesReadOn}T00:00:00Z`)).replace(/\.$/, '') : null;
+  const readOn = facts.pricesReadOn ? nlDate(facts.pricesReadOn) : null;
   return (
     <>
       <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-rand bg-rand sm:grid-cols-4">

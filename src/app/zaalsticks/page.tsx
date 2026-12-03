@@ -16,6 +16,7 @@ import { buttonBaseClasses, buttonVariantClasses } from '@/components/ui/Button'
 import { InlineText } from '@/components/article/InlineText';
 import { absoluteUrl, pageMetadata, SITE_NAME } from '@/lib/site';
 import { itemListJsonLd, jsonLdHtml } from '@/lib/jsonLd';
+import { datesInText, nlDate } from '@/lib/dates';
 
 export const metadata = pageMetadata({
   title: ZAAL.seoTitle,
@@ -107,8 +108,8 @@ export default function ZaalsticksPage() {
           <span aria-hidden="true">↓</span>
         </a>
         <p className="mt-5 text-sm text-lijngrijs">
-          Door {ZAAL.author} · gepubliceerd op <time dateTime={ZAAL.publishedAt}>{ZAAL.publishedAt}</time> · bijgewerkt op{' '}
-          <time dateTime={ZAAL.updatedAt}>{ZAAL.updatedAt}</time>
+          Door {ZAAL.author} · gepubliceerd op <time dateTime={ZAAL.publishedAt}>{nlDate(ZAAL.publishedAt)}</time> · bijgewerkt op{' '}
+          <time dateTime={ZAAL.updatedAt}>{nlDate(ZAAL.updatedAt)}</time>
         </p>
         <CampaignNote page="zaalsticks" />
       </PageHeader>
@@ -234,13 +235,13 @@ export default function ZaalsticksPage() {
             {Object.values(ZAAL_SOURCES).map((source) => (
               <li key={source.url}>
                 <a href={source.url} rel="noopener noreferrer" className="text-veld underline">
-                  {source.label}
+                  {datesInText(source.label)}
                 </a>
               </li>
             ))}
           </ul>
           <p className="mt-3 text-xs text-lijngrijs">
-            Laatst gewijzigd op <time dateTime={ZAAL.updatedAt}>{ZAAL.updatedAt}</time>
+            Laatst gewijzigd op <time dateTime={ZAAL.updatedAt}>{nlDate(ZAAL.updatedAt)}</time>
           </p>
         </section>
       </PageBody>

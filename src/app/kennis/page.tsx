@@ -5,6 +5,7 @@ import { PageBody, PageHeader } from '@/components/ui/PageHeader';
 import { absoluteUrl, pageMetadata } from '@/lib/site';
 import { FaqSection } from '@/components/article/FaqSection';
 import { kennisFaq } from '@/content/landingFaqs';
+import { nlDate } from '@/lib/dates';
 
 export const metadata = pageMetadata({
   title: 'Kennisbank',
@@ -13,12 +14,6 @@ export const metadata = pageMetadata({
   path: '/kennis',
 });
 
-const DUTCH_DATE = new Intl.DateTimeFormat('nl-NL', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
 
 export default function KennisIndexPage() {
   const groups = groupArticles(getAllArticles());
@@ -88,7 +83,7 @@ export default function KennisIndexPage() {
                     <p className="mt-2 line-clamp-3 text-sm text-inkt/80">{article.metaDescription}</p>
                     <p className="mt-auto pt-4 text-xs text-lijngrijs">
                       {readingMinutes(article)} min lezen · bijgewerkt op{' '}
-                      <time dateTime={article.updatedAt}>{DUTCH_DATE.format(new Date(`${article.updatedAt}T00:00:00Z`))}</time>
+                      <time dateTime={article.updatedAt}>{nlDate(article.updatedAt)}</time>
                     </p>
                   </Link>
                 </li>

@@ -1,5 +1,6 @@
 import type { SourcedValue } from '@/catalog/types';
 import { InfoIcon } from './icons';
+import { datesInText, nlDate } from '@/lib/dates';
 
 const SOURCE_LABELS: Record<SourcedValue<unknown>['source'], string> = {
   'brand-website': 'Merkwebsite',
@@ -22,10 +23,10 @@ export function SourceBadge({ sourced }: { sourced: SourceMeta }) {
       {fromShop && <InfoIcon size={13} className="mt-px shrink-0" />}
       <span>
         {fromShop && <span className="font-semibold">Van de winkel. </span>}
-        Bron: {sourced.sourceLabel ?? SOURCE_LABELS[sourced.source]}
+        Bron: {datesInText(sourced.sourceLabel ?? SOURCE_LABELS[sourced.source])}
         {sourced.modelYear ? ` · Modeljaar ${sourced.modelYear}` : ''}
         {' · Laatst gecontroleerd op '}
-        <time dateTime={sourced.lastVerifiedAt}>{sourced.lastVerifiedAt}</time>
+        <time dateTime={sourced.lastVerifiedAt}>{nlDate(sourced.lastVerifiedAt)}</time>
       </span>
     </p>
   );

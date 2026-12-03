@@ -177,7 +177,7 @@ export const metWelkeStickSpeeltOranje: Article = {
       heading: 'Over dit overzicht',
       level: 2,
       body: [
-        'We hebben dit overzicht op 8 oktober 2026 samengesteld uit openbare informatie van merken, winkels en interviews. De spelers en merken hebben het niet zelf voor ons bevestigd. Daarom noemen we bij niemand een exact wedstrijdmodel.',
+        'We hebben dit overzicht op 08-10-2026 samengesteld uit openbare informatie van merken, winkels en interviews. De spelers en merken hebben het niet zelf voor ons bevestigd. Daarom noemen we bij niemand een exact wedstrijdmodel.',
         {
           type: 'note',
           text: '*De genoemde spelers en speelsters bevelen deze website of een winkel niet aan, en dit artikel bevat geen citaten van hen. Zie je een fout of weet je iets nieuws? Laat het ons weten via info@jouwhockeystick.nl.*',
@@ -206,7 +206,7 @@ export const metWelkeStickSpeeltOranje: Article = {
         'De Hockeywinkel: Speel als Jorrit Croon met de adidas Estro-serie',
     },
     { label: 'HockeyDirect: Exclusief interview met Jorrit Croon' },
-    { label: 'Alle bronnen geraadpleegd op 8 oktober 2026' },
+    { label: 'Alle bronnen geraadpleegd op 08-10-2026' },
   ],
   metaDescription:
     'Met welke stick spelen de Oranje-dames en -heren? Een overzicht van de stickmerken per international, en wat je ervan kunt leren voor je eigen keuze.',

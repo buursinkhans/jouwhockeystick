@@ -37,6 +37,7 @@ import { evidenceGaps, verdictLine } from '@/content/evidence';
 import { ProductNotice } from '@/components/ui/ProductNotice';
 import { AlertIcon, BoltIcon, CheckIcon, ShieldIcon, StickIcon, TargetIcon } from '@/components/ui/icons';
 import { ProductImage } from '@/components/catalog/ProductImage';
+import { datesInText, nlDate } from '@/lib/dates';
 
 /**
  * Reasons where the spec itself comes from the source, but what it means for
@@ -73,7 +74,7 @@ function ReasonSource({
   return (
     <>
       {sourceLine(product, sourced)}, gecontroleerd op{' '}
-      <time dateTime={sourced.lastVerifiedAt}>{sourced.lastVerifiedAt}</time>
+      <time dateTime={sourced.lastVerifiedAt}>{nlDate(sourced.lastVerifiedAt)}</time>
       {INTERPRETED_REASONS.has(reason.code) &&
       sourced.source !== 'editorial-estimate'
         ? ' · de duiding is een redactionele adviesregel'
@@ -313,8 +314,8 @@ export function RecommendationCard({
               <span className="font-medium">
                 {SOURCE_DISPLAY_LABEL[source.sourceType]}
               </span>{' '}
-              — {source.publisher}: {source.claimSummary}. Gecontroleerd op{' '}
-              <time dateTime={source.checkedAt}>{source.checkedAt}</time>.
+              — {source.publisher}: {datesInText(source.claimSummary)}. Gecontroleerd op{' '}
+              <time dateTime={source.checkedAt}>{nlDate(source.checkedAt)}</time>.
               {source.url && (
                 <>
                   {' '}

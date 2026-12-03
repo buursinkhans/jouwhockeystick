@@ -1,3 +1,4 @@
+import { datesInText } from '@/lib/dates';
 import { useState, type RefObject } from 'react';
 import Link from 'next/link';
 import { ADVICE_MODE_TEXT } from '@/content/stickwijzer/quick';
@@ -341,7 +342,7 @@ export function QuizResult({
         </p>
         <p className="text-xs text-lijngrijs">
           {advice.adviceVersion} · adviesregels {advice.ruleSetVersion} ·
-          catalogus {advice.catalogVersion}
+          catalogus {datesInText(advice.catalogVersion)}
         </p>
       </section>
 

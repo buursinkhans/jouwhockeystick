@@ -66,7 +66,7 @@ describe('/zaalsticks copy (SEO change of 2026-10-29)', () => {
     expect(ZAAL.updatedAt).toBe('2026-11-11');
     const html = renderToStaticMarkup(ZaalsticksPage());
     expect(html).toContain('"dateModified":"2026-11-11"');
-    expect(html).toContain('<time dateTime="2026-11-11">2026-11-11</time>');
+    expect(html).toContain('<time dateTime="2026-11-11">11-11-2026</time>');
   });
 
   it('renders Article, breadcrumbs, the hand-checked sticks as ItemList and the visible FAQ as FAQPage (2026-11-09), with the same anchors', () => {

@@ -230,7 +230,7 @@ export const hoeKiesJeDeJuisteHockeystick: Article = {
   updatedAt: '2026-11-26',
   sources: [
     { label: 'Methodiek van de stickwijzer', url: 'https://jouwhockeystick.nl/methodiek' },
-    { label: 'FIH: Rules of Hockey, geldig vanaf 1 november 2026 (specificaties van de stick)', url: FIH_RULES },
+    { label: 'FIH: Rules of Hockey, geldig vanaf 01-11-2026 (specificaties van de stick)', url: FIH_RULES },
     { label: 'Grays: keuze van een stick voor verdedigers (informatie van het merk)', url: GRAYS_DEFENDERS },
     { label: 'Intersport: Waar moet je op letten bij de aanschaf van een hockeystick', url: INTERSPORT_GUIDE },
     { label: "Richtprijzen, niveaus en lengtes: de productpagina's op deze site, met bron en datum per gegeven" },

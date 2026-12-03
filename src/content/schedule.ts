@@ -1,3 +1,5 @@
+import { nlDate } from '../lib/dates';
+
 /**
  * Scheduled publishing. An article or blog post is live from its
  * `publishedAt` date (Dutch time). Before that it is left out of every page,
@@ -48,12 +50,7 @@ export function dueItems<T extends { publishedAt: string }>(items: readonly T[],
   return items.filter((item) => item.publishedAt > since && item.publishedAt <= today);
 }
 
-/** "15 november 2026" */
+/** "15-11-2026" */
 export function formatDutchDate(date: string): string {
-  return new Date(`${date}T12:00:00Z`).toLocaleDateString('nl-NL', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
+  return nlDate(date);
 }

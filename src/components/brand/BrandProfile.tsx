@@ -1,7 +1,6 @@
 import type { BrandProfile as Profile } from '@/content/brands';
+import { datesInText, nlDate } from '@/lib/dates';
 
-const DUTCH_DATE = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const formatDate = (isoDate: string) => DUTCH_DATE.format(new Date(`${isoDate}T00:00:00Z`));
 
 /**
  * What the repo knows about the brand, with its sources (src/content/brands.ts):
@@ -59,12 +58,12 @@ export function BrandProfile({ profile }: { profile: Profile }) {
             </p>
           ))}
           <p className="mt-2 text-xs text-lijngrijs">
-            Zo beschrijft {profile.brand} het zelf op de eigen website (gecontroleerd op {formatDate(profile.philosophy.checkedAt)}):{' '}
+            Zo beschrijft {profile.brand} het zelf op de eigen website (gecontroleerd op {nlDate(profile.philosophy.checkedAt)}):{' '}
             {profile.philosophy.sources.map((source, index) => (
               <span key={source.url}>
                 {index > 0 && ' · '}
                 <a href={source.url} className="inline-flex min-h-6 items-center hover:underline">
-                  {source.label}
+                  {datesInText(source.label)}
                 </a>
               </span>
             ))}

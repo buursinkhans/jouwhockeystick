@@ -115,7 +115,7 @@ describe('the Black Friday config', () => {
 
   it('answers the main question in the first 80 words', () => {
     for (const intro of Object.values(BLACK_FRIDAY.intro)) expect(intro.split(/\s+/).length).toBeLessThanOrEqual(80);
-    expect(BLACK_FRIDAY.intro.voor).toContain('27 november 2026');
+    expect(BLACK_FRIDAY.intro.voor).toContain('27-11-2026');
   });
 
   it('keeps the meta description within the shown length', () => {

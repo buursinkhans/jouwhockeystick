@@ -14,6 +14,7 @@ function catalogProfiles() {
   return BRAND_PROFILES.filter((b) => inCatalog.has(b.brand));
 }
 import { Card } from '@/components/ui/Card';
+import { datesInText, nlDate } from '@/lib/dates';
 
 export const metadata = pageMetadata({
   title: 'Merken',
@@ -29,16 +30,6 @@ function slugify(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 }
 
-const DUTCH_DATE = new Intl.DateTimeFormat('nl-NL', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
-
-function formatDutchDate(isoDate: string): string {
-  return DUTCH_DATE.format(new Date(`${isoDate}T00:00:00Z`));
-}
 
 function joinDutch(items: string[]): string {
   return items.length <= 1
@@ -204,7 +195,7 @@ export default function MerkenPage() {
                   <p className="mt-2 text-xs text-lijngrijs">
                     Zo beschrijft {brand.brand} het zelf op de eigen website
                     (gecontroleerd op{' '}
-                    {formatDutchDate(brand.philosophy.checkedAt)}
+                    {nlDate(brand.philosophy.checkedAt)}
                     ):{' '}
                     {brand.philosophy.sources.map((source, index) => (
                       <span key={source.url}>
@@ -213,7 +204,7 @@ export default function MerkenPage() {
                           href={source.url}
                           className="inline-flex min-h-6 items-center hover:underline"
                         >
-                          {source.label}
+                          {datesInText(source.label)}
                         </a>
                       </span>
                     ))}
