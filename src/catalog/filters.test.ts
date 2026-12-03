@@ -17,6 +17,11 @@ describe('parseCatalogFilters', () => {
     expect(hasFilters(parseCatalogFilters({}, brands))).toBe(false);
   });
 
+  it('accepts every length the list on /sticks and /zaalsticks can offer, also 39,5 inch (2026-12-04)', () => {
+    const offered = new Set(getFieldProducts(new Date(), { includeImported: true }).flatMap((p) => p.lengthsInches.value));
+    for (const length of [...offered, 39.5]) expect(parseCatalogFilters({ lengte: String(length) }, brands).lengte, `${length}`).toBe(length);
+  });
+
   it('takes the first value of a repeated parameter', () => {
     expect(parseCatalogFilters({ niveau: ['ervaren', 'beginner'] }, brands)).toEqual({ niveau: 'ervaren' });
   });
