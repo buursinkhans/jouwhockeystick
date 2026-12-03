@@ -83,7 +83,7 @@ export type ConversionData = {
   brandPages?: BrandPagesData;
   /** The series comparison pages under /vergelijk/<reeks> (2026-11-22). Undefined when PostHog could not answer. */
   versus?: VersusData;
-  /** `home_block_click` per "block → target". */
+  /** `home_block_click` per "block → target", plus `homepage_hero_cta_click` per "hero-knop type → destination". */
   homeBlocks: Count[];
   deadClicksByPage: Count[];
   /** `$dead_click` per "page · element": which element looks clickable but is not. */

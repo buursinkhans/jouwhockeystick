@@ -279,11 +279,11 @@ async function main() {
       console.error(`Reekspagina's overgeslagen: ${error instanceof Error ? error.message : String(error)}`);
       return undefined;
     }),
-    homeBlocks: await breakdown(
-      config,
-      'home_block_click',
-      `concat(toString(properties.block), ' → ', toString(properties.target))`,
-    ),
+    // The hero routes have their own event since 2026-12-03; both show in the same table.
+    homeBlocks: [
+      ...(await breakdown(config, 'home_block_click', `concat(toString(properties.block), ' → ', toString(properties.target))`)),
+      ...(await breakdown(config, 'homepage_hero_cta_click', `concat('hero-knop ', toString(properties.cta_type), ' → ', toString(properties.destination))`)),
+    ],
     deadClicksByPage: await breakdown(config, '$dead_click', 'properties.$pathname'),
     // Tag and text of the clicked element. Optional: an empty table when PostHog cannot answer.
     deadClicksByElement: await breakdown(

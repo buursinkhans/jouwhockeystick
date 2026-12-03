@@ -3944,3 +3944,17 @@ Besluiten van de eigenaar over de hero:
 5. **De tekst "Per stick zie je ... Prijzen naast elkaar van [namen]." is smaller (maximaal 24 rem breed)**, zodat het blok vierkanter oogt.
 
 **Hero, derde ronde (2026-12-02):** "Zo werkt ons advies →" heeft dezelfde lettergrootte als "Zo vergelijken we prijzen →" (beide `text-base`), zodat de twee tekstlinks gelijk ogen. De tekst "Per stick zie je ..." is breder (maximaal 33 rem) en staat op desktop en tablet op drie regels, zodat het blok boven de vouw blijft. Op mobiel loopt de tekst door op vijf regels omdat de breedte van het scherm beperkt is.
+
+## 2026-12-03 — Homepage: vergelijken eerst, advies ernaast
+**Opdracht eigenaar:** een bezoeker moet in enkele seconden zien dat je hier veldsticks en zaalsticks vergelijkt en dat de stickwijzer helpt bij twijfel, zonder de SEO te raken.
+
+**Wat:**
+- Knoppen in de hero: "Vergelijk veldsticks" (`/sticks`, oranje) en "Vergelijk zaalsticks" (`/zaalsticks`, wit met blauwe rand).
+- Daaronder als tekstlinks: "Hulp nodig? Start de stickwijzer →" (`/stickwijzer`), "Snel advies in 2 stappen →" (`/stickwijzer?snel`, blijft zo bereikbaar) en "Zo werkt ons advies →".
+- Introtekst: "Vergelijk hockeysticks van verschillende merken en winkels. Twijfel je? De stickwijzer kijkt naar lengte, ervaring en budget en geeft maximaal drie sticks, met redenen en eerlijk waar je op inlevert."
+- Het blok "Zo vergelijken we prijzen", de H1, de foto (leidt nog naar de stickwijzer), titel, metabeschrijving, canonical, structured data, sitemap en navigatie zijn niet gewijzigd. Vergelijking van de gebouwde homepage voor en na: titel, beschrijving, canonical, robots, Open Graph, H1, H2's en JSON-LD gelijk; geen link verdwenen, `/sticks` en `/zaalsticks` er elk een keer bij.
+- Meting: `homepage_hero_cta_click` (`cta_type` field, indoor of stickwijzer; `source` homepage_hero; `destination`), zie `docs/analytics.md`. Het Conversie-rapport toont hem in de tabel met homepage-blokken.
+
+**Afgeweken van de opdracht:** "Stickwijzer" staat met een kleine letter, zoals overal op de site. Het woord "onafhankelijk" uit de voorbeeldtekst is niet gebruikt: de site krijgt een vergoeding van winkels en de uitleg daarover staat op `/methodiek` en bij elke winkelknop.
+
+**Claim nagekeken (2026-12-03):** alle zeven winkels in `src/lib/retailers.ts` hebben aanbiedingen. "Met de prijs incl. verzending" klopt voor vrijwel alle rijen; bij bol.com hebben 15 van de 81 sticks geen actuele prijs (dan staat er alleen de knop) en 2 een prijs met onbekende verzendkosten (de stickpagina zegt dat erbij). De zin is niet gewijzigd.
