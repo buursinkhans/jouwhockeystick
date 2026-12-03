@@ -74,9 +74,24 @@ export type AnalyticsEvent =
        */
       fromSearch?: boolean;
       adviceRank?: number;
+      /** A shoe with a price segment (2026-12-04): its segment and group. Absent for sticks and shoes without one. */
+      segment?: 'instap' | 'midden' | 'top';
+      group?: 'senior' | 'junior';
       adviceRoute?: AdviceRoute;
       budgetBand?: string;
       replacementReason?: string;
+    }
+  | {
+      /** A link to a shoe brand page (2026-12-04): a brand card on /hockeyschoenen or "Meer merk-schoenen" on a model page. */
+      name: 'shoe_brand_card_click';
+      merk: string;
+    }
+  | {
+      /** A filter on a shoe brand page. */
+      name: 'shoe_brand_filter';
+      merk: string;
+      filter: 'type' | 'leeftijd';
+      value: string;
     }
   | {
       /** The "Waar te koop" block came into view (once per page view and placement). */

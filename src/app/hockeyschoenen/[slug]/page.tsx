@@ -3,6 +3,10 @@ import { notFound } from 'next/navigation';
 import { isPriceFresh } from '@/catalog/offers/sort';
 import { SHOES_PATH, getShoeBySlug, getShoes, isShoeFeedImport, shoePath } from '@/catalog/shoes';
 import { getShoeOffers, shoeImageUrl } from '@/catalog/shoes/offers';
+import { brandSlug, segmentOfShoe, shoeBrandPath } from '@/catalog/shoes/brands';
+import { ShoeBrandCardLink } from '@/components/shoes/ShoeBrandLinks';
+import { ShoeSegmentProvider } from '@/components/shoes/ShoeSegmentProvider';
+import { SHOE_BRAND_TEXT } from '@/content/shoeBrands';
 import type { Shoe } from '@/catalog/shoes/types';
 import { FitCheck } from '@/components/shoes/FitCheck';
 import { ShoeArticleLinks } from '@/components/shoes/ShoeArticleLinks';
@@ -121,7 +125,15 @@ export default async function ShoePage({ params }: { params: Promise<{ slug: str
       <ShoeStatus shoe={shoe} />
       <NonMarkingWarning shoe={shoe} />
 
-      <ShoeWhereToBuy shoe={shoe} />
+      <ShoeSegmentProvider value={segmentOfShoe(shoe.slug)}>
+        <ShoeWhereToBuy shoe={shoe} />
+      </ShoeSegmentProvider>
+
+      <p className="mt-4">
+        <ShoeBrandCardLink merk={brandSlug(shoe.brand)} href={shoeBrandPath(shoe.brand)} className="inline-flex min-h-11 items-center font-semibold text-veld hover:underline">
+          {SHOE_BRAND_TEXT.moreOfBrand(shoe.brand)} →
+        </ShoeBrandCardLink>
+      </p>
 
       <section aria-labelledby="controleren-kop" className="mt-10">
         <h2 id="controleren-kop" className="text-2xl font-bold">

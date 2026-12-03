@@ -8,6 +8,7 @@ import {
 } from '@/lib/retailers';
 import { useAdviceClick } from '@/lib/analytics/adviceContext';
 import { useVersusReeks } from '@/lib/analytics/versusContext';
+import { useShoeSegment } from '@/lib/analytics/shoeSegmentContext';
 import { isFromSearch } from '@/lib/analytics/searchContext';
 import { trackEvent } from '@/lib/analytics/track';
 import { buttonBaseClasses, buttonVariantClasses } from './Button';
@@ -43,6 +44,7 @@ export function RetailerLink({
 }: Props) {
   const advice = useAdviceClick();
   const versusReeks = useVersusReeks();
+  const shoeSegment = useShoeSegment();
   const url = RETAILERS[retailer].getUrl({
     productName,
     brand,
@@ -83,6 +85,7 @@ export function RetailerLink({
             priceShown: offer.priceShown,
           }),
           ...advice,
+          ...shoeSegment,
           ...(isFromSearch() && { fromSearch: true }),
         });
       }}

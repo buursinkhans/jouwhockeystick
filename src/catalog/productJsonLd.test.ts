@@ -67,7 +67,8 @@ describe('Product JSON-LD on stick pages', () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2027-06-01'));
     for (const product of getAllProducts()) expect(productBlock(stickPage(product.slug)), product.slug).toBeUndefined();
-  });
+    // Renders every stick page: over the default 5 s when the whole suite runs in parallel (2026-12-04).
+  }, 30_000);
 });
 
 describe('Product JSON-LD on checked shoe pages', () => {

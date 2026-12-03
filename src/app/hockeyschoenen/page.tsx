@@ -1,17 +1,19 @@
 import Link from 'next/link';
 import { SHOES_PATH, getCuratedShoes, getImportedShoes } from '@/catalog/shoes';
+import { getShoeBrands } from '@/catalog/shoes/brands';
+import { ShoeBrandGrid } from '@/components/shoes/ShoeBrandGrid';
 import type { Shoe } from '@/catalog/shoes/types';
 import { InlineText } from '@/components/article/InlineText';
 import { TrackedBlock } from '@/components/catalog/TrackedBlock';
 import { FitCheck } from '@/components/shoes/FitCheck';
 import { ShoeArticleLinks } from '@/components/shoes/ShoeArticleLinks';
 import { shoeArticleLink, shoeArticleLinks } from '@/content/shoeArticles';
-import { ImportedShoes } from '@/components/shoes/ImportedShoes';
 import { ShoeCard } from '@/components/shoes/ShoeCard';
 import { PageBody, PageHeader } from '@/components/ui/PageHeader';
 import { CampaignNote } from '@/components/campaign/CampaignNote';
 import { ButtonLink } from '@/components/ui/Button';
 import { CERTAINTY_TEXT, HOCKEYSCHOENEN, intentFactLine, intentFacts } from '@/content/hockeyschoenen';
+import { SHOE_BRAND_TEXT } from '@/content/shoeBrands';
 import { pageMetadata } from '@/lib/site';
 import { nlDate } from '@/lib/dates';
 
@@ -61,7 +63,6 @@ export default async function HockeyschoenenPage({
   // A model with unknown field/indoor only shows without a type filter: unknown is never a match.
   const matches = (shoe: Shoe) => (!type || shoe.category.value === type) && (!age || shoe.ageGroup === age);
   const checked = getCuratedShoes().filter(matches);
-  const feedCount = getImportedShoes().filter(matches).length;
   // The intent sections always count the whole catalog, whatever the filter.
   const facts = intentFacts(getCuratedShoes(), getImportedShoes());
   const { filters } = HOCKEYSCHOENEN;
@@ -121,7 +122,16 @@ export default async function HockeyschoenenPage({
         </TrackedBlock>
 
         <TrackedBlock page="hockeyschoenen" block="modellen">
-          <section aria-labelledby="gecontroleerd-kop" className="mt-10">
+          {/* By brand first (decision log 2026-12-04): the model lines replace the list of feed models. */}
+          <section aria-labelledby="merken-kop" className="mt-10">
+            <h2 id="merken-kop" className="text-2xl font-bold">
+              {SHOE_BRAND_TEXT.gridHeading}
+            </h2>
+            <p className="mt-2 text-inkt/80">{SHOE_BRAND_TEXT.gridIntro}</p>
+            <ShoeBrandGrid brands={getShoeBrands()} type={type} group={age} />
+          </section>
+
+          <section aria-labelledby="gecontroleerd-kop" className="mt-12">
             <h2 id="gecontroleerd-kop" className="text-2xl font-bold">
               {HOCKEYSCHOENEN.checked.heading} <span className="font-normal text-lijngrijs">({checked.length})</span>
             </h2>
@@ -136,19 +146,6 @@ export default async function HockeyschoenenPage({
                   </li>
                 ))}
               </ul>
-            )}
-          </section>
-
-          <section aria-labelledby="feed-kop" className="mt-12">
-            <h2 id="feed-kop" className="text-2xl font-bold">
-              {HOCKEYSCHOENEN.feed.heading} <span className="font-normal text-lijngrijs">({feedCount})</span>
-            </h2>
-            <p className="mt-2 text-inkt/80">{HOCKEYSCHOENEN.feed.intro}</p>
-            {feedCount === 0 ? (
-              <p className="mt-4 text-inkt/80">{HOCKEYSCHOENEN.feed.none}</p>
-            ) : (
-              // Loaded after a click, like the imported sticks: not in the first page load.
-              <ImportedShoes count={feedCount} type={type} age={age} />
             )}
           </section>
         </TrackedBlock>

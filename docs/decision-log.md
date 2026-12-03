@@ -4032,3 +4032,39 @@ De lijst "Lengte" op `/sticks` bood 39,5" aan, maar het filter nam hoogstens 39"
 **Niet gewijzigd:** de schoenenwijzer (`schoen-v1.0`), de pagina's, pasvorm- of andere claims, koppelen tussen winkels (alleen EAN), de privacytekst en de productieconfiguratie. De gegenereerde bestanden (`src/catalog/shoes/imported*.ts`) werken bij in de wekelijkse sync.
 
 **Besluiten eigenaar op de keuzes (2026-12-04):** akkoord met alle vier: basketbal telt als courtsport (tennis, padel en korfbal niet); "court" telt ook als deel van een woord; Daka krijgt geen nieuwe zaalschoenen; Decathlon neemt ook schoenencategorieën van andere zaalsporten mee.
+
+## 2026-12-04 — Hockeyschoenen: merkladder en merkpagina's
+**Opdracht eigenaar** (PR 2 van het plan "hockeyschoenen als merkladder", akkoord 2026-12-03).
+
+**Besluiten eigenaar:**
+1. Een **prijssegment** is een prijsindeling, geen kwaliteitsoordeel; op de site heet het "prijssegment", nooit "beste".
+2. Grenzen senior: instap onder €55, midden €55 tot €85, top vanaf €85. Junior: instap onder €40, midden €40 tot €60, top vanaf €60. Ze staan op één plek: `SEGMENT_LIMITS` in `src/catalog/shoes/segments.ts`.
+3. Junior is een eigen ladder. Kinderen worden nooit naar top geleid: geen markering, volgorde of tekst die top aanraadt.
+4. Merkpagina's worden geïndexeerd; de pagina's van feedmodellen blijven `noindex`.
+
+**Hoe gebouwd:**
+- **Prijsgeschiedenis:** `npm run shoes:history` schrijft per lijnsleutel en groep (senior: heren, dames, algemeen; junior) de mediaan van de laagste winkelprijs per versie, met datum, naar `src/catalog/shoes/priceHistory.ts` (laatste 8). Het segment is de mediaan van de laatste 4 momentopnamen, met minder de momentopnamen die er zijn, zonder momentopname de huidige prijzen. Een lijn met alleen junior staat alleen in de juniorladder.
+- **Afgeweken van de opdracht:** de momentopname draait niet in `scripts/shoe-import.ts` maar als eigen stap na alle winkelimports in `passa-sync.yml`; anders zouden HockeyCity, Daka, Decathlon en Jumbo Sports ontbreken. De sync neemt `priceHistory.ts` mee in de PR (alleen als er ook andere wijzigingen zijn).
+- **`/hockeyschoenen`:** na intro en filters een kaart per merk, daarna de gecontroleerde modellen met het label "Gecontroleerd". De knop met de lijst feedmodellen en `/data/aanbod-schoenen.json` zijn verwijderd.
+- **`/hockeyschoenen/merk/[merk]`:** een pagina per merk met lijnen, in de sitemap en `llms.txt`; een onbekend merk geeft 404. Filters zijn gewone links, de canonical is de pagina zonder parameters; omdat de filters in het adres staan, wordt de pagina per verzoek opgebouwd. Onbekend veld of zaal staat niet in een gefilterde lijst. Kaarten: prijsrange zonder verzending en alleen uit prijzen van hooguit 14 dagen, de winkelknop met dezelfde regels als elders, en bij elke kaart de partnerlinkvermelding.
+- **Meten:** `shoe_brand_card_click`, `shoe_brand_filter`, en `segment` en `group` op `retailer_click` van schoenen (`docs/analytics.md`).
+
+**Aantallen op de feeddata van 2026-12-03** (van vóór de sync met de nieuwe zaalregel):
+
+| Merk | Lijnen | Senior instap/midden/top | Junior instap/midden/top |
+|---|---|---|---|
+| adidas | 40 | 9 / 10 / 17 | 5 / 2 / 1 |
+| ASICS | 22 | 6 / 8 / 5 | 2 / 2 / 1 |
+| Brabo | 14 | 2 / 1 / 1 | 6 / 5 / 0 |
+| Grays | 9 | 3 / 2 / 3 | 1 / 1 / 5 |
+| Mizuno | 22 | 5 / 8 / 4 | 2 / 3 / 0 |
+| Nike | 11 | 6 / 4 / 1 | 0 / 0 / 0 |
+| Osaka | 17 | 6 / 6 / 5 | 1 / 0 / 0 |
+| Puma | 1 | 1 / 0 / 0 | 1 / 0 / 0 |
+| Reece | 1 | 0 / 0 / 0 | 0 / 1 / 0 |
+| The Indian Maharadja | 11 | 2 / 6 / 2 | 0 / 2 / 0 |
+| **Totaal** | 148 | 40 / 45 / 38 | 18 / 16 / 7 |
+
+**Aandachtspunten:** het segment is de mediaan over versies; de kaart toont de goedkoopste versie, die daarom onder de grens van zijn segment kan vallen. Merken met één lijn (Puma, Reece) hebben een dunne pagina die toch geïndexeerd wordt (besluit 4).
+
+**Niet gewijzigd:** schoenenwijzer (`schoen-v1.0`), privacytekst, productieconfiguratie; geen scores, "beste", kortingsclaims of koppeling op naam.
