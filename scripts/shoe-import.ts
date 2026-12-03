@@ -6,7 +6,7 @@
 // Usage: npm run shoes:import -- [report.md] [--passa-only] [--passa=file.xml] [--pluto=file.csv(.gz)]
 // --passa-only is for a local run without the Awin secret (no Plutosport part).
 import { writeFileSync } from 'node:fs';
-import { buildShoeImport, type ShoeImportResult } from '../src/catalog/shoes/feedImport';
+import { buildShoeImport, shoeReportLines, type ShoeImportResult } from '../src/catalog/shoes/feedImport';
 import { CURATED_SHOES } from '../src/catalog/shoes/products';
 import { readPassa, readPlutosport, redact } from './shoe-feeds';
 
@@ -53,8 +53,11 @@ function report(date: string, feeds: readonly string[], plutoNote: string, resul
     `- **Bij beide winkels (zelfde EAN):** ${both}`,
     `- **Gecontroleerde modellen met feedgegevens:** ${result.curatedMatched.length}`,
     '',
-    'Veld staat er alleen als Plutosport het model onder veldhockey zet; de algemene categorie "Hockeyschoenen" van PassaHockey zegt niet of het een veld- of zaalschoen is. Alle inhoudelijke eigenschappen staan op onbekend; deze modellen krijgen `noindex`.',
+    `- **Uitgesloten:** ${result.excluded.length} (noppen, hardlopen, wandelen, lifestyle, of een zaalschoen zonder EAN)`,
     '',
+    'Veld staat er alleen als Plutosport het model onder veldhockey zet; de algemene categorie "Hockeyschoenen" van PassaHockey zegt niet of het een veld- of zaalschoen is. Zaal staat er bij een zaalhockeycategorie, een schoenencategorie van een andere zaalsport (volleybal, handbal, badminton, squash, zaalvoetbal, basketbal), of "indoor", "zaal", "court" of "futsal" in de naam (besluit eigenaar 2026-12-03). Alle inhoudelijke eigenschappen staan op onbekend; deze modellen krijgen `noindex`.',
+    '',
+    ...shoeReportLines(result),
     `## Zelfde naam, ander artikelnummer (${result.splitByArticle.length}, apart gehouden)`,
     '',
     ...(result.splitByArticle.length

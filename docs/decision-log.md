@@ -3994,3 +3994,36 @@ Besluiten van de eigenaar over de hero:
 - Het conversie- en contentoverzicht voor de eigenaar dat `formatDutchDate` gebruikt, schrijft datums nu ook zo.
 
 **Gecontroleerd:** de 177 gebouwde pagina's doorzocht op andere datumnotaties.
+
+## 2026-12-03 — Hockeyschoenen: zaalregel breder en modellijnen
+**Opdracht eigenaar** (PR 1 van het plan "hockeyschoenen als merkladder", akkoord 2026-12-03). `/hockeyschoenen` toont 15 gecontroleerde modellen; van de 237 feedmodellen hadden er 156 geen veld of zaal, en heren, dames, kids, kleuren en edities stonden als aparte modellen.
+
+**Besluiten eigenaar:**
+1. **Zaalregel:** een zaalschoen hoeft geen hockeyclaim te hebben. Elke indoor- of courtschoen telt als zaal (volleybal, handbal, badminton, squash, zaalvoetbal/futsal), ook zonder hockeyvermelding in de feed.
+2. **Uitsluiten:** noppen/studs (voetbal FG/AG/SG/MG, rugby), hardlopen, wandelen, lifestyle-sneakers.
+3. **Veld** blijft een veld- of hockeyclaim van de winkel nodig hebben. Een zaalschoen is nooit automatisch veld.
+
+**Hoe gebouwd (`src/catalog/shoeFeed.ts`, `src/catalog/shoes/feedImport.ts`, de lezers van Daka, Decathlon, Jumbo Sports en HockeyCity):**
+- Zaal bij een zaalhockeycategorie, een schoenencategorie van een andere zaal- of courtsport, of "indoor", "zaal", "court" of "futsal" in de naam. De bron is `partner-shop`, met de categorie of de productnaam in het bronlabel.
+- `isHockeyShoe` laat schoenen uit zo'n zaalsportcategorie binnen. Komt een schoen alleen zo binnen (geen hockeycategorie, geen hockey in de naam), dan alleen met EAN; anders "zaalschoen zonder EAN" in het rapport. Andere sportschoenen komen niet binnen.
+- Uitsluiten op naam en op de categorie die de schoen binnenliet; uitgesloten modellen staan met reden in het rapport, niet in de catalogus.
+- Zegt de ene winkel (of dezelfde pagina) veld en de andere zaal: onbekend en in het rapport, zoals voorheen.
+- Elk importrapport (`shoe-import.md` en de schoenendelen van de Daka-, Decathlon-, Jumbo- en HockeyCity-rapporten) toont per model welke regel besliste, de lijst "nieuw als zaal" en de uitgesloten modellen.
+
+**Eigen keuzes binnen de besluiten (graag bevestigen):**
+- **Basketbal** telt als courtsport en dus als zaal (Nike G.T. Cut, Giannis). **Tennis en padel** niet: hun "court" is meestal buiten. **Korfbal** niet: dat wordt half het jaar op het veld gespeeld (Mizuno Thunder Blade Outdoor staat in die categorie).
+- "Court" telt ook als deel van een woord ("Upcourt", "Speedcourt").
+- **Daka** heeft geen categorieën en bijna nooit een EAN: daar verandert alleen dat "court" en "futsal" in de naam zaal zeggen en dat de uitsluiting geldt; er komen geen nieuwe Daka-zaalschoenen binnen. **Jumbo Sports** neemt ook een omschrijving met "volleybalschoen", "handbalschoen" en dergelijke mee; die schoenen staan daar al in de hockeycategorie. **Decathlon** neemt ook een schoenencategorie van een andere zaalsport mee; niet lokaal getest, de feed vraagt een secret.
+
+**Modellijnen (`src/catalog/shoes/lines.ts`, `getShoeLines()` in `src/catalog/shoes/index.ts`):** alleen weergave, geen koppeling tussen winkels (die blijft alleen op EAN). Lijnsleutel: merk plus modelnaam zonder geslacht, leeftijd, kleur, editie (Limited Edition), sluiting (velcro/klittenband) en woorden als "hockey" en "schoenen". Opvolgers blijven aparte lijnen ("Gel-Peake 3" is niet "Gel-Peake"); lijnen die alleen in een nummer verschillen staan als twijfel in het resultaat. Per lijn: versies (heren, dames, algemeen, junior), prijsrange en winkels over alle versies, en veld of zaal: één antwoord van de versies die het zeggen, bij twee verschillende antwoorden onbekend en in de lijst met conflicten. Pagina's veranderen nog niet (PR 2).
+
+**Voor en na, lokaal gemeten op de feeds van 2026-12-03 zonder secret** (PassaHockey, Daka, HockeyCity, Jumbo Sports in één run; zonder Plutosport en Decathlon, zonder maten van HockeyCity en Jumbo; dus niet gelijk aan de 237 van de site):
+
+| | Voor | Na |
+|---|---|---|
+| Feedmodellen | 215 | 234 |
+| Veld / zaal / onbekend | 34 / 43 / 138 | 34 / 126 / 74 |
+| Uitgesloten | – | 0 |
+| Modellijnen | – | 141 (58 met meer dan één versie; 18 twijfels) |
+
+**Niet gewijzigd:** de schoenenwijzer (`schoen-v1.0`), de pagina's, pasvorm- of andere claims, koppelen tussen winkels (alleen EAN), de privacytekst en de productieconfiguratie. De gegenereerde bestanden (`src/catalog/shoes/imported*.ts`) werken bij in de wekelijkse sync.

@@ -33,7 +33,60 @@ export type ShoeModel = {
   inStock: boolean;
   /** Category texts the shop uses for this model, so the owner can check the filter. */
   categories: string[];
+  /**
+   * Why this model is left out of the catalog (studs, running, walking, lifestyle, or an indoor shoe
+   * without EAN). Set by the readers; the import lists it in the report and imports nothing
+   * (decision log 2026-12-03).
+   */
+  excluded?: string;
 };
+
+// ---------------------------------------------------------------------------
+// Which shoes count, and as what (decision log 2026-12-03, owner)
+
+/**
+ * An indoor or court sport whose shoe counts as an indoor shoe, also without "hockey" in the feed.
+ * Tennis and padel are not in it: their "court" is mostly outdoors (clay, artificial grass).
+ * Korfbal is not in it: it is played on a field half the year.
+ */
+const INDOOR_SPORT = /volley|handbal|badminton|squash|futsal|zaalvoetbal|basketbal|indoor|zaal|\bcourt\b/i;
+const OUTDOOR_COURT = /tennis|padel|korfbal/i;
+
+/** Shoes that are never a hockey shoe, with the reason the report gives. Checked on name and category. */
+const EXCLUSIONS: readonly [RegExp, string][] = [
+  [/noppen|\bstuds?\b|\b(fg|ag|sg|mg)\b|\b(fg|ag|sg|mg)\/|\/(fg|ag|sg|mg)\b|rugby/i, 'noppen of studs (voetbal, rugby)'],
+  [/hardloop|running|\btrail\b/i, 'hardlopen'],
+  [/wandel|hiking|trekking/i, 'wandelen'],
+  [/lifestyle|sneaker/i, 'lifestyle of sneaker'],
+];
+
+/** The reason a shoe is left out, or null: from its name, product type and categories. */
+export function shoeExclusion(name: string, categoryTexts: readonly string[] = []): string | null {
+  const text = `${name} ${categoryTexts.join(' ')}`;
+  return EXCLUSIONS.find(([pattern]) => pattern.test(text))?.[1] ?? null;
+}
+
+/**
+ * A category path of an indoor or court sport that is about shoes ("Volleybal > Volleybalschoenen",
+ * "Handbal > Sale > Handbalschoenen"). Not hockey: that is isHockeyShoePath.
+ */
+export const isIndoorShoePath = (path: string) =>
+  SHOE.test(path) && INDOOR_SPORT.test(path) && !OUTDOOR_COURT.test(path) && !/hockey/i.test(path) && !OTHER_SPORT_PATH.test(path) && !NOT_A_HOCKEY_SHOE.test(path);
+
+/** "indoor", "court", "zaal" or "futsal" in a name or product type: an indoor shoe (owner, 2026-12-03). */
+export const INDOOR_NAME = /indoor|zaal|futsal|court/i;
+
+/** Which rule decided field or indoor; the report names it per model. */
+export type ShoeRule =
+  | 'hockey-zaalcategorie'
+  | 'zaalsport-categorie'
+  | 'naam: indoor of zaal'
+  | 'naam: court of futsal'
+  | 'hockey-veldcategorie'
+  | 'veld én zaal'
+  | 'geen bron';
+/** Rules that only exist since the broader indoor rule (2026-12-03): "nieuw als zaal" in the report. */
+export const NEW_INDOOR_RULES: ReadonlySet<ShoeRule> = new Set(['zaalsport-categorie', 'naam: court of futsal']);
 
 /** Other sports and products that say "hockey" or "schoen" but are not a hockey shoe. */
 const NOT_A_HOCKEY_SHOE =
@@ -75,20 +128,52 @@ export const bySize = (a: string, b: string) => sizeValue(a) - sizeValue(b) || a
  */
 export const isHockeyShoePath = (path: string) => /hockey/i.test(path) && SHOE.test(path) && !OTHER_SPORT_PATH.test(path);
 
-/** A hockey shoe: at least one hockey-shoe category path, or "hockeyschoen" in the name; never a stick or accessory. */
+/**
+ * A shoe for the catalog: at least one hockey-shoe category path, "hockeyschoen" in the name, or
+ * (since 2026-12-03) a shoe category of an indoor or court sport; never a stick or accessory. Excluded
+ * shoes (studs, running, walking, lifestyle) still count here: the readers keep them with their
+ * reason, so the report can list them. An indoor shoe without hockey needs an EAN; see finish().
+ */
 export function isHockeyShoe(categoryTexts: readonly string[], name: string): boolean {
   if (/hockeystick|\bstick\b/i.test(name)) return false;
   if (NOT_A_HOCKEY_SHOE.test(name)) return false;
   const shoePaths = categoryTexts.filter(isHockeyShoePath);
   if (shoePaths.some((path) => NOT_A_HOCKEY_SHOE.test(path))) return false;
-  return shoePaths.length > 0 || /hockeyschoen|hockey\s*shoe/i.test(name);
+  return shoePaths.length > 0 || /hockeyschoen|hockey\s*shoe/i.test(name) || categoryTexts.some(isIndoorShoePath);
 }
 
-/** Field or indoor, from the hockey-shoe paths only (other paths may say "indoor" for volleyball). */
+/** Only an indoor-sport shoe path brought the shoe in, no hockey path or name. */
+const onlyIndoorSport = (categoryTexts: readonly string[], name: string) =>
+  !categoryTexts.some(isHockeyShoePath) && !/hockeyschoen|hockey\s*shoe/i.test(name) && categoryTexts.some(isIndoorShoePath);
+
+/**
+ * Field or indoor for the catalog, and the rule that decided, for one shop page. Indoor: a hockey
+ * indoor path, an indoor-sport shoe path, or "indoor", "zaal", "court" or "futsal" in the name.
+ * Field only from a hockey-shoe path that says field ("veld"): a shop's general "Hockeyschoenen"
+ * is no field claim, and an indoor shoe is never field (owner, 2026-12-03).
+ */
+export function shoeRule(categoryTexts: readonly string[], name: string): { discipline: ShoeDiscipline; rule: ShoeRule } {
+  const shoePaths = categoryTexts.filter(isHockeyShoePath);
+  const field = shoePaths.some((path) => /veld/i.test(path) && !INDOOR.test(path));
+  const indoor = shoePaths.some((path) => INDOOR.test(path)) || categoryTexts.some(isIndoorShoePath) || INDOOR_NAME.test(name);
+  // One page that says both (a field path and "court" in the name): unknown, like two shops that disagree.
+  if (field && indoor) return { discipline: 'onbekend', rule: 'veld én zaal' };
+  if (shoePaths.some((path) => INDOOR.test(path))) return { discipline: 'zaal', rule: 'hockey-zaalcategorie' };
+  if (categoryTexts.some(isIndoorShoePath)) return { discipline: 'zaal', rule: 'zaalsport-categorie' };
+  if (INDOOR_NAME.test(name)) {
+    return { discipline: 'zaal', rule: /indoor|zaal/i.test(name) ? 'naam: indoor of zaal' : 'naam: court of futsal' };
+  }
+  if (field) return { discipline: 'veld', rule: 'hockey-veldcategorie' };
+  return { discipline: 'onbekend', rule: 'geen bron' };
+}
+
+/**
+ * Field or indoor of one feed model, for the feed check report: any hockey-shoe path counts as field
+ * there (the catalog import is stricter, see shoeRule). Indoor-sport paths and indoor words count as indoor.
+ */
 export function shoeDiscipline(categoryTexts: readonly string[], name: string): ShoeDiscipline {
   const shoePaths = categoryTexts.filter(isHockeyShoePath);
-  const hockeyShoe = shoePaths.length > 0 || /hockey/i.test(name);
-  if (shoePaths.some((path) => INDOOR.test(path)) || (hockeyShoe && INDOOR.test(name))) return 'zaal';
+  if (shoePaths.some((path) => INDOOR.test(path)) || categoryTexts.some(isIndoorShoePath) || INDOOR_NAME.test(name)) return 'zaal';
   if (shoePaths.length > 0 || /hockeyschoen|hockey\s*shoe/i.test(name)) return 'veld';
   return 'onbekend';
 }
@@ -99,16 +184,35 @@ export const eansIn = (text: string) =>
 
 type Draft = ShoeModel & { categorySet: Set<string>; sizeSet: Set<string>; stockSizeSet: Set<string> };
 
+/** Hockey-shoe and indoor-sport shoe paths: the ones that say what the shoe is. */
+const shoePathsOf = (texts: Iterable<string>) => [...texts].filter((text) => isHockeyShoePath(text) || isIndoorShoePath(text)).sort();
+
+/**
+ * Why a reader leaves a model out (decision log 2026-12-03): an excluded kind of shoe, or an
+ * indoor-sport shoe without hockey and without an EAN (we only take those with an EAN).
+ */
+export function modelExclusion(name: string, categoryTexts: readonly string[], eans: readonly string[]): string | null {
+  // Only the paths that let the shoe in: a hockey shoe may also sit in a shop's general sale or brand path.
+  const kind = shoeExclusion(name, shoePathsOf(categoryTexts));
+  if (kind) return kind;
+  return onlyIndoorSport(categoryTexts, name) && eans.length === 0 ? 'zaalschoen zonder EAN' : null;
+}
+
 function finish(drafts: Iterable<Draft>): ShoeModel[] {
   return [...drafts]
-    .map(({ categorySet, sizeSet, stockSizeSet, ...model }) => ({
-      ...model,
-      categories: [...categorySet].filter(isHockeyShoePath).sort(),
-      sizes: [...sizeSet].sort(bySize),
-      sizesInStock: [...stockSizeSet].sort(bySize),
-      discipline: shoeDiscipline([...categorySet], model.name),
-      eans: [...model.eans].sort(),
-    }))
+    .map(({ categorySet, sizeSet, stockSizeSet, ...model }) => {
+      const eans = [...model.eans].sort();
+      const excluded = modelExclusion(model.name, [...categorySet], eans);
+      return {
+        ...model,
+        categories: shoePathsOf(categorySet),
+        sizes: [...sizeSet].sort(bySize),
+        sizesInStock: [...stockSizeSet].sort(bySize),
+        discipline: shoeDiscipline([...categorySet], model.name),
+        eans,
+        ...(excluded && { excluded }),
+      };
+    })
     .sort((a, b) => a.url.localeCompare(b.url));
 }
 

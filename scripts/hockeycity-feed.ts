@@ -35,7 +35,7 @@ import { HOCKEYCITY_CONFIRMED } from '../src/catalog/offers/hockeyCityConfirmed'
 import { isJunior } from '../src/catalog/passaFeed';
 import { matchStick, type StickMatch } from '../src/catalog/plutosportFeed';
 import { HOCKEYCITY_IMPORT, modelNameKey, toFeedProduct } from '../src/catalog/plutosportImport';
-import { buildShoeImport, modelKey } from '../src/catalog/shoes/feedImport';
+import { buildShoeImport, modelKey, shoeReportLines } from '../src/catalog/shoes/feedImport';
 import { IMPORTED_SHOES } from '../src/catalog/shoes/imported';
 import { HOCKEYCITY_SHOES } from '../src/catalog/shoes/importedHockeyCity';
 import { CURATED_SHOES } from '../src/catalog/shoes/products';
@@ -330,7 +330,8 @@ async function main() {
     writeFileSync(STICKS_PATH, sticksFile(date, run.products));
     writeFileSync(SHOES_PATH, shoesFile(date, run.shoes));
   }
-  writeFileSync(mdPath, report(run, records, sticks, matches, pages));
+  // Exclusions and the rule per shoe model (decision log 2026-12-03).
+  writeFileSync(mdPath, [report(run, records, sticks, matches, pages), '', ...shoeReportLines(shoeResult)].join('\n'));
   console.log(
     `${records.length} producten, ${pages.requests} pagina's gelezen; knoppen: ${Object.keys(stickOffers).length} sticks en ${Object.keys(shoeListings).length - run.shoes.length} schoenen; alleen bij HockeyCity: ${run.products.length} sticks en ${run.shoes.length} schoenen.`,
   );

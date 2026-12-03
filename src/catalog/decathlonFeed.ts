@@ -15,7 +15,7 @@ import { euShoeSize } from './dakaFeed';
 import { lengthInches } from './hockeyCityFeed';
 import type { DecathlonStickMatch } from './offers/index';
 import type { FeedStickModel, PlutoStickModel, StickMatch } from './plutosportFeed';
-import { bySize, type ShoeModel } from './shoeFeed';
+import { bySize, isIndoorShoePath, modelExclusion, shoeRule, type ShoeModel } from './shoeFeed';
 
 export type DecathlonRow = {
   /** Product page without query, e.g. https://www.decathlon.nl/p/hockeystick-youngstar-10-voor-kinderen-blauw-rood/375081/m9055975 */
@@ -253,10 +253,18 @@ export const SHOE_CATEGORY = /^Hockey>Hockeyschoenen(>|$)/i;
 /** Below EU 36 every size is a children's size. */
 const JUNIOR_SIZE_LIMIT = 36;
 
-/** A hockey shoe: in the shoe category, at least one EU size. */
+/**
+ * A shoe for the catalog: in the hockey-shoe category or (since 2026-12-03, owner) in the shoe category of
+ * an indoor or court sport, with at least one EU size. Not checked against a real Decathlon path of another
+ * sport: the feed needs a secret, so the indoor-sport part was not run locally.
+ */
 export function isDecathlonShoe(rows: readonly DecathlonRow[]): boolean {
   const first = rows[0];
-  return first !== undefined && SHOE_CATEGORY.test(first.categoryPath) && rows.some((row) => euShoeSize(row.size) !== null);
+  return (
+    first !== undefined &&
+    (SHOE_CATEGORY.test(first.categoryPath) || isIndoorShoePath(first.categoryPath)) &&
+    rows.some((row) => euShoeSize(row.size) !== null)
+  );
 }
 
 /** "hockeyschoenen stealth 1.0 zwart/oranje" → "Stealth 1.0 Zwart/Oranje": Decathlon writes names in lower case. */
@@ -265,6 +273,12 @@ export const shoeModelName = (title: string) =>
     .replace(/^(zaal)?hockeyschoenen?\s+/i, '')
     .trim()
     .replace(/(^|[\s/-])(\p{L})/gu, (_, before: string, letter: string) => before + letter.toUpperCase());
+
+/** Left out with the reason the report gives (studs, running, walking, lifestyle, indoor shoe without EAN). */
+const excludedFor = (name: string, path: string, eans: readonly string[]) => {
+  const excluded = modelExclusion(name, [path], eans);
+  return excluded ? { excluded } : {};
+};
 
 /**
  * The shoe pages as models of the shared shoe import (src/catalog/shoes/feedImport.ts). Field or
@@ -289,7 +303,8 @@ export function decathlonShoes(rows: readonly DecathlonRow[]): ShoeModel[] {
         url: first.url,
         name: shoeModelName(first.title),
         brand: first.brand,
-        discipline: /\bindoor\b|zaal/i.test(first.title) ? ('zaal' as const) : ('onbekend' as const),
+        // Field or indoor only from the name: "indoor", "zaal", "court" or "futsal" (decision log 2026-12-03).
+        discipline: shoeRule([], first.title).discipline,
         junior: /\b(kinderen|kind|kids|jr|junior|jongens|meisjes)\b/i.test(first.title) || childSizes,
         sizes,
         sizesInStock: [...new Set(confirmed.map((row) => row.eu as string))].sort(bySize),
@@ -298,7 +313,9 @@ export function decathlonShoes(rows: readonly DecathlonRow[]): ShoeModel[] {
         priceMin: Math.min(...prices),
         priceMax: Math.max(...prices),
         inStock: available.length > 0,
-        categories: [],
+        // The path says indoor for another indoor sport; "Hockey>Hockeyschoenen" says neither field nor indoor.
+        categories: [first.categoryPath],
+        ...excludedFor(first.title, first.categoryPath, sized.flatMap((row) => (row.ean ? [row.ean] : []))),
       };
     });
 }

@@ -3,6 +3,7 @@ import { DECATHLON_OFFERS } from '../offers/decathlon';
 import { HOCKEYCITY_OFFERS } from '../offers/hockeyCity';
 import { JUMBO_OFFERS } from '../offers/jumbo';
 import { mergeListings } from './feedImport';
+import { buildShoeLines, type ShoeLine } from './lines';
 import { IMPORTED_SHOES, SHOE_IMPORT_DATE, SHOE_LISTINGS } from './imported';
 import { DAKA_SHOES } from './importedDaka';
 import { DECATHLON_SHOES } from './importedDecathlon';
@@ -82,4 +83,12 @@ export const isShoeFeedImport = (shoe: Shoe) => shoe.feedImport !== undefined;
 /** The shops' feed listings of a model (price, stock, sizes, read date). */
 export function getShoeListings(slug: string): readonly ShoeListing[] {
   return LISTINGS[slug] ?? [];
+}
+
+/**
+ * Model lines over the whole catalog, checked and imported models together (decision log 2026-12-03):
+ * the versions of one model with their price range and shops. For display; pages use it from PR 2.
+ */
+export function getShoeLines(): ShoeLine[] {
+  return buildShoeLines(getShoes({ includeImported: true }), getShoeListings).lines;
 }

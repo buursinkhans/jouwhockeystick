@@ -14,7 +14,7 @@ import { euShoeSize } from './dakaFeed';
 import { lengthInches } from './hockeyCityFeed';
 import type { JumboStickMatch } from './offers/index';
 import type { FeedStickModel, PlutoStickModel, StickMatch } from './plutosportFeed';
-import { bySize, type ShoeModel } from './shoeFeed';
+import { bySize, modelExclusion, shoeRule, type ShoeModel } from './shoeFeed';
 import { ADULT_MIN_LENGTH_INCH } from './similar';
 
 export type JumboRow = {
@@ -199,7 +199,8 @@ export function isJumboStick(rows: readonly JumboRow[]): boolean {
 export function isJumboShoe(rows: readonly JumboRow[]): boolean {
   const first = rows[0];
   if (!first || NOT_A_SHOE.test(first.title) || !rows.some((row) => row.sku.includes('_'))) return false;
-  return /(hockey|zaal|indoor|veld)schoen/i.test(first.description.slice(0, 300));
+  // Since 2026-12-03 also the shoe of another indoor or court sport (owner): volleybal, handbal, badminton, squash, zaalvoetbal.
+  return /(hockey|zaal|indoor|veld|volleybal|handbal|badminton|squash|zaalvoetbal|futsal|court)\s*schoen/i.test(first.description.slice(0, 300));
 }
 
 /** Pages whose lengths or sizes are worth reading: sticks and shoes with variants. */
@@ -354,7 +355,8 @@ export function jumboShoes(rows: readonly JumboRow[], pages: JumboPages): ShoeMo
         url: first.url,
         name: first.title,
         brand: first.brand,
-        discipline: /\bindoor\b|zaal/i.test(first.title) ? ('zaal' as const) : ('onbekend' as const),
+        // Field or indoor only from the name: "indoor", "zaal", "court" or "futsal" (decision log 2026-12-03).
+        discipline: shoeRule([], first.title).discipline,
         junior: JUNIOR_WORD.test(first.title) || childSizes,
         sizes,
         sizesInStock: sizesOf(available),
@@ -364,6 +366,9 @@ export function jumboShoes(rows: readonly JumboRow[], pages: JumboPages): ShoeMo
         priceMax: Math.max(...prices),
         inStock: available.length > 0,
         categories: [],
+        ...(modelExclusion(first.title, [], page.flatMap((row) => (row.ean ? [row.ean] : []))) && {
+          excluded: modelExclusion(first.title, [], page.flatMap((row) => (row.ean ? [row.ean] : [])))!,
+        }),
       };
     });
 }

@@ -280,7 +280,8 @@ describe('decathlonShoes (decision log 2026-11-26)', () => {
   });
   it('says field or indoor only when the title does: the category does not', () => {
     expect(grays?.discipline).toBe('onbekend');
-    expect(grays?.categories).toEqual([]);
+    // The path is kept since 2026-12-03, for another indoor sport; "Hockeyschoenen" says neither field nor indoor.
+    expect(grays?.categories).toHaveLength(1);
     expect(asics).toMatchObject({ discipline: 'zaal', junior: true });
   });
   it('a page whose rows all say "none" is not in stock, and still has its sizes', () => {
