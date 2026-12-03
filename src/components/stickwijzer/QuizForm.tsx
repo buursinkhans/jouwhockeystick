@@ -254,7 +254,7 @@ export function QuizForm() {
     };
   }, [height_cm, height_uncertain, age_band, experience_seasons, first_touch_confidence, core_skills_stage, budget_band]);
 
-  // "/stickwijzer?snel" (the homepage link for parents) opens with quick advice chosen;
+  // "/stickwijzer?snel" (the link for parents in the articles) opens with quick advice chosen;
   // "&voor=kind" (the gift article) also answers "voor wie" with a child. Answers the
   // visitor already gave stay as they are.
   useEffect(() => {
