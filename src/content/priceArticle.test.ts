@@ -82,7 +82,7 @@ describe('Wat kost een hockeystick? (decision log 2026-11-13)', () => {
   });
 
   it('names its date, the partner links and the seller, and keeps sticks bol.com does not sell', () => {
-    expect(text).toMatch(/gecontroleerd tussen \d+ \w+ 20\d\d en \d+ \w+ 20\d\d/);
+    expect(text).toMatch(/gecontroleerd tussen \d{2}-\d{2}-20\d\d en \d{2}-\d{2}-20\d\d/);
     expect(text).toContain('partnerlinks');
     expect(text).toContain('de winkel is de verkoper');
     expect(text).toMatch(/Niet elke stick is bij bol\.com te koop \(\d+ van de \d+ niet\); die staan gewoon in de tabel en in de stickwijzer/);

@@ -1,3 +1,4 @@
+import { datesInText } from '../lib/dates';
 import {
   BRAND_PREFERENCE_POINTS,
   LEVEL_ESTIMATE_DEDUCTION,
@@ -108,7 +109,7 @@ export const METHODIEK = {
  * cannot show a version the engine does not run.
  */
 export function methodeVersionLine(): string {
-  return `${ADVICE_VERSION}, regelset ${RULE_SET_VERSION}, laatst gewijzigd op ${METHODIEK.updatedAt}`;
+  return `${ADVICE_VERSION}, regelset ${RULE_SET_VERSION}, laatst gewijzigd op ${datesInText(METHODIEK.updatedAt)}`;
 }
 
 export const WEIGHT_LABELS = {

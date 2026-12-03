@@ -1,6 +1,7 @@
 import { lastChecked, shoeCertainty, sourceKinds } from '@/catalog/shoes/certainty';
 import type { Shoe } from '@/catalog/shoes/types';
 import { CERTAINTY_TEXT, SOURCE_KIND_LABEL } from '@/content/hockeyschoenen';
+import { nlDate } from '@/lib/dates';
 
 /**
  * The certainty line of a model (laag C): status, source kinds and check
@@ -34,7 +35,7 @@ export function ShoeStatus({ shoe, compact = false }: { shoe: Shoe; compact?: bo
         {date && (
           <>
             {' · gecontroleerd op '}
-            <time dateTime={date}>{date}</time>
+            <time dateTime={date}>{nlDate(date)}</time>
           </>
         )}
       </p>

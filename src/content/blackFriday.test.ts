@@ -20,8 +20,8 @@ describe('homepage Black Friday card, with the data as checked (10 November, Plu
     expect(cardOn('2026-11-17')).toEqual({
       eyebrow: 'Black Friday · nu al bezig',
       heading: '3 hockeywinkels hebben een Black Friday-actie',
-      lines: ['PassaHockey begint 20 nov', 'Nu bezig bij bol.com, Plutosport en PassaHockey.'],
-      checked: 'Nagekeken tussen 10 en 17 november bij de winkels zelf.',
+      lines: ['PassaHockey begint 20-11-2026', 'Nu bezig bij bol.com, Plutosport en PassaHockey.'],
+      checked: 'Nagekeken tussen 10-11-2026 en 17-11-2026 bij de winkels zelf.',
     });
   });
 
@@ -30,7 +30,7 @@ describe('homepage Black Friday card, with the data as checked (10 November, Plu
       eyebrow: 'Black Friday · nu al bezig',
       heading: '3 hockeywinkels hebben nu een Black Friday-actie',
       lines: ['Nu bezig bij bol.com, PassaHockey en Plutosport.'],
-      checked: 'Nagekeken tussen 10 en 17 november bij de winkels zelf.',
+      checked: 'Nagekeken tussen 10-11-2026 en 17-11-2026 bij de winkels zelf.',
     });
   });
 
@@ -38,7 +38,7 @@ describe('homepage Black Friday card, with the data as checked (10 November, Plu
     const card = cardOn('2026-11-25');
     expect(card?.heading).toBe('1 hockeywinkel heeft nu een Black Friday-actie');
     expect(card?.lines).toEqual(['Nu bezig bij Plutosport.']);
-    expect(card?.checked).toBe('Nagekeken op 17 november bij de winkels zelf.');
+    expect(card?.checked).toBe('Nagekeken op 17-11-2026 bij de winkels zelf.');
     expect(JSON.stringify(card)).not.toMatch(/bol\.com|PassaHockey/);
   });
 
@@ -81,9 +81,9 @@ describe('Plutosport Black Week (2026-11-17)', () => {
 
 describe('checkedPhrase', () => {
   it('says "op" for one day and "tussen" for a range, with the year only at the end', () => {
-    expect(checkedPhrase('2026-11-10', '2026-11-10')).toEqual({ lead: 'op', text: '10 november 2026' });
-    expect(checkedPhrase('2026-11-10', '2026-11-17')).toEqual({ lead: 'tussen', text: '10 en 17 november 2026' });
-    expect(checkedPhrase('2026-10-30', '2026-11-03')).toEqual({ lead: 'tussen', text: '30 oktober en 3 november 2026' });
+    expect(checkedPhrase('2026-11-10', '2026-11-10')).toEqual({ lead: 'op', text: '10-11-2026' });
+    expect(checkedPhrase('2026-11-10', '2026-11-17')).toEqual({ lead: 'tussen', text: '10-11-2026 en 17-11-2026' });
+    expect(checkedPhrase('2026-10-30', '2026-11-03')).toEqual({ lead: 'tussen', text: '30-10-2026 en 03-11-2026' });
   });
 });
 
@@ -92,7 +92,7 @@ describe('status per shop on /black-friday-hockey', () => {
     expect(pageOn('2026-11-17')).toEqual({
       bolcom: 'Nu bezig',
       hockeycity: 'Nu bezig',
-      passasports: 'Begint op 20 november',
+      passasports: 'Begint op 20-11-2026',
       plutosport: 'Nu bezig',
       daka: 'Geen actie gevonden',
       decathlon: 'Nog niet nagekeken',

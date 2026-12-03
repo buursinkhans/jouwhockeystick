@@ -1,5 +1,6 @@
 import { PRIVACY } from '@/content/privacy';
 import { pageMetadata } from '@/lib/site';
+import { nlDate } from '@/lib/dates';
 
 export const metadata = pageMetadata({
   title: PRIVACY.title,
@@ -13,7 +14,7 @@ export default function PrivacyPage() {
       <h1 className="text-3xl font-bold">{PRIVACY.title}</h1>
       <p className="mt-2 text-sm text-lijngrijs">
         Versie {PRIVACY.version} · laatst gewijzigd op{' '}
-        <time dateTime={PRIVACY.updatedAt}>{PRIVACY.updatedAt}</time>
+        <time dateTime={PRIVACY.updatedAt}>{nlDate(PRIVACY.updatedAt)}</time>
       </p>
       <div className="mt-6 space-y-4 text-inkt">
         {PRIVACY.intro.map((paragraph) => (

@@ -6,6 +6,7 @@ import {
   SOURCE_DISPLAY_LABEL,
   buildProductSourceRecords,
 } from '@/sources/productSources';
+import { datesInText, nlDate } from '@/lib/dates';
 
 const SUITABLE_FOR: Record<Product['experienceLevel']['value'], string> = {
   beginner:
@@ -62,8 +63,8 @@ export function ProductFitAndSources({ product }: { product: Product }) {
             <span className="font-semibold">
               {SOURCE_DISPLAY_LABEL[source.sourceType]}
             </span>{' '}
-            — {source.publisher}: {source.claimSummary}. Gecontroleerd op{' '}
-            <time dateTime={source.checkedAt}>{source.checkedAt}</time>.
+            — {source.publisher}: {datesInText(source.claimSummary)}. Gecontroleerd op{' '}
+            <time dateTime={source.checkedAt}>{nlDate(source.checkedAt)}</time>.
             {source.url && (
               <>
                 {' '}
@@ -87,7 +88,7 @@ export function ProductFitAndSources({ product }: { product: Product }) {
       </ul>
       <p className="mt-3 text-sm text-lijngrijs">
         Gegevens laatst gecontroleerd op{' '}
-        <time dateTime={lastChecked}>{lastChecked}</time>.{' '}
+        <time dateTime={lastChecked}>{nlDate(lastChecked)}</time>.{' '}
         <Link
           href="/methodiek"
           className="font-semibold text-veld hover:underline"

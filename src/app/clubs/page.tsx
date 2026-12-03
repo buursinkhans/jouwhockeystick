@@ -3,6 +3,7 @@ import { LENGTH_GUIDE } from '@/advice-engine/sizeAdvice';
 import { CLUBS_PAGE } from '@/content/clubs';
 import { formatInch } from '@/content/stickwijzer/resultCopy';
 import { ButtonLink } from '@/components/ui/Button';
+import { nlDate } from '@/lib/dates';
 
 export const metadata = pageMetadata({
   title: CLUBS_PAGE.title,
@@ -19,9 +20,9 @@ export default function ClubsPage() {
       <h1 className="text-3xl font-bold">{CLUBS_PAGE.title}</h1>
       <p className="mt-2 text-sm text-lijngrijs print:hidden">
         Door {CLUBS_PAGE.author} · gepubliceerd op{' '}
-        <time dateTime={CLUBS_PAGE.publishedAt}>{CLUBS_PAGE.publishedAt}</time>{' '}
+        <time dateTime={CLUBS_PAGE.publishedAt}>{nlDate(CLUBS_PAGE.publishedAt)}</time>{' '}
         · laatst gewijzigd op{' '}
-        <time dateTime={CLUBS_PAGE.updatedAt}>{CLUBS_PAGE.updatedAt}</time>
+        <time dateTime={CLUBS_PAGE.updatedAt}>{nlDate(CLUBS_PAGE.updatedAt)}</time>
       </p>
       <div className="mt-6 space-y-4 text-inkt print:hidden">
         {CLUBS_PAGE.intro.map((paragraph) => (

@@ -1,6 +1,7 @@
 import { pageMetadata } from '@/lib/site';
 import Link from 'next/link';
 import { getAllBlogPosts } from '@/content/blog';
+import { nlDate } from '@/lib/dates';
 
 export const metadata = pageMetadata({
   title: 'Blog',
@@ -29,7 +30,7 @@ export default function BlogIndexPage() {
             </h2>
             <p className="mt-1 text-xs text-lijngrijs">
               Door {post.author} ·{' '}
-              <time dateTime={post.publishedAt}>{post.publishedAt}</time>
+              <time dateTime={post.publishedAt}>{nlDate(post.publishedAt)}</time>
             </p>
             <p className="mt-2 text-sm text-inkt/80">{post.intro}</p>
           </li>

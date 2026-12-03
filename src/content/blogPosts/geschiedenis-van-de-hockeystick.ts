@@ -75,23 +75,23 @@ export const geschiedenisVanDeHockeystick: Article = {
       url: 'https://www.fih.hockey/static-assets/pdf/fih-Rules-of-hockey-2026-final.pdf',
     },
     {
-      label: 'Wikipedia, Field hockey (Teddington 1871, bal in plaats van rubberen kubus, Hockey Association 1876, Montreal 1976); achtergrond, gelezen op 17 november 2026',
+      label: 'Wikipedia, Field hockey (Teddington 1871, bal in plaats van rubberen kubus, Hockey Association 1876, Montreal 1976); achtergrond, gelezen op 17-11-2026',
       url: 'https://en.wikipedia.org/wiki/Field_hockey',
     },
     {
-      label: 'Wikipedia, Koninklijke Nederlandse Hockey Bond (oprichting in Hotel Krasnapolsky, 1898); achtergrond, gelezen op 17 november 2026',
+      label: 'Wikipedia, Koninklijke Nederlandse Hockey Bond (oprichting in Hotel Krasnapolsky, 1898); achtergrond, gelezen op 17-11-2026',
       url: 'https://nl.wikipedia.org/wiki/Koninklijke_Nederlandse_Hockey_Bond',
     },
     {
-      label: 'Wikipedia, Hockey (Nederlandse en internationale spelregels, seizoen 1926/27, kunstgras in de jaren zeventig); achtergrond, gelezen op 17 november 2026',
+      label: 'Wikipedia, Hockey (Nederlandse en internationale spelregels, seizoen 1926/27, kunstgras in de jaren zeventig); achtergrond, gelezen op 17-11-2026',
       url: 'https://nl.wikipedia.org/wiki/Hockey',
     },
     {
-      label: 'Wikipedia, History of field hockey (vorm van de kop, vezelversterkte materialen); achtergrond, gelezen op 17 november 2026',
+      label: 'Wikipedia, History of field hockey (vorm van de kop, vezelversterkte materialen); achtergrond, gelezen op 17-11-2026',
       url: 'https://en.wikipedia.org/wiki/History_of_field_hockey',
     },
     {
-      label: 'Wikipedia, Amsterdamsche Hockey & Bandy Club (opgericht op 28 januari 1892); achtergrond, gelezen op 17 november 2026',
+      label: 'Wikipedia, Amsterdamsche Hockey & Bandy Club (opgericht op 28-01-1892); achtergrond, gelezen op 17-11-2026',
       url: 'https://nl.wikipedia.org/wiki/Amsterdamsche_Hockey_%26_Bandy_Club',
     },
     {

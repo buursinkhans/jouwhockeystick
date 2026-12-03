@@ -1,4 +1,5 @@
 import type { ComparePageData } from '@/catalog/comparePage';
+import { nlDate } from '../lib/dates';
 
 /**
  * The text of /prijsvergelijker ("Zo vergelijken we hockeysticks", decision log 2026-12-01, phase 2), as the
@@ -24,9 +25,8 @@ export function listNames(names: readonly string[]): string {
 export const vergelijkenMetaDescription = (shopCount: number) =>
   `Bekijk in één overzicht wat jouw favoriete hockeystick kost. Vergelijk prijzen en verzendkosten van ${shopCount} partnerwinkels, zonder invloed van vergoedingen.`;
 
-/** 2026-12-01 → "1 december 2026" */
-export const longDate = (isoDate: string) =>
-  new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${isoDate}T00:00:00Z`));
+/** 2026-12-01 → "01-12-2026" */
+export const longDate = nlDate;
 
 export type TextPart = string | { link: string; label: string };
 export type Section = {

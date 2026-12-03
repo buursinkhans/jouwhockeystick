@@ -1,6 +1,7 @@
 import type { SourcedValue } from '@/catalog/types';
 import type { Shoe } from '@/catalog/shoes/types';
 import { CATEGORY_LABEL, PROPERTY_LABEL, SOURCE_KIND_LABEL, SUITABILITY_LABEL } from '@/content/hockeyschoenen';
+import { datesInText, nlDate } from '@/lib/dates';
 
 type Key = keyof typeof PROPERTY_LABEL;
 
@@ -68,7 +69,7 @@ function valueText(key: Key, value: unknown): string {
 function SourceLine({ claim }: { claim: SourcedValue<unknown> }) {
   return (
     <p className="mt-0.5 text-xs text-lijngrijs">
-      {SOURCE_KIND_LABEL[claim.source]}: {claim.sourceLabel}
+      {SOURCE_KIND_LABEL[claim.source]}: {claim.sourceLabel && datesInText(claim.sourceLabel)}
       {claim.sourceUrl && (
         <>
           {' · '}
@@ -79,7 +80,7 @@ function SourceLine({ claim }: { claim: SourcedValue<unknown> }) {
       )}
       {claim.modelYear ? ` · modeljaar ${claim.modelYear}` : ''}
       {' · gecontroleerd op '}
-      <time dateTime={claim.lastVerifiedAt}>{claim.lastVerifiedAt}</time>
+      <time dateTime={claim.lastVerifiedAt}>{nlDate(claim.lastVerifiedAt)}</time>
     </p>
   );
 }

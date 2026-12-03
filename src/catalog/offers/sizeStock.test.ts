@@ -34,12 +34,12 @@ describe('sizeStockLine', () => {
   it('names the length, how many shops and the read date', () => {
     expect(
       line([offer({ retailer: 'passasports', lengths: [36.5] }), offer({ retailer: 'daka', lengths: [37.5] })]),
-    ).toEqual({ tone: 'yes', text: '36,5" op voorraad bij 1 van 2 winkels volgens hun feeds, gelezen op 6 nov' });
+    ).toEqual({ tone: 'yes', text: '36,5" op voorraad bij 1 van 2 winkels volgens hun feeds, gelezen op 06-11-2026' });
     expect(line([offer({ retailer: 'daka', lengths: [36.5] }), offer({ retailer: 'plutosport', lengths: [36.5] })])!.text).toBe(
-      '36,5" op voorraad bij alle 2 winkels volgens hun feeds, gelezen op 6 nov',
+      '36,5" op voorraad bij alle 2 winkels volgens hun feeds, gelezen op 06-11-2026',
     );
     expect(line([offer({ retailer: 'daka', lengths: [36.5] })])!.text).toBe(
-      '36,5" op voorraad volgens de feed van de winkel, gelezen op 6 nov',
+      '36,5" op voorraad volgens de feed van de winkel, gelezen op 06-11-2026',
     );
   });
 

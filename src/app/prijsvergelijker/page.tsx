@@ -23,6 +23,7 @@ import { jsonLdHtml } from '@/lib/jsonLd';
 import { RETAILERS } from '@/lib/retailers';
 import { CONTACT_EMAIL, pageMetadata } from '@/lib/site';
 import { vergelijkenJsonLd } from '@/lib/vergelijkenJsonLd';
+import { nlDate } from '@/lib/dates';
 
 // The counts depend on which prices are still current (14 days), so the page is rebuilt daily, like the homepage.
 export const revalidate = 86400;
@@ -118,8 +119,8 @@ export default function VergelijkenPage() {
       >
         <p className="text-lg leading-relaxed text-inkt/80">{INTRO}</p>
         <p className="mt-3 text-sm text-lijngrijs">
-          Door {VERGELIJKEN.author} · gepubliceerd op <time dateTime={VERGELIJKEN.publishedAt}>{VERGELIJKEN.publishedAt}</time> · laatst gewijzigd op{' '}
-          <time dateTime={modified}>{modified}</time>
+          Door {VERGELIJKEN.author} · gepubliceerd op <time dateTime={VERGELIJKEN.publishedAt}>{nlDate(VERGELIJKEN.publishedAt)}</time> · laatst gewijzigd op{' '}
+          <time dateTime={modified}>{nlDate(modified)}</time>
         </p>
       </PageHeader>
 

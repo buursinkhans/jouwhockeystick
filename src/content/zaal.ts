@@ -5,7 +5,7 @@
  */
 export const ZAAL_SOURCES = {
   indoorRules: {
-    label: 'FIH, Rules of Indoor Hockey, geldig vanaf 1 december 2023',
+    label: 'FIH, Rules of Indoor Hockey, geldig vanaf 01-12-2023',
     url: 'https://www.fih.hockey/static-assets/pdf/fih-rules-of-indoor-hockey-2023.pdf',
   },
   fieldRules: {
@@ -14,12 +14,12 @@ export const ZAAL_SOURCES = {
   },
   graysIndoor: {
     label:
-      'Grays, collectie Indoor Hockey Sticks (productpagina’s, geraadpleegd 5 oktober 2026)',
+      'Grays, collectie Indoor Hockey Sticks (productpagina’s, geraadpleegd 05-10-2026)',
     url: 'https://www.grays-hockey.eu/collections/indoor-hockey-sticks',
   },
   bolListings: {
     label:
-      'bol.com, productlistings van de zaalsticks van Grays (4i, 6i), Scoop, The Indian Maharadja en TK (geraadpleegd 5 oktober 2026)',
+      'bol.com, productlistings van de zaalsticks van Grays (4i, 6i), Scoop, The Indian Maharadja en TK (geraadpleegd 05-10-2026)',
     url: 'https://www.bol.com/nl/nl/s/?searchtext=zaalhockeystick',
   },
 } as const;

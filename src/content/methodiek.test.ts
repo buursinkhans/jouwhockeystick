@@ -192,7 +192,8 @@ describe('version line', () => {
     const line = methodeVersionLine();
     expect(line).toContain(ADVICE_VERSION);
     expect(line).toContain(RULE_SET_VERSION);
-    expect(line).toContain(METHODIEK.updatedAt);
+    // Written dd-mm-yyyy for the visitor (2026-12-03); the stored value stays YYYY-MM-DD.
+    expect(line).toContain(METHODIEK.updatedAt.split('-').reverse().join('-'));
     expect(METHODIEK.updatedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });

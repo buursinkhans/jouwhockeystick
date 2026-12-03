@@ -23,6 +23,7 @@ import { PageBody, PageHeader } from '@/components/ui/PageHeader';
 import { CampaignNote } from '@/components/campaign/CampaignNote';
 import { VELD, veldFaq, veldMetaDescription } from '@/content/veld';
 import { splitListNote } from '@/content/catalogLists';
+import { nlDate } from '@/lib/dates';
 
 /** The counts in the description come from the same stats as the page. */
 export function generateMetadata(): Metadata {
@@ -88,22 +89,17 @@ export default async function SticksPage({
           { label: 'Veldhockeysticks', href: '/sticks' },
         ]}
       >
-        <p className="text-sm text-lijngrijs">
-          Door {VELD.author} · gepubliceerd op{' '}
-          <time dateTime={VELD.publishedAt}>{VELD.publishedAt}</time> · bijgewerkt
-          op <time dateTime={VELD.updatedAt}>{VELD.updatedAt}</time>
-        </p>
         {feedDates && (
-          <p className="mt-1 text-sm text-lijngrijs">
+          <p className="text-sm text-lijngrijs">
             Aanbod en winkelprijzen gelezen{' '}
             {feedDates.from === feedDates.to ? (
               <>
-                op <time dateTime={feedDates.to}>{feedDates.to}</time>
+                op <time dateTime={feedDates.to}>{nlDate(feedDates.to)}</time>
               </>
             ) : (
               <>
-                tussen <time dateTime={feedDates.from}>{feedDates.from}</time> en{' '}
-                <time dateTime={feedDates.to}>{feedDates.to}</time>
+                tussen <time dateTime={feedDates.from}>{nlDate(feedDates.from)}</time> en{' '}
+                <time dateTime={feedDates.to}>{nlDate(feedDates.to)}</time>
               </>
             )}
           </p>

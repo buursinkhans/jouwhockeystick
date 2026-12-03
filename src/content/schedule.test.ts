@@ -55,7 +55,7 @@ describe('dueItems', () => {
 
 describe('formatDutchDate', () => {
   it('writes the date in Dutch', () => {
-    expect(formatDutchDate('2026-11-15')).toBe('15 november 2026');
+    expect(formatDutchDate('2026-11-15')).toBe('15-11-2026');
   });
 });
 

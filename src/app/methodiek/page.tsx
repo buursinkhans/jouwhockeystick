@@ -21,6 +21,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import { PromiseList } from '@/components/trust/PromiseList';
 import { TrackedCompareLink } from '@/components/compare/TrackedCompareLink';
 import { PageBody, PageHeader } from '@/components/ui/PageHeader';
+import { datesInText, nlDate } from '@/lib/dates';
 
 // The method name leads the title (decision log 2026-11-11). The old question
 // "Hoe komt ons stickadvies tot stand?" stays on the page as an H2, so that
@@ -47,9 +48,9 @@ export default function MethodiekPage() {
       <PageHeader eyebrow="Onze methode" title={METHODE.h1}>
         <p className="mt-2 text-sm text-lijngrijs">
           Door {METHODIEK.author} · gepubliceerd op{' '}
-          <time dateTime={METHODIEK.publishedAt}>{METHODIEK.publishedAt}</time> ·
+          <time dateTime={METHODIEK.publishedAt}>{nlDate(METHODIEK.publishedAt)}</time> ·
           laatst gewijzigd op{' '}
-          <time dateTime={METHODIEK.updatedAt}>{METHODIEK.updatedAt}</time>
+          <time dateTime={METHODIEK.updatedAt}>{nlDate(METHODIEK.updatedAt)}</time>
         </p>
         <div
           id="methode"
@@ -278,7 +279,7 @@ export default function MethodiekPage() {
 
         <p className="mt-8 text-sm text-lijngrijs">
           Huidige versie: {ADVICE_VERSION} · adviesregels {RULE_SET_VERSION} ·
-          catalogus {CATALOG_VERSION}
+          catalogus {datesInText(CATALOG_VERSION)}
         </p>
         <div className="mt-6">
           <ButtonLink href="/stickwijzer">Start de stickwijzer</ButtonLink>

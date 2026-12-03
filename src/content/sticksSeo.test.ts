@@ -69,7 +69,9 @@ describe('/sticks offer date (decision log 2026-10-29)', () => {
   it('shows the offer date apart from the editorial date, which stays the sitemap lastmod', async () => {
     const html = await render();
     const dates = getFeedReadDates()!;
-    expect(html).toMatch(new RegExp(`bijgewerkt op <time dateTime="${VELD.updatedAt}">`, 'i'));
+    // The author and edit date line left /sticks on 2026-12-03 (owner).
+    expect(html).not.toContain('bijgewerkt op <time');
+    expect(html).not.toContain('Door Redactie');
     expect(html).toMatch(new RegExp(`Aanbod en winkelprijzen gelezen (op|tussen) <time dateTime="${dates.from}">`, 'i'));
     const entry = sitemap().find((e) => e.url === `${SITE_URL}/sticks`);
     expect(entry?.lastModified).toBe(VELD.updatedAt);
