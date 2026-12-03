@@ -67,7 +67,9 @@ describe('the advised size comes first (review findings 1 to 4)', () => {
   });
 
   it('says honestly that there is no fitting stick when the advised size does not exist (under 102 cm)', () => {
-    const advice = getAdvice(buildStartAnswers({ height_cm: 100, age_band: 'under_8', budget_band: 'lt_75' }), pool, { now });
+    // The catalog may hold a 22 inch stick (a wooden junior stick since the sync of 2026-12-03): leave it out here.
+    const without22 = pool.filter((p) => !p.lengthsInches?.value.includes(22));
+    const advice = getAdvice(buildStartAnswers({ height_cm: 100, age_band: 'under_8', budget_band: 'lt_75' }), without22, { now });
     expect(advice.sizeAdvice).toMatchObject({ primaryInch: 22 });
     expect(advice.sizeAdvice.alternativeInch).toBeUndefined();
     expect(advice.results).toEqual([]);

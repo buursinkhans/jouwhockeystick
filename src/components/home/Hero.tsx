@@ -2,7 +2,6 @@ import { HeroPhotos } from './HeroPhotos';
 import { HomeBlockLink } from './HomeBlockLink';
 import { buttonBaseClasses, buttonVariantClasses } from '@/components/ui/Button';
 import { HeroCtaLink } from './HeroCtaLink';
-import Link from 'next/link';
 import { getTrustFacts } from '@/catalog/trustFacts';
 import { TrackedCompareLink } from '@/components/compare/TrackedCompareLink';
 import { listNames } from '@/content/vergelijken';
@@ -33,6 +32,8 @@ function HeroVisual() {
 /** Every text link in the hero looks the same (owner, 2026-12-02). */
 const LINK = 'inline-flex min-h-8 items-center font-semibold text-veld hover:underline';
 
+const BUTTON_SIZE = 'min-h-12 w-full px-7 text-base sm:w-auto';
+
 /** Homepage hero; the pay-off sits under the header logo (owner, 2026-11-04). */
 export function Hero() {
   const { shops } = getTrustFacts();
@@ -52,45 +53,31 @@ export function Hero() {
             Vergelijk hockeysticks van verschillende merken en winkels. Twijfel je? De stickwijzer kijkt naar lengte,
             ervaring en budget en geeft maximaal drie sticks, met redenen en eerlijk waar je op inlevert.
           </p>
-          {/* Two ways to browse: field first (orange), indoor next to it. The advice is one level lower, so the three do not compete. */}
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <HeroCtaLink
-              ctaType="field"
-              href="/sticks"
-              className={`${buttonBaseClasses} ${buttonVariantClasses.accent} min-h-12 px-7 text-base`}
-            >
+          {/*
+            Three levels, one thing per level (UX pass, 2026-12-03): the two ways to browse as buttons (full width
+            on a phone), one line of help, and below a divider how the prices are compared. The quick advice is
+            the first question of the stickwijzer itself; "Zo werkt ons advies" is further down the page and in the footer.
+          */}
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <HeroCtaLink ctaType="field" href="/sticks" className={`${buttonBaseClasses} ${buttonVariantClasses.accent} ${BUTTON_SIZE}`}>
               Vergelijk veldsticks
             </HeroCtaLink>
-            <HeroCtaLink
-              ctaType="indoor"
-              href="/zaalsticks"
-              className={`${buttonBaseClasses} ${buttonVariantClasses.secondary} min-h-12 px-7 text-base`}
-            >
+            <HeroCtaLink ctaType="indoor" href="/zaalsticks" className={`${buttonBaseClasses} ${buttonVariantClasses.secondary} ${BUTTON_SIZE}`}>
               Vergelijk zaalsticks
             </HeroCtaLink>
           </div>
-          <div className="mt-3 text-base">
-            <p>
-              <HeroCtaLink ctaType="stickwijzer" href="/stickwijzer" className={LINK}>
-                Hulp nodig? Start de stickwijzer →
-              </HeroCtaLink>
-            </p>
-            <p className="flex flex-wrap gap-x-6">
-              {/* For parents and beginners: the same stickwijzer with only four questions (UX phase 1). */}
-              <HeroCtaLink ctaType="stickwijzer" href="/stickwijzer?snel" className={LINK}>
-                Snel advies in 2 stappen →
-              </HeroCtaLink>
-              <Link href="/methodiek" className={LINK}>
-                Zo werkt ons advies →
-              </Link>
-            </p>
-          </div>
-          {/* Stays in the hero: the seven partner shops are part of the offer (owner, 2026-12-01). The link comes first, the text is kept narrow so the block reads squarer (owner, 2026-12-02). The names come from retailers.ts, alphabetical. */}
-          <div className="mt-6">
+          <p className="mt-3 text-base text-inkt/80">
+            Hulp nodig?{' '}
+            <HeroCtaLink ctaType="stickwijzer" href="/stickwijzer" className={LINK}>
+              Start de stickwijzer →
+            </HeroCtaLink>
+          </p>
+          {/* Stays in the hero: the seven partner shops are part of the offer (owner, 2026-12-01). The link comes first (owner, 2026-12-02). The names come from retailers.ts, alphabetical. */}
+          <div className="mt-6 max-w-[33rem] border-t border-rand pt-5">
             <TrackedCompareLink placement="hero_strip" className={`${LINK} text-base`}>
               Zo vergelijken we prijzen →
             </TrackedCompareLink>
-            <p className="mt-1 max-w-[33rem] text-base leading-relaxed text-inkt/80">
+            <p className="mt-1 text-base leading-relaxed text-inkt/80">
               Per stick zie je bij welke van onze {shops} partnerwinkels hij te koop is, met de prijs incl. verzending. Prijzen naast elkaar van {listNames(retailerNames())}.
             </p>
           </div>

@@ -3958,3 +3958,17 @@ Besluiten van de eigenaar over de hero:
 **Afgeweken van de opdracht:** "Stickwijzer" staat met een kleine letter, zoals overal op de site. Het woord "onafhankelijk" uit de voorbeeldtekst is niet gebruikt: de site krijgt een vergoeding van winkels en de uitleg daarover staat op `/methodiek` en bij elke winkelknop.
 
 **Claim nagekeken (2026-12-03):** alle zeven winkels in `src/lib/retailers.ts` hebben aanbiedingen. "Met de prijs incl. verzending" klopt voor vrijwel alle rijen; bij bol.com hebben 15 van de 81 sticks geen actuele prijs (dan staat er alleen de knop) en 2 een prijs met onbekende verzendkosten (de stickpagina zegt dat erbij). De zin is niet gewijzigd.
+
+## 2026-12-03 — Homepage: hero rustiger
+**Aanleiding (eigenaar):** vier tekstlinks van gelijk gewicht onder de knoppen zagen er rommelig uit.
+
+**Wat:** drie niveaus met één ding per niveau.
+1. De twee vergelijkknoppen, op een telefoon over de volle breedte.
+2. Eén hulpregel: "Hulp nodig? Start de stickwijzer →".
+3. Onder een dunne lijn: "Zo vergelijken we prijzen →" met de tekst over de partnerwinkels.
+
+**Uit de hero:** "Snel advies in 2 stappen" (de stickwijzer begint zelf met de keuze tussen snel en uitgebreid; de artikelen linken nog naar `/stickwijzer?snel`) en "Zo werkt ons advies" (staat op de homepage nog bij de methode en in de footer, en op een telefoon in de bovenbalk). Dit herziet het besluit van 2026-12-02 om die link onder de knoppen te zetten.
+
+**SEO:** titel, beschrijving, canonical, H1, H2's, Open Graph en JSON-LD gelijk. Op de homepage verdwijnt de link naar `/stickwijzer?snel` (een variant van `/stickwijzer`); `/methodiek` blijft er vier keer op staan.
+
+**Test aangepast:** de sync van 2026-12-03 voegde Princess Hout Junior toe, met 22 inch. De test voor "geen stick in de geadviseerde maat" nam aan dat die maat niet bestaat en liet `main` falen; hij laat 22 inch nu zelf weg. De gegevens en de adviesregels zijn niet gewijzigd.
