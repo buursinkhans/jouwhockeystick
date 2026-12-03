@@ -132,6 +132,8 @@ import { ballingEvo40Lowbow } from './products/balling-evo-40-lowbow';
 import { ballingPower97Probow } from './products/balling-power-97-probow';
 import { ballingBalance55Probow } from './products/balling-balance-55-probow';
 import { ballingControl75Lowbow } from './products/balling-control-75-lowbow';
+import { braboOgeezLeopardBlackJuniorIndoor } from './products/brabo-ogeez-leopard-black-junior-indoor';
+import { indianMaharadjaRapidBlueIndoor } from './products/indian-maharadja-rapid-blue-indoor';
 
 const ALL_PRODUCTS: Product[] = [
   graysJb6Composite,
@@ -250,13 +252,15 @@ const ALL_PRODUCTS: Product[] = [
   ballingPower97Probow,
   ballingBalance55Probow,
   ballingControl75Lowbow,
+  braboOgeezLeopardBlackJuniorIndoor,
+  indianMaharadjaRapidBlueIndoor,
 ];
 
 /**
  * Bump whenever product data changes. Stamped on every advice result so an
  * old result can be traced back to the catalog it was calculated from.
  */
-export const CATALOG_VERSION = '2026-11-17';
+export const CATALOG_VERSION = '2026-12-01';
 
 const VERIFICATION_FRESHNESS_MONTHS = 12;
 

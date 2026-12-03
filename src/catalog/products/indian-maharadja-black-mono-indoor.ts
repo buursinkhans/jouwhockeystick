@@ -14,6 +14,9 @@ export const indianMaharadjaBlackMonoIndoor: Product = {
   name: 'The Indian Maharadja Black Mono Zaalhockeystick',
   dataStatus: 'verified',
   bolProductUrl: SOURCE,
+  // Also sold at PassaHockey (checked 2026-12-01): second shop button.
+  passaSportsProductUrl:
+    'https://www.passasports.nl/indian-maharadja-black-mono-hout-indoor-10261063',
   imageAlt: 'The Indian Maharadja Black Mono Zaalhockeystick',
   imageUrl: 'https://media.s-bol.com/4Mw1W5kNr2Pg/99L8WrJ/255x840.jpg',
   imageSourceUrl: SOURCE,
