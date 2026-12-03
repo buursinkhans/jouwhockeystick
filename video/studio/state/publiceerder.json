@@ -900,11 +900,10 @@
       },
       "kanalen": {
         "insta": {
-          "id": 451705307,
+          "id": 452700968,
           "uuid": "8494852462337740520",
           "moment": "2026-12-15T19:30:00",
-          "op": "2026-11-30T23:09:03Z",
-          "concept": true
+          "op": "2026-12-03T15:10:31Z"
         }
       },
       "fout": null
@@ -1071,13 +1070,13 @@
       }
     }
   },
-  "laatsteRun": "2026-12-03T14:10:49Z",
+  "laatsteRun": "2026-12-03T15:10:31Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 14,
     "grens": 100
   },
-  "wijziging": "0ab800f6-b98e-4278-be2c-abc2168d2fdd",
+  "wijziging": "99456da8-69c8-4bc6-88dd-55c5fff4219d",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
