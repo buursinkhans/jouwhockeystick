@@ -7,6 +7,13 @@ import { buttonBaseClasses, buttonVariantClasses } from '@/components/ui/Button'
 const inch = (n: number) => `${String(n).replace('.', ',')}"`;
 
 /**
+ * The length list opens around the common adult lengths (owner, 2026-12-03): "Alle lengtes" sits just
+ * before this length instead of at the top. A native select scrolls to the selected option, so shorter
+ * lengths are above it and longer ones below, without any JavaScript.
+ */
+const LIST_START_INCH = 36.5;
+
+/**
  * Filter form above the catalog (redesign fase 2): a plain GET form, so it
  * works without JavaScript and every filtered list is a normal page with its
  * own URL. Only values that occur in the list are offered.
@@ -24,6 +31,11 @@ export function CatalogFilters({
   bows: readonly BowProfile[];
   lengths: readonly number[];
 }) {
+  const lengthOption = (length: number) => (
+    <option key={length} value={length}>
+      {inch(length)}
+    </option>
+  );
   const field = 'block w-full min-h-11 rounded-xl border border-rand bg-white px-3 text-sm text-inkt';
   const label = 'block text-xs font-semibold tracking-wide text-lijngrijs uppercase';
   return (
@@ -53,12 +65,9 @@ export function CatalogFilters({
             Lengte
           </label>
           <select id="filter-lengte" name="lengte" defaultValue={filters.lengte?.toString() ?? ''} className={`mt-1 ${field}`}>
+            {lengths.filter((length) => length < LIST_START_INCH).map(lengthOption)}
             <option value="">Alle lengtes</option>
-            {lengths.map((length) => (
-              <option key={length} value={length}>
-                {inch(length)}
-              </option>
-            ))}
+            {lengths.filter((length) => length >= LIST_START_INCH).map(lengthOption)}
           </select>
         </div>
         <div>

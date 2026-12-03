@@ -3972,3 +3972,10 @@ Besluiten van de eigenaar over de hero:
 **SEO:** titel, beschrijving, canonical, H1, H2's, Open Graph en JSON-LD gelijk. Op de homepage verdwijnt de link naar `/stickwijzer?snel` (een variant van `/stickwijzer`); `/methodiek` blijft er vier keer op staan.
 
 **Test aangepast:** de sync van 2026-12-03 voegde Princess Hout Junior toe, met 22 inch. De test voor "geen stick in de geadviseerde maat" nam aan dat die maat niet bestaat en liet `main` falen; hij laat 22 inch nu zelf weg. De gegevens en de adviesregels zijn niet gewijzigd.
+
+## 2026-12-03 — Veldsticks: de lengtelijst begint bij de volwassen maten
+**Vraag eigenaar:** de keuzelijst "Lengte" op `/sticks` opent bij 18", terwijl veel bezoekers rond 36,5" zoeken.
+
+**Wat:** "Alle lengtes" staat niet meer bovenaan, maar vlak voor 36,5". Het blijft de standaardkeuze. Een gewone keuzelijst scrolt naar de gekozen optie, dus korte lengtes staan erboven en lange eronder. Geen JavaScript, alle lengtes blijven in oplopende volgorde, de URL's en het filteren zijn niet gewijzigd.
+
+**Niet gecontroleerd:** hoe ver elke browser de lijst precies doorscrolt; dat bepaalt de browser zelf.
