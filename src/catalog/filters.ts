@@ -14,11 +14,12 @@ const filterSchema = z.object({
   brand: z.string().optional(),
   niveau: experienceLevelSchema.optional().catch(undefined),
   bow: bowProfileSchema.optional().catch(undefined),
-  // Whole and half inches (36,5" exists).
+  // Whole and half inches (36,5" exists). The upper bound is above the longest stick on offer: it was 39
+  // while the list offered 39,5" from the catalog, and that choice was silently ignored (2026-12-04).
   lengte: z.coerce
     .number()
     .min(18)
-    .max(39)
+    .max(42)
     .refine((n) => Number.isInteger(n * 2))
     .optional()
     .catch(undefined),

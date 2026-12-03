@@ -3994,3 +3994,6 @@ Besluiten van de eigenaar over de hero:
 - Het conversie- en contentoverzicht voor de eigenaar dat `formatDutchDate` gebruikt, schrijft datums nu ook zo.
 
 **Gecontroleerd:** de 177 gebouwde pagina's doorzocht op andere datumnotaties.
+
+## 2026-12-04 — Veldsticks: 39,5" in het lengtefilter werkt
+De lijst "Lengte" op `/sticks` bood 39,5" aan, maar het filter nam hoogstens 39" aan: die keuze werd stil genegeerd. De bovengrens is nu 42". Een test controleert dat elke lengte die de lijst kan aanbieden ook wordt geaccepteerd. De feed-importen (die lengtes boven 39" overslaan) en de adviesregels zijn niet gewijzigd.
