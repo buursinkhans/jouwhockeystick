@@ -138,6 +138,17 @@ export type AnalyticsEvent =
       placement: 'vergelijken_page';
     }
   | {
+      /**
+       * One of the routes in the homepage hero (2026-12-03): 'field' = /sticks, 'indoor' = /zaalsticks,
+       * 'stickwijzer' = the stickwijzer (destination tells the quick route apart). The photo stays
+       * home_block_click, so a click is never counted twice.
+       */
+      name: 'homepage_hero_cta_click';
+      cta_type: 'field' | 'indoor' | 'stickwijzer';
+      source: 'homepage_hero';
+      destination: string;
+    }
+  | {
       /** A click in a homepage block under the hero, to see what it adds to the funnel. */
       name: 'home_block_click';
       /**

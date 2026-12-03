@@ -19,14 +19,14 @@ describe('the promise in the hero (decision log 2026-12-01)', () => {
     expect(text).toContain(`Prijzen naast elkaar van ${listNames(names)}.`);
     expect(html).toMatch(/href="\/prijsvergelijker"[^>]*>\s*Zo vergelijken we/);
     // Under both buttons, and the link comes before the text.
-    expect(html.indexOf('Snel advies in 2 stappen')).toBeLessThan(html.indexOf('Zo vergelijken we prijzen'));
+    expect(html.indexOf('Vergelijk zaalsticks')).toBeLessThan(html.indexOf('Zo vergelijken we prijzen'));
     expect(html.indexOf('Zo vergelijken we prijzen')).toBeLessThan(html.indexOf('Per stick zie je'));
   });
 
   it('puts the buttons above one paragraph that holds the shop count and the names (2026-12-02)', () => {
     expect(text).toMatch(/Per stick zie je bij welke van onze \d+ partnerwinkels hij te koop is, met de prijs incl\. verzending\. Prijzen naast elkaar van /);
-    expect(html.indexOf('Start de stickwijzer')).toBeLessThan(html.indexOf('Per stick zie je'));
-    expect(html.indexOf('Snel advies in 2 stappen')).toBeLessThan(html.indexOf('Per stick zie je'));
+    expect(html.indexOf('Vergelijk veldsticks')).toBeLessThan(html.indexOf('Per stick zie je'));
+    expect(html.indexOf('Vergelijk zaalsticks')).toBeLessThan(html.indexOf('Per stick zie je'));
     expect(html.match(/Prijzen naast elkaar van/g)).toHaveLength(1);
   });
 
