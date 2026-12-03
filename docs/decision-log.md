@@ -3995,6 +3995,9 @@ Besluiten van de eigenaar over de hero:
 
 **Gecontroleerd:** de 177 gebouwde pagina's doorzocht op andere datumnotaties.
 
+## 2026-12-04 — Veldsticks: 39,5" in het lengtefilter werkt
+De lijst "Lengte" op `/sticks` bood 39,5" aan, maar het filter nam hoogstens 39" aan: die keuze werd stil genegeerd. De bovengrens is nu 42". Een test controleert dat elke lengte die de lijst kan aanbieden ook wordt geaccepteerd. De feed-importen (die lengtes boven 39" overslaan) en de adviesregels zijn niet gewijzigd.
+
 ## 2026-12-03 — Hockeyschoenen: zaalregel breder en modellijnen
 **Opdracht eigenaar** (PR 1 van het plan "hockeyschoenen als merkladder", akkoord 2026-12-03). `/hockeyschoenen` toont 15 gecontroleerde modellen; van de 237 feedmodellen hadden er 156 geen veld of zaal, en heren, dames, kids, kleuren en edities stonden als aparte modellen.
 
@@ -4027,3 +4030,5 @@ Besluiten van de eigenaar over de hero:
 | Modellijnen | – | 141 (58 met meer dan één versie; 18 twijfels) |
 
 **Niet gewijzigd:** de schoenenwijzer (`schoen-v1.0`), de pagina's, pasvorm- of andere claims, koppelen tussen winkels (alleen EAN), de privacytekst en de productieconfiguratie. De gegenereerde bestanden (`src/catalog/shoes/imported*.ts`) werken bij in de wekelijkse sync.
+
+**Besluiten eigenaar op de keuzes (2026-12-04):** akkoord met alle vier: basketbal telt als courtsport (tennis, padel en korfbal niet); "court" telt ook als deel van een woord; Daka krijgt geen nieuwe zaalschoenen; Decathlon neemt ook schoenencategorieën van andere zaalsporten mee.
