@@ -1077,7 +1077,7 @@
     "gebruikt": 14,
     "grens": 100
   },
-  "wijziging": "92172160-d939-47e9-9b94-cce8844d1bc0",
+  "wijziging": "0d0501d7-d442-4153-a327-a7aa421ae3c8",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -1383,6 +1383,252 @@
         "tijd": "19:30"
       },
       "waarde": 26,
+      "gedeeld": 0
+    },
+    "insta/-1331423009754364848": {
+      "id": "-1331423009754364848",
+      "kanaal": "insta",
+      "datum": "2026-11-20",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "vorm": "carrousel",
+        "pagina": "/kennis/zaalstick-budget",
+        "dag": "vr"
+      },
+      "waarde": 7,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "insta/4355413803060448519": {
+      "id": "4355413803060448519",
+      "kanaal": "insta",
+      "datum": "2026-11-21",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "vorm": "carrousel",
+        "pagina": "/blog/hockeystick-kiezen-praktische-tips",
+        "dag": "za"
+      },
+      "waarde": 8,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "insta/4554228942122143631": {
+      "id": "4554228942122143631",
+      "kanaal": "insta",
+      "datum": "2026-11-24",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "vorm": "carrousel",
+        "pagina": "/blog/hockeystick-kopen",
+        "dag": "di"
+      },
+      "waarde": 9,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "insta/3773287104304267464": {
+      "id": "3773287104304267464",
+      "kanaal": "insta",
+      "datum": "2026-11-25",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "vorm": "beeld",
+        "pagina": "/kennis/hockeystick-lengte-tabel",
+        "dag": "wo"
+      },
+      "waarde": 8,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "insta/8930426838779317706": {
+      "id": "8930426838779317706",
+      "kanaal": "insta",
+      "datum": "2026-11-26",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "serie": "zaal",
+        "vorm": "carrousel",
+        "pagina": "/kennis/zaalstick-voor-kinderen",
+        "dag": "do"
+      },
+      "waarde": 8,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "fb/430388238": {
+      "id": "430388238",
+      "kanaal": "fb",
+      "datum": "2026-11-20",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "vorm": "carrousel",
+        "pagina": "/kennis/zaalstick-budget",
+        "dag": "vr"
+      },
+      "waarde": 0,
+      "gedeeld": 0
+    },
+    "fb/430469744": {
+      "id": "430469744",
+      "kanaal": "fb",
+      "datum": "2026-11-21",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "vorm": "carrousel",
+        "pagina": "/blog/hockeystick-kiezen-praktische-tips",
+        "dag": "za"
+      },
+      "waarde": 0,
+      "gedeeld": 0
+    },
+    "fb/430389822": {
+      "id": "430389822",
+      "kanaal": "fb",
+      "datum": "2026-11-24",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "vorm": "carrousel",
+        "pagina": "/blog/hockeystick-kopen",
+        "dag": "di"
+      },
+      "waarde": 0,
+      "gedeeld": 0
+    },
+    "fb/430407642": {
+      "id": "430407642",
+      "kanaal": "fb",
+      "datum": "2026-11-25",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "vorm": "beeld",
+        "pagina": "/kennis/hockeystick-lengte-tabel",
+        "dag": "wo"
+      },
+      "waarde": 0,
+      "gedeeld": 0
+    },
+    "fb/430532591": {
+      "id": "430532591",
+      "kanaal": "fb",
+      "datum": "2026-11-26",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "serie": "zaal",
+        "vorm": "carrousel",
+        "pagina": "/kennis/zaalstick-voor-kinderen",
+        "dag": "do"
+      },
+      "waarde": 1,
+      "gedeeld": 0
+    },
+    "reels/-3642801494354342450": {
+      "id": "-3642801494354342450",
+      "kanaal": "reels",
+      "datum": "2026-11-20",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "hook": "fout",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/hockeystick-kinderen-en-beginners",
+        "dag": "vr"
+      },
+      "waarde": 108,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "reels/-341610771681163544": {
+      "id": "-341610771681163544",
+      "kanaal": "reels",
+      "datum": "2026-11-23",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "hook": "vraag",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "dag": "ma"
+      },
+      "waarde": 90,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "reels/-6326328093954783273": {
+      "id": "-6326328093954783273",
+      "kanaal": "reels",
+      "datum": "2026-11-25",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "hook": "vergelijking",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/hoe-kies-je-de-juiste-hockeystick",
+        "dag": "wo"
+      },
+      "waarde": 59,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "shorts/2559234727153256569": {
+      "id": "2559234727153256569",
+      "kanaal": "shorts",
+      "datum": "2026-11-20",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "hook": "fout",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/hockeystick-kinderen-en-beginners",
+        "dag": "vr"
+      },
+      "waarde": 16,
+      "gedeeld": 0
+    },
+    "shorts/4454438350433308458": {
+      "id": "4454438350433308458",
+      "kanaal": "shorts",
+      "datum": "2026-11-23",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "hook": "vraag",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "dag": "ma"
+      },
+      "waarde": 20,
+      "gedeeld": 0
+    },
+    "shorts/8539620208179236233": {
+      "id": "8539620208179236233",
+      "kanaal": "shorts",
+      "datum": "2026-11-25",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "hook": "vergelijking",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/hoe-kies-je-de-juiste-hockeystick",
+        "dag": "wo"
+      },
+      "waarde": 6,
       "gedeeld": 0
     }
   },
