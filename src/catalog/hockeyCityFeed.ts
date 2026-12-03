@@ -14,7 +14,7 @@ import { isHockeyCityProductPage } from '@/lib/retailers';
 import { parseRecord } from './passaFeed';
 import type { HockeyCityStickMatch } from './offers/index';
 import type { FeedStickModel, PlutoStickModel, StickMatch } from './plutosportFeed';
-import { bySize, isHockeyShoe, normalShoeSize, type ShoeModel } from './shoeFeed';
+import { bySize, isHockeyShoe, modelExclusion, normalShoeSize, shoeRule, type ShoeModel } from './shoeFeed';
 
 /** Feed "HockeyCity.nl - Algemeen" (#1633756) of campaign 27931; same affiliate site as our links. */
 export const HOCKEYCITY_FEED_URL =
@@ -273,7 +273,8 @@ export function hockeyCityShoeModel(record: HockeyCityRecord, variants: readonly
     url: record.url,
     name: record.name,
     brand: record.brand,
-    discipline: /zaal/i.test(record.categoryPath) ? 'zaal' : /veld/i.test(record.categoryPath) ? 'veld' : 'onbekend',
+    // The shop's field or indoor category; "court" or "futsal" in the name also says indoor (decision log 2026-12-03).
+    discipline: /zaal/i.test(record.categoryPath) ? 'zaal' : /veld/i.test(record.categoryPath) ? 'veld' : shoeRule([], record.name).discipline,
     junior: /\b(jr|junior|kids|gs)\b/i.test(record.name) || childSizes,
     sizes,
     sizesInStock: [...new Set(inStock.flatMap((variant) => (variant.size ? [variant.size] : [])))].sort(bySize),
@@ -283,5 +284,6 @@ export function hockeyCityShoeModel(record: HockeyCityRecord, variants: readonly
     priceMax: prices.length ? Math.max(...prices) : record.priceEur,
     inStock: variants ? inStock.length > 0 : record.inStock,
     categories: [record.categoryPath],
+    ...(modelExclusion(record.name, [record.categoryPath], eans) && { excluded: modelExclusion(record.name, [record.categoryPath], eans)! }),
   };
 }

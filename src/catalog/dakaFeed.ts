@@ -13,7 +13,7 @@ import { isDakaProductPage } from '@/lib/retailers';
 import type { DakaStickMatch } from './offers/index';
 import type { FeedStickModel, PlutoStickModel, StickMatch } from './plutosportFeed';
 import { lengthInches } from './hockeyCityFeed';
-import { bySize, normalShoeSize, type ShoeModel } from './shoeFeed';
+import { bySize, modelExclusion, normalShoeSize, shoeRule, type ShoeModel } from './shoeFeed';
 
 /** Feed "Daka.nl: Fashion" (standard 7) for our media 441384; no key in it. */
 export const DAKA_FEED_URL =
@@ -257,8 +257,8 @@ export function dakaShoes(rows: readonly DakaRow[]): ShoeModel[] {
         url: first.url,
         name: first.title,
         brand: first.brand,
-        // Only the name says field or indoor here; a general shop category is never a source.
-        discipline: /\bindoor\b|zaal/i.test(first.title) ? ('zaal' as const) : ('onbekend' as const),
+        // Field or indoor only from the name: "indoor", "zaal", "court" or "futsal" (decision log 2026-12-03).
+        discipline: shoeRule([], first.title).discipline,
         junior: /\b(jr|junior|kids)\b/i.test(first.title) || childSizes,
         sizes,
         sizesInStock: [...new Set(inStock.map((row) => row.eu as string))].sort(bySize),
@@ -268,6 +268,13 @@ export function dakaShoes(rows: readonly DakaRow[]): ShoeModel[] {
         priceMax: Math.max(...prices),
         inStock: inStock.length > 0,
         categories: [],
+        ...withExclusion(first.title, sized.flatMap((row) => (row.ean ? [row.ean] : []))),
       };
     });
 }
+
+/** Left out with the reason the report gives (studs, running, walking, lifestyle). */
+const withExclusion = (name: string, eans: readonly string[]) => {
+  const excluded = modelExclusion(name, [], eans);
+  return excluded ? { excluded } : {};
+};

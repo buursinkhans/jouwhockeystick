@@ -5,7 +5,7 @@
  * Pure functions; downloading and writing live in scripts/shoe-import.ts.
  * Decision log 2026-10-31.
  */
-import { bySize, isHockeyShoePath, type ShoeModel } from '../shoeFeed';
+import { NEW_INDOOR_RULES, bySize, shoeRule, type ShoeModel, type ShoeRule } from '../shoeFeed';
 import { UNKNOWN, type Shoe, type ShoeListing } from './types';
 
 const BRAND_DISPLAY: Record<string, string> = {
@@ -68,13 +68,6 @@ export function articleCode(url: string): string | null {
   return match?.[1] ? match[1].toLowerCase() : null;
 }
 
-const INDOOR_PATH = /zaal|indoor/i;
-/**
- * Plutosport ("Hockey > Schoenen > Veldhockey") and HockeyCity ("Hockeyschoenen >
- * Veldhockeyschoenen") have a field path; PassaHockey's general path is no field claim.
- */
-const FIELD_PATH = /veld/i;
-
 export type ShoeImportGroup = {
   key: string;
   members: ShoeModel[];
@@ -99,7 +92,13 @@ export type ShoeImportResult = {
   decathlonNameOnly: { name: string; url: string }[];
   /** The same for Jumbo Sports pages (decision log 2026-12-01). */
   jumboNameOnly: { name: string; url: string }[];
+  /** Feed models left out, with the reason (studs, running, walking, lifestyle, indoor shoe without EAN). */
+  excluded: { shop: ShoeModel['shop']; name: string; url: string; reason: string }[];
+  /** Per imported model: field or indoor, and the rule that decided (decision log 2026-12-03). */
+  decisions: ShoeDecision[];
 };
+
+export type ShoeDecision = { slug: string; name: string; category: 'veld' | 'zaal' | 'onbekend'; rule: ShoeRule; shop?: ShoeModel['shop'] };
 
 const slugify = (text: string) =>
   text
@@ -167,19 +166,26 @@ function joinOnEan(groups: ShoeModel[][]): ShoeModel[][] {
   return [...joined.values()];
 }
 
-type Evidence = { category: 'veld' | 'zaal' | 'onbekend'; shop?: ShoeModel['shop']; conflict: boolean };
+type Evidence = { category: 'veld' | 'zaal' | 'onbekend'; shop?: ShoeModel['shop']; conflict: boolean; rule: ShoeRule };
 
-/** Field or indoor from the shops' own field and indoor categories (and "indoor" in a hockey-shoe name). */
+/**
+ * Field or indoor from the shops' own categories and names (shoeRule, decision log 2026-12-03): indoor
+ * from a hockey indoor path, an indoor-sport shoe path or an indoor word in the name; field only from a
+ * hockey path that says field. One shop field and another indoor: unknown, in the report.
+ */
 function categoryEvidence(members: readonly ShoeModel[]): Evidence {
-  const indoor = members.find(
-    (m) => m.categories.some((c) => isHockeyShoePath(c) && INDOOR_PATH.test(c)) || /\b(indoor|zaal)/i.test(m.name),
-  );
-  const field = members.find((m) => m.categories.some((c) => isHockeyShoePath(c) && FIELD_PATH.test(c)));
-  if (indoor && field) return { category: 'onbekend', conflict: true };
-  if (indoor) return { category: 'zaal', shop: indoor.shop, conflict: false };
-  if (field) return { category: 'veld', shop: field.shop, conflict: false };
-  return { category: 'onbekend', conflict: false };
+  const rules = members.map((m) => ({ member: m, ...shoeRule(m.categories, m.name) }));
+  const order: ShoeRule[] = ['hockey-zaalcategorie', 'zaalsport-categorie', 'naam: indoor of zaal', 'naam: court of futsal'];
+  const indoor = rules.filter((r) => r.discipline === 'zaal').sort((a, b) => order.indexOf(a.rule) - order.indexOf(b.rule))[0];
+  const field = rules.find((r) => r.discipline === 'veld');
+  if ((indoor && field) || rules.some((r) => r.rule === 'veld én zaal')) return { category: 'onbekend', conflict: true, rule: 'veld én zaal' };
+  if (indoor) return { category: 'zaal', shop: indoor.member.shop, conflict: false, rule: indoor.rule };
+  if (field) return { category: 'veld', shop: field.member.shop, conflict: false, rule: field.rule };
+  return { category: 'onbekend', conflict: false, rule: 'geen bron' };
 }
+
+/** The decisions that only the broader indoor rule of 2026-12-03 makes: "nieuw als zaal". */
+export const newIndoor = (decisions: readonly ShoeDecision[]) => decisions.filter((d) => d.category === 'zaal' && NEW_INDOOR_RULES.has(d.rule));
 
 function listing(shop: ShoeListing['shop'], pages: readonly ShoeModel[], date: string): ShoeListing {
   const inStock = pages.filter((p) => p.inStock);
@@ -265,12 +271,21 @@ export function buildShoeImport(
    */
   knownModelKeys: ReadonlySet<string> = new Set(),
 ): ShoeImportResult {
+  // Excluded models (studs, running, walking, lifestyle, indoor without EAN) only go to the report.
+  const all = [feeds.passa, feeds.pluto, feeds.hockeyCity ?? [], feeds.daka ?? [], feeds.decathlon ?? [], feeds.jumbo ?? []].flat();
+  const excluded = all
+    .filter((m) => m.excluded)
+    .map((m) => ({ shop: m.shop, name: m.name, url: m.url, reason: m.excluded! }))
+    .sort((a, b) => a.reason.localeCompare(b.reason) || a.name.localeCompare(b.name));
+  const kept = (models: readonly ShoeModel[] | undefined) => (models ?? []).filter((m) => !m.excluded);
+  feeds = { passa: kept(feeds.passa), pluto: kept(feeds.pluto), hockeyCity: kept(feeds.hockeyCity), daka: kept(feeds.daka), decathlon: kept(feeds.decathlon), jumbo: kept(feeds.jumbo) };
   const passa = groupShop(feeds.passa);
   const pluto = groupShop(feeds.pluto);
   const hockeyCity = groupShop(feeds.hockeyCity ?? []);
   const daka = groupShop(feeds.daka ?? []);
   const decathlon = groupShop(feeds.decathlon ?? []);
   const jumbo = groupShop(feeds.jumbo ?? []);
+  const decisions: ShoeDecision[] = [];
   const models = joinOnEan([...passa.groups, ...pluto.groups, ...hockeyCity.groups, ...daka.groups, ...decathlon.groups, ...jumbo.groups]);
   const splitCode = new Map([...passa.splitCode, ...pluto.splitCode, ...hockeyCity.splitCode, ...daka.splitCode, ...decathlon.splitCode, ...jumbo.splitCode]);
   // Shops whose models only come in when nothing else shows them (HockeyCity, Daka, Decathlon, Jumbo Sports):
@@ -338,6 +353,7 @@ export function buildShoeImport(
     let slug = slugify(code ? `${brand} ${model} ${code}` : `${brand} ${model}`);
     if (usedSlugs.has(slug)) slug = slugify(`${slug} ${articleCode(first.url) ?? eans[0] ?? first.url}`);
     usedSlugs.add(slug);
+    decisions.push({ slug, name: `${brand} ${model}`, category: evidence.category, rule: evidence.rule, ...(evidence.shop && { shop: evidence.shop }) });
 
     const cut = model.match(CUT)?.[1];
     const passaPage = modelListings.find((l) => l.shop === 'passasports')?.url;
@@ -348,7 +364,11 @@ export function buildShoeImport(
     const jumboPage = modelListings.find((l) => l.shop === 'jumbosports')?.url;
     const sizes = [...new Set(modelListings.flatMap((l) => l.sizes))].sort(bySize);
     const image = members.find((m) => m.imageUrl)?.imageUrl;
-    const shopLabel = (shop: ShoeModel['shop']) => `de categorie van ${shop}`;
+    // The source says what decided: a category of the shop, or the name the shop gives the model.
+    const shopLabel = (shop: ShoeModel['shop']) =>
+      evidence.rule.startsWith('naam')
+        ? `de productnaam bij ${shop} ("${members.find((m) => m.shop === shop)?.name ?? model}")`
+        : `de categorie van ${shop}${evidence.rule === 'zaalsport-categorie' ? ` (${members.find((m) => m.shop === shop)?.categories.find((c) => shoeRule([c], '').rule === 'zaalsport-categorie') ?? 'zaalsport'})` : ''}`;
     // HockeyCity's sizes come from its product pages, not from its feed.
     const sizeSource = members.every((m) => m.shop === 'HockeyCity')
       ? `Maten op de productpagina van HockeyCity op ${date}; geen maattabel van het merk.`
@@ -434,5 +454,39 @@ export function buildShoeImport(
     dakaNameOnly,
     decathlonNameOnly,
     jumboNameOnly,
+    excluded,
+    decisions: decisions.sort((a, b) => a.slug.localeCompare(b.slug)),
   };
+}
+
+/**
+ * The report lines every import script shares (decision log 2026-12-03): what was left out and why,
+ * which rule decided field or indoor per model, and the models that are indoor only by the broader rule.
+ */
+export function shoeReportLines(result: Pick<ShoeImportResult, 'excluded' | 'decisions'>): string[] {
+  const fresh = newIndoor(result.decisions);
+  const byRule = new Map<string, number>();
+  for (const d of result.decisions) byRule.set(`${d.category}: ${d.rule}`, (byRule.get(`${d.category}: ${d.rule}`) ?? 0) + 1);
+  return [
+    `## Welke regel besliste (${result.decisions.length} modellen)`,
+    '',
+    ...[...byRule].sort((a, b) => b[1] - a[1]).map(([rule, count]) => `- ${rule}: ${count}`),
+    '',
+    '<details><summary>Per model</summary>',
+    '',
+    ...result.decisions.map((d) => `- ${d.name}: ${d.category} (${d.rule}${d.shop ? `, ${d.shop}` : ''})`),
+    '',
+    '</details>',
+    '',
+    `## Nieuw als zaal (${fresh.length})`,
+    '',
+    'Zaal door de bredere regel van 2026-12-03: een zaal- of courtcategorie van een andere zaalsport, of "court" of "futsal" in de naam.',
+    '',
+    ...(fresh.length ? fresh.map((d) => `- ${d.name} (${d.rule})`) : ['Geen.']),
+    '',
+    `## Uitgesloten (${result.excluded.length})`,
+    '',
+    ...(result.excluded.length ? result.excluded.map((e) => `- ${e.name} (${e.shop}): ${e.reason}`) : ['Geen.']),
+    '',
+  ];
 }

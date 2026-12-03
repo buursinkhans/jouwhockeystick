@@ -37,7 +37,7 @@ import { DECATHLON_CONFIRMED, DECATHLON_REJECTED } from '../src/catalog/offers/d
 import { PASSAHOCKEY_FEED_URL, isJunior, parsePassaFeed, type PassaStickModel } from '../src/catalog/passaFeed';
 import { matchStick, type StickMatch } from '../src/catalog/plutosportFeed';
 import { DECATHLON_IMPORT, modelNameKey, toFeedProduct } from '../src/catalog/plutosportImport';
-import { buildShoeImport, modelKey } from '../src/catalog/shoes/feedImport';
+import { buildShoeImport, modelKey, shoeReportLines } from '../src/catalog/shoes/feedImport';
 import { IMPORTED_SHOES } from '../src/catalog/shoes/imported';
 import { DAKA_SHOES } from '../src/catalog/shoes/importedDaka';
 import { DECATHLON_SHOES } from '../src/catalog/shoes/importedDecathlon';
@@ -363,7 +363,8 @@ async function main() {
     writeFileSync(STICKS_PATH, sticksFile(date, run.products));
     writeFileSync(SHOES_PATH, shoesFile(date, run.shoes));
   }
-  writeFileSync(mdPath, report(run, rows, sticks, matches, shoeModels));
+  // Exclusions and the rule per shoe model (decision log 2026-12-03).
+  writeFileSync(mdPath, [report(run, rows, sticks, matches, shoeModels), '', ...shoeReportLines(shoeResult)].join('\n'));
   console.log(
     `${rows.length} regels; knoppen: ${Object.keys(stickOffers).length} sticks en ${Object.keys(shoeListings).length - run.shoes.length} schoenen; alleen bij Decathlon: ${run.products.length} sticks en ${run.shoes.length} schoenen.`,
   );

@@ -143,7 +143,8 @@ describe('shoe feed import: shops linked on EAN only', () => {
 });
 
 describe('shoe feed import: field or indoor only from a shop that says so', () => {
-  const one = (categories: string[], shop: ShoeModel['shop'] = 'PassaHockey', name = 'Asics Upcourt 6 Heren') =>
+  // A name without "court": since 2026-12-03 that word alone makes a shoe indoor.
+  const one = (categories: string[], shop: ShoeModel['shop'] = 'PassaHockey', name = 'Asics Gel-Peake 3 Heren') =>
     run(shop === 'PassaHockey' ? [page({ url: 'https://www.passasports.nl/x-1071a104-107', name, categories })] : [], shop === 'Plutosport' ? [page({ shop, url: 'https://www.plutosport.nl/x', name, categories })] : []).shoes[0]!;
 
   it('leaves the general PassaHockey category unknown: it is no field claim', () => {

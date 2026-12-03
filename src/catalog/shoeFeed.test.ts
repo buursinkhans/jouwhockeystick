@@ -29,7 +29,9 @@ describe('isHockeyShoe', () => {
   });
 
   it('needs a path that is itself about hockey shoes, not any hockey path (first run, 2026-10-27)', () => {
-    expect(isHockeyShoe(['Schoenen', 'Hockey > Black Friday', 'Volleybal > Volleybalschoenen'], 'adidas Crazyflight 7')).toBe(false);
+    // Since 2026-12-03 a shoe of another indoor sport counts (owner); a hockey path that is not about shoes still does not.
+    expect(isHockeyShoe(['Schoenen', 'Hockey > Black Friday', 'Volleybal > Volleybalschoenen'], 'adidas Crazyflight 7')).toBe(true);
+    expect(isHockeyShoe(['Schoenen', 'Hockey > Black Friday'], 'adidas Crazyflight 7')).toBe(false);
     expect(isHockeyShoe(['Schoenen', 'Hockey > Accessoires > Kledingaccessoires'], 'adidas Adilette Aqua')).toBe(false);
     expect(isHockeyShoe(['Hockey > Accessoires > Schoenaccessoires'], 'Smellwell Active')).toBe(false);
     expect(isHockeyShoe(['Schoenen', 'Hockey > Schoenen > Veldhockey'], 'Adidas DF24 Compo 6 Hockeystick Junior')).toBe(false);
