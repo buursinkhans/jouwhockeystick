@@ -20,6 +20,7 @@ import {
   profileLines,
   reasonText,
 } from '@/content/schoenenwijzer/resultCopy';
+import { nlDate } from '@/lib/dates';
 import type { ShoeAnswers } from '@/shoe-advice/answers';
 import { fitNotes, type FitParticular } from '@/shoe-advice/fitNotes';
 import type { ShoeAdvice, ShoeAdviceItem } from '@/shoe-advice/types';
@@ -88,7 +89,7 @@ function Item({ item, extraChecks, certaintyOf }: { item: ShoeAdviceItem; extraC
       </p>
       <p className="mt-1 text-xs text-lijngrijs">
         Bron: {item.sources.map((s) => SOURCE_NAME[s]).join(' en ') || 'geen'}
-        {item.lastChecked && ` · gecontroleerd op ${item.lastChecked}`}
+        {item.lastChecked && ` · gecontroleerd op ${nlDate(item.lastChecked)}`}
       </p>
 
       {item.offers.length > 0 && (
