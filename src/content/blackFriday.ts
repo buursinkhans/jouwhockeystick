@@ -154,9 +154,11 @@ export const BLACK_FRIDAY = {
   title: `Black Friday hockey ${year}: hockeysticks en hockeyschoenen vergelijken`,
   seoTitle: `Black Friday hockey ${year}: sticks en schoenen vergelijken`,
   metaDescription: `Black Friday is op ${nlDate(day)}. Zie welke hockeywinkels een actie hebben en vergelijk hockeysticks en hockeyschoenen op prijs bij meerdere winkels.`,
+  /** Used once the campaign weekend is over. */
+  metaDescriptionAfter: `Black Friday ${year} is voorbij. Vergelijk hockeysticks en hockeyschoenen op de actuele prijs bij meerdere winkels.`,
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-11-10',
-  updatedAt: '2026-11-10',
+  updatedAt: '2026-12-04',
   intro: {
     voor: `Black Friday ${year} is op vrijdag ${nlDate(day)}. Hier zie je welke hockeywinkels een actie hebben, wat die inhoudt en wanneer we dat hebben nagekeken. Daaronder vergelijk je hockeysticks en hockeyschoenen op de actuele prijs bij meerdere winkels, en lees je waar je op let, zodat je een stick koopt die past.`,
     actief: `Het is Black Friday-weekend, van ${nlDate(day)} tot en met Cyber Monday ${nlDate(lastDay)}. Hier zie je welke hockeywinkels een actie hebben en wanneer we dat hebben nagekeken. Daaronder vergelijk je hockeysticks en hockeyschoenen op de actuele prijs bij meerdere winkels, en lees je waar je op let.`,
@@ -229,7 +231,7 @@ export const BLACK_FRIDAY = {
       },
       {
         title: 'Een stick als cadeau',
-        body: 'Koop je een stick voor Sinterklaas of kerst zonder dat het kind erbij is? Vraag de lichaamslengte en of het veld of zaal speelt, en bewaar het bonnetje.',
+        body: 'Koop je een stick voor kerst zonder dat het kind erbij is? Vraag de lichaamslengte en of het veld of zaal speelt, en bewaar het bonnetje.',
         href: '/kennis/hockeystick-cadeau',
         link: 'Stick als cadeau',
       },

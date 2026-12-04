@@ -21,11 +21,12 @@ import { RETAILERS } from '@/lib/retailers';
 import { absoluteUrl, pageMetadata, SITE_NAME } from '@/lib/site';
 import { nlDate } from '@/lib/dates';
 
-export const metadata = pageMetadata({
-  title: BLACK_FRIDAY.seoTitle,
-  description: BLACK_FRIDAY.metaDescription,
-  path: BLACK_FRIDAY.path,
-});
+const description = (now: Date) =>
+  campaignPhase(BLACK_FRIDAY_EDITION, amsterdamDate(now)) === 'afgelopen' ? BLACK_FRIDAY.metaDescriptionAfter : BLACK_FRIDAY.metaDescription;
+
+export function generateMetadata() {
+  return pageMetadata({ title: BLACK_FRIDAY.seoTitle, description: description(new Date()), path: BLACK_FRIDAY.path });
+}
 
 // The phase (before, during, after) and the 14-day rules depend on the date: rebuild once a day.
 export const revalidate = 86400;
@@ -71,7 +72,7 @@ export default function BlackFridayPage() {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: BLACK_FRIDAY.title,
-    description: BLACK_FRIDAY.metaDescription,
+    description: description(now),
     url,
     inLanguage: 'nl-NL',
     datePublished: BLACK_FRIDAY.publishedAt,
@@ -198,7 +199,7 @@ export default function BlackFridayPage() {
               );
             })}
           </ul>
-          <p className="mt-3 text-xs text-lijngrijs">{BLACK_FRIDAY.shops.order}</p>
+          {phase !== 'afgelopen' && <p className="mt-3 text-xs text-lijngrijs">{BLACK_FRIDAY.shops.order}</p>}
           <PartnerLinkNote />
         </section>
 
@@ -287,7 +288,8 @@ export default function BlackFridayPage() {
         <FaqSection
           id="bf-faq-heading"
           heading={BLACK_FRIDAY.faq.heading}
-          items={BLACK_FRIDAY.faq.items}
+          // "When do the offers start" has no answer worth reading once the weekend is over.
+          items={phase === 'afgelopen' ? BLACK_FRIDAY.faq.items.filter((item) => !item.question.startsWith('Wanneer beginnen')) : BLACK_FRIDAY.faq.items}
           url={url}
           wrap={(list) => (
             <TrackedBlock page="black-friday" block="faq">

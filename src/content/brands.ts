@@ -289,7 +289,7 @@ export const BRAND_PROFILES: BrandProfile[] = [
     philosophy: {
       paragraphs: [
         'Y1 ontwikkelt samen met de spelers die ermee spelen. Elke stick wordt volgens Y1 gevormd, gewogen en getest met atleten die er elke week mee op het veld staan, en internationals denken mee over het ontwerp. Werkt iets niet op zaterdag, dan gaat het niet de deur uit, zegt het merk.',
-        'Per stick beschrijft Y1 welke vaardigheid de vorm moet helpen, zoals 3D-acties, liften op de backhand of de sleeppush. Daarnaast noemt Y1 zich sinds 2021 het eerste klimaatneutrale hockeymerk; de uitstoot van elke stick wordt volgens Y1 gecompenseerd.',
+        'Per stick beschrijft Y1 welke vaardigheid de vorm moet helpen, zoals 3D-acties, liften op de backhand of de sleeppush. Y1 noemt zich ook sinds 2021 het eerste klimaatneutrale hockeymerk; de uitstoot van elke stick wordt volgens Y1 gecompenseerd.',
       ],
       sources: [
         {

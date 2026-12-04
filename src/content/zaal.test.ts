@@ -61,7 +61,7 @@ describe('/zaalsticks copy', () => {
 
   it('stays honest: no overclaims, no best stick, no exclamation mark or dash in running text, no old finder', () => {
     const price = ZAAL.faq.price.answer(20, '€30', '€250');
-    expect(price).toMatch(/inclusief verzendkosten voor zover die bekend zijn/);
+    expect(price).toMatch(/inclusief verzendkosten als we die kennen/);
     const texts = [
       ZAAL.intro,
       ZAAL.stickwijzerNote,

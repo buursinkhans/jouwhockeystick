@@ -56,7 +56,7 @@ describe('model certainty (laag C per model)', () => {
     const feedIndoor = getImportedShoes().find((s) => s.category.value === 'zaal')!;
     expect(await modelPage(feedIndoor.slug)).toContain(NON_MARKING_WARNING.onbekend);
     // And on the cards in the overview.
-    expect(await overview({ type: 'zaal' })).toContain('Let op: niet bevestigd dat de zool non-marking is.');
+    expect(await overview({ type: 'zaal' })).toContain('Niet bevestigd dat de zool non-marking is.');
   });
 });
 

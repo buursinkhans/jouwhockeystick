@@ -202,7 +202,7 @@ export function reasonText(
       // The level the advice was made with (adviceLevel), not a price-based estimate.
       return EXPERIENCE_REASON[adviceLevel(product) ?? product.experienceLevel.value];
     case 'CONTROL_FOCUS':
-      return `Met ${carbon}% carbon is dit een relatief zachte, controlegerichte opbouw; dat past doorgaans beter bij het leren aannemen en passen.`;
+      return `Met ${carbon}% carbon is dit een relatief zachte, controlegerichte opbouw; dat past meestal beter bij het leren aannemen en passen.`;
     case 'GOAL_FIT':
       return `Het profiel ${bow} is een logische richting voor ${listGoals(reason.goals ?? [])}.`;
     case 'BOW_FIT':
@@ -258,9 +258,9 @@ export const CAUTION_TEXT: Record<CautionCode, string> = {
 
 export const LESS_SUITABLE_FOR: Record<ExperienceLevel, string> = {
   beginner:
-    'Minder passend als de speler aantoonbaar technisch verder is en een directere stick zoekt.',
-  gevorderd: 'Minder passend als aannemen en passen nog niet stabiel gaan.',
-  ervaren: 'Minder passend voor spelers die de basistechniek nog ontwikkelen.',
+    'Minder geschikt als de speler aantoonbaar technisch verder is en een directere stick zoekt.',
+  gevorderd: 'Minder geschikt als aannemen en passen nog niet stabiel gaan.',
+  ervaren: 'Minder geschikt voor spelers die de basistechniek nog ontwikkelen.',
 };
 
 /** Shown when the player wants to stay with a brand but none of its sticks fit. */

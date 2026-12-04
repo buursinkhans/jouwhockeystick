@@ -101,16 +101,15 @@ describe('Hockeystick als cadeau (decision log 2026-11-13)', () => {
   });
 });
 
-describe('Sinterklaas and Christmas (owner, 2026-11-15)', () => {
-  it('names both holidays in the search title, the meta and a section, without delivery promises', () => {
-    expect(article.seoTitle).toBe('Hockeystick als cadeau voor Sinterklaas of kerst');
+describe('Christmas (owner, 2026-12-04, after Sinterklaas)', () => {
+  it('aims the search title, the meta and a section at Christmas, without delivery promises', () => {
+    expect(article.seoTitle).toBe('Hockeystick als kerstcadeau voor een kind');
     expect(article.seoTitle!.length).toBeLessThanOrEqual(60);
-    expect(article.metaDescription).toMatch(/Sinterklaas of kerst/);
+    expect(article.metaDescription).toMatch(/kerstcadeau/);
     expect(article.metaDescription.length).toBeLessThanOrEqual(155);
+    expect(text).not.toMatch(/Sinterklaas|Pakjesavond/);
     const section = JSON.stringify(article.sections.find((s) => s.id === 'sinterklaas-kerst'));
-    expect(section).toContain('5 december');
-    expect(section).toContain('6 december');
     expect(section).toContain('geen levertijden');
-    expect(section).not.toMatch(/morgen in huis|vandaag besteld|gegarandeerd|op tijd binnen/i);
+    expect(section).not.toMatch(/morgen in huis|vandaag besteld|gegarandeerd|op tijd binnen/i);
   });
 });

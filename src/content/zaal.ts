@@ -117,7 +117,7 @@ export const ZAAL = {
   },
   choosing: {
     heading: 'Waar let je op bij een zaalstick?',
-    note: 'Dit is onze redactionele vertaling van de spelregels naar een keuze, geen meting.',
+    note: 'Dit is onze vertaling van de spelregels naar een keuze, geen meting.',
     items: [
       {
         title: 'Lengte',
@@ -125,7 +125,7 @@ export const ZAAL = {
       },
       {
         title: 'Controle boven slagkracht',
-        body: 'Omdat je in de zaal niet slaat, weegt balcontrole bij het aannemen en pushen doorgaans zwaarder dan maximale power.',
+        body: 'Omdat je in de zaal niet slaat, weegt balcontrole bij het aannemen en pushen meestal zwaarder dan maximale power.',
       },
       {
         title: 'Bow-profiel',
@@ -143,7 +143,7 @@ export const ZAAL = {
     items: [
       'De redactie van jouwhockeystick.nl schrijft het advies. Wie dat zijn, lees je op [over ons](/over-ons); hoe we tot een advies komen in [zo werkt ons advies](/methodiek).',
       'Productgegevens komen van de website van het merk, of van een winkel als het merk ze niet noemt. Op de pagina van elke stick staat per gegeven de bron en de datum. Sticks uit de winkelfeeds zijn nog niet met de hand gecontroleerd; zonder filter laad je ze met de knop onder de lijst.',
-      'Prijzen komen uit de productfeeds van onze partnerwinkels, worden wekelijks bijgewerkt en zijn hooguit 14 dagen oud, inclusief verzendkosten voor zover bekend.',
+      'Prijzen komen uit de productfeeds van onze partnerwinkels, worden wekelijks bijgewerkt en zijn hooguit 14 dagen oud, inclusief verzendkosten als we die kennen.',
       'We krijgen een vergoeding als je via een link koopt. Dat verandert de volgorde niet: de lijst staat op prijs, en de winkel is de verkoper. Hoe de winkels verschillen lees je in [waar koop je een hockeystick?](/kennis/waar-koop-je-een-hockeystick)',
     ],
   },
@@ -187,7 +187,7 @@ export const ZAAL = {
     price: {
       question: 'Wat kost een zaalhockeystick?',
       answer: (count: number, min: string, max: string) =>
-        `In onze catalogus staan ${count} zaalhockeysticks met een richtprijs van ${min} tot ${max}. Op de pagina van elke stick zie je bij welke partnerwinkels hij te koop is en voor welke prijs, inclusief verzendkosten voor zover die bekend zijn; die prijzen werken we wekelijks bij. Waar het verschil in zit en wat je voor je budget kunt verwachten, lees je in [wat krijg je voor een klein of ruim budget?](/kennis/zaalstick-budget).`,
+        `In onze catalogus staan ${count} zaalhockeysticks met een richtprijs van ${min} tot ${max}. Op de pagina van elke stick zie je bij welke partnerwinkels hij te koop is en voor welke prijs, inclusief verzendkosten als we die kennen; die prijzen werken we wekelijks bij. Waar het verschil in zit en wat je voor je budget kunt verwachten, lees je in [wat krijg je voor een klein of ruim budget?](/kennis/zaalstick-budget).`,
     },
   },
   stickwijzerNote:

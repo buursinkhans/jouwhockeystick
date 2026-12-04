@@ -64,7 +64,7 @@ function ReasonSource({
       .map((id) => QUESTIONS[id].shortLabel)
       .join(', ');
     return (
-      <>Redactionele adviesregel — gebaseerd op je antwoorden: {basedOn}</>
+      <>Redactionele adviesregel, gebaseerd op je antwoorden: {basedOn}</>
     );
   }
   const sourced = product[reason.evidence.field];
@@ -331,10 +331,10 @@ export function RecommendationCard({
             </li>
           ))}
           <li>
-            <span className="font-medium">Eigen meting</span> — niet gemeten.
+            <span className="font-medium">Eigen meting</span>: niet gemeten.
           </li>
           <li>
-            <span className="font-medium">Praktijktest</span> — nog niet getest.
+            <span className="font-medium">Praktijktest</span>: nog niet getest.
           </li>
         </ul>
         <p className="mt-2 text-inkt/80">
