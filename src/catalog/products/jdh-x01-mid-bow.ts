@@ -18,14 +18,14 @@ export const jdhX01MidBow: Product = {
       'JDH omschrijft dit model expliciet als "ideal for developing technique... beginner and young players".',
     sourceUrl: 'https://jdhsports.eu/product/x01-mid-bow',
     modelYear: 2025,
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   recommendedPositions: {
     value: ['verdediger', 'middenvelder', 'aanvaller'],
     source: 'editorial-estimate',
     sourceLabel:
       'JDH noemt geen specifieke veldpositie, alleen "beginner and young players" (all-round).',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   bowProfile: {
     value: 'midbow',
@@ -33,14 +33,14 @@ export const jdhX01MidBow: Product = {
     sourceLabel:
       'JDH noemt de curve "Neutral (260mm from the toe of the stick)", wat overeenkomt met een mid-bow.',
     sourceUrl: 'https://jdhsports.eu/product/x01-mid-bow',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   carbonPercentage: {
     value: 30,
     source: 'brand-website',
     sourceLabel: 'JDH vermeldt expliciet "30%" carbon.',
     sourceUrl: 'https://jdhsports.eu/product/x01-mid-bow',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   weightGrams: {
     value: 505,
@@ -48,20 +48,20 @@ export const jdhX01MidBow: Product = {
     sourceLabel:
       'JDH vermeldt een gewichtsbereik van 500–510 gram; hier het gemiddelde getoond.',
     sourceUrl: 'https://jdhsports.eu/product/x01-mid-bow',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   lengthsInches: {
     value: [36.5, 37.5],
     source: 'brand-website',
     sourceUrl: 'https://jdhsports.eu/product/x01-mid-bow',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   priceIndicativeEur: {
     value: 130,
     source: 'brand-website',
     sourceLabel: 'Adviesprijs zoals vermeld op de officiële JDH-website.',
     sourceUrl: 'https://jdhsports.eu/product/x01-mid-bow',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   stock: {
     value: 'available',
@@ -79,7 +79,7 @@ export const jdhX01MidBow: Product = {
     source: 'editorial-estimate',
     sourceLabel:
       'Eigen inschatting op basis van de door JDH vermelde specificaties.',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   pointsOfAttention: {
     value: [
@@ -89,6 +89,6 @@ export const jdhX01MidBow: Product = {
     source: 'editorial-estimate',
     sourceLabel:
       'Eigen inschatting op basis van de door JDH vermelde specificaties.',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
 };

@@ -18,14 +18,14 @@ export const jdhX93ProBow: Product = {
       'JDH vermeldt geen expliciet niveau, maar de naam "Pro Bow", het hoge carbonpercentage (95%) en de prijspositionering wijzen op ervaren spelers.',
     sourceUrl: 'https://jdhsports.eu/product/x93-pro-bow',
     modelYear: 2025,
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   recommendedPositions: {
     value: ['middenvelder', 'aanvaller'],
     source: 'editorial-estimate',
     sourceLabel:
       'JDH omschrijft dit model als geschikt voor "quick movements, precise passes, and controlled flicks" — ingeschat als middenvelder/aanvaller.',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   bowProfile: {
     value: 'probow',
@@ -33,14 +33,14 @@ export const jdhX93ProBow: Product = {
     sourceLabel:
       'De modelnaam van JDH is "Pro Bow"; JDH omschrijft de curve als "Medium curve (250mm from the hook of the stick)".',
     sourceUrl: 'https://jdhsports.eu/product/x93-pro-bow',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   carbonPercentage: {
     value: 95,
     source: 'brand-website',
     sourceLabel: 'JDH vermeldt expliciet "Carbon: 95%".',
     sourceUrl: 'https://jdhsports.eu/product/x93-pro-bow',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   weightGrams: {
     value: 510,
@@ -48,20 +48,20 @@ export const jdhX93ProBow: Product = {
     sourceLabel:
       'JDH vermeldt een gewichtsbereik van 505–515 gram; hier het gemiddelde getoond.',
     sourceUrl: 'https://jdhsports.eu/product/x93-pro-bow',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   lengthsInches: {
     value: [36.5, 37.5, 38.5],
     source: 'brand-website',
     sourceUrl: 'https://jdhsports.eu/product/x93-pro-bow',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   priceIndicativeEur: {
     value: 350,
     source: 'brand-website',
     sourceLabel: 'Adviesprijs zoals vermeld op de officiële JDH-website.',
     sourceUrl: 'https://jdhsports.eu/product/x93-pro-bow',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   stock: {
     value: 'available',
@@ -79,7 +79,7 @@ export const jdhX93ProBow: Product = {
     source: 'editorial-estimate',
     sourceLabel:
       'Eigen inschatting op basis van de door JDH vermelde specificaties.',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   pointsOfAttention: {
     value: [
@@ -89,6 +89,6 @@ export const jdhX93ProBow: Product = {
     source: 'editorial-estimate',
     sourceLabel:
       'Eigen inschatting op basis van de door JDH vermelde specificaties.',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
 };
