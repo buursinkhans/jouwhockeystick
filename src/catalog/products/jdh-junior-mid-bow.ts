@@ -18,13 +18,13 @@ export const jdhJuniorMidBow: Product = {
       'JDH omschrijft dit model expliciet als "perfect for young players just starting hockey".',
     sourceUrl: 'https://jdhsports.eu/product/junior-mid-bow',
     modelYear: 2025,
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   recommendedPositions: {
     value: ['verdediger', 'middenvelder', 'aanvaller'],
     source: 'editorial-estimate',
     sourceLabel: 'JDH noemt geen specifieke veldpositie voor dit instapmodel.',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   bowProfile: {
     value: 'midbow',
@@ -32,7 +32,7 @@ export const jdhJuniorMidBow: Product = {
     sourceLabel:
       'JDH noemt de curve "Neutral (380–400mm from the toe of the stick)", wat overeenkomt met een mid-bow — de modelnaam zelf noemt dit ook "Mid Bow".',
     sourceUrl: 'https://jdhsports.eu/product/junior-mid-bow',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   carbonPercentage: {
     value: 0,
@@ -40,7 +40,7 @@ export const jdhJuniorMidBow: Product = {
     sourceLabel:
       'JDH omschrijft dit model als "100% Composite/Fiberglass" — geen carbon vermeld.',
     sourceUrl: 'https://jdhsports.eu/product/junior-mid-bow',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   weightGrams: {
     value: 445,
@@ -48,20 +48,20 @@ export const jdhJuniorMidBow: Product = {
     sourceLabel:
       'JDH vermeldt een gewichtsbereik van 420–475 gram (afhankelijk van lengte); hier het gemiddelde getoond.',
     sourceUrl: 'https://jdhsports.eu/product/junior-mid-bow',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   lengthsInches: {
     value: [30, 32, 34, 35],
     source: 'brand-website',
     sourceUrl: 'https://jdhsports.eu/product/junior-mid-bow',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   priceIndicativeEur: {
     value: 85,
     source: 'brand-website',
     sourceLabel: 'Adviesprijs zoals vermeld op de officiële JDH-website.',
     sourceUrl: 'https://jdhsports.eu/product/junior-mid-bow',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   stock: {
     value: 'available',
@@ -79,7 +79,7 @@ export const jdhJuniorMidBow: Product = {
     source: 'editorial-estimate',
     sourceLabel:
       'Eigen inschatting op basis van de door JDH vermelde specificaties.',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
   pointsOfAttention: {
     value: [
@@ -89,6 +89,6 @@ export const jdhJuniorMidBow: Product = {
     source: 'editorial-estimate',
     sourceLabel:
       'Eigen inschatting op basis van de door JDH vermelde specificaties.',
-    lastVerifiedAt: '2026-09-26',
+    lastVerifiedAt: '2026-12-04',
   },
 };
