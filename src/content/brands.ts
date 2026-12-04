@@ -135,7 +135,7 @@ export const BRAND_PROFILES: BrandProfile[] = [
       'https://cdn.prod.website-files.com/66a8c3d29cba08af0beff107/66aac20d941be1874fe1c466_logo-white-jdh.avif',
     logoBackground: 'dark',
     characteristics:
-      'JDH is een multisportmerk ("All Sports. One Goal.") met voor hockey de merkfilosofie "Beyond limits. Powered by performance. Driven by discipline." JDH noemt op zijn site geen specifieke, eigen materiaaltechnologie zoals sommige concurrenten wel doen.',
+      'JDH is een multisportmerk ("All Sports. One Goal."). Voor hockey is de merkfilosofie "Beyond limits. Powered by performance. Driven by discipline." JDH noemt op zijn site geen eigen materiaaltechnologie.',
     characteristicsSourceUrl: 'https://www.jdhsports.eu',
     nationalTeamNote:
       'JDH voert Koen Bijen (Oranje heren, olympisch kampioen Parijs 2024) en Marijn Veen (Oranje dames, olympisch kampioen Parijs 2024) op als ambassadeur. Dat is onafhankelijk bevestigd via hockey.nl.',

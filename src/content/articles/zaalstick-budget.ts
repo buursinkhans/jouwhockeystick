@@ -101,7 +101,7 @@ export const zaalstickBudget: Article = {
       level: 2,
       body: [
         'Alle prijzen hier zijn richtprijzen uit onze catalogus, geen live prijzen. De actuele prijs en de leverbare maten zie je bij de winkel. Kortingen noemen we bewust niet.',
-        'De tekst per prijsniveau komt rechtstreeks uit de catalogus. Is iets niet bekend, dan laten we het weg. We gaan niet gokken.',
+        'De cijfers per prijsniveau komen rechtstreeks uit de catalogus. Wat niet bekend is, vullen we niet zelf in.',
       ],
     },
     ...tiers.flatMap((tier): Article['sections'] => [
@@ -120,12 +120,12 @@ export const zaalstickBudget: Article = {
       heading: 'Waar merk je het verschil?',
       level: 2,
       body: [
-        'Een paar dingen om op te letten:',
+        'Let vooral op deze punten:',
         {
           type: 'list',
           items: [
             '**Materiaal en carbon.** Meer carbon maakt een stick stijver. Maar in de zaal sla je niet, dus die extra stijfheid levert bij pushen en aannemen misschien weinig op. Een soepele stick vergeeft het juist als een aanname net niet lukt.',
-            '**Bow-profiel.** Een low bow is gemaakt voor flicks en 3D-acties en vraagt meer techniek. Een mid bow is rustiger. Het verschil lees je in [low bow of mid bow](/kennis/low-bow-vs-mid-bow). Het profiel is dus een keuze, geen kwaliteitslabel.',
+            '**Bow-profiel.** Een low bow is gemaakt voor flicks en 3D-acties en vraagt meer techniek. Een mid bow is rustiger. Het verschil lees je in [low bow of mid bow](/kennis/low-bow-vs-mid-bow). Het ene profiel is niet beter dan het andere: kies op wat je in de zaal veel doet.',
             '**Maat.** Die kies je op lichaamslengte, niet op budget. Kijk in de [hockeystick lengte tabel](/kennis/hockeystick-lengte-tabel).',
           ],
         },
@@ -136,7 +136,7 @@ export const zaalstickBudget: Article = {
       heading: 'Niet elke zaalstick is bij bol.com te koop',
       level: 2,
       body: [
-        'Is een stick niet bij bol.com te koop, dan zie je dat meteen bij de stick. We sturen je dan niet door naar een ander model dat toevallig wel te koop is.',
+        'Is een stick niet bij bol.com te koop, dan zie je dat meteen bij de stick. We sturen je dan niet door naar een ander model dat wel te koop is.',
       ],
     },
     {
@@ -150,7 +150,7 @@ export const zaalstickBudget: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-10-11',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-04',
   sources: [
     {
       label: ZAAL_SOURCES.indoorRules.label,

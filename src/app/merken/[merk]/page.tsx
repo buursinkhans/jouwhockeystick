@@ -145,7 +145,7 @@ export default async function BrandPage({ params }: { params: Promise<{ merk: st
               Meer {brand}-modellen
             </h2>
             <p className="mt-2 text-inkt/80">
-              Naast deze sticks voert de catalogus meer {brand}-modellen waarvan de gegevens uit de winkelomschrijving komen en
+              In de catalogus staan ook meer {brand}-modellen waarvan de gegevens uit de winkelomschrijving komen en
               nog niet met de hand zijn gecontroleerd.{' '}
               {fieldPage && (
                 <Link href={`/sticks?brand=${encodeURIComponent(brand)}`} className="font-semibold text-veld hover:underline">

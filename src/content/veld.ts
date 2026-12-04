@@ -71,7 +71,7 @@ export const VELD = {
     fit: {
       question: 'Hoe vind je een veldhockeystick die bij je past?',
       answer:
-        'Filter eerst op niveau en op je lengte (die vind je in de [lengtetabel](/kennis/hockeystick-lengte-tabel)), en daarna op budget en kromming. Leg dan sticks van hetzelfde niveau naast elkaar. Liever hulp? De [stickwijzer](/stickwijzer) vraagt naar je niveau, speelstijl en budget en geeft maximaal drie sticks, met de redenen erbij. Hoe je in drie stappen kiest, lees je in [welke hockeystick kopen?](/kennis/hoe-kies-je-de-juiste-hockeystick)',
+        'Filter eerst op niveau en op je lengte (die vind je in de [lengtetabel](/kennis/hockeystick-lengte-tabel)), en daarna op budget en kromming. Leg dan sticks van hetzelfde niveau naast elkaar. Liever hulp? De [stickwijzer](/stickwijzer) vraagt naar je niveau, speelstijl en budget en geeft maximaal drie sticks, met de redenen erbij. Hoe je kiest, lees je in [welke hockeystick kopen?](/kennis/hoe-kies-je-de-juiste-hockeystick)',
     },
     prices: {
       question: 'Waar komen de winkelprijzen vandaan?',
