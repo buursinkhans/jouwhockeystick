@@ -151,6 +151,10 @@ jobs:
           git commit -m "Catalogus: PassaHockey-feed bijgewerkt ($(date -u +%F))"
           git push origin "$branch"
           { cat "$RUNNER_TEMP/import.md"; if [ -f "$RUNNER_TEMP/pluto-koppelingen.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/pluto-koppelingen.md"; fi; if [ -f "$RUNNER_TEMP/bol-prices.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/bol-prices.md"; fi; if [ -f "$RUNNER_TEMP/shoe-attributes.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/shoe-attributes.md"; fi; if [ -f "$RUNNER_TEMP/shoes.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/shoes.md"; fi; if [ -f "$RUNNER_TEMP/hockeycity.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/hockeycity.md"; fi; if [ -f "$RUNNER_TEMP/daka.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/daka.md"; fi; if [ -f "$RUNNER_TEMP/decathlon.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/decathlon.md"; fi; if [ -f "$RUNNER_TEMP/jumbosports.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/jumbosports.md"; fi; printf '\n\n_Gemaakt door de wekelijkse PassaHockey-sync. Merge om prijzen, voorraad en nieuwe sticks live te zetten; deze workflow merget nooit zelf._\n'; } > "$RUNNER_TEMP/body.md"
+          # The full reports stay readable in the run summary; the pull request text has a GitHub limit
+          # of 65,536 characters (decision log 2026-12-04).
+          cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
+          node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/fit-pr-body.ts "$RUNNER_TEMP/body.md"
           gh pr create --base main --head "$branch" --title "Catalogus: PassaHockey-feed bijgewerkt ($(date -u +%F))" --body-file "$RUNNER_TEMP/body.md"
           # PRs opened with the workflow token do not trigger other workflows; start the quality check explicitly.
           gh workflow run ci.yml --ref "$branch"

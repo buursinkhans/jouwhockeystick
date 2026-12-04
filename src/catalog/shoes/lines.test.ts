@@ -68,3 +68,14 @@ describe('field or indoor confirmed by hand (decision log 2026-12-04)', () => {
     expect(getShoeBySlug('osaka-ryu-court')?.category.value).not.toBe('veld');
   });
 });
+
+describe('shop words in names (decision log 2026-12-04)', () => {
+  it('puts the Decathlon spellings in the line of the model: sport, colours, "voor volwassenen" and "Ff4" do not split it', () => {
+    const key = (model: string) => lineKey({ brand: 'ASICS', model });
+    expect(key('Volleybalschoenen Sky Elite Ff4 Heren Wit/Blauw/Groen')).toBe(key('Sky Elite FF 4 Heren'));
+    expect(key('Volleybalschoenen Voor Volwassenen – Gel Spike Grijs En Wit')).toBe(key('Volleybalschoenen Gel Spike Wit/Zwart'));
+    // "Gel-Peake 3" keeps its hyphen, and a different cut stays a different line.
+    expect(key('Gel-Peake 3')).toBe(key('Gel-Peake 3 Dames'));
+    expect(key('Sky Elite FF MT 4 Dames')).not.toBe(key('Sky Elite FF 4 Dames'));
+  });
+});

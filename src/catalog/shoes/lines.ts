@@ -13,11 +13,16 @@ const GENDER: Record<string, 'Heren' | 'Dames'> = {
 };
 const AGE = new Set(['junior', 'jr', 'kids', 'kid', 'kinder', 'kinderen', 'kind', 'gs', 'ps', 'youth', 'jongens', 'meisjes']);
 /** Words that say nothing about the model: adult size, unisex, shop words. */
-const NEUTRAL = new Set(['senior', 'sr', 'unisex', 'hockey', 'shoe', 'shoes', 'hockeyschoenen', 'hockeyschoen', 'hockeyshoes', 'schoenen', 'schoen', 'indoorschoenen', 'zaalhockeyschoenen']);
+const NEUTRAL = new Set(['senior', 'sr', 'unisex', 'hockey', 'shoe', 'shoes', 'hockeyschoenen', 'hockeyschoen', 'hockeyshoes', 'schoenen', 'schoen', 'indoorschoenen', 'zaalhockeyschoenen',
+  // Shop words of other indoor sports in Decathlon's and Plutosport's names (2026-12-04).
+  'volleybalschoenen', 'handbalschoenen', 'badmintonschoenen', 'basketbalschoenen', 'squashschoenen', 'zaalvoetbalschoenen', 'zaalschoenen',
+  'indoorsportschoenen', 'zaalsportschoenen', 'sportschoenen', 'voor', 'volwassenen', 'uniseks', 'en', 'met', 'veters', 'vetersluiting', 'lage', 'hoge',
+]);
 const COLOURS = new Set([
   'zwart', 'wit', 'blauw', 'rood', 'roze', 'geel', 'groen', 'oranje', 'paars', 'grijs', 'zilver', 'goud', 'bruin', 'beige', 'lichtblauw', 'donkerblauw',
   'black', 'white', 'blue', 'red', 'pink', 'yellow', 'green', 'orange', 'purple', 'grey', 'gray', 'silver', 'gold', 'brown', 'navy', 'teal', 'lime',
   'coral', 'mint', 'turquoise', 'fuchsia', 'neon', 'multicolor', 'multicolour', 'multi', 'core', 'cloud', 'midnight', 'raspberry', 'aqua',
+  'marineblauw', 'neongeel', 'neongroen', 'neonpaars', 'neonroze', 'koraalroze', 'koraal', 'fluo', 'fluogeel', 'antraciet', 'lavendel', 'grijsbeige', 'korenblauw', 'zilvergrijs',
 ]);
 /** Editions and closures that are the same model (owner, 2026-12-03). */
 const EDITION_AND_CLOSURE = new Set(['limited', 'edition', 'velcro', 'klittenband', 'hook', 'loop', 'strap']);
@@ -26,7 +31,9 @@ type Token = { raw: string; word: string };
 
 const tokens = (text: string): Token[] =>
   text
-    .split(/[\s/]+/)
+    // "Ff4" and "FF 4" are the same generation.
+    .replace(/\bff\s?(\d)\b/gi, 'FF $1')
+    .split(/[\s/–—-]*[\s/–—]+[\s/–—-]*/)
     .filter(Boolean)
     // "+Slide" and "+ Slide" are the same word.
     .map((raw) => ({ raw: raw.replace(/^\+/, ''), word: raw.toLowerCase().replace(/[^a-z0-9.-]/g, '') }))
