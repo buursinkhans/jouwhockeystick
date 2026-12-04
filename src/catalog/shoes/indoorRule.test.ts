@@ -27,11 +27,11 @@ describe('the indoor rule: any indoor or court shoe counts as indoor (owner, 202
     expect(newIndoor(result.decisions)).toHaveLength(1);
   });
 
-  it('counts volleyball, handball, badminton, squash, futsal and basketball shoe paths, not tennis, padel or korfbal', () => {
-    for (const path of ['Volleybal > Volleybalschoenen', 'Handbal > Sale > Handbalschoenen', 'Badminton > Badmintonschoenen', 'Squash > Schoenen', 'Zaalvoetbal > Futsalschoenen', 'Basketbal > Basketbalschoenen']) {
+  it('counts volleyball, handball, badminton, squash and futsal shoe paths, not basketball (2026-12-04), tennis, padel or korfbal', () => {
+    for (const path of ['Volleybal > Volleybalschoenen', 'Handbal > Sale > Handbalschoenen', 'Badminton > Badmintonschoenen', 'Squash > Schoenen', 'Zaalvoetbal > Futsalschoenen']) {
       expect(isIndoorShoePath(path), path).toBe(true);
     }
-    for (const path of ['Tennis > Tennisschoenen', 'Padel > Padelschoenen', 'Korfbal > Korfbalschoenen', 'Schoenen', 'Volleybal > Volleybalkleding', 'Running > Hardloopaccessoires > Schoenaccessoires en slippers']) {
+    for (const path of ['Basketbal > Basketbalschoenen', 'Tennis > Tennisschoenen', 'Padel > Padelschoenen', 'Korfbal > Korfbalschoenen', 'Schoenen', 'Volleybal > Volleybalkleding', 'Running > Hardloopaccessoires > Schoenaccessoires en slippers']) {
       expect(isIndoorShoePath(path), path).toBe(false);
     }
   });
@@ -85,5 +85,21 @@ describe('exclusions: studs, running, walking, lifestyle (owner, 2026-12-03)', (
     for (const name of ['ASICS Gel-Peake 3 Junior', 'Asics Sky Elite FF 4 Dames', 'adidas Fabela Rise Dames', 'Grays Flash 3.0', 'Adidas Super Sala 3 Indoor']) {
       expect(shoeExclusion(name), name).toBeNull();
     }
+  });
+});
+
+describe('no basketball shoes (owner, 2026-12-04)', () => {
+  it('does not let a basketball path or name bring a shoe in, but keeps one a shop also lists under volleyball', () => {
+    expect(isIndoorShoePath('Basketbal > Basketbalschoenen')).toBe(false);
+    expect(shoeExclusion('Basketbalschoenen Se100 Voor Kinderen')).toBe('basketbal');
+    expect(isHockeyShoe(['Basketbal > Basketbalschoenen'], 'Kipsta Fast 900')).toBe(false);
+    // As PassaHockey lists Nike Precision 8: also under hockey and volleyball.
+    expect(isHockeyShoe(['Hockey > Hockeyschoenen', 'Volleybal > Volleybalschoenen', 'Basketbal > Basketbalschoenen'], 'Nike Precision 8')).toBe(true);
+    expect(shoeRule([], 'Handbalschoenen Hb 500 Agility Wit').discipline).toBe('zaal');
+  });
+
+  it('shows no basketball shoe in the catalog, also not from the files of the last sync', async () => {
+    const { getShoes } = await import('./index');
+    expect(getShoes({ includeImported: true }).filter((s) => /basketbalschoen/i.test(s.model))).toEqual([]);
   });
 });

@@ -262,7 +262,8 @@ export function isDecathlonShoe(rows: readonly DecathlonRow[]): boolean {
   const first = rows[0];
   return (
     first !== undefined &&
-    (SHOE_CATEGORY.test(first.categoryPath) || isIndoorShoePath(first.categoryPath)) &&
+    // A shoe whose title names an indoor sport counts too: Decathlon files some handball shoes under basketball.
+    (SHOE_CATEGORY.test(first.categoryPath) || isIndoorShoePath(first.categoryPath) || /(volleybal|handbal|badminton|squash)schoen/i.test(first.title)) &&
     rows.some((row) => euShoeSize(row.size) !== null)
   );
 }

@@ -32,7 +32,9 @@ const curatedSlugOf = (shoe: Shoe) => shoe.eans.map((ean) => curatedByEan.get(ea
  * imported.ts, a feed model sharing an EAN with a checked one is hidden here
  * and its listings go to the checked model, so no shoe shows twice.
  */
-const FEED_SHOES: readonly Shoe[] = [...IMPORTED_SHOES, ...HOCKEYCITY_SHOES, ...DAKA_SHOES, ...DECATHLON_SHOES, ...JUMBO_SHOES].map(withConfirmedCategory);
+const FEED_SHOES: readonly Shoe[] = [...IMPORTED_SHOES, ...HOCKEYCITY_SHOES, ...DAKA_SHOES, ...DECATHLON_SHOES, ...JUMBO_SHOES].map(withConfirmedCategory)
+  // Basketball shoes are not wanted (owner, 2026-12-04); this also hides those already in the files of the last sync.
+  .filter((shoe) => !/basketbalschoen/i.test(shoe.model));
 
 /** An unknown field/indoor confirmed by hand (categoryConfirmed.ts); a shop's own category is never overwritten. */
 function withConfirmedCategory(shoe: Shoe): Shoe {
