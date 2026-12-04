@@ -1,17 +1,22 @@
 import Link from 'next/link';
 import { SHOES_PATH, getCuratedShoes, getImportedShoes } from '@/catalog/shoes';
+import { buildLadders, catalogDeps, fieldOrIndoor, catalogLines, countLines, facetCounts, filterQuery, getShoeBrands, parseShoeFilters, type FilterKey } from '@/catalog/shoes/brands';
+import { ShoeFinder } from '@/components/shoes/ShoeFinder';
+import { ShoeResults } from '@/components/shoes/ShoeResults';
+import { ShoeStatTiles } from '@/components/shoes/ShoeStatTiles';
+import { ShoeBrandGrid } from '@/components/shoes/ShoeBrandGrid';
 import type { Shoe } from '@/catalog/shoes/types';
 import { InlineText } from '@/components/article/InlineText';
 import { TrackedBlock } from '@/components/catalog/TrackedBlock';
 import { FitCheck } from '@/components/shoes/FitCheck';
 import { ShoeArticleLinks } from '@/components/shoes/ShoeArticleLinks';
 import { shoeArticleLink, shoeArticleLinks } from '@/content/shoeArticles';
-import { ImportedShoes } from '@/components/shoes/ImportedShoes';
 import { ShoeCard } from '@/components/shoes/ShoeCard';
 import { PageBody, PageHeader } from '@/components/ui/PageHeader';
 import { CampaignNote } from '@/components/campaign/CampaignNote';
 import { ButtonLink } from '@/components/ui/Button';
 import { CERTAINTY_TEXT, HOCKEYSCHOENEN, intentFactLine, intentFacts } from '@/content/hockeyschoenen';
+import { SHOE_BRAND_TEXT } from '@/content/shoeBrands';
 import { pageMetadata } from '@/lib/site';
 import { nlDate } from '@/lib/dates';
 
@@ -21,55 +26,37 @@ export const metadata = pageMetadata({
   path: SHOES_PATH,
 });
 
-type TypeFilter = 'veld' | 'zaal';
-type AgeFilter = 'junior' | 'senior';
-
-const asType = (value: string | undefined): TypeFilter | undefined => (value === 'veld' || value === 'zaal' ? value : undefined);
-const asAge = (value: string | undefined): AgeFilter | undefined => (value === 'junior' || value === 'senior' ? value : undefined);
-
-/** Filter links keep the other filter; the canonical stays /hockeyschoenen. */
-function filterHref(type: TypeFilter | undefined, age: AgeFilter | undefined): string {
-  const params = new URLSearchParams();
-  if (type) params.set('type', type);
-  if (age) params.set('leeftijd', age);
-  const query = params.toString();
-  return query ? `${SHOES_PATH}?${query}` : SHOES_PATH;
-}
-
-function FilterLink({ href, active, children }: { href: string; active: boolean; children: string }) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? 'page' : undefined}
-      className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium ${
-        active ? 'border-veld bg-veld text-white' : 'border-lijngrijs text-inkt/80 hover:border-veld'
-      }`}
-    >
-      {children}
-    </Link>
-  );
-}
-
 export default async function HockeyschoenenPage({
   searchParams,
 }: {
-  searchParams: Promise<{ type?: string; leeftijd?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const params = await searchParams;
-  const type = asType(params.type);
-  const age = asAge(params.leeftijd);
+  const brands = getShoeBrands();
+  const filters = parseShoeFilters(await searchParams, brands.map((b) => b.slug));
+  const type = filters.type && filters.type !== 'alle' ? filters.type : undefined;
+  const wie = filters.wie && filters.wie !== 'alle' ? filters.wie : undefined;
   // A model with unknown field/indoor only shows without a type filter: unknown is never a match.
-  const matches = (shoe: Shoe) => (!type || shoe.category.value === type) && (!age || shoe.ageGroup === age);
+  const matches = (shoe: Shoe) => (!type || shoe.category.value === type) && (!wie || (wie === 'junior') === (shoe.ageGroup === 'junior'));
   const checked = getCuratedShoes().filter(matches);
-  const feedCount = getImportedShoes().filter(matches).length;
   // The intent sections always count the whole catalog, whatever the filter.
   const facts = intentFacts(getCuratedShoes(), getImportedShoes());
-  const { filters } = HOCKEYSCHOENEN;
+  const lines = catalogLines();
+  const deps = catalogDeps();
+  const count = countLines(lines, filters, deps);
+  const anyCount = (key: FilterKey) => countLines(lines, { ...filters, [key]: undefined }, deps);
+  const chosen = Object.keys(filters).length > 0;
+  const budget = filters.budget && filters.budget !== 'alle' ? filters.budget : undefined;
+  const tiles = [
+    { value: String(lines.length), label: 'modellen' },
+    { value: String(brands.length), label: 'merken' },
+    { value: String(lines.filter((l) => fieldOrIndoor(l) === 'veld').length), label: `veld, ${lines.filter((l) => l.category === 'onbekend').length} niet bevestigd` },
+    { value: String(lines.filter((l) => l.category === 'zaal').length), label: 'zaal' },
+  ];
 
   return (
     <>
+      {/* One title, no eyebrow: the breadcrumb already says where you are (owner, 2026-12-04). */}
       <PageHeader
-        eyebrow="Hockeyschoenen"
         title={HOCKEYSCHOENEN.title}
         breadcrumbs={[
           { label: 'Home', href: '/' },
@@ -85,6 +72,9 @@ export default async function HockeyschoenenPage({
           <p className="mt-5 lead">
             <InlineText text={HOCKEYSCHOENEN.intro} />
           </p>
+          <div className="mt-5">
+            <ShoeStatTiles tiles={tiles} />
+          </div>
           <ButtonLink href="/hockeyschoenen/wijzer" className="mt-5">
             {HOCKEYSCHOENEN.wizardButton}
           </ButtonLink>
@@ -94,34 +84,26 @@ export default async function HockeyschoenenPage({
 
       <PageBody>
         <TrackedBlock page="hockeyschoenen" block="filters">
-          <nav aria-label={filters.legend} className="space-y-2">
-            <div className="flex flex-wrap gap-2">
-              <FilterLink href={filterHref(undefined, age)} active={!type}>
-                {filters.type.all}
-              </FilterLink>
-              <FilterLink href={filterHref('veld', age)} active={type === 'veld'}>
-                {filters.type.veld}
-              </FilterLink>
-              <FilterLink href={filterHref('zaal', age)} active={type === 'zaal'}>
-                {filters.type.zaal}
-              </FilterLink>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <FilterLink href={filterHref(type, undefined)} active={!age}>
-                {filters.age.all}
-              </FilterLink>
-              <FilterLink href={filterHref(type, 'junior')} active={age === 'junior'}>
-                {filters.age.junior}
-              </FilterLink>
-              <FilterLink href={filterHref(type, 'senior')} active={age === 'senior'}>
-                {filters.age.senior}
-              </FilterLink>
-            </div>
-          </nav>
+          <ShoeFinder page="overzicht" brands={brands} filters={filters} facets={facetCounts(lines, filters, deps, brands)} count={count} anyCount={anyCount} />
         </TrackedBlock>
 
         <TrackedBlock page="hockeyschoenen" block="modellen">
-          <section aria-labelledby="gecontroleerd-kop" className="mt-10">
+          {chosen ? (
+            // With a choice made: the shoes that fit, nine per segment, the rest one click away.
+            <div className="mt-10">
+              <ShoeResults ladders={buildLadders(lines, filters, deps)} budget={budget} cap={budget ? undefined : 9} moreHref={(segment) => `${SHOES_PATH}${filterQuery({ ...filters, budget: segment })}`} />
+            </div>
+          ) : (
+            <section aria-labelledby="merken-kop" className="mt-10">
+              <h2 id="merken-kop" className="text-2xl font-bold">
+                {SHOE_BRAND_TEXT.gridHeading}
+              </h2>
+              <p className="mt-2 text-inkt/80">{SHOE_BRAND_TEXT.gridIntro}</p>
+              <ShoeBrandGrid brands={brands} />
+            </section>
+          )}
+
+          <section aria-labelledby="gecontroleerd-kop" className="mt-12">
             <h2 id="gecontroleerd-kop" className="text-2xl font-bold">
               {HOCKEYSCHOENEN.checked.heading} <span className="font-normal text-lijngrijs">({checked.length})</span>
             </h2>
@@ -136,19 +118,6 @@ export default async function HockeyschoenenPage({
                   </li>
                 ))}
               </ul>
-            )}
-          </section>
-
-          <section aria-labelledby="feed-kop" className="mt-12">
-            <h2 id="feed-kop" className="text-2xl font-bold">
-              {HOCKEYSCHOENEN.feed.heading} <span className="font-normal text-lijngrijs">({feedCount})</span>
-            </h2>
-            <p className="mt-2 text-inkt/80">{HOCKEYSCHOENEN.feed.intro}</p>
-            {feedCount === 0 ? (
-              <p className="mt-4 text-inkt/80">{HOCKEYSCHOENEN.feed.none}</p>
-            ) : (
-              // Loaded after a click, like the imported sticks: not in the first page load.
-              <ImportedShoes count={feedCount} type={type} age={age} />
             )}
           </section>
         </TrackedBlock>

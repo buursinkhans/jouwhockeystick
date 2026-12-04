@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import HockeyschoenenPage, { metadata as overviewMetadata } from '@/app/hockeyschoenen/page';
 import ShoePage, { generateMetadata, generateStaticParams } from '@/app/hockeyschoenen/[slug]/page';
-import { GET as feedList } from '@/app/data/aanbod-schoenen.json/route';
+import { getShoeBrands, shoeBrandPath } from '@/catalog/shoes/brands';
 import sitemap from '@/app/sitemap';
 import { getCuratedShoes, getImportedShoes, getShoeBySlug, getShoeListings, shoePath } from '@/catalog/shoes';
 import { shoeCertainty } from '@/catalog/shoes/certainty';
@@ -15,7 +15,7 @@ import { SITE_URL } from '@/lib/site';
 import { HOCKEYSCHOENEN, NON_MARKING_WARNING, checksFor } from './hockeyschoenen';
 
 /** Phase 2 of /hockeyschoenen (decision log 2026-11-01). */
-const overview = async (query: { type?: string; leeftijd?: string } = {}) =>
+const overview = async (query: Record<string, string> = {}) =>
   renderToStaticMarkup(await HockeyschoenenPage({ searchParams: Promise.resolve(query) }));
 const modelPage = async (slug: string) => renderToStaticMarkup(await ShoePage({ params: Promise.resolve({ slug }) }));
 const jsonLd = (html: string) =>
@@ -83,39 +83,29 @@ describe('/hockeyschoenen overview', () => {
     expect(HOCKEYSCHOENEN.metaDescription.length).toBeLessThanOrEqual(158);
   });
 
-  it('shows the checked models as cards and the feed models as a plain list, with one H1', async () => {
+  it('shows the brand grid first and the checked models with their badge, with one H1', async () => {
     const html = await overview();
     expect(html.match(/<h1/g)).toHaveLength(1);
+    for (const brand of getShoeBrands()) expect(html, brand.slug).toContain(`href="${shoeBrandPath(brand.brand)}"`);
     for (const shoe of getCuratedShoes()) expect(html).toContain(`href="${shoePath(shoe)}"`);
-    expect(html).toContain(`${HOCKEYSCHOENEN.feed.heading} <span class="font-normal text-lijngrijs">(${getImportedShoes().length})`);
+    expect(html.indexOf('Per merk')).toBeLessThan(html.indexOf(HOCKEYSCHOENEN.checked.heading));
+    expect(html).toContain('Gecontroleerd');
     expect(html).toContain('Pascontrole');
     expect(html).not.toMatch(FORBIDDEN);
   });
 
-  it('loads the feed models only after a click, like the imported sticks', async () => {
+  it('links no feed model on the overview: they are on the brand pages', async () => {
     const html = await overview();
     for (const shoe of getImportedShoes()) expect(html, shoe.slug).not.toContain(`href="${shoePath(shoe)}"`);
-    expect(html).toContain(`Toon ook ${getImportedShoes().length} modellen uit het aanbod van de winkels`);
-    const response = feedList();
-    expect(response.headers.get('X-Robots-Tag')).toBe('noindex');
-    const items = (await response.json()) as { slug: string; category: string }[];
-    expect(items.map((i) => i.slug).sort()).toEqual(getImportedShoes().map((s) => s.slug).sort());
-    // A light list: no specs, listings or images.
-    expect(Object.keys(items[0]!).sort()).toEqual(['ageGroup', 'brand', 'category', 'model', 'slug']);
-    // The button counts with the filter, unknown kinds left out.
-    const zaal = await overview({ type: 'zaal' });
-    expect(zaal).toContain(`Toon ook ${getImportedShoes().filter((s) => s.category.value === 'zaal').length} modellen`);
+    expect(html).not.toContain('aanbod-schoenen.json');
   });
 
   it('filters on field or indoor and on age, and never counts an unknown kind as a match', async () => {
-    const html = await overview({ type: 'zaal', leeftijd: 'senior' });
+    const html = await overview({ type: 'zaal', wie: 'heren' });
     const zaalSenior = getCuratedShoes().filter((s) => s.category.value === 'zaal' && s.ageGroup === 'senior');
     expect(zaalSenior.length).toBeGreaterThan(0);
     expect(html).toContain(`${HOCKEYSCHOENEN.checked.heading} <span class="font-normal text-lijngrijs">(${zaalSenior.length})`);
     for (const shoe of getCuratedShoes().filter((s) => !zaalSenior.includes(s))) expect(html, shoe.slug).not.toContain(`href="${shoePath(shoe)}"`);
-    for (const shoe of getImportedShoes().filter((s) => s.category.value === 'onbekend')) {
-      expect(html, shoe.slug).not.toContain(`href="${shoePath(shoe)}"`);
-    }
     expect(html).toContain('aria-current="page"');
   });
 });
@@ -174,8 +164,9 @@ describe('shoe model page', () => {
 });
 
 describe('navigation, sitemap and llms.txt', () => {
-  it('lists the overview and the checked models in the sitemap, not the feed models', () => {
+  it('lists the overview, the brand pages and the checked models in the sitemap, not the feed models', () => {
     const urls = sitemap().map((e) => e.url);
+    for (const brand of getShoeBrands()) expect(urls, brand.slug).toContain(`${SITE_URL}${shoeBrandPath(brand.brand)}`);
     expect(urls).toContain(`${SITE_URL}/hockeyschoenen`);
     for (const shoe of getCuratedShoes()) expect(urls).toContain(`${SITE_URL}${shoePath(shoe)}`);
     for (const shoe of getImportedShoes()) expect(urls).not.toContain(`${SITE_URL}${shoePath(shoe)}`);

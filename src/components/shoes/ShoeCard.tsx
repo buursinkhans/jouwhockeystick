@@ -1,10 +1,13 @@
 import type { RetailerPlacement } from '@/lib/retailers';
 import Link from 'next/link';
-import { shoePath } from '@/catalog/shoes';
+import { isShoeFeedImport, shoePath } from '@/catalog/shoes';
+import { segmentOfShoe } from '@/catalog/shoes/brands';
 import type { Shoe } from '@/catalog/shoes/types';
 import { AGE_LABEL, CATEGORY_LABEL } from '@/content/hockeyschoenen';
+import { SHOE_BRAND_TEXT } from '@/content/shoeBrands';
 import { NonMarkingWarning } from './NonMarkingWarning';
 import { ShoeImage } from './ShoeImage';
+import { ShoeSegmentProvider } from './ShoeSegmentProvider';
 import { ShoeStatus } from './ShoeStatus';
 import { ShoeOfferSummary } from './ShoeWhereToBuy';
 
@@ -25,6 +28,11 @@ export function ShoeCard({ shoe, placement }: { shoe: Shoe; placement?: Retailer
           {shoe.model}
         </Link>
       </h3>
+      {!isShoeFeedImport(shoe) && (
+        <p className="mt-1 inline-flex w-fit items-center rounded-full border border-veld/35 bg-mist px-2.5 py-0.5 text-xs font-semibold text-veld">
+          {SHOE_BRAND_TEXT.checkedBadge}
+        </p>
+      )}
       <p className="mt-1 text-sm text-inkt/80">
         {CATEGORY_LABEL[shoe.category.value]} · {AGE_LABEL[shoe.ageGroup]}
       </p>
@@ -33,7 +41,9 @@ export function ShoeCard({ shoe, placement }: { shoe: Shoe; placement?: Retailer
         <NonMarkingWarning shoe={shoe} compact />
       </div>
       <div className="relative z-10 mt-auto pt-5">
-        <ShoeOfferSummary shoe={shoe} placement={placement} />
+        <ShoeSegmentProvider value={segmentOfShoe(shoe.slug)}>
+          <ShoeOfferSummary shoe={shoe} placement={placement} />
+        </ShoeSegmentProvider>
       </div>
     </article>
   );

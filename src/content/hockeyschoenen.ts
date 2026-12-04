@@ -15,7 +15,7 @@ export const HOCKEYSCHOENEN = {
     'Welke hockeyschoenen heb je nodig? Eerst veld of zaal en je ondergrond, dan de pasvorm. Per model zie je wat de bron bevestigt en wat je zelf controleert.',
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-11-01',
-  updatedAt: '2026-11-01',
+  updatedAt: '2026-12-04',
   /** Answers "welke hockeyschoenen heb je nodig?" within the first 80 words. */
   intro:
     'Welke hockeyschoenen je nodig hebt, hangt eerst af van waar je speelt. Voor veldhockey kies je een veldschoen die volgens de fabrikant past bij jouw kunstgras: water-, zand- of semi-waterveld. Voor zaalhockey kies je een zaalschoen met een zool die geen strepen achterlaat (non-marking). Daarna telt de pasvorm: ruimte bij de voorvoet, een hiel die blijft zitten en geen druk op de wreef. Per model zie je wat de fabrikant of winkel bevestigt en wat je nog zelf moet controleren.',
@@ -66,12 +66,6 @@ export const HOCKEYSCHOENEN = {
     intro:
       'Bij deze modellen hebben we de gegevens met de hand nagelopen, bij voorkeur op de site van het merk. Wat de bron niet zegt, staat op onbekend.',
     none: 'Geen gecontroleerde modellen met dit filter.',
-  },
-  feed: {
-    heading: 'Nog niet gecontroleerd',
-    intro:
-      'Deze modellen komen uit het aanbod van de winkels. We weten alleen wat de winkel in zijn productfeed zet: naam, maten, prijs en voorraad. Ondergrond en pasvorm zijn nog niet nagelopen.',
-    none: 'Geen andere modellen met dit filter.',
   },
   status: {
     heading: 'Zo lees je de status',

@@ -4032,3 +4032,100 @@ De lijst "Lengte" op `/sticks` bood 39,5" aan, maar het filter nam hoogstens 39"
 **Niet gewijzigd:** de schoenenwijzer (`schoen-v1.0`), de pagina's, pasvorm- of andere claims, koppelen tussen winkels (alleen EAN), de privacytekst en de productieconfiguratie. De gegenereerde bestanden (`src/catalog/shoes/imported*.ts`) werken bij in de wekelijkse sync.
 
 **Besluiten eigenaar op de keuzes (2026-12-04):** akkoord met alle vier: basketbal telt als courtsport (tennis, padel en korfbal niet); "court" telt ook als deel van een woord; Daka krijgt geen nieuwe zaalschoenen; Decathlon neemt ook schoenencategorieën van andere zaalsporten mee.
+
+## 2026-12-04 — Hockeyschoenen: merkladder en merkpagina's
+**Opdracht eigenaar** (PR 2 van het plan "hockeyschoenen als merkladder", akkoord 2026-12-03).
+
+**Besluiten eigenaar:**
+1. Een **prijssegment** is een prijsindeling, geen kwaliteitsoordeel; op de site heet het "prijssegment", nooit "beste".
+2. Grenzen senior: instap onder €55, midden €55 tot €85, top vanaf €85. Junior: instap onder €40, midden €40 tot €60, top vanaf €60. Ze staan op één plek: `SEGMENT_LIMITS` in `src/catalog/shoes/segments.ts`.
+3. Junior is een eigen ladder. Kinderen worden nooit naar top geleid: geen markering, volgorde of tekst die top aanraadt.
+4. Merkpagina's worden geïndexeerd; de pagina's van feedmodellen blijven `noindex`.
+
+**Hoe gebouwd:**
+- **Prijsgeschiedenis:** `npm run shoes:history` schrijft per lijnsleutel en groep (senior: heren, dames, algemeen; junior) de mediaan van de laagste winkelprijs per versie, met datum, naar `src/catalog/shoes/priceHistory.ts` (laatste 8). Het segment is de mediaan van de laatste 4 momentopnamen, met minder de momentopnamen die er zijn, zonder momentopname de huidige prijzen. Een lijn met alleen junior staat alleen in de juniorladder.
+- **Afgeweken van de opdracht:** de momentopname draait niet in `scripts/shoe-import.ts` maar als eigen stap na alle winkelimports in `passa-sync.yml`; anders zouden HockeyCity, Daka, Decathlon en Jumbo Sports ontbreken. De sync neemt `priceHistory.ts` mee in de PR (alleen als er ook andere wijzigingen zijn).
+- **`/hockeyschoenen`:** na intro en filters een kaart per merk, daarna de gecontroleerde modellen met het label "Gecontroleerd". De knop met de lijst feedmodellen en `/data/aanbod-schoenen.json` zijn verwijderd.
+- **`/hockeyschoenen/merk/[merk]`:** een pagina per merk met lijnen, in de sitemap en `llms.txt`; een onbekend merk geeft 404. Filters zijn gewone links, de canonical is de pagina zonder parameters; omdat de filters in het adres staan, wordt de pagina per verzoek opgebouwd. Onbekend veld of zaal staat niet in een gefilterde lijst. Kaarten: prijsrange zonder verzending en alleen uit prijzen van hooguit 14 dagen, de winkelknop met dezelfde regels als elders, en bij elke kaart de partnerlinkvermelding.
+- **Meten:** `shoe_brand_card_click`, `shoe_brand_filter`, en `segment` en `group` op `retailer_click` van schoenen (`docs/analytics.md`).
+
+**Aantallen op de feeddata van 2026-12-03** (van vóór de sync met de nieuwe zaalregel):
+
+| Merk | Lijnen | Senior instap/midden/top | Junior instap/midden/top |
+|---|---|---|---|
+| adidas | 40 | 9 / 10 / 17 | 5 / 2 / 1 |
+| ASICS | 22 | 6 / 8 / 5 | 2 / 2 / 1 |
+| Brabo | 14 | 2 / 1 / 1 | 6 / 5 / 0 |
+| Grays | 9 | 3 / 2 / 3 | 1 / 1 / 5 |
+| Mizuno | 22 | 5 / 8 / 4 | 2 / 3 / 0 |
+| Nike | 11 | 6 / 4 / 1 | 0 / 0 / 0 |
+| Osaka | 17 | 6 / 6 / 5 | 1 / 0 / 0 |
+| Puma | 1 | 1 / 0 / 0 | 1 / 0 / 0 |
+| Reece | 1 | 0 / 0 / 0 | 0 / 1 / 0 |
+| The Indian Maharadja | 11 | 2 / 6 / 2 | 0 / 2 / 0 |
+| **Totaal** | 148 | 40 / 45 / 38 | 18 / 16 / 7 |
+
+**Aandachtspunten:** het segment is de mediaan over versies; de kaart toont de goedkoopste versie, die daarom onder de grens van zijn segment kan vallen. Merken met één lijn (Puma, Reece) hebben een dunne pagina die toch geïndexeerd wordt (besluit 4).
+
+**Niet gewijzigd:** schoenenwijzer (`schoen-v1.0`), privacytekst, productieconfiguratie; geen scores, "beste", kortingsclaims of koppeling op naam.
+
+## 2026-12-04 — Hockeyschoenen: kiezen in stappen, segment op adviesprijs, rustige kop
+**Opdracht eigenaar** (zelfde dag, na de eerste versie van de merkpagina's): duidelijker laten kiezen (voor wie, veld of zaal, budget, kleur, merk), de kop van de pagina's opknappen, en het segment niet op de actuele prijs maar op de adviesprijs.
+
+**Besluiten eigenaar:**
+1. **Segment op adviesprijs**, zodat een afgeprijsde topschoen top blijft. Senior: midden vanaf €75, top vanaf €125. Junior: midden vanaf €50, top vanaf €80. Dit vervangt de grenzen €55/€85 en €40/€60 van de vorige entry.
+2. **Kleur als filter**, nu gebouwd.
+3. **De keuzehulp** staat op `/hockeyschoenen` en op elke merkpagina.
+
+**Adviesprijs:** de gewone prijs die een winkel in zijn feed zet: de "van"-prijs van PassaHockey en HockeyCity, de oude prijs van Daka en Jumbo Sports (als die hoger of gelijk is aan de verkoopprijs). Per model de mediaan over de winkels van de hoogste gewone prijs per winkel. Zonder adviesprijs telt de laagste winkelprijs. Plutosport noemt bewust geen oude prijs en Decathlon is niet meegenomen (feed met secret). De adviesprijs staat nergens op de site en er is nergens een korting of doorgestreepte prijs (Omnibus). Loopt de adviesprijs tussen winkels meer dan 25% uiteen, dan staat het model in het syncrapport. Gecontroleerde modellen gebruiken nu dezelfde winkelgegevens; een adviesprijs van de merksite is nog niet vastgelegd.
+
+**Kleur:** de kleurtekst van de winkel ("Wit/Oranje") ingedeeld in twaalf hoofdkleuren; onbekende woorden vallen weg. Bron per EAN of winkelpagina in `src/catalog/shoes/attributes.ts` (`npm run shoes:attributes`, wekelijks in de sync, publieke feeds, geen secrets). Op 2026-12-04: 230 van 252 modellen met een adviesprijs, 206 met een kleur.
+
+**Keuzehulp ("Vind je hockeyschoen"):** vijf stappen (op een merkpagina vier), elk met "iedereen/allebei/elk budget/alle kleuren/alle merken" als eerste keuze en per keuze het aantal schoenen dat overblijft; een keuze die nul oplevert kan niet. Op een telefoon staat steeds één vraag open, vanaf een breed scherm alle vragen. Een balk toont hoeveel stappen gekozen zijn, en bij vijf of minder schoenen staat er "Dit zijn jouw N schoenen" met een link naar de pascontrole. Geen punten, badges of "beste". Unisex ("Algemeen") telt bij heren en bij dames. Elke keuze is een gewone link; de canonical blijft de pagina zonder keuzes. Een merk kiezen op het overzicht opent de merkpagina met de andere keuzes. Bij junior en budget: "Voor een kind is instap vaak genoeg"; top wordt nooit aangeraden.
+
+**Kop:** geen label meer boven de titel (de kruimel zegt al waar je bent), één zin onder de H1, vier tegels (modellen, veld, zaal, junior; op het overzicht modellen, merken, veld, zaal) en één regel met prijs, maten, winkels en datum.
+
+**Meten:** `shoe_filter` vervangt `shoe_brand_filter` (`docs/analytics.md`).
+
+**Aantallen per merk op adviesprijs** (feeddata van 03-12-2026):
+
+| Merk | Lijnen | Heren en dames: instap / midden / top | Junior: instap / midden / top |
+|---|---|---|---|
+| adidas | 40 | 9 / 10 / 17 | 3 / 5 / 0 |
+| ASICS | 22 | 2 / 11 / 6 | 1 / 4 / 0 |
+| Brabo | 14 | 1 / 3 / 0 | 5 / 6 / 0 |
+| Grays | 9 | 2 / 6 / 0 | 1 / 1 / 5 |
+| Mizuno | 22 | 2 / 8 / 7 | 2 / 3 / 0 |
+| Nike | 11 | 1 / 6 / 4 | 0 / 0 / 0 |
+| Osaka | 17 | 5 / 7 / 5 | 0 / 1 / 0 |
+| Puma | 1 | 1 / 0 / 0 | 1 / 0 / 0 |
+| Reece | 1 | 0 / 0 / 0 | 0 / 1 / 0 |
+| The Indian Maharadja | 11 | 1 / 5 / 4 | 0 / 2 / 0 |
+| **Totaal** | 148 | 24 / 56 / 43 | 13 / 23 / 5 |
+
+**Aandachtspunten:** bij Grays staan vijf juniorlijnen in top; mogelijk noemen winkels bij junior de adviesprijs van de volwassen versie. Het syncrapport toont dat soort verschillen niet automatisch; graag met de hand nalopen.
+
+**Besluiten eigenaar op de aandachtspunten (2026-12-04):**
+1. **Grays** is duur en heeft geen instapmodel; vijf juniorlijnen in top klopt. Niets aangepast.
+2. **Adviesprijs van de merksite** gaat voor die van de winkels. Daarvoor is er een veld `listPriceEur` (bron `brand-website`, met datum) op een schoen. De merksites van Grays, Osaka en Brabo weigerden geautomatiseerde verzoeken (HTTP 429, botcontrole) en de Mizuno-pagina toont bij een uitverkochte schoen geen prijs; dat is niet omzeild. De bedragen voor de 15 gecontroleerde modellen worden met de hand ingevuld zodra de eigenaar ze aanlevert; tot dan telt de winkelprijs.
+3. **De hoogste prijs** telt voor de indeling, niet de mediaan: de hoogste gewone prijs over de winkels per model, en de hoogste over de versies van een lijn. Een winkel die zijn van-prijs verlaagt, haalt een schoen zo niet naar beneden.
+
+**Aantallen na deze wijziging:**
+
+| Merk | Lijnen | Heren en dames: instap / midden / top | Junior: instap / midden / top |
+|---|---|---|---|
+| adidas | 40 | 9 / 9 / 18 | 2 / 6 / 0 |
+| ASICS | 22 | 2 / 11 / 6 | 1 / 3 / 1 |
+| Brabo | 14 | 1 / 3 / 0 | 4 / 7 / 0 |
+| Grays | 9 | 1 / 7 / 0 | 1 / 1 / 5 |
+| Mizuno | 22 | 2 / 7 / 8 | 2 / 3 / 0 |
+| Nike | 11 | 1 / 6 / 4 | 0 / 0 / 0 |
+| Osaka | 17 | 5 / 6 / 6 | 0 / 1 / 0 |
+| Puma | 1 | 1 / 0 / 0 | 1 / 0 / 0 |
+| Reece | 1 | 0 / 0 / 0 | 0 / 1 / 0 |
+| The Indian Maharadja | 11 | 1 / 5 / 4 | 0 / 2 / 0 |
+| **Totaal** | 148 | 23 / 54 / 46 | 11 / 24 / 6 |
+
+**Besluit eigenaar (2026-12-04): onbekend veld of zaal telt als veld** in de keuzehulp, op de merkpagina's en in het merkraster. Uitgevoerd als zichtbare aanname: de kaart zegt "Veld (niet bevestigd)", en de tegels en merkkaarten noemen hoeveel daarvan niet bevestigd zijn. Nooit als zaal. **Bewust niet gewijzigd:** in de catalogus, op de modelpagina's, in de schoenenwijzer (`schoen-v1.0`) en in structured data blijft het "onbekend". Daar zou een zaalschoen anders als veldschoen worden aangeraden, en de schoenenwijzer mag een onbekende ondergrond niet als passend tellen (CLAUDE.md, Hockeyschoenen). Na de bredere zaalregel (#366) zijn de onbekende modellen vooral hockeyschoenen uit de algemene categorie van een winkel, meestal veldschoenen.
+
+**Osaka Furo Court (2026-12-04):** adviesprijs €89,95, van de productpagina van een partnerwinkel (schermafdruk eigenaar), bron `partner-shop`. Het enige gecontroleerde model zonder adviesprijs; valt daarmee in midden. De eigenaar bevestigde de tabel per merk.

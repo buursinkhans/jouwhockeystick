@@ -96,6 +96,12 @@ export const shoeSchema = z.object({
   ),
   durability: textClaim,
 
+  /**
+   * The list price on the brand's own site (decision log 2026-12-04), with source and date. Only decides the
+   * price segment and is never shown. Without it, the highest regular price in the shop feeds counts.
+   */
+  listPriceEur: sourcedValueSchema(z.number().positive()).optional(),
+
   /** What has explicitly not been established for this model. */
   evidenceLimits: z.array(z.string().min(1)),
 

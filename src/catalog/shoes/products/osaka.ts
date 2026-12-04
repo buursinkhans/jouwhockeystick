@@ -51,6 +51,13 @@ export const OSAKA_SHOES: readonly Shoe[] = [
     support: fromBrand('Its lightweight yet durable construction enhances agility while providing the support needed for fast-paced indoor play.', FURO_COURT, 'Osaka, productpagina', 2026),
     protection: fromBrand('reinforced toe bumper', FURO_COURT, 'Osaka, productpagina', 2026),
     durability: fromBrand('long-lasting comfort and durability, even in high-abrasion environments', FURO_COURT, 'Osaka, productpagina', 2026),
+    // Only decides the price segment, never shown (decision log 2026-12-04). The brand site refused automated requests.
+    listPriceEur: {
+      value: 89.95,
+      source: 'partner-shop',
+      sourceLabel: 'Adviesprijs op de productpagina van een partnerwinkel (Osaka Furo Court Indoor), schermafdruk van de eigenaar.',
+      lastVerifiedAt: '2026-12-04',
+    },
     evidenceLimits: [
       'Non-marking: niet bevestigd door Osaka of de winkel. Onze inschatting op basis van de kleur van de zool op de foto (niet zwart); Osaka noemt een "herringbone-structured outsole" voor binnenvloeren.',
       'Osaka noemt geen zaalhockey apart, wel indoorsporten in het algemeen.',
