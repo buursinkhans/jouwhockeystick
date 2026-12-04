@@ -54,16 +54,17 @@ export function ShoeFinder({ page, brand, brands, filters, facets, count, anyCou
 
   return (
     <section aria-labelledby="finder-kop" className="card p-4 sm:p-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      {/* Title left, the count right, on one row also on a phone: the first question stays in view. */}
+      <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 id="finder-kop" className="text-2xl font-bold">
+          <h2 id="finder-kop" className="text-xl font-bold sm:text-2xl">
             {FINDER_TEXT.heading}
           </h2>
-          <p className="mt-1 text-sm text-lijngrijs">{FINDER_TEXT.step(done, steps.length)}</p>
+          <p className="mt-0.5 text-sm text-lijngrijs">{FINDER_TEXT.step(done, steps.length)}</p>
         </div>
-        <p className="sm:text-right" aria-live="polite">
-          <span className="block font-heading text-3xl font-extrabold text-veld tabular-nums">{count}</span>
-          <span className="text-sm text-inkt/80">{FINDER_TEXT.fits(count)}</span>
+        <p className="shrink-0 text-right leading-tight" aria-live="polite">
+          <span className="block font-heading text-2xl font-extrabold text-veld tabular-nums sm:text-3xl">{count}</span>
+          <span className="text-xs text-inkt/80 sm:text-sm">{FINDER_TEXT.fits(count)}</span>
         </p>
       </div>
       {/* Progress: one bar per step, filled when answered. */}

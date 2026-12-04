@@ -4129,3 +4129,13 @@ De lijst "Lengte" op `/sticks` bood 39,5" aan, maar het filter nam hoogstens 39"
 **Besluit eigenaar (2026-12-04): onbekend veld of zaal telt als veld** in de keuzehulp, op de merkpagina's en in het merkraster. Uitgevoerd als zichtbare aanname: de kaart zegt "Veld (niet bevestigd)", en de tegels en merkkaarten noemen hoeveel daarvan niet bevestigd zijn. Nooit als zaal. **Bewust niet gewijzigd:** in de catalogus, op de modelpagina's, in de schoenenwijzer (`schoen-v1.0`) en in structured data blijft het "onbekend". Daar zou een zaalschoen anders als veldschoen worden aangeraden, en de schoenenwijzer mag een onbekende ondergrond niet als passend tellen (CLAUDE.md, Hockeyschoenen). Na de bredere zaalregel (#366) zijn de onbekende modellen vooral hockeyschoenen uit de algemene categorie van een winkel, meestal veldschoenen.
 
 **Osaka Furo Court (2026-12-04):** adviesprijs €89,95, van de productpagina van een partnerwinkel (schermafdruk eigenaar), bron `partner-shop`. Het enige gecontroleerde model zonder adviesprijs; valt daarmee in midden. De eigenaar bevestigde de tabel per merk.
+
+## 2026-12-04 — /hockeyschoenen: keuzehulp bovenaan, schoenwijzer in de kop
+**Aanleiding (eigenaar):** de pagina leek over de schoenwijzer te gaan, terwijl de keuzehulp beter converteert.
+
+**Wat:**
+- **Kop van `/hockeyschoenen`:** H1, een korte intro die de hoofdvraag binnen 80 woorden beantwoordt, één feitenregel ("148 modellen van 10 merken · prijzen van 7 partnerwinkels, gelezen op …") en direct de keuzehulp. De tegels en de grote knop naar de schoenwijzer zijn weg; onder de keuzehulp staat "Twijfel je over maat of pasvorm? Doe de schoenwijzer →". Auteur en datums staan onderaan de pagina. H1, titel, metabeschrijving en canonical zijn niet gewijzigd.
+- **Keuzehulp op een telefoon:** titel en aantal op één regel, zodat de eerste vraag in beeld komt.
+- **Kop van de site:** op alle pagina's onder `/hockeyschoenen` is de hoofdknop rechtsboven een blauwe knop "Schoenwijzer" (naar `/hockeyschoenen/wijzer`) in plaats van de oranje Stickwijzer. Oranje blijft alleen voor de stickwijzer (designsysteem §2).
+- **Naam:** "schoenenwijzer" heet overal op de site "schoenwijzer" (paginatitel, H1, kruimelpad, artikelen, llms.txt, deeltekst, verkooprapport). De URL `/hockeyschoenen/wijzer`, de mapnamen in de code en `ruleSetVersion` `schoen-v1.0` zijn niet gewijzigd.
+- **Niet gewijzigd: de privacyverklaring.** Daar staat vier keer "schoenenwijzer"; tekst in de privacyverklaring verandert alleen op uitdrukkelijke opdracht (CLAUDE.md), en een wijziging vraagt een nieuwe versie. Besluit voor de eigenaar.

@@ -23,7 +23,7 @@ export function GET() {
     '',
     '## Keuzehulp en methode',
     `- [Stickwijzer](${absoluteUrl('/stickwijzer')}): keuzehulp met drie routes (start, ontwikkel, prestatie).`,
-    `- [Schoenenwijzer](${absoluteUrl('/hockeyschoenen/wijzer')}): pasadvies voor veld- en zaalhockeyschoenen, met wat je nog moet controleren.`,
+    `- [Schoenwijzer](${absoluteUrl('/hockeyschoenen/wijzer')}): pasadvies voor veld- en zaalhockeyschoenen, met wat je nog moet controleren.`,
     `- [${METHODE.h1}](${absoluteUrl('/methodiek')}): ${METHODE.kernzin}`,
     '',
     '## Kennis',

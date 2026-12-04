@@ -4,7 +4,7 @@ import type { AdviceCertainty, CheckCode, FitPart, LimitCode, NoMatch, ReasonCod
 import { SHOE_QUESTIONS } from './questions';
 
 /**
- * Result copy of the schoenenwijzer, following the keuzemodel §8 structure
+ * Result copy of the schoenwijzer, following the keuzemodel §8 structure
  * and example copy: "volgens de fabrikant geschikt voor", "nog te
  * controleren"; no best shoe, no fit or injury promise, no match percentage.
  */

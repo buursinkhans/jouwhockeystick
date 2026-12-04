@@ -3,7 +3,7 @@ import { getAllArticles } from './index';
 
 /**
  * The shoe articles of the content briefs (#127–#132, phase 4 of #100), by
- * agreed slug. The shoe pages and the schoenenwijzer link to them as soon as
+ * agreed slug. The shoe pages and the schoenwijzer link to them as soon as
  * they are live, without another code change (decision log 2026-11-01).
  * Server only: pages pass the links on as props.
  */

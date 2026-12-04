@@ -11,7 +11,7 @@ import { pageMetadata } from '@/lib/site';
 // A shared advice is personal: never in Google, never in the sitemap.
 export const metadata = pageMetadata({
   title: 'Gedeeld schoenadvies',
-  description: 'Een schoenadvies dat iemand met je heeft gedeeld, berekend met de schoenenwijzer van jouwhockeystick.nl.',
+  description: 'Een schoenadvies dat iemand met je heeft gedeeld, berekend met de schoenwijzer van jouwhockeystick.nl.',
   path: SHOE_SHARE_PATH,
   noIndex: true,
 });
@@ -29,10 +29,10 @@ export default async function SharedShoeAdvicePage({ searchParams }: { searchPar
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <h1 className="text-3xl font-bold">Gedeeld schoenadvies</h1>
         <p className="mt-4 text-inkt/80">
-          Deze link werkt niet (meer). Misschien is hij niet helemaal meegekopieerd. Je kunt de schoenenwijzer ook zelf invullen.
+          Deze link werkt niet (meer). Misschien is hij niet helemaal meegekopieerd. Je kunt de schoenwijzer ook zelf invullen.
         </p>
         <Link href="/hockeyschoenen/wijzer" className="mt-6 inline-flex rounded-full bg-bal px-5 py-3 text-sm font-semibold text-inkt hover:bg-bal/90">
-          Start de schoenenwijzer
+          Start de schoenwijzer
         </Link>
       </div>
     );
@@ -46,7 +46,7 @@ export default async function SharedShoeAdvicePage({ searchParams }: { searchPar
       <p className="mt-2 text-inkt/80">
         Iemand heeft dit advies uit de{' '}
         <Link href="/hockeyschoenen/wijzer" className="font-semibold text-veld hover:underline">
-          schoenenwijzer
+          schoenwijzer
         </Link>{' '}
         met je gedeeld. Prijzen en voorraad zijn die van vandaag.
       </p>

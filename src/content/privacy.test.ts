@@ -38,7 +38,7 @@ describe('privacy statement 1.4 (decision log 2026-10-29)', () => {
   });
 
   it('has a new version and date, and keeps the earlier statements', () => {
-    // 1.5 since 2026-11-01 (schoenenwijzer), 1.6 since 2026-11-03 (HockeyCity); the 1.4 statements stay.
+    // 1.5 since 2026-11-01 (schoenwijzer), 1.6 since 2026-11-03 (HockeyCity); the 1.4 statements stay.
     expect(['1.4', '1.5', '1.6', '1.7', '1.8', '1.9']).toContain(PRIVACY.version);
     expect(PRIVACY.updatedAt >= '2026-10-29').toBe(true);
     expect(all).toMatch(/PostHog via ons eigen domein|via ons eigen domein naar PostHog/);

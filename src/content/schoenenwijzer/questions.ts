@@ -2,7 +2,7 @@ import type { ShoeAnswers } from '@/shoe-advice/answers';
 import type { FitParticular } from '@/shoe-advice/fitNotes';
 
 /**
- * The questions of the schoenenwijzer (docs/spec/hockeyschoenen-keuzemodel.md
+ * The questions of the schoenwijzer (docs/spec/hockeyschoenen-keuzemodel.md
  * §5): the eight main questions, follow-ups only where the answer changes the
  * selection or the explanation, and the shoe size. Copy only; the rules are in
  * src/shoe-advice. The follow-ups about the current shoe (brand, model, what

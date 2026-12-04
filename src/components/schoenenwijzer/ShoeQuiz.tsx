@@ -99,7 +99,7 @@ function Field({
 
 type Done = { advice: ShoeAdvice; answers: ShoeAnswers };
 
-/** The schoenenwijzer: one question per screen, the advice computed on the server (decision log 2026-11-01). */
+/** The schoenwijzer: one question per screen, the advice computed on the server (decision log 2026-11-01). */
 export function ShoeQuiz({ sizes, articles = [] }: { sizes: readonly string[]; articles?: readonly ShoeArticleLink[] }) {
   const [state, setState] = useState<ShoeQuizState>({});
   const [step, setStep] = useState(0);

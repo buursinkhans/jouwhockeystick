@@ -73,7 +73,7 @@ describe('intent sections on /hockeyschoenen', () => {
   });
 });
 
-describe('schoenenwijzer progress', () => {
+describe('schoenwijzer progress', () => {
   const field: ShoeQuizState = { purpose: 'veld', player: 'volwassene', surface: 'vooral-water', budget: 'tot-50' };
 
   it('says "maximaal acht vragen" in the metadata, which the main questions match', () => {
