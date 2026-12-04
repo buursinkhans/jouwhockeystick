@@ -62,7 +62,7 @@ export const zaalstickVoorKinderen: Article = {
       level: 2,
       body: [
         'Nee, dat hoeft niet. Voor zaal én veld gelden dezelfde maximale eisen: de stick moet door een ring van 51 mm passen, de kromming mag maximaal 25 mm zijn, en de stick mag niet zwaarder zijn dan 737 gram en niet langer dan 105 cm.',
-        'Een zaalstick is dus een keuze, geen must. Merken maken zaalsticks wel speciaal voor het spel binnen. Gaat je dochter of zoon voor het eerst de zaal in? Dan kan een eerste seizoen met de veldstick een prima manier zijn om te ontdekken of het bevalt. Twijfel je? Vraag even bij je club of er voor de jeugd extra afspraken zijn.',
+        'Een zaalstick is dus een keuze. Merken maken zaalsticks wel speciaal voor het spel binnen. Gaat je dochter of zoon voor het eerst de zaal in? Dan kun je het eerste seizoen gewoon met de veldstick kijken of het bevalt. Twijfel je? Vraag even bij je club of er voor de jeugd extra afspraken zijn.',
       ],
     },
     {
@@ -84,13 +84,13 @@ export const zaalstickVoorKinderen: Article = {
       heading: 'Waar let je verder op?',
       level: 2,
       body: [
-        'Onze tips, vertaald van het zaalspel naar een keuze:',
+        'Onze tips voor het zaalspel:',
         {
           type: 'list',
           items: [
             '**Controle boven slagkracht.** Slaan mag niet, dus een stijve, krachtige stick levert in de zaal weinig op. Een soepele stick met weinig of geen carbon vergeeft het juist als de aanname net niet lukt.',
-            '**Een rustig profiel.** Met een mid bow gaan vlak pushen en aannemen vanzelfsprekender. Een low bow is gemaakt voor flicks en 3D-acties en vraagt meer techniek. Het verschil lees je in [low bow of mid bow](/kennis/low-bow-vs-mid-bow).',
-            '**Een vriendelijke prijs.** Het zaalseizoen duurt een paar maanden en kinderen groeien hard. Geef pas meer uit als je weet wat je daarvoor terugkrijgt.',
+            '**Een rustig profiel.** Met een mid bow gaan vlak pushen en aannemen vaak makkelijker. Een low bow is gemaakt voor flicks en 3D-acties en vraagt meer techniek. Het verschil lees je in [low bow of mid bow](/kennis/low-bow-vs-mid-bow).',
+            '**Houd het betaalbaar.** Het zaalseizoen duurt een paar maanden en kinderen groeien hard. Geef pas meer uit als je weet wat je daarvoor terugkrijgt.',
           ],
         },
       ],
@@ -125,7 +125,7 @@ export const zaalstickVoorKinderen: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-10-09',
-  updatedAt: '2026-11-11',
+  updatedAt: '2026-12-04',
   sources: [
     {
       label: ZAAL_SOURCES.indoorRules.label,

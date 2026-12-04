@@ -4197,3 +4197,9 @@ De lijst "Lengte" op `/sticks` bood 39,5" aan, maar het filter nam hoogstens 39"
 **Ook `/zaalsticks`** (besluit eigenaar, dezelfde dag als de ombouw): kleine woordwijzigingen; H1, titel en URL gelijk. De meting van 2027-01-05 omvat dus ook deze tekst.
 
 **Bewust niet:** privacytekst en teksten in losse productbestanden.
+
+## 2026-12-04 — Toonronde 2: zaalartikelen, /sticks en JDH
+
+**Besluit eigenaar.** Kleine toonwijzigingen in `zaalstick-voor-kinderen`, `zaalstick-budget`, de FAQ op `/sticks`, het JDH-profiel en een zin op alle merkpagina's. Titels, H1's en URL's gelijk. De meting van de merkpagina's (2027-01-03) omvat deze zin.
+
+**Bewust niet:** `veldstick-zaalhockey`, bevroren tot het beslismoment van 2026-12-08. Daarna: "Onze ervaring vertaald naar een paar vuistregels" herschrijven, want we testen niet zelf.
