@@ -347,7 +347,7 @@ export function playerLevelText(level: AdviceResult['playerLevel']): string {
       ? 'op basis van de leeftijd'
       : 'op basis van het aantal seizoenen';
   return level.basis.steppedUp
-    ? `We adviseren voor een ${name}: ${why}, en een stap hoger omdat de speler 4 seizoenen of langer speelt en een harde bal ook onder druk goed aanneemt.`
+    ? `We adviseren voor een ${name}: ${why}, en een stap hoger omdat de speler 4 seizoenen of langer speelt en bij het aannemen van een harde bal "ook onder druk goed" of "heel zeker" koos.`
     : `We adviseren voor een ${name}, ${why}.`;
 }
 

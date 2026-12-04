@@ -334,7 +334,7 @@ export const QUESTIONS: Record<QuestionId, QuestionDef> = {
     question: 'Wat wil de speler vooral leren of verbeteren?',
     shortLabel: 'ontwikkeldoelen',
     dataUse:
-      'Dit is de belangrijkste factor in de match: het doel weegt zwaarder dan de positie.',
+      'Dit is de belangrijkste factor in de match.',
     input: {
       kind: 'multi',
       max: 2,
