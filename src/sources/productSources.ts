@@ -74,12 +74,12 @@ export function sourceTypeOf(sourced: SourcedValue<unknown>): SourceType {
   return SOURCE_TYPE[sourced.source];
 }
 
-/** "Fabrikantgegevens — Grays", "Redactionele adviesregel — jouwhockeystick.nl", … */
+/** "Fabrikantgegevens: Grays", "Redactionele adviesregel: jouwhockeystick.nl", … */
 export function sourceLine(
   product: Product,
   sourced: SourcedValue<unknown>,
 ): string {
-  return `${SOURCE_DISPLAY_LABEL[sourceTypeOf(sourced)]} — ${publisherFor(product, sourced)}`;
+  return `${SOURCE_DISPLAY_LABEL[sourceTypeOf(sourced)]}: ${publisherFor(product, sourced)}`;
 }
 
 /**

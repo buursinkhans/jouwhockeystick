@@ -4189,3 +4189,11 @@ De lijst "Lengte" op `/sticks` bood 39,5" aan, maar het filter nam hoogstens 39"
 **Ook:** "voor zover bekend" is vervangen door "is niet bekend", en "passend" blijft in de kernzin maar niet als los etiket.
 
 **Bewust niet:** geen wijziging aan de harde regels, de redactiecontrole of bestaande teksten.
+
+## 2026-12-04 — Tekstcontrole: batch 1, 2 en cadeaupagina
+
+**Besluit eigenaar.** Hersteld: de productlinks in vijf kennisartikelen (haakje ontbrak in `stickListItem`), de Black Friday-pagina na afloop (omschrijving, winkelstatus, FAQ). Sjablonen: dubbele punt in bronregels, geen "Let op:", eenvoudiger woorden. De cadeaupagina richt zich op kerst; in november 2027 komt Sinterklaas terug. "Beste match" blijft als naam van een adviesrol.
+
+**Ook `/zaalsticks`** (besluit eigenaar, dezelfde dag als de ombouw): kleine woordwijzigingen; H1, titel en URL gelijk. De meting van 2027-01-05 omvat dus ook deze tekst.
+
+**Bewust niet:** privacytekst en teksten in losse productbestanden.

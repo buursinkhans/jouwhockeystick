@@ -64,7 +64,7 @@ export function InterestForm({ initialProductSlug, source }: Props) {
   if (status === 'success') {
     return (
       <p role="status" className="rounded-lg bg-krijt px-4 py-3 text-veld">
-        Bedankt voor je interesse! We nemen zo snel mogelijk contact met je op.
+        Bedankt voor je interesse. We nemen zo snel mogelijk contact met je op.
       </p>
     );
   }

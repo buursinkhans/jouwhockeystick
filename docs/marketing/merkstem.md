@@ -27,6 +27,8 @@ De harde regels uit [schrijfstijl.md](../schrijfstijl.md) gelden in beide regist
 
 "Passend" gebruiken we in de kernzin "Eerlijk, passend advies". In andere zinnen noemen we waar iets bij past: de maat, het niveau of het spel.
 
+**Uitzondering (besluit eigenaar 2026-12-04):** "beste match" blijft als vaste naam van een adviesrol in de stickwijzer en de uitleg daarover.
+
 ## Per doelgroep
 
 - **Ouders:** het meeste verkeer. Ze kennen de termen vaak niet. Leg jargon in één zin uit (bow, carbon, inch) en eindig bij een keuze die ze kunnen maken: een maat, een vraag in de winkel, een pagina.

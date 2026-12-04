@@ -133,8 +133,8 @@ export const SOURCE_KIND_LABEL = {
 /** The warning on indoor shoes without a confirmed non-marking sole (owner's decision, 2026-11-01). */
 export const NON_MARKING_WARNING = {
   inschatting:
-    'Let op: niet bevestigd dat de zool non-marking is. We gaan ervan uit omdat de zool op de productfoto niet zwart is. Vraag het na bij de winkel.',
-  onbekend: 'Let op: niet bevestigd dat de zool non-marking is. Vraag het na bij de winkel voordat je ermee in de zaal speelt.',
+    'Niet bevestigd dat de zool non-marking is. We gaan ervan uit omdat de zool op de productfoto niet zwart is. Vraag het na bij de winkel.',
+  onbekend: 'Niet bevestigd dat de zool non-marking is. Vraag het na bij de winkel voordat je ermee in de zaal speelt.',
 } as const;
 
 export const SUITABILITY_LABEL = { bevestigd: 'Bevestigd', ongeschikt: 'Ongeschikt', onbekend: 'Onbekend' } as const;
@@ -231,7 +231,7 @@ export function intentFacts(checked: readonly Shoe[], feed: readonly Shoe[]): In
 }
 
 const models = (n: number) => `${n} ${n === 1 ? 'model' : 'modellen'}`;
-const feedLine = (n: number) => (n > 0 ? ` Daarnaast ${models(n)} uit het aanbod van de winkels, nog niet gecontroleerd.` : '');
+const feedLine = (n: number) => (n > 0 ? ` Ook ${models(n)} uit het aanbod van de winkels, nog niet gecontroleerd.` : '');
 
 /** The fact line under each section, in plain words; never more than the catalog says. */
 export function intentFactLine(intent: keyof IntentFacts, facts: IntentFacts): string {

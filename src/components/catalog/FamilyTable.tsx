@@ -27,7 +27,7 @@ export function FamilyTable({
       <p className="mt-1 max-w-3xl text-sm text-inkt/80">
         Deze sticks horen bij dezelfde krommingsfamilie van {family.brand}. Ze
         verschillen vooral in carbonpercentage, het niveau waarvoor ze bedoeld
-        zijn en de prijs. Meer carbon maakt een stick doorgaans stijver, wat kan
+        zijn en de prijs. Meer carbon maakt een stick meestal stijver, wat kan
         passen bij ervaren spelers; het is niet automatisch beter.{' '}
         <Link
           href="/kennis/meer-carbon-hockeystick-beter"

@@ -83,7 +83,8 @@ export const MAX_PROMO_CHECK_AGE_DAYS = 14;
 export type PromoState = 'actueel' | 'binnenkort' | 'afgelopen' | 'geen' | 'onbekend';
 
 export function promoState(promo: ShopPromo, today: string, phase: CampaignPhase): PromoState {
-  if (promo.status === 'niet-gecontroleerd' || !promo.verifiedAt) return 'onbekend';
+  // After the campaign an unchecked shop has nothing left to look up.
+  if (promo.status === 'niet-gecontroleerd' || !promo.verifiedAt) return phase === 'afgelopen' ? 'afgelopen' : 'onbekend';
   if (promo.endsAt && today > promo.endsAt) return 'afgelopen';
   // After the campaign an action without an end date is not shown as running.
   if (phase === 'afgelopen' && !promo.endsAt) return 'afgelopen';

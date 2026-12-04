@@ -35,17 +35,17 @@ export function ProductFitAndSources({ product }: { product: Product }) {
       <dl className="mt-4 space-y-3">
         <div>
           <dt className="font-semibold">
-            Past doorgaans bij: {EXPERIENCE_LABELS[level].toLowerCase()}
+            Past meestal bij: {EXPERIENCE_LABELS[level].toLowerCase()}
           </dt>
           <dd className="text-inkt/80">{SUITABLE_FOR[level]}</dd>
         </div>
         <div>
-          <dt className="font-semibold">Minder passend</dt>
+          <dt className="font-semibold">Minder geschikt</dt>
           <dd className="text-inkt/80">{LESS_SUITABLE_FOR[level]}</dd>
         </div>
       </dl>
       <p className="mt-3 text-sm text-lijngrijs">
-        Dit is onze redactionele inschatting op basis van de vermelde
+        Dit is onze inschatting op basis van de vermelde
         specificaties, geen garantie. De{' '}
         <Link
           href="/stickwijzer"
@@ -80,10 +80,10 @@ export function ProductFitAndSources({ product }: { product: Product }) {
           </li>
         ))}
         <li>
-          <span className="font-semibold">Eigen meting</span> — niet gemeten.
+          <span className="font-semibold">Eigen meting</span>: niet gemeten.
         </li>
         <li>
-          <span className="font-semibold">Praktijktest</span> — nog niet getest.
+          <span className="font-semibold">Praktijktest</span>: nog niet getest.
         </li>
       </ul>
       <p className="mt-3 text-sm text-lijngrijs">
