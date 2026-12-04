@@ -60,3 +60,11 @@ describe('model lines', () => {
     expect(lines.length).toBeLessThan(slugs.length);
   });
 });
+
+describe('field or indoor confirmed by hand (decision log 2026-12-04)', () => {
+  it('makes Osaka Ryu (without "Court") a field shoe, and leaves Ryu Court to the name rule', async () => {
+    const { getShoeBySlug } = await import('./index');
+    expect(getShoeBySlug('osaka-ryu-ftw00049')?.category).toMatchObject({ value: 'veld', source: 'editorial-estimate' });
+    expect(getShoeBySlug('osaka-ryu-court')?.category.value).not.toBe('veld');
+  });
+});

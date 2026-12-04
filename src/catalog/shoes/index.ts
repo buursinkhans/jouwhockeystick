@@ -9,6 +9,7 @@ import { DAKA_SHOES } from './importedDaka';
 import { DECATHLON_SHOES } from './importedDecathlon';
 import { HOCKEYCITY_SHOES } from './importedHockeyCity';
 import { JUMBO_SHOES } from './importedJumbo';
+import { SHOE_CATEGORY_CONFIRMED } from './categoryConfirmed';
 import { CURATED_SHOES } from './products';
 import type { Shoe, ShoeListing } from './types';
 
@@ -31,7 +32,17 @@ const curatedSlugOf = (shoe: Shoe) => shoe.eans.map((ean) => curatedByEan.get(ea
  * imported.ts, a feed model sharing an EAN with a checked one is hidden here
  * and its listings go to the checked model, so no shoe shows twice.
  */
-const FEED_SHOES: readonly Shoe[] = [...IMPORTED_SHOES, ...HOCKEYCITY_SHOES, ...DAKA_SHOES, ...DECATHLON_SHOES, ...JUMBO_SHOES];
+const FEED_SHOES: readonly Shoe[] = [...IMPORTED_SHOES, ...HOCKEYCITY_SHOES, ...DAKA_SHOES, ...DECATHLON_SHOES, ...JUMBO_SHOES].map(withConfirmedCategory);
+
+/** An unknown field/indoor confirmed by hand (categoryConfirmed.ts); a shop's own category is never overwritten. */
+function withConfirmedCategory(shoe: Shoe): Shoe {
+  const confirmed = SHOE_CATEGORY_CONFIRMED[shoe.slug];
+  if (!confirmed || shoe.category.value !== 'onbekend') return shoe;
+  return {
+    ...shoe,
+    category: { value: confirmed.value, source: 'editorial-estimate', sourceLabel: `Bevestigd door de redactie: ${confirmed.note}`, lastVerifiedAt: confirmed.checkedAt },
+  };
+}
 const VISIBLE_IMPORTED: readonly Shoe[] = FEED_SHOES.filter((shoe) => !curatedSlugOf(shoe));
 
 const LISTINGS: Record<string, readonly ShoeListing[]> = (() => {
