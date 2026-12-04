@@ -4228,3 +4228,11 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 - **Kliks:** uit PostHog (`retailer_click`, zelfde bezoekersfilter als de rapporten), apart veld `kliksSite`, in de tabel met een *. Niet opgeteld bij de netwerkkliks, omdat die anders meten (zie docs/analytics.md). Het tabblad KPI verandert niet.
 - **Bedragen:** geeft een bron antwoord met nul orders, dan zijn orderwaarde en commissie € 0 (Plutosport, Daka, Jumbo Sports, Decathlon). Zijn er orders zonder bedrag, dan blijft het "onbekend". Het besluit van 2026-12-01 (geen Decathlon-bedragen bij verkopen) blijft.
 
+
+## 2026-12-05 — Meetrust, weekcoördinatie en documentatie bijgewerkt
+
+**Besluiten eigenaar:**
+1. **Meetrust tot en met 2026-12-09:** geen inhoudelijke wijzigingen aan de lengtetabel, `/zaalsticks`, `/kennis/veldstick-zaalhockey` en `/stickwijzer`. SEO-kansen die deze pagina's raken wachten. De wekelijkse feedsyncs lopen door. De conversiemeting van `/zaalsticks` (2026-12-18) blijft staan.
+2. **Weekcoördinatie:** proef van vier weken met een wekelijks overzicht door Claude (cijfers, wat vastzit, hooguit drie acties). De Orchestrator blijft zoals hij is. Evaluatie rond 2027-01-04.
+
+**Documentatie:** `business-model.md` noemt nu zeven partnerwinkels. `dagbericht.md` beschermt een bestaand `bericht` en zet cijfers nooit op het document van een andere dag. De geplande taak Dagbericht is op 2026-12-05 ingekort en verwijst naar dat document.
