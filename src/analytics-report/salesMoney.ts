@@ -18,6 +18,8 @@ export type Money = {
   omzet: number | null;
   /** Commission in euros, null when the network does not send it. */
   commissie: number | null;
+  /** Shop clicks measured by PostHog, only where the network gives none. Never added to `kliks`. */
+  kliksSite?: number | null;
 };
 
 const num = (value: unknown): number | null => {
@@ -40,6 +42,9 @@ function pick(row: Record<string, unknown>, fields: readonly string[]): number |
 
 const round2 = (n: number | null) => (n === null ? null : Math.round(n * 100) / 100);
 const done = (m: Money): Money => ({ ...m, omzet: round2(m.omzet), commissie: round2(m.commissie) });
+
+/** A source that answered with no orders at all has zero revenue and commission, not unknown ones. */
+export const zeroWithoutOrders = (m: Money): Money => (m.orders ? m : { ...m, omzet: m.omzet ?? 0, commissie: m.commissie ?? 0 });
 
 const BOL_COMMISSION = ['commission', 'totalCommission', 'commissionAmount'] as const;
 // The v2 promotion report names its revenue `revenueInclVat` / `revenueExclVat` (the older guesses stay as fallbacks).
@@ -108,7 +113,7 @@ export function awinMoney(transactions: unknown, kliks: number | null): Money {
     m.omzet = add(m.omzet, pick(row, ['saleAmount']));
     m.commissie = add(m.commissie, pick(row, ['commissionAmount']));
   }
-  return done(m);
+  return zeroWithoutOrders(done(m));
 }
 
 function transactionList(body: unknown): Record<string, unknown>[] {
@@ -138,7 +143,7 @@ export function daisyconMoney(body: unknown, programId: string): Money {
       m.commissie = add(m.commissie, pick(p, ['commission']));
     }
   }
-  return done(m);
+  return zeroWithoutOrders(done(m));
 }
 
 /** Orders per click, as a percentage with one decimal; null without clicks. */

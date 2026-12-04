@@ -20,7 +20,7 @@ describe('odysseySales', () => {
     expect(odysseySales({})).toEqual([]);
     expect(odysseySales([])).toEqual([]);
     expect(odysseySales(null)).toEqual([]);
-    expect(odysseyMoney({})).toEqual({ kliks: null, orders: 0, omzet: null, commissie: null });
+    expect(odysseyMoney({})).toEqual({ kliks: null, orders: 0, omzet: 0, commissie: 0 });
   });
 
   it('reads one sale per utm_content from the documented per-content answer, without amounts', () => {
