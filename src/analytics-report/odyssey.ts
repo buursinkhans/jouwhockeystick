@@ -15,7 +15,7 @@
  * no count per status). In shape 3 only open and approved transactions count.
  */
 import type { PassaRow } from './sales';
-import type { Money } from './salesMoney';
+import { zeroWithoutOrders, type Money } from './salesMoney';
 
 /** Why the Decathlon clicks are not in the report. */
 export const ODYSSEY_CLICKS_NOTE = 'zie PostHog';
@@ -90,10 +90,10 @@ export function odysseySales(body: unknown): PassaRow[] {
   return [...sales].map(([reference, count]) => ({ reference, clicks: 0, sales: count }));
 }
 
-/** The daily figures for Decathlon: the number of sales only (no clicks, no amounts). */
+/** The daily figures for Decathlon: the number of sales only (no clicks, no amounts; zero without sales). */
 export function odysseyMoney(body: unknown): Money {
   const orders = odysseySales(body).reduce((sum, row) => sum + row.sales, 0);
-  return { kliks: null, orders, omzet: null, commissie: null };
+  return zeroWithoutOrders({ kliks: null, orders, omzet: null, commissie: null });
 }
 
 const idOf = (value: unknown): string | null => {

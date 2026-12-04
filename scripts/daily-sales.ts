@@ -19,6 +19,8 @@ import {
   tradeTrackerRaw,
   tradeTrackerSession,
 } from '../src/analytics-report/partnerApi';
+import { hogql, readPosthogConfig } from '../src/analytics-report/hogql';
+import { parseSiteClicks, SITE_CLICK_PARTNERS, siteClicksQuery } from '../src/analytics-report/siteClicks';
 import { odysseyMoney } from '../src/analytics-report/odyssey';
 import { awinClicks, type Period } from '../src/analytics-report/sales';
 import { monthPeriods } from '../src/kpi/months';
@@ -159,6 +161,24 @@ async function main() {
     },
   ];
 
+  // Shop clicks from PostHog where the network gives none. A failure leaves them unknown.
+  let clickError: string | null = null;
+  try {
+    const config = readPosthogConfig();
+    // One period at a time: PostHog allows only a few concurrent queries.
+    for (const [key, period] of Object.entries(ps)) {
+      const clicks = parseSiteClicks(await hogql(config, siteClicksQuery(period), 'verkoop-winkelklikken'));
+      for (const partner of partners) {
+        const result = partner.periodes[key];
+        if ((SITE_CLICK_PARTNERS as readonly string[]).includes(partner.id) && result && !('fout' in result)) {
+          partner.periodes[key] = { ...result, kliksSite: clicks[partner.id]! };
+        }
+      }
+    }
+  } catch (e) {
+    clickError = why(e);
+  }
+
   // The months (KPI Performance) travel apart, so the tab Verkoop keeps its five periods.
   const maanden = Object.keys(months).map((maand) => ({
     maand,
@@ -173,7 +193,7 @@ async function main() {
     gemaakt: new Date().toISOString(),
     periodes: periods(now),
     partners: split,
-    noot: 'Inclusief orders die de partner nog moet goedkeuren; afgewezen orders tellen niet. Daka, Jumbo Sports en Decathlon geven geen kliks (zie PostHog). Bij Decathlon alleen het aantal verkopen (voorlopig), geen bedragen.',
+    noot: 'Inclusief orders die de partner nog moet goedkeuren; afgewezen orders tellen niet. Daka, Jumbo Sports en Decathlon geven zelf geen kliks: bij * staan de winkelklikken die PostHog op de site telt. Die tellen niet mee in het totaal en de totale conversie, omdat netwerken anders meten. Bij Decathlon alleen het aantal verkopen (voorlopig), geen bedragen bij verkopen.',
   };
   writeFileSync(process.argv[2] ?? 'verkoop.json', `${JSON.stringify(seal(value, passphrase))}\n`);
 
@@ -183,6 +203,7 @@ async function main() {
       .filter(([, r]) => 'fout' in r)
       .map(([k, r]) => `${p.naam} (${k}): ${(r as { fout: string }).fout}`),
   );
+  if (clickError) failed.push(`PostHog-winkelklikken: ${clickError}`);
   for (const line of failed) process.stderr.write(`${line}\n`);
   if (failed.length) process.exitCode = 2;
 }
