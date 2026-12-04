@@ -4215,3 +4215,9 @@ De lijst "Lengte" op `/sticks` bood 39,5" aan, maar het filter nam hoogstens 39"
 **Open:** of de vragen die niet meetellen geschrapt worden, na de uitvalcijfers.
 
 De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teksten (stickwijzer, methode, FAQ) volgen nu de engine.
+
+## 2026-12-04 — Teksten schoenenwijzer
+
+**Besluit eigenaar.** Melding bij geen resultaat noemt alle voorwaarden; uitleg bij "Goede onderbouwing" zegt dat voorkeuren onbekend kunnen zijn; datum in Nederlandse notatie.
+
+**Afwijking van het keuzemodel (hockeyschoenen §8):** de kop "Mogelijk minder geschikt wanneer" is nu "Aandachtspunten voor jou", omdat de regels eronder er niet op aansloten. Inhoud en volgorde van de selectie zijn ongewijzigd; `ruleSetVersion` blijft gelijk.

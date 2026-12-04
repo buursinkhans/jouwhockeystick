@@ -13,7 +13,7 @@ export const RESULT_HEADINGS = {
   profile: 'Jouw profiel',
   why: 'Waarom dit model in jouw selectie staat',
   check: 'Wat je nog moet controleren',
-  limits: 'Mogelijk minder geschikt wanneer',
+  limits: 'Aandachtspunten voor jou',
   basis: 'Basis en zekerheid van het advies',
 } as const;
 
@@ -28,7 +28,7 @@ export const CATEGORY_HEADING = { veld: 'Voor veldhockey', zaal: 'Voor zaalhocke
 export const ADVICE_CERTAINTY: Record<AdviceCertainty, { label: string; text: string }> = {
   'goede-onderbouwing': {
     label: 'Goede onderbouwing',
-    text: 'De kenmerken die voor jou tellen, zijn door het merk of de winkel bevestigd en er is geen bekend conflict. De pasvorm controleer je zelf bij het passen; dit is geen garantie op een goede pasvorm.',
+    text: 'De harde voorwaarden, zoals veld of zaal en ondergrond of zool, zijn door het merk of de winkel bevestigd en we zien geen conflict. Over je voorkeuren is niet altijd iets bekend. Pas de schoen altijd zelf; dit is geen garantie op een goede pasvorm.',
   },
   voorwaardelijk: {
     label: 'Voorwaardelijk advies',
@@ -118,17 +118,17 @@ export function checkText(check: CheckCode): string {
 export function limitText(limit: LimitCode): string {
   switch (limit.code) {
     case 'PASVORM_CONFLICT':
-      return `Je noemde ${PART[limit.part]}, en de bron beschrijft daar: ${quoted(limit.fit)}. Dat kan knellen of schuiven.`;
+      return `Je noemde ${PART[limit.part]}. De bron beschrijft daar: ${quoted(limit.fit)}. Dat kan knellen of schuiven.`;
     case 'BOVEN_BUDGET':
       return `Het kost ${euro(limit.priceEur)}, boven je budget van ${euro(limit.maxEur)}. Je gaf aan dat een duurder alternatief mag.`;
     case 'TWEEDE_ONDERGROND_ONBEKEND':
-      return `Je ook op ${SURFACE[limit.surface]} speelt: dat is voor dit model niet bevestigd.`;
+      return `Je speelt ook op ${SURFACE[limit.surface]}. Voor die ondergrond is dit model niet bevestigd.`;
     case 'WATERAFSTOTEND_NIET_WATERDICHT':
-      return 'Je natte voeten wilt voorkomen: waterafstotend is niet hetzelfde als waterdicht.';
+      return 'Je wilt natte voeten voorkomen. Waterafstotend is niet hetzelfde als waterdicht.';
     case 'ANDERE_LEEFTIJDSGROEP':
       return limit.modelFor === 'junior'
-        ? 'Je maat groter is dan de juniormaten: dit is een juniormodel. Kijk of jouw maat erbij zit.'
-        : 'Je een kleine maat nodig hebt: dit is een model voor volwassenen. Kijk of jouw maat erbij zit.';
+        ? 'Dit is een juniormodel. Kijk of jouw maat erbij zit.'
+        : 'Dit is een model voor volwassenen. Kijk of jouw maat erbij zit.';
   }
 }
 
@@ -139,7 +139,7 @@ export function noMatchText(noMatch: NoMatch, category: 'veld' | 'zaal'): string
       : 'We vonden geen veldschoen die volgens een bron geschikt is voor jouw ondergrond. Een verantwoord advies is daarom niet mogelijk. In het overzicht zie je de veldschoenen met wat wel en niet bekend is.';
   }
   const why = noMatch.failed.includes('maat')
-    ? 'Geen enkel model is volgens de winkels in jouw maat op voorraad, binnen je budget.'
+    ? `Geen enkel model voldoet aan al je voorwaarden, zoals ${category === 'veld' ? 'ondergrond' : 'zool'}, maat en budget.`
     : noMatch.failed.includes('categorie')
       ? `Er staan nog geen ${category}hockeyschoenen in onze catalogus waarvan bevestigd is dat het een ${category}schoen is.`
       : 'Geen enkel model past binnen je budget en voorwaarden.';
