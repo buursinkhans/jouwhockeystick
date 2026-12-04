@@ -55,7 +55,7 @@ function internalPathExists(path: string, liveFrom: string): boolean {
   if (section === 'merken') return indexableBrandPages().some((e) => e.definition.slug === slug);
   // The series comparisons (wave 1, 2026-11-22): an article may only link to one that is indexed.
   if (section === 'vergelijk') return indexableSeries().some((e) => e.series.slug === slug);
-  // The shoe section (#100): the schoenenwijzer and every shoe model page.
+  // The shoe section (#100): the schoenwijzer and every shoe model page.
   if (section === 'hockeyschoenen')
     return slug === 'wijzer' || getShoes({ includeImported: true }).some((s) => s.slug === slug);
   return false;
@@ -141,7 +141,7 @@ describe('articles and blog posts', () => {
 });
 
 describe('internal links to the shoe section', () => {
-  it('accept the overview, the schoenenwijzer and model pages, not made-up ones', () => {
+  it('accept the overview, the schoenwijzer and model pages, not made-up ones', () => {
     const today = todayInSiteTimeZone();
     for (const href of ['/hockeyschoenen', '/hockeyschoenen?type=zaal', '/hockeyschoenen/wijzer', '/hockeyschoenen/brabo-elite']) {
       expect(internalPathExists(href, today), href).toBe(true);

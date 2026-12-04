@@ -7,7 +7,7 @@ import { sizeKey } from '@/shoe-advice/engine';
 import { pageMetadata } from '@/lib/site';
 
 export const metadata = pageMetadata({
-  title: 'Schoenenwijzer: welke hockeyschoenen passen bij jou?',
+  title: 'Schoenwijzer: welke hockeyschoenen passen bij jou?',
   description:
     'Maximaal acht vragen over veld of zaal, je ondergrond, pasvorm en spel, plus je maat. Je krijgt hooguit drie hockeyschoenen met de redenen en de bron.',
   path: '/hockeyschoenen/wijzer',
@@ -24,17 +24,17 @@ function sizeOptions(): string[] {
   return [...byKey.values()].sort(bySize);
 }
 
-export default function SchoenenwijzerPage() {
+export default function SchoenwijzerPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <Breadcrumbs
         items={[
           { label: 'Home', href: '/' },
           { label: 'Hockeyschoenen', href: '/hockeyschoenen' },
-          { label: 'Schoenenwijzer', href: '/hockeyschoenen/wijzer' },
+          { label: 'Schoenwijzer', href: '/hockeyschoenen/wijzer' },
         ]}
       />
-      <h1 className="text-3xl font-extrabold sm:text-4xl">Schoenenwijzer</h1>
+      <h1 className="text-3xl font-extrabold sm:text-4xl">Schoenwijzer</h1>
       <p className="lead mt-3">
         Welke hockeyschoenen passen bij jou? Eerst kijken we naar veld of zaal en je ondergrond, dan naar je pasvorm, je gebruik en je
         spel. Je krijgt maximaal drie modellen, met waarom ze in je selectie staan en wat je bij het passen nog moet controleren. Het

@@ -14,11 +14,11 @@ export function ShareAdviceButton({
   subject = 'stick',
 }: {
   href: string;
-  /** The stickwijzer or the schoenenwijzer (decision log 2026-11-01). */
+  /** The stickwijzer or the schoenwijzer (decision log 2026-11-01). */
   subject?: 'stick' | 'schoen';
 }) {
   const what = subject === 'stick' ? 'stickadvies' : 'schoenadvies';
-  const tool = subject === 'stick' ? 'stickwijzer' : 'schoenenwijzer';
+  const tool = subject === 'stick' ? 'stickwijzer' : 'schoenwijzer';
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
 
   async function share() {

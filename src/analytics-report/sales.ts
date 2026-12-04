@@ -66,7 +66,7 @@ const PLACEMENT_LABELS: Record<RetailerPlacement, string> = {
   zaalkeuze: 'Zaalkeuze',
   schoenpagina: 'Schoenpagina',
   schoenencatalogus: 'Schoenenoverzicht',
-  schoenwijzer: 'Schoenenwijzer',
+  schoenwijzer: 'Schoenwijzer',
   blackfriday: 'Black Friday-pagina',
   versus: 'Reeksvergelijking',
   artikel: 'Kennisartikel',

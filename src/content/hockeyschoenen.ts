@@ -18,9 +18,14 @@ export const HOCKEYSCHOENEN = {
   updatedAt: '2026-12-04',
   /** Answers "welke hockeyschoenen heb je nodig?" within the first 80 words. */
   intro:
-    'Welke hockeyschoenen je nodig hebt, hangt eerst af van waar je speelt. Voor veldhockey kies je een veldschoen die volgens de fabrikant past bij jouw kunstgras: water-, zand- of semi-waterveld. Voor zaalhockey kies je een zaalschoen met een zool die geen strepen achterlaat (non-marking). Daarna telt de pasvorm: ruimte bij de voorvoet, een hiel die blijft zitten en geen druk op de wreef. Per model zie je wat de fabrikant of winkel bevestigt en wat je nog zelf moet controleren.',
-  /** The button to the schoenenwijzer, right under the intro. */
-  wizardButton: 'Doe de schoenenwijzer',
+    'Welke hockeyschoenen je nodig hebt, hangt eerst af van waar je speelt: voor het veld een schoen die past bij je kunstgras, voor de zaal een schoen met een non-marking zool. Daarna telt de pasvorm. Kies hieronder voor wie, veld of zaal, budget en kleur, en vergelijk de prijzen bij onze partnerwinkels.',
+  /** The button to the schoenwijzer, right under the intro. */
+  /** Under the finder (owner, 2026-12-04): help with fit is the second route, the finder the first. */
+  wizardLead: 'Twijfel je over maat of pasvorm?',
+  wizardButton: 'Doe de schoenwijzer',
+  /** One line of counted facts under the lead. */
+  factLine: (models: number, brands: number, shops: number, readOn: string | null) =>
+    `${models} modellen van ${brands} merken · prijzen van ${shops} partnerwinkels${readOn ? `, gelezen op ${readOn}` : ''}`,
   filters: {
     legend: 'Filter',
     type: { all: 'Veld en zaal', veld: 'Veld', zaal: 'Zaal' },

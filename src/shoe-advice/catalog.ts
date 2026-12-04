@@ -3,7 +3,7 @@ import { getShoeOffers } from '@/catalog/shoes/offers';
 import type { ShoeCatalog } from './types';
 
 /**
- * The catalog the schoenenwijzer advises from: the hand-checked shoes only.
+ * The catalog the schoenwijzer advises from: the hand-checked shoes only.
  * Feed models know nothing about surface or fit, so they can never be a
  * confirmed match (decision log 2026-11-01).
  */

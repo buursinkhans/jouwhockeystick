@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { Logo, LogoIcon } from '@/components/brand/Logo';
-import { ButtonLink } from '@/components/ui/Button';
 import { CheckIcon } from '@/components/ui/icons';
 import { getTrustFacts } from '@/catalog/trustFacts';
+import { HeaderAction } from './HeaderAction';
 import { MainNav, type NavLink } from './MainNav';
 import { SiteSearch } from '@/components/search/SiteSearch';
 import { CampaignBarLink } from '@/components/campaign/CampaignBarLink';
@@ -97,15 +97,8 @@ export function Header() {
           </Link>
           <MainNav links={NAV_LINKS} />
           <SiteSearch />
-          {/* The stickwijzer is the main action, so it is a button, not a nav link. */}
-          <ButtonLink
-            href="/stickwijzer"
-            variant="accent"
-            // The compact label keeps logo, six links and this button on one row (fase 7).
-            className="order-1 min-h-11 shrink-0 px-3! py-2! text-sm! sm:px-4! lg:order-last"
-          >
-            Stickwijzer
-          </ButtonLink>
+          {/* The main action is a button, not a nav link: the stickwijzer, on the shoe pages the schoenwijzer. */}
+          <HeaderAction />
         </div>
       </header>
     </>

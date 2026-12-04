@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import { SHOES_PATH, getCuratedShoes, getImportedShoes } from '@/catalog/shoes';
-import { buildLadders, catalogDeps, fieldOrIndoor, catalogLines, countLines, facetCounts, filterQuery, getShoeBrands, parseShoeFilters, type FilterKey } from '@/catalog/shoes/brands';
+import { brandFacts, buildLadders, catalogDeps, catalogLines, countLines, facetCounts, filterQuery, getShoeBrands, parseShoeFilters, type FilterKey } from '@/catalog/shoes/brands';
 import { ShoeFinder } from '@/components/shoes/ShoeFinder';
 import { ShoeResults } from '@/components/shoes/ShoeResults';
-import { ShoeStatTiles } from '@/components/shoes/ShoeStatTiles';
 import { ShoeBrandGrid } from '@/components/shoes/ShoeBrandGrid';
 import type { Shoe } from '@/catalog/shoes/types';
 import { InlineText } from '@/components/article/InlineText';
@@ -14,9 +13,9 @@ import { shoeArticleLink, shoeArticleLinks } from '@/content/shoeArticles';
 import { ShoeCard } from '@/components/shoes/ShoeCard';
 import { PageBody, PageHeader } from '@/components/ui/PageHeader';
 import { CampaignNote } from '@/components/campaign/CampaignNote';
-import { ButtonLink } from '@/components/ui/Button';
 import { CERTAINTY_TEXT, HOCKEYSCHOENEN, intentFactLine, intentFacts } from '@/content/hockeyschoenen';
 import { SHOE_BRAND_TEXT } from '@/content/shoeBrands';
+import { RETAILERS } from '@/lib/retailers';
 import { pageMetadata } from '@/lib/site';
 import { nlDate } from '@/lib/dates';
 
@@ -46,12 +45,7 @@ export default async function HockeyschoenenPage({
   const anyCount = (key: FilterKey) => countLines(lines, { ...filters, [key]: undefined }, deps);
   const chosen = Object.keys(filters).length > 0;
   const budget = filters.budget && filters.budget !== 'alle' ? filters.budget : undefined;
-  const tiles = [
-    { value: String(lines.length), label: 'modellen' },
-    { value: String(brands.length), label: 'merken' },
-    { value: String(lines.filter((l) => fieldOrIndoor(l) === 'veld').length), label: `veld, ${lines.filter((l) => l.category === 'onbekend').length} niet bevestigd` },
-    { value: String(lines.filter((l) => l.category === 'zaal').length), label: 'zaal' },
-  ];
+  const readOn = brands.map((b) => brandFacts(b, deps).updatedOn).filter((d): d is string => d !== null).sort().at(-1) ?? null;
 
   return (
     <>
@@ -63,29 +57,31 @@ export default async function HockeyschoenenPage({
           { label: 'Hockeyschoenen', href: SHOES_PATH },
         ]}
       >
-        <p className="text-sm text-lijngrijs">
-          Door {HOCKEYSCHOENEN.author} · gepubliceerd op{' '}
-          <time dateTime={HOCKEYSCHOENEN.publishedAt}>{nlDate(HOCKEYSCHOENEN.publishedAt)}</time> · bijgewerkt op{' '}
-          <time dateTime={HOCKEYSCHOENEN.updatedAt}>{nlDate(HOCKEYSCHOENEN.updatedAt)}</time>
-        </p>
+        {/*
+          The finder is the page (owner, 2026-12-04): a short answer, one line of facts, then straight into choosing.
+          The schoenwijzer is the second route, for doubt about fit; author and dates moved to the end of the page.
+        */}
         <TrackedBlock page="hockeyschoenen" block="intro">
-          <p className="mt-5 lead">
+          <p className="lead">
             <InlineText text={HOCKEYSCHOENEN.intro} />
           </p>
-          <div className="mt-5">
-            <ShoeStatTiles tiles={tiles} />
-          </div>
-          <ButtonLink href="/hockeyschoenen/wijzer" className="mt-5">
-            {HOCKEYSCHOENEN.wizardButton}
-          </ButtonLink>
+          <p className="mt-2 text-sm text-lijngrijs">{HOCKEYSCHOENEN.factLine(lines.length, brands.length, Object.keys(RETAILERS).length, readOn && nlDate(readOn))}</p>
         </TrackedBlock>
+        <div className="mt-6">
+          <TrackedBlock page="hockeyschoenen" block="filters">
+            <ShoeFinder page="overzicht" brands={brands} filters={filters} facets={facetCounts(lines, filters, deps, brands)} count={count} anyCount={anyCount} />
+          </TrackedBlock>
+        </div>
+        <p className="mt-4 text-base text-inkt/80">
+          {HOCKEYSCHOENEN.wizardLead}{' '}
+          <Link href="/hockeyschoenen/wijzer" className="inline-flex min-h-11 items-center font-semibold text-veld hover:underline">
+            {HOCKEYSCHOENEN.wizardButton} →
+          </Link>
+        </p>
         <CampaignNote page="hockeyschoenen" />
       </PageHeader>
 
       <PageBody>
-        <TrackedBlock page="hockeyschoenen" block="filters">
-          <ShoeFinder page="overzicht" brands={brands} filters={filters} facets={facetCounts(lines, filters, deps, brands)} count={count} anyCount={anyCount} />
-        </TrackedBlock>
 
         <TrackedBlock page="hockeyschoenen" block="modellen">
           {chosen ? (
@@ -178,6 +174,12 @@ export default async function HockeyschoenenPage({
         <div>
           <ShoeArticleLinks links={shoeArticleLinks()} />
         </div>
+
+        <p className="mt-12 text-sm text-lijngrijs">
+          Door {HOCKEYSCHOENEN.author} · gepubliceerd op{' '}
+          <time dateTime={HOCKEYSCHOENEN.publishedAt}>{nlDate(HOCKEYSCHOENEN.publishedAt)}</time> · bijgewerkt op{' '}
+          <time dateTime={HOCKEYSCHOENEN.updatedAt}>{nlDate(HOCKEYSCHOENEN.updatedAt)}</time>
+        </p>
       </PageBody>
     </>
   );
