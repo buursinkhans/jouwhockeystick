@@ -4181,3 +4181,11 @@ De lijst "Lengte" op `/sticks` bood 39,5" aan, maar het filter nam hoogstens 39"
 - **Teksten:** verwijzingen naar "drie vragen" en de keuzehulp aangepast in de stickwijzer, vier artikelen, de reekspagina's, de merkpagina's en de Black Friday-pagina.
 
 **Meetmomenten:** de SEO-meting van 2026-12-09 is voor `/zaalsticks` vervangen: conversie op 2026-12-18, SEO op 2027-01-05. De meting van 2026-12-09 voor de link van de stickwijzer naar de gids blijft staan.
+
+## 2026-12-04 — Schrijftaal: één karakter, twee registers
+
+**Besluit eigenaar:** de website klinkt als een redacteur die naast je staat, social als een hockeyvriend (beetje speels, hooguit twee emoji in het onderschrift). Ouders eerst. Vastgelegd in `docs/marketing/merkstem.md`; `docs/content-agent.md` verwijst ernaar.
+
+**Ook:** "voor zover bekend" is vervangen door "is niet bekend", en "passend" blijft in de kernzin maar niet als los etiket.
+
+**Bewust niet:** geen wijziging aan de harde regels, de redactiecontrole of bestaande teksten.

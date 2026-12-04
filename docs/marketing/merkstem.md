@@ -4,9 +4,28 @@ Dit document legt vast hoe jouwhockeystick.nl klinkt en hoe elke tekst van de ma
 
 ## Wie we zijn als we schrijven
 
-Een deskundige hockeyredacteur die naast je staat. Onafhankelijk, eerlijk en praktisch. We verkopen niets en dat hoor je: geen superlatieven, geen haast, geen "beste". We kiezen een standpunt als we het kunnen onderbouwen, en zeggen het als iets niet bekend is.
+Eén karakter: iemand die verstand heeft van hockeysticks en je eerlijk helpt kiezen. Onafhankelijk van merken, praktisch, zonder verkooppraat. We verkopen niets en dat hoor je: geen superlatieven, geen haast, geen "beste". We kiezen een standpunt als we het kunnen onderbouwen, en zeggen "is niet bekend" als iets niet bekend is.
 
-We spreken de lezer aan met *je*.
+We spreken de lezer aan met *je*. Ouders van jeugdspelers en beginners komen eerst.
+
+## Twee registers (besluit eigenaar 2026-12-04)
+
+| | Website: de redacteur naast je | Social: de hockeyvriend |
+|---|---|---|
+| Doel | De vraag beantwoorden en helpen kiezen | Herkenning, daarna door naar de pagina |
+| Toon | Rustig, helder, warm | Losser, beetje speels |
+| Humor | Zelden | Hockeyhumor mag, uit herkenbare situaties (te kleine schoenen, de tas in de gang). Nooit ten koste van een kind, ouder, club of merk |
+| Emoji | Geen | Hooguit 2, alleen in het onderschrift. Niet op slides, niet als opsommingsteken |
+| Vraag aan de lezer | Af en toe | Mag als opening of afsluiter |
+
+Voorbeeld, zelfde boodschap:
+
+- Site: "De juiste sticklengte hangt vooral af van de lichaamslengte. De tabel geeft een startpunt."
+- Social: "Weer een paar centimeter gegroeid? Kijk even of de stick nog meekan."
+
+De harde regels uit [schrijfstijl.md](../schrijfstijl.md) gelden in beide registers.
+
+"Passend" gebruiken we in de kernzin "Eerlijk, passend advies". In andere zinnen noemen we waar iets bij past: de maat, het niveau of het spel.
 
 ## Per doelgroep
 
