@@ -116,7 +116,7 @@ function Item({ item, extraChecks, certaintyOf }: { item: ShoeAdviceItem; extraC
 }
 
 /**
- * The outcome of the schoenenwijzer (keuzemodel §8): profile, per advised
+ * The outcome of the schoenwijzer (keuzemodel §8): profile, per advised
  * model why, what to check, when it may fit less and the basis, and the
  * shops. `fitParticulars` (question 7) only exists in the browser of the
  * player who filled it in; a shared advice never has it.

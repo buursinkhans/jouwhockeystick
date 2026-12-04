@@ -88,7 +88,7 @@ export const welkeHockeyschoenenHebJeNodig: Article = {
       level: 2,
       body: [
         `In onze catalogus hebben we ${fieldCount} veldmodellen en ${indoorCount} zaalmodellen met de hand nagelopen. Bij elk model staat wat het merk of de winkel bevestigt en wat nog onbekend is. Onbekend is bij ons nooit "waarschijnlijk wel goed".`,
-        'Bekijk alle modellen op [hockeyschoenen](/hockeyschoenen), of doe de [schoenenwijzer](/hockeyschoenen/wijzer): een paar vragen en je krijgt maximaal drie modellen, met de reden erbij. Past er geen enkel model, dan zeggen we dat eerlijk.',
+        'Bekijk alle modellen op [hockeyschoenen](/hockeyschoenen), of doe de [schoenwijzer](/hockeyschoenen/wijzer): een paar vragen en je krijgt maximaal drie modellen, met de reden erbij. Past er geen enkel model, dan zeggen we dat eerlijk.',
         'Zoek je ook een stick? De [stickwijzer](/stickwijzer) werkt op dezelfde manier.',
       ],
     },

@@ -29,7 +29,7 @@ function fromBase64Url(value: string): string | null {
   }
 }
 
-/** The path and query of a share link, e.g. `/stickwijzer/advies?a=…&s=…`; the schoenenwijzer passes its own path. */
+/** The path and query of a share link, e.g. `/stickwijzer/advies?a=…&s=…`; the schoenwijzer passes its own path. */
 export function shareHref(answers: object, slugs: readonly string[], path: string = SHARE_PATH): string {
   const params = new URLSearchParams({
     a: toBase64Url(JSON.stringify(answers)),

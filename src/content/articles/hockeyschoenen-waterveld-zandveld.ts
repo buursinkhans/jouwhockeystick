@@ -78,7 +78,7 @@ export const hockeyschoenenWaterveldZandveld: Article = {
             'Controleer daarna de pasvorm: de juiste ondergrond lost een slechte pasvorm nooit op.',
           ],
         },
-        'Lees ook [welke hockeyschoenen je nodig hebt](/kennis/welke-hockeyschoenen-heb-je-nodig), of doe de [schoenenwijzer](/hockeyschoenen/wijzer): een paar vragen en je krijgt maximaal drie modellen, met de reden erbij. Past er geen enkel model, dan zeggen we dat eerlijk.',
+        'Lees ook [welke hockeyschoenen je nodig hebt](/kennis/welke-hockeyschoenen-heb-je-nodig), of doe de [schoenwijzer](/hockeyschoenen/wijzer): een paar vragen en je krijgt maximaal drie modellen, met de reden erbij. Past er geen enkel model, dan zeggen we dat eerlijk.',
         'Zoek je ook een stick? De [stickwijzer](/stickwijzer) werkt op dezelfde manier.',
       ],
     },
