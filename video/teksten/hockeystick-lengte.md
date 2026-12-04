@@ -33,7 +33,7 @@ De hele lengtetabel met uitleg → https://jouwhockeystick.nl/kennis/hockeystick
 De tabel is onze eigen richtlijn, geen officiële norm; maattabellen van merken verschillen. Wij testen sticks niet zelf.
 Bronnen: FIH Rules of Hockey (maximale sticklengte), maattabel van Grays (ter vergelijking), redactionele richtlijn van jouwhockeystick.nl.
 
-Op jouwhockeystick.nl staan partnerlinks naar bol.com; daarvoor krijgen we een kleine vergoeding. Die speelt geen rol in ons advies.
+Op jouwhockeystick.nl staan partnerlinks naar bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports. Koop je via zo'n link, dan krijgen wij een kleine vergoeding. Die speelt geen rol in ons advies.
 
 #hockey #hockeystick #jeugdhockey
 ```
@@ -51,7 +51,7 @@ Welke lengte hockeystick past bij je kind? #hockey #shorts
 ```
 Meet zonder schoenen, zoek de maat, en twijfel je: kies de kortere. Jouw maat én passende sticks in de gratis stickwijzer: jouwhockeystick.nl/youtube
 
-Op de site staan partnerlinks naar bol.com; daarvoor krijgen we een kleine vergoeding. Die speelt geen rol in ons advies.
+Op de site staan partnerlinks naar bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports. Koop je via zo'n link, dan krijgen wij een kleine vergoeding. Die speelt geen rol in ons advies.
 ```
 
 Koppel bij *Gerelateerde video* de gewone video, zodat kijkers doorklikken naar de hele tabel.
@@ -67,7 +67,7 @@ Welke lengte hockeystick past bij je kind? 📏
 Meet de lengte zonder schoenen en zoek de maat. Twijfel je tussen twee maten? Kies de kortere: een stick op de groei maakt aannemen en dribbelen lastiger.
 Je maat én sticks die passen vind je in de stickwijzer. Link in bio.
 
-Op de site staan partnerlinks naar bol.com; daarvoor krijgen we een kleine vergoeding. Die speelt geen rol in ons advies.
+Op de site staan partnerlinks naar bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports. Koop je via zo'n link, dan krijgen wij een kleine vergoeding. Die speelt geen rol in ons advies.
 #hockey #hockeystick #jeugdhockey #hockeyouders #hockeyseizoen #partnerlink
 ```
 

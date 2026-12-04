@@ -21,7 +21,7 @@ Gebruik deze, of een korte vorm ervan, als bewijs in een post. Ze zijn waar en c
 
 1. Elk gegeven heeft een bron en een controledatum.
 2. De maat komt uit dezelfde lengtetabel als de stickwijzer.
-3. Vijf winkels naast elkaar op totaalprijs; de vergoeding speelt geen rol.
+3. Zeven partnerwinkels naast elkaar op totaalprijs; de vergoeding speelt geen rol.
 
 ## Pijlers
 

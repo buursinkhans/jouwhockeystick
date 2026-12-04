@@ -16,7 +16,8 @@ const base = {
 } as const;
 
 const TAGS = ['#hockey', '#zaalhockey', '#zaalhockeystick', '#hockeystick', '#hockeyouders', '#jeugdhockey'];
-const PARTNER = 'Op de site staan partnerlinks naar winkels; daarvoor krijgen we een kleine vergoeding. Die speelt geen rol in ons advies.';
+const PARTNER =
+  "Op de site staan partnerlinks naar bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports. Koop je via zo'n link, dan krijgen wij een kleine vergoeding. Die speelt geen rol in ons advies.";
 
 export const ZAALHOCKEY_PILOT: ContentItem[] = [
   {
