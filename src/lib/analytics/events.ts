@@ -87,10 +87,11 @@ export type AnalyticsEvent =
       merk: string;
     }
   | {
-      /** A filter on a shoe brand page. */
-      name: 'shoe_brand_filter';
-      merk: string;
-      filter: 'type' | 'leeftijd';
+      /** A choice in the shoe finder (2026-12-04): on /hockeyschoenen or a brand page; 'wijzig' and 'opnieuw' undo a step or all. */
+      name: 'shoe_filter';
+      page: 'overzicht' | 'merk';
+      merk?: string;
+      filter: 'wie' | 'type' | 'budget' | 'kleur' | 'merk' | 'wijzig' | 'opnieuw';
       value: string;
     }
   | {

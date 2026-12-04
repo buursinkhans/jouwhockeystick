@@ -6,7 +6,7 @@ import { generateMetadata as modelMetadata } from '@/app/hockeyschoenen/[slug]/p
 import ShoeBrandPage, { dynamicParams, generateMetadata, generateStaticParams } from './page';
 
 // Brand pages (decision log 2026-12-04).
-const render = async (merk: string, query: { type?: string; leeftijd?: string } = {}) =>
+const render = async (merk: string, query: Record<string, string> = {}) =>
   renderToStaticMarkup(await ShoeBrandPage({ params: Promise.resolve({ merk }), searchParams: Promise.resolve(query) }));
 
 describe('shoe brand pages', () => {
@@ -30,17 +30,26 @@ describe('shoe brand pages', () => {
   it('show one H1, three segments, the explanation and an ItemList without reviews, and no "beste"', async () => {
     const html = await render('adidas');
     expect(html.match(/<h1/g)).toHaveLength(1);
-    for (const text of ['Instap', 'Midden', 'Top', 'Prijssegment', 'zegt niets over de kwaliteit', 'Partnerlink']) expect(html, text).toContain(text);
+    for (const text of ['Instap', 'Midden', 'Top', 'Adviesprijs', 'zegt niets over de kwaliteit', 'Partnerlink', 'Vind je hockeyschoen']) expect(html, text).toContain(text);
     const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]!) as Record<string, unknown>);
     expect(jsonLd.map((j) => j['@type'])).toContain('ItemList');
     expect(JSON.stringify(jsonLd)).not.toMatch(/Review|Rating/);
     expect(html).not.toMatch(/\bbeste\b|korting|voorkomt blessures|gegarandeerd/i);
   });
 
-  it('keeps junior apart, and the filters are plain links', async () => {
-    const html = await render('adidas', { leeftijd: 'junior' });
-    expect(html).toContain('Junioren');
-    expect(html).not.toContain('>Senioren<');
-    expect(html).toContain('href="/hockeyschoenen/merk/adidas?type=veld&amp;leeftijd=junior"');
+  it('keeps junior apart, and every choice is a plain link that keeps the others', async () => {
+    const html = await render('adidas', { wie: 'junior' });
+    expect(html).toContain('>Junior <span');
+    expect(html).not.toContain('Heren en dames <span');
+    // The next step (veld of zaal) keeps the junior choice in its links.
+    expect(html).toContain('href="/hockeyschoenen/merk/adidas?wie=junior&amp;type=zaal"');
+    // One H1 and no eyebrow repeating the section name.
+    expect(html.match(/<h1/g)).toHaveLength(1);
+    expect(html).not.toContain('class="eyebrow"');
+  });
+
+  it('keeps a discounted top shoe in top: the segment is on list price, not on the shop price', async () => {
+    const html = await render('adidas', { budget: 'top' });
+    expect(html).toContain('Adviesprijs vanaf €125');
   });
 });

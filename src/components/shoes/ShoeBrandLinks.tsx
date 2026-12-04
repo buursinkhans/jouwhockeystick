@@ -13,30 +13,33 @@ export function ShoeBrandCardLink({ merk, href, className, children }: { merk: s
   );
 }
 
-/** A filter on a brand page: a plain link, counted (shoe_brand_filter). */
-export function ShoeBrandFilterLink({
+/** A choice in the shoe finder: a plain link (works without JavaScript), counted as shoe_filter. */
+export function ShoeFilterLink({
+  page,
   merk,
   filter,
   value,
   href,
-  active,
+  active = false,
   className,
   children,
 }: {
-  merk: string;
-  filter: 'type' | 'leeftijd';
+  page: 'overzicht' | 'merk';
+  merk?: string;
+  filter: 'wie' | 'type' | 'budget' | 'kleur' | 'merk' | 'wijzig' | 'opnieuw';
   value: string;
   href: string;
-  active: boolean;
+  active?: boolean;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <Link
       href={href}
-      aria-current={active ? 'page' : undefined}
+      scroll={false}
+      aria-current={active ? 'true' : undefined}
       className={className}
-      onClick={() => trackEvent({ name: 'shoe_brand_filter', merk, filter, value })}
+      onClick={() => trackEvent({ name: 'shoe_filter', page, ...(merk && { merk }), filter, value })}
     >
       {children}
     </Link>

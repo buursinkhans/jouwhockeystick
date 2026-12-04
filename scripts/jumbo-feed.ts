@@ -41,6 +41,7 @@ import { PASSAHOCKEY_FEED_URL, isJunior, parsePassaFeed, type PassaStickModel } 
 import { matchStick, type StickMatch } from '../src/catalog/plutosportFeed';
 import { JUMBO_IMPORT, modelNameKey, toFeedProduct } from '../src/catalog/plutosportImport';
 import type { ShoeModel } from '../src/catalog/shoeFeed';
+import { JUMBO_FEED_URL } from '../src/catalog/jumboFeed';
 import { buildShoeImport, modelKey, shoeReportLines } from '../src/catalog/shoes/feedImport';
 import { IMPORTED_SHOES } from '../src/catalog/shoes/imported';
 import { DAKA_SHOES } from '../src/catalog/shoes/importedDaka';
@@ -52,8 +53,7 @@ import type { Shoe, ShoeListing } from '../src/catalog/shoes/types';
 import { isJuniorStick } from '../src/catalog/similar';
 import type { Product } from '../src/catalog/types';
 
-const FEED_URL =
-  'https://daisycon.io/datafeed/?media_id=441384&standard_id=1&language_code=nl&locale_id=1&type=xml&program_id=3672&html_transform=none&rawdata=false&encoding=utf8&general=false';
+const FEED_URL = JUMBO_FEED_URL;
 /** The feed held 3.112 hockey rows on 2026-12-01; far fewer means a broken download. */
 const MIN_ROWS = 1000;
 const MIN_STICKS = 50;

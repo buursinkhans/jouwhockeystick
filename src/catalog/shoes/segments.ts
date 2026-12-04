@@ -1,6 +1,7 @@
 /**
  * Price segments of the shoe lines ("prijssegment", decision log 2026-12-04, "merkladder en merkpagina's").
- * A segment is a price range from the shop prices, never a judgement of quality. Junior shoes have their
+ * A segment is a range of the list price (adviesprijs: the shops' regular "van"-price, owner 2026-12-04), never a
+ * judgement of quality; a discounted top shoe stays top. Without a list price the lowest shop price counts. Junior shoes have their
  * own ladder with their own limits; a child is never steered to "top".
  */
 import type { ShoeLine, ShoeLineVersion } from './lines';
@@ -14,8 +15,8 @@ export const SHOE_GROUPS: readonly ShoeGroup[] = ['senior', 'junior'];
 
 /** The only place these limits are written down (owner, decision log 2026-12-04). */
 export const SEGMENT_LIMITS: Record<ShoeGroup, { midFromEur: number; topFromEur: number }> = {
-  senior: { midFromEur: 55, topFromEur: 85 },
-  junior: { midFromEur: 40, topFromEur: 60 },
+  senior: { midFromEur: 75, topFromEur: 125 },
+  junior: { midFromEur: 50, topFromEur: 80 },
 };
 
 /** Below midFrom: instap; from midFrom to below topFrom: midden; from topFrom: top. */
@@ -42,29 +43,41 @@ export const groupSlugs = (line: Pick<ShoeLine, 'versions'>, group: ShoeGroup): 
   line.versions.filter((v) => GROUP_LABELS[group].includes(v.label)).flatMap((v) => v.slugs);
 
 export type ListingsOf = (slug: string) => readonly ShoeListing[];
+/** The price a version is placed on: its list price, else its lowest shop price; null without either. */
+export type BasisOf = (slug: string) => { priceEur: number; kind: 'adviesprijs' | 'winkelprijs' } | null;
 
-/** The median, over the versions (models) of a group, of each version's lowest shop price; null without prices. */
-export function groupPrice(line: Pick<ShoeLine, 'versions'>, group: ShoeGroup, listingsOf: ListingsOf): number | null {
-  const lowest = groupSlugs(line, group).flatMap((slug) => {
+/** A BasisOf from list prices and shop listings. */
+export const basisFrom =
+  (listPriceOf: (slug: string) => number | null, listingsOf: ListingsOf): BasisOf =>
+  (slug) => {
+    const list = listPriceOf(slug);
+    if (list !== null) return { priceEur: list, kind: 'adviesprijs' };
     const prices = listingsOf(slug).map((l) => l.priceEur);
-    return prices.length ? [Math.min(...prices)] : [];
-  });
-  return median(lowest);
+    return prices.length ? { priceEur: Math.min(...prices), kind: 'winkelprijs' } : null;
+  };
+
+/** The median, over the versions (models) of a group, of each version's basis price; null without prices. */
+export function groupPrice(line: Pick<ShoeLine, 'versions'>, group: ShoeGroup, basisOf: BasisOf): number | null {
+  return median(groupSlugs(line, group).flatMap((slug) => basisOf(slug)?.priceEur ?? []));
 }
 
-/** One sync: per line key and group the price of groupPrice. Nothing but prices and a date. */
+/** Whether every priced version of the group has a list price. */
+export const groupBasis = (line: Pick<ShoeLine, 'versions'>, group: ShoeGroup, basisOf: BasisOf): 'adviesprijs' | 'winkelprijs' =>
+  groupSlugs(line, group).every((slug) => basisOf(slug)?.kind !== 'winkelprijs') ? 'adviesprijs' : 'winkelprijs';
+
+/** One sync: per line key and group the price of groupPrice (list price based). Nothing but prices and a date. */
 export type PriceSnapshot = { date: string; lines: Record<string, Partial<Record<ShoeGroup, number>>> };
 
 /** How many syncs the history keeps, and how many of them decide a segment. */
 export const KEPT_SNAPSHOTS = 8;
 export const SEGMENT_SNAPSHOTS = 4;
 
-export function makeSnapshot(lines: readonly ShoeLine[], listingsOf: ListingsOf, date: string): PriceSnapshot {
+export function makeSnapshot(lines: readonly ShoeLine[], basisOf: BasisOf, date: string): PriceSnapshot {
   const result: PriceSnapshot['lines'] = {};
   for (const line of [...lines].sort((a, b) => a.key.localeCompare(b.key))) {
     const entry: Partial<Record<ShoeGroup, number>> = {};
     for (const group of SHOE_GROUPS) {
-      const price = groupPrice(line, group, listingsOf);
+      const price = groupPrice(line, group, basisOf);
       if (price !== null) entry[group] = price;
     }
     if (Object.keys(entry).length) result[line.key] = entry;
@@ -81,12 +94,12 @@ export function appendSnapshot(history: readonly PriceSnapshot[], snapshot: Pric
  * The price that decides the segment: the median of the last SEGMENT_SNAPSHOTS snapshots that know this line
  * and group; with fewer, the ones there are; with none, the current prices.
  */
-export function segmentPrice(history: readonly PriceSnapshot[], line: ShoeLine, group: ShoeGroup, listingsOf: ListingsOf): number | null {
+export function segmentPrice(history: readonly PriceSnapshot[], line: ShoeLine, group: ShoeGroup, basisOf: BasisOf): number | null {
   const seen = [...history]
     .sort((a, b) => a.date.localeCompare(b.date))
     .flatMap((s) => {
       const price = s.lines[line.key]?.[group];
       return price === undefined ? [] : [price];
     });
-  return seen.length ? median(seen.slice(-SEGMENT_SNAPSHOTS)) : groupPrice(line, group, listingsOf);
+  return seen.length ? median(seen.slice(-SEGMENT_SNAPSHOTS)) : groupPrice(line, group, basisOf);
 }

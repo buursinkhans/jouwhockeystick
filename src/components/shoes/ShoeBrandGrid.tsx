@@ -1,16 +1,11 @@
-import { brandFacts, catalogDeps, hasGroup, matchesType, shoeBrandPath, type ShoeBrand, type TypeFilter } from '@/catalog/shoes/brands';
-import type { ShoeGroup } from '@/catalog/shoes/segments';
+import { brandFacts, catalogDeps, shoeBrandPath, type ShoeBrand } from '@/catalog/shoes/brands';
 import { SHOE_BRAND_TEXT, priceRangeText } from '@/content/shoeBrands';
 import { ShoeBrandCardLink } from './ShoeBrandLinks';
 
 /** The brand cards on /hockeyschoenen: counts and price range per brand, within the chosen filters. */
-export function ShoeBrandGrid({ brands, type, group }: { brands: readonly ShoeBrand[]; type?: TypeFilter; group?: ShoeGroup }) {
+export function ShoeBrandGrid({ brands }: { brands: readonly ShoeBrand[] }) {
   const deps = catalogDeps();
-  const shown = brands
-    .map((brand) => ({ ...brand, lines: brand.lines.filter((l) => matchesType(l, type) && hasGroup(l, group)) }))
-    .filter((brand) => brand.lines.length > 0);
-  if (!shown.length) return <p className="mt-4 text-inkt/80">{SHOE_BRAND_TEXT.gridNone}</p>;
-  const query = new URLSearchParams({ ...(type && { type }), ...(group && { leeftijd: group }) }).toString();
+  const shown = brands;
   return (
     <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {shown.map((brand) => {
@@ -30,7 +25,7 @@ export function ShoeBrandGrid({ brands, type, group }: { brands: readonly ShoeBr
             <p className="mt-1 text-sm text-inkt/80">{facts.priceRange ? `${priceRangeText(facts.priceRange)} zonder verzending` : SHOE_BRAND_TEXT.noCurrentPrice}</p>
             <ShoeBrandCardLink
               merk={brand.slug}
-              href={query ? `${shoeBrandPath(brand.brand)}?${query}` : shoeBrandPath(brand.brand)}
+              href={shoeBrandPath(brand.brand)}
               className="mt-auto inline-flex min-h-11 items-center pt-2 font-semibold text-veld hover:underline"
             >
               {SHOE_BRAND_TEXT.cardLink(brand.brand)} →

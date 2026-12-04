@@ -12,9 +12,8 @@ import { ShoeSegmentProvider } from './ShoeSegmentProvider';
  */
 export function ShoeLineCard({ entry }: { entry: LadderEntry }) {
   const { line, linked, cheapest } = entry;
-  const groupVersions = line.versions
-    .filter((v) => (entry.group === 'junior' ? v.label === 'Junior' : v.label !== 'Junior'))
-    .map((v) => v.label);
+  // Only the versions that fit the choices (voor wie, kleur).
+  const groupVersions = line.versions.filter((v) => v.slugs.some((slug) => entry.slugs.includes(slug))).map((v) => v.label);
   return (
     <article className="card flex h-full flex-col p-4">
       <div className="flex h-36 items-center justify-center">

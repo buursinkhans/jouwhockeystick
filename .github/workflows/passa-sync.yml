@@ -110,6 +110,13 @@ jobs:
         continue-on-error: true
         run: npm run --silent jumbo:feed -- "$RUNNER_TEMP/jumbosports.md" --write
 
+      # Colour and list price ("van"-price) of the shoe models from the public feeds, for the
+      # colour filter and the price segment; the list price is never shown (decision log 2026-12-04).
+      - name: Kleur en adviesprijs schoenen
+        if: steps.open.outputs.open == '0'
+        continue-on-error: true
+        run: npm run --silent shoes:attributes -- "$RUNNER_TEMP/shoe-attributes.md"
+
       # One price snapshot of the shoe lines for the price segments, after every shop
       # import so all shoes count (decision log 2026-12-04). Keeps the last 8 syncs.
       - name: Prijsmomentopname schoenen
@@ -134,16 +141,16 @@ jobs:
         run: |
           trap 'echo "::error::Pull request openen mislukt bij: $BASH_COMMAND"' ERR
           if [ -z "$(git status --porcelain src/catalog/imported src/catalog/offers src/catalog/shoes/imported.ts src/catalog/shoes/importedHockeyCity.ts src/catalog/shoes/importedDaka.ts src/catalog/shoes/importedDecathlon.ts src/catalog/shoes/importedJumbo.ts)" ]; then echo "Geen wijzigingen."; exit 0; fi
-          other=$(git status --porcelain | awk '{print $2}' | grep -v -e '^src/catalog/imported/' -e '^src/catalog/offers/' -e '^src/catalog/shoes/imported.ts' -e '^src/catalog/shoes/importedHockeyCity.ts' -e '^src/catalog/shoes/importedDaka.ts' -e '^src/catalog/shoes/importedDecathlon.ts' -e '^src/catalog/shoes/importedJumbo.ts' -e '^src/catalog/shoes/priceHistory.ts' || true)
+          other=$(git status --porcelain | awk '{print $2}' | grep -v -e '^src/catalog/imported/' -e '^src/catalog/offers/' -e '^src/catalog/shoes/imported.ts' -e '^src/catalog/shoes/importedHockeyCity.ts' -e '^src/catalog/shoes/importedDaka.ts' -e '^src/catalog/shoes/importedDecathlon.ts' -e '^src/catalog/shoes/importedJumbo.ts' -e '^src/catalog/shoes/priceHistory.ts' -e '^src/catalog/shoes/attributes.ts' || true)
           if [ -n "$other" ]; then echo "::error::Wijzigingen buiten src/catalog/imported/, src/catalog/offers/ en de schoenenimport: $other"; exit 1; fi
           branch="catalogus/passa-sync-$(date -u +%Y-%m-%d)"
           git config user.name "PassaHockey-sync"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add src/catalog/imported src/catalog/offers src/catalog/shoes/imported.ts src/catalog/shoes/importedHockeyCity.ts src/catalog/shoes/importedDaka.ts src/catalog/shoes/importedDecathlon.ts src/catalog/shoes/importedJumbo.ts src/catalog/shoes/priceHistory.ts
+          git add src/catalog/imported src/catalog/offers src/catalog/shoes/imported.ts src/catalog/shoes/importedHockeyCity.ts src/catalog/shoes/importedDaka.ts src/catalog/shoes/importedDecathlon.ts src/catalog/shoes/importedJumbo.ts src/catalog/shoes/priceHistory.ts src/catalog/shoes/attributes.ts
           git commit -m "Catalogus: PassaHockey-feed bijgewerkt ($(date -u +%F))"
           git push origin "$branch"
-          { cat "$RUNNER_TEMP/import.md"; if [ -f "$RUNNER_TEMP/pluto-koppelingen.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/pluto-koppelingen.md"; fi; if [ -f "$RUNNER_TEMP/bol-prices.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/bol-prices.md"; fi; if [ -f "$RUNNER_TEMP/shoes.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/shoes.md"; fi; if [ -f "$RUNNER_TEMP/hockeycity.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/hockeycity.md"; fi; if [ -f "$RUNNER_TEMP/daka.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/daka.md"; fi; if [ -f "$RUNNER_TEMP/decathlon.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/decathlon.md"; fi; if [ -f "$RUNNER_TEMP/jumbosports.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/jumbosports.md"; fi; printf '\n\n_Gemaakt door de wekelijkse PassaHockey-sync. Merge om prijzen, voorraad en nieuwe sticks live te zetten; deze workflow merget nooit zelf._\n'; } > "$RUNNER_TEMP/body.md"
+          { cat "$RUNNER_TEMP/import.md"; if [ -f "$RUNNER_TEMP/pluto-koppelingen.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/pluto-koppelingen.md"; fi; if [ -f "$RUNNER_TEMP/bol-prices.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/bol-prices.md"; fi; if [ -f "$RUNNER_TEMP/shoe-attributes.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/shoe-attributes.md"; fi; if [ -f "$RUNNER_TEMP/shoes.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/shoes.md"; fi; if [ -f "$RUNNER_TEMP/hockeycity.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/hockeycity.md"; fi; if [ -f "$RUNNER_TEMP/daka.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/daka.md"; fi; if [ -f "$RUNNER_TEMP/decathlon.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/decathlon.md"; fi; if [ -f "$RUNNER_TEMP/jumbosports.md" ]; then printf '\n\n'; cat "$RUNNER_TEMP/jumbosports.md"; fi; printf '\n\n_Gemaakt door de wekelijkse PassaHockey-sync. Merge om prijzen, voorraad en nieuwe sticks live te zetten; deze workflow merget nooit zelf._\n'; } > "$RUNNER_TEMP/body.md"
           gh pr create --base main --head "$branch" --title "Catalogus: PassaHockey-feed bijgewerkt ($(date -u +%F))" --body-file "$RUNNER_TEMP/body.md"
           # PRs opened with the workflow token do not trigger other workflows; start the quality check explicitly.
           gh workflow run ci.yml --ref "$branch"

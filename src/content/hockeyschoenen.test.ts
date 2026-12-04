@@ -15,7 +15,7 @@ import { SITE_URL } from '@/lib/site';
 import { HOCKEYSCHOENEN, NON_MARKING_WARNING, checksFor } from './hockeyschoenen';
 
 /** Phase 2 of /hockeyschoenen (decision log 2026-11-01). */
-const overview = async (query: { type?: string; leeftijd?: string } = {}) =>
+const overview = async (query: Record<string, string> = {}) =>
   renderToStaticMarkup(await HockeyschoenenPage({ searchParams: Promise.resolve(query) }));
 const modelPage = async (slug: string) => renderToStaticMarkup(await ShoePage({ params: Promise.resolve({ slug }) }));
 const jsonLd = (html: string) =>
@@ -101,7 +101,7 @@ describe('/hockeyschoenen overview', () => {
   });
 
   it('filters on field or indoor and on age, and never counts an unknown kind as a match', async () => {
-    const html = await overview({ type: 'zaal', leeftijd: 'senior' });
+    const html = await overview({ type: 'zaal', wie: 'heren' });
     const zaalSenior = getCuratedShoes().filter((s) => s.category.value === 'zaal' && s.ageGroup === 'senior');
     expect(zaalSenior.length).toBeGreaterThan(0);
     expect(html).toContain(`${HOCKEYSCHOENEN.checked.heading} <span class="font-normal text-lijngrijs">(${zaalSenior.length})`);

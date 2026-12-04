@@ -61,6 +61,10 @@ function imageOf(block: string): string | undefined {
   return /^https:\/\//.test(location) ? location : undefined;
 }
 
+/** The Daisycon feed of Jumbo Sports (programme 3672, media 441384): public, no secret (decision log 2026-12-01). */
+export const JUMBO_FEED_URL =
+  'https://daisycon.io/datafeed/?media_id=441384&standard_id=1&language_code=nl&locale_id=1&type=xml&program_id=3672&html_transform=none&rawdata=false&encoding=utf8&general=false';
+
 /** Spellings that differ from the catalog's. */
 const BRAND_SPELLING: Readonly<Record<string, string>> = { naked: 'Naked' };
 

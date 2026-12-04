@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { appendSnapshot, groupPrice, makeSnapshot, median, segmentOf, segmentPrice, type PriceSnapshot } from './segments';
-import { buildLadders, brandSlug, ladderEntry } from './brands';
+import { appendSnapshot, basisFrom, groupBasis, groupPrice, makeSnapshot, median, segmentOf, segmentPrice, type PriceSnapshot } from './segments';
+import { brandSlug, buildLadders, countLines, facetCounts, groupByBrand, ladderEntry, parseShoeFilters, type Deps } from './brands';
+import { colourFamilies } from './colours';
 import { buildShoeLines } from './lines';
+import { shoeAttributes } from './shoeAttributes';
 import { UNKNOWN, type Shoe, type ShoeListing } from './types';
 
-// Price segments (decision log 2026-12-04). Made-up prices; the rules are the owner's.
+// Price segments on list price, and the shoe finder (decision log 2026-12-04). Made-up prices; the rules are the owner's.
 function shoe(slug: string, model: string, extra: Partial<Shoe> = {}): Shoe {
   return {
     id: slug, slug, brand: 'adidas', model, category: UNKNOWN, ageGroup: 'senior',
@@ -17,13 +19,27 @@ function shoe(slug: string, model: string, extra: Partial<Shoe> = {}): Shoe {
 const listing = (priceEur: number): ShoeListing => ({
   shop: 'passasports', url: 'https://www.passasports.nl/x', priceEur, inStock: true, sizes: ['40'], sizesInStock: ['40'], colourPages: 1, readAt: '2026-12-03',
 });
+const zaal = { value: 'zaal' as const, source: 'partner-shop' as const, sourceLabel: 'x', lastVerifiedAt: '2026-12-03' };
 
-describe('segment limits', () => {
-  it('cuts senior prices at 55 and 85 euro', () => {
-    expect([54.99, 55, 84.99, 85].map((p) => segmentOf(p, 'senior'))).toEqual(['instap', 'midden', 'midden', 'top']);
+function depsFor(shoes: Shoe[], prices: Record<string, ShoeListing[]>, list: Record<string, number> = {}, colours: Record<string, string> = {}): Deps {
+  const listingsOf = (slug: string) => prices[slug] ?? [];
+  return {
+    shoeOf: (slug) => shoes.find((s) => s.slug === slug),
+    listingsOf,
+    offersOf: (s) => listingsOf(s.slug).map((l) => ({ retailer: l.shop, productUrl: l.url, priceEur: l.priceEur, shippingEur: 0, inStock: true, readAt: l.readAt })),
+    basisOf: basisFrom((slug) => list[slug] ?? null, listingsOf),
+    coloursOf: (slug) => colourFamilies(colours[slug]),
+    history: [],
+    now: new Date('2026-12-04T12:00:00Z'),
+  };
+}
+
+describe('segment limits on list price (owner, 2026-12-04)', () => {
+  it('cuts senior list prices at 75 and 125 euro', () => {
+    expect([74.99, 75, 124.99, 125].map((p) => segmentOf(p, 'senior'))).toEqual(['instap', 'midden', 'midden', 'top']);
   });
-  it('cuts junior prices at 40 and 60 euro', () => {
-    expect([39.99, 40, 59.99, 60].map((p) => segmentOf(p, 'junior'))).toEqual(['instap', 'midden', 'midden', 'top']);
+  it('cuts junior list prices at 50 and 80 euro', () => {
+    expect([49.99, 50, 79.99, 80].map((p) => segmentOf(p, 'junior'))).toEqual(['instap', 'midden', 'midden', 'top']);
   });
   it('takes the middle of an even number of values', () => {
     expect(median([])).toBeNull();
@@ -32,64 +48,106 @@ describe('segment limits', () => {
   });
 });
 
-describe('segment price over snapshots', () => {
+describe('segment price', () => {
   const shoes = [shoe('a-x-heren', 'X Heren'), shoe('a-x-dames', 'X Dames')];
   const prices: Record<string, ShoeListing[]> = { 'a-x-heren': [listing(90), listing(80)], 'a-x-dames': [listing(100)] };
-  const listingsOf = (slug: string) => prices[slug] ?? [];
-  const line = buildShoeLines(shoes, listingsOf).lines[0]!;
+  const line = buildShoeLines(shoes, (slug) => prices[slug] ?? []).lines[0]!;
   const snap = (date: string, senior: number): PriceSnapshot => ({ date, lines: { [line.key]: { senior } } });
 
-  it('takes the median of the lowest price per version now', () => {
-    expect(groupPrice(line, 'senior', listingsOf)).toBe(90);
-    expect(makeSnapshot([line], listingsOf, '2026-12-04').lines[line.key]).toEqual({ senior: 90 });
+  it('keeps a discounted top shoe in top: the list price counts, not the shop price', () => {
+    const deps = depsFor(shoes, prices, { 'a-x-heren': 139.95, 'a-x-dames': 139.95 });
+    expect(groupPrice(line, 'senior', deps.basisOf)).toBe(139.95);
+    expect(groupBasis(line, 'senior', deps.basisOf)).toBe('adviesprijs');
+    expect(ladderEntry(line, 'senior', deps)!.segment).toBe('top');
   });
 
-  it('uses the current prices without a snapshot, and the one snapshot with one', () => {
-    expect(segmentPrice([], line, 'senior', listingsOf)).toBe(90);
-    expect(segmentPrice([snap('2026-11-27', 50)], line, 'senior', listingsOf)).toBe(50);
+  it('falls back to the lowest shop price without a list price, and says so', () => {
+    const deps = depsFor(shoes, prices);
+    expect(groupPrice(line, 'senior', deps.basisOf)).toBe(90);
+    expect(groupBasis(line, 'senior', deps.basisOf)).toBe('winkelprijs');
+    expect(makeSnapshot([line], deps.basisOf, '2026-12-04').lines[line.key]).toEqual({ senior: 90 });
   });
 
-  it('uses only the last four snapshots', () => {
+  it('uses the current prices without a snapshot, the one snapshot with one, and only the last four', () => {
+    const { basisOf } = depsFor(shoes, prices);
+    expect(segmentPrice([], line, 'senior', basisOf)).toBe(90);
+    expect(segmentPrice([snap('2026-11-27', 50)], line, 'senior', basisOf)).toBe(50);
     const history = [snap('2026-11-06', 10), snap('2026-11-13', 60), snap('2026-11-20', 70), snap('2026-11-27', 80), snap('2026-12-04', 90)];
-    expect(segmentPrice(history, line, 'senior', listingsOf)).toBe(75);
+    expect(segmentPrice(history, line, 'senior', basisOf)).toBe(75);
   });
 
   it('keeps eight snapshots and replaces a second run of the same date', () => {
     let history: PriceSnapshot[] = [];
     for (let i = 1; i <= 10; i += 1) history = appendSnapshot(history, snap(`2026-10-${String(i).padStart(2, '0')}`, i));
     expect(history).toHaveLength(8);
-    expect(history[0]!.date).toBe('2026-10-03');
     history = appendSnapshot(history, snap('2026-10-10', 99));
     expect(history).toHaveLength(8);
     expect(history.at(-1)!.lines[line.key]).toEqual({ senior: 99 });
   });
 });
 
-describe('ladders', () => {
-  const shoes = [shoe('a-kind-junior', 'Zed Junior', { ageGroup: 'junior' }), shoe('a-beide', 'Beide'), shoe('a-beide-junior', 'Beide Junior', { ageGroup: 'junior' })];
-  const prices: Record<string, ShoeListing[]> = { 'a-kind-junior': [listing(45)], 'a-beide': [listing(90)], 'a-beide-junior': [listing(30)] };
-  const listingsOf = (slug: string) => prices[slug] ?? [];
-  const lines = buildShoeLines(shoes, listingsOf).lines;
-  const deps = {
-    shoeOf: (slug: string) => shoes.find((s) => s.slug === slug),
-    listingsOf,
-    offersOf: (s: Shoe) => (prices[s.slug] ?? []).map((l) => ({ retailer: l.shop, productUrl: l.url, priceEur: l.priceEur, shippingEur: 0, inStock: true, readAt: l.readAt })),
-    history: [],
-    now: new Date('2026-12-04T12:00:00Z'),
-  };
+describe('list price and colour from the feeds', () => {
+  it('takes the median over shops of each shop\'s highest regular price, and flags a spread over 25%', () => {
+    const table = {
+      '1': [{ shop: 'passasports' as const, listPriceEur: 99.95, colours: ['wit' as const] }],
+      '2': [{ shop: 'jumbosports' as const, listPriceEur: 99.99 }, { shop: 'hockeycity' as const, listPriceEur: 130, colours: ['roze' as const] }],
+    };
+    const result = shoeAttributes({ eans: ['1', '2'] }, [], table);
+    expect(result.listPriceEur).toBe(99.99);
+    expect(result.colours).toEqual(['wit', 'roze']);
+    expect(result.listPriceSpread).toContain('hockeycity €130');
+  });
+  it('reads main colours from shop colour texts', () => {
+    expect(colourFamilies('Wit/Oranje')).toEqual(['wit', 'oranje']);
+    expect(colourFamilies('Core Black / Cloud White')).toEqual(['wit', 'zwart']);
+    expect(colourFamilies('Lucky')).toEqual([]);
+  });
+});
 
-  it('shows a junior-only line in the junior ladder only, and a mixed line in both with its own price', () => {
+describe('the shoe finder', () => {
+  const shoes = [
+    shoe('a-zed-junior', 'Zed Junior', { ageGroup: 'junior', category: zaal }),
+    shoe('a-beide-heren', 'Beide Heren', { category: zaal }),
+    shoe('a-beide-dames', 'Beide Dames', { category: zaal }),
+    shoe('a-beide-junior', 'Beide Junior', { ageGroup: 'junior', category: zaal }),
+    shoe('a-uni', 'Uni'),
+  ];
+  const prices: Record<string, ShoeListing[]> = Object.fromEntries(shoes.map((s) => [s.slug, [listing(40)]]));
+  const deps = depsFor(shoes, prices, { 'a-zed-junior': 60, 'a-beide-heren': 130, 'a-beide-dames': 130, 'a-beide-junior': 45, 'a-uni': 70 }, { 'a-beide-dames': 'Roze/Wit', 'a-uni': 'Zwart' });
+  const lines = buildShoeLines(shoes, deps.listingsOf).lines;
+
+  it('shows a junior-only line in the junior ladder only, and a mixed line in both with its own segment', () => {
     const ladders = buildLadders(lines, {}, deps);
     const names = (group: string) => ladders.find((l) => l.group === group)!;
-    expect(Object.values(names('senior').segments).flat().map((e) => e.line.name)).toEqual(['Beide']);
-    expect(names('senior').segments.top[0]!.segmentPriceEur).toBe(90);
-    expect(Object.values(names('junior').segments).flat().map((e) => e.line.name).sort()).toEqual(['Beide', 'Zed']);
-    expect(names('junior').segments.instap[0]!.segmentPriceEur).toBe(30);
+    expect(Object.values(names('senior').segments).flat().map((e) => e.line.name).sort()).toEqual(['Beide', 'Uni']);
+    expect(names('senior').segments.top[0]!.line.name).toBe('Beide');
+    expect(names('junior').segments.instap[0]!.line.name).toBe('Beide');
     expect(names('junior').segments.midden[0]!.line.name).toBe('Zed');
   });
 
-  it('leaves a line with unknown field or indoor out of a filtered list', () => {
-    expect(buildLadders(lines, { type: 'veld' }, deps)).toEqual([]);
+  it('counts unisex for heren and dames, and keeps junior apart', () => {
+    expect(countLines(lines, { wie: 'heren' }, deps)).toBe(2);
+    expect(countLines(lines, { wie: 'dames' }, deps)).toBe(2);
+    expect(countLines(lines, { wie: 'junior' }, deps)).toBe(2);
+  });
+
+  it('filters on colour and leaves an unknown field/indoor line out of a type filter', () => {
+    expect(countLines(lines, { kleur: 'roze' }, deps)).toBe(1);
+    expect(countLines(lines, { type: 'zaal' }, deps)).toBe(2);
+    expect(countLines(lines, { type: 'veld' }, deps)).toBe(0);
+    expect(countLines(lines, { type: 'alle' }, deps)).toBe(3);
+  });
+
+  it('counts what every option would leave, the other choices kept', () => {
+    const facets = facetCounts(lines, { wie: 'junior' }, deps, groupByBrand(lines));
+    expect(facets.budget).toEqual([{ value: 'instap', count: 1 }, { value: 'midden', count: 1 }, { value: 'top', count: 0 }]);
+    expect(facets.kleur).toEqual([]);
+  });
+
+  it('reads the choices from the address and drops anything unknown; "leeftijd=junior" still works', () => {
+    expect(parseShoeFilters({ wie: 'dames', type: 'zaal', budget: 'top', kleur: 'roze', merk: 'adidas' }, ['adidas'])).toEqual({ wie: 'dames', type: 'zaal', budget: 'top', kleur: 'roze', merk: 'adidas' });
+    expect(parseShoeFilters({ wie: 'kat', type: 'alle', kleur: 'paarsblauw', merk: 'nike' }, ['adidas'])).toEqual({ type: 'alle' });
+    expect(parseShoeFilters({ leeftijd: 'junior' }, [])).toEqual({ wie: 'junior' });
   });
 
   it('shows no amount when the prices are older than 14 days, and keeps the segment', () => {

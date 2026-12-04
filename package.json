@@ -49,6 +49,7 @@
     "daka:feed": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/daka-feed.ts",
     "jumbo:feed": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/jumbo-feed.ts",
     "bol:prices": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/bol-prices.ts",
+    "shoes:attributes": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/shoe-attributes.ts",
     "shoes:feed-check": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/shoe-feed-check.ts",
     "shoes:history": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/shoe-price-history.ts",
     "shoes:import": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/shoe-import.ts"
