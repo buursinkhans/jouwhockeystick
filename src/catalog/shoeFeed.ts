@@ -46,14 +46,17 @@ export type ShoeModel = {
 
 /**
  * An indoor or court sport whose shoe counts as an indoor shoe, also without "hockey" in the feed.
+ * Basketball left it on 2026-12-04 (owner): a basketball shoe is not wanted; a shoe a shop also lists under
+ * hockey or another indoor sport still comes in that way.
  * Tennis and padel are not in it: their "court" is mostly outdoors (clay, artificial grass).
  * Korfbal is not in it: it is played on a field half the year.
  */
-const INDOOR_SPORT = /volley|handbal|badminton|squash|futsal|zaalvoetbal|basketbal|indoor|zaal|\bcourt\b/i;
+const INDOOR_SPORT = /volley|handbal|badminton|squash|futsal|zaalvoetbal|indoor|zaal|\bcourt\b/i;
 const OUTDOOR_COURT = /tennis|padel|korfbal/i;
 
 /** Shoes that are never a hockey shoe, with the reason the report gives. Checked on name and category. */
 const EXCLUSIONS: readonly [RegExp, string][] = [
+  [/basketbal/i, 'basketbal'],
   [/noppen|\bstuds?\b|\b(fg|ag|sg|mg)\b|\b(fg|ag|sg|mg)\/|\/(fg|ag|sg|mg)\b|rugby/i, 'noppen of studs (voetbal, rugby)'],
   [/hardloop|running|\btrail\b/i, 'hardlopen'],
   [/wandel|hiking|trekking/i, 'wandelen'],
@@ -74,7 +77,7 @@ export const isIndoorShoePath = (path: string) =>
   SHOE.test(path) && INDOOR_SPORT.test(path) && !OUTDOOR_COURT.test(path) && !/hockey/i.test(path) && !OTHER_SPORT_PATH.test(path) && !NOT_A_HOCKEY_SHOE.test(path);
 
 /** "indoor", "court", "zaal" or "futsal" in a name or product type: an indoor shoe (owner, 2026-12-03). */
-export const INDOOR_NAME = /indoor|zaal|futsal|court/i;
+export const INDOOR_NAME = /indoor|zaal|futsal|court|(volleybal|handbal|badminton|squash)schoen/i;
 
 /** Which rule decided field or indoor; the report names it per model. */
 export type ShoeRule =
