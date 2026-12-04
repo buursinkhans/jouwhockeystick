@@ -25,11 +25,11 @@ export function stickwijzerFaq(): FaqItem[] {
     {
       question: 'Maakt de positie uit, bijvoorbeeld voor een verdediger?',
       answer:
-        'Minder dan vaak gedacht. Een verdediger en een aanvaller met dezelfde ervaring en dezelfde acties kunnen met dezelfde stick spelen. Daarom is positie in de stickwijzer nooit de enige reden voor een advies. Zwaarder wegen de lengte, hoe zeker de speler de bal aanneemt en welke acties hij vaak maakt, zoals hard slaan of 3D.',
+        'Minder dan vaak gedacht. Een verdediger en een aanvaller met dezelfde ervaring en dezelfde acties kunnen met dezelfde stick spelen. Daarom telt je positie in de stickwijzer niet mee. Zwaarder wegen de lengte, hoe zeker de speler de bal aanneemt en welke acties hij vaak maakt, zoals hard slaan of 3D.',
     },
     {
       question: 'Hoe lang duurt de stickwijzer?',
-      answer: `${routeStepRange().replace(/^./, (c) => c.toUpperCase())}, afhankelijk van de route. Je hebt geen account nodig en we vragen geen naam of e-mailadres. Je antwoorden blijven in je browser.`,
+      answer: `${routeStepRange().replace(/^./, (c) => c.toUpperCase())}, afhankelijk van de route. Je hebt geen account nodig en we vragen geen naam of e-mailadres. We slaan je antwoorden niet op bij een naam of account.`,
     },
     {
       question: 'Telt de winkelvergoeding mee in het advies?',

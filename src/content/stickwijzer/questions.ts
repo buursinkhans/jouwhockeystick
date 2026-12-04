@@ -137,7 +137,7 @@ export const QUESTIONS: Record<QuestionId, QuestionDef> = {
             },
             {
               term: 'Wat je krijgt',
-              text: 'Een gedetailleerde match, ook op sticks voor ervaren spelers, met de trade-off per stick.',
+              text: 'Een gedetailleerde match, ook op sticks voor ervaren spelers, met de afweging per stick.',
             },
           ],
         },
@@ -318,7 +318,7 @@ export const QUESTIONS: Record<QuestionId, QuestionDef> = {
     id: 'training_frequency',
     question: 'Hoe vaak hockeyt de speler per week?',
     shortLabel: 'trainingsfrequentie',
-    dataUse: 'Alleen als achtergrond bij ontwikkeling en gebruik.',
+    dataUse: 'Alleen als achtergrond; dit antwoord telt niet mee in het advies.',
     input: {
       kind: 'single',
       options: [
@@ -334,7 +334,7 @@ export const QUESTIONS: Record<QuestionId, QuestionDef> = {
     question: 'Wat wil de speler vooral leren of verbeteren?',
     shortLabel: 'ontwikkeldoelen',
     dataUse:
-      'Dit is de belangrijkste factor in de match: het doel weegt zwaarder dan de positie.',
+      'Dit is de belangrijkste factor in de match.',
     input: {
       kind: 'multi',
       max: 2,
@@ -371,7 +371,7 @@ export const QUESTIONS: Record<QuestionId, QuestionDef> = {
     id: 'positions',
     question: 'Waar speelt de speler meestal?',
     shortLabel: 'positie',
-    dataUse: 'Positie is alleen een verfijning en nooit de beslissende factor.',
+    dataUse: 'Alleen als achtergrond; de positie telt niet mee in het advies.',
     input: {
       kind: 'single',
       options: [
@@ -556,7 +556,7 @@ export const QUESTIONS: Record<QuestionId, QuestionDef> = {
     id: 'current_stick_like',
     question: 'Wat bevalt aan de huidige stick?',
     shortLabel: 'wat bevalt',
-    dataUse: 'Sterke punten van de huidige stick willen we behouden.',
+    dataUse: 'Alleen als achtergrond; dit antwoord telt nog niet mee in het advies.',
     showWhen: hasCurrentStick,
     input: {
       kind: 'multi',
@@ -631,7 +631,7 @@ export const QUESTIONS: Record<QuestionId, QuestionDef> = {
     id: 'replacement_reason',
     question: 'Waarom zoek je nu een nieuwe stick?',
     shortLabel: 'aanleiding',
-    dataUse: 'Hiermee stemmen we de uitleg bij het advies af.',
+    dataUse: 'Alleen voor onze anonieme statistieken; dit antwoord telt niet mee in het advies.',
     // Only with a current stick; without one the answer is always "first stick".
     showWhen: hasCurrentStick,
     input: {
@@ -649,7 +649,7 @@ export const QUESTIONS: Record<QuestionId, QuestionDef> = {
     id: 'budget_band',
     question: 'Wat wil je maximaal uitgeven aan alleen de stick?',
     shortLabel: 'budget',
-    helpText: 'We rekenen met richtprijzen, geen live winkelprijzen.',
+    helpText: 'We rekenen met één prijs per stick. Bij een andere winkel kan die hoger of lager zijn.',
     dataUse:
       'Je budget is een bovengrens: sticks erboven laten we weg, en elke stick eronder telt even zwaar mee.',
     input: {

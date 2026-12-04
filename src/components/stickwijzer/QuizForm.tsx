@@ -699,8 +699,8 @@ export function QuizForm() {
       </div>
 
       <p className="mt-6 text-xs text-lijngrijs">
-        Je antwoorden blijven alleen in dit browsertabblad bewaard tot je het
-        sluit.
+        We slaan je antwoorden niet op bij een naam of account. In je browser
+        blijven ze staan tot je het tabblad sluit.
       </p>
     </form>
   );

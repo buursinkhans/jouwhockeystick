@@ -144,9 +144,9 @@ describe('the text matches the advice engine', () => {
     }
   });
 
-  it('only calls position a refinement, never a reason on its own', () => {
+  it('says position does not count, as the engine never reads it', () => {
     for (const [label, text] of texts) {
-      if (/positie/i.test(text)) expect(text, label).toMatch(/verfijning/);
+      if (/positie/i.test(text)) expect(text, label).toMatch(/telt niet mee/);
     }
   });
 
