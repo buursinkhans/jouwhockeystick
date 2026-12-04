@@ -3959,6 +3959,16 @@ Besluiten van de eigenaar over de hero:
 
 **Claim nagekeken (2026-12-03):** alle zeven winkels in `src/lib/retailers.ts` hebben aanbiedingen. "Met de prijs incl. verzending" klopt voor vrijwel alle rijen; bij bol.com hebben 15 van de 81 sticks geen actuele prijs (dan staat er alleen de knop) en 2 een prijs met onbekende verzendkosten (de stickpagina zegt dat erbij). De zin is niet gewijzigd.
 
+## 2026-12-04 — Dagbericht: dagcijfers via de contents-API, één statusregel per run
+
+**Wat:** de geplande taak Dagbericht haalt `dagcijfers.json` en `verkoop.json` niet meer met `git clone` van de branch `social-state`, maar via de contents-API (`gh api ...?ref=social-state`), zoals Publiceerder, Onderzoeker en Planner al doen. `docs/marketing/dagbericht.md` krijgt een verplichte statusregel: elke run eindigt met `OK: <dag>, ...` of `GESTOPT: <reden>`. De opgeslagen prompt verwijst naar dat document en wordt verkort; die wijziging volgt na het mergen van deze PR.
+
+**Reden:** op 4 december 2026 weigerde de beveiliging van de sessie de clone van `social-state` ("Unauthorized Access"). De run stopte zonder data en registreerde als `SUCCEEDED`. De clone was de enige toegangsroute die alleen deze taak gebruikte.
+
+**Belangrijke keuze:** de contents-API is niet getest in de cloudsessie. Mocht ook die geweigerd worden, dan stopt de run met de statusregel en een pushmelding; dat is het vangnet. Het overzicht van de scheduler blijft `SUCCEEDED` tonen bij een stop, dus pushmeldingen zijn de betrouwbare bron.
+
+**Betrokken bestanden:** `docs/marketing/dagbericht.md`, `docs/decision-log.md`.
+
 ## 2026-12-03 — Homepage: hero rustiger
 **Aanleiding (eigenaar):** vier tekstlinks van gelijk gewicht onder de knoppen zagen er rommelig uit.
 
