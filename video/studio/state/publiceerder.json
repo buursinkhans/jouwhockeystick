@@ -877,7 +877,14 @@
           }
         ]
       },
-      "fout": null
+      "fout": null,
+      "kanalen": {
+        "insta": {
+          "id": 443549594,
+          "uuid": "-2361942060607586168",
+          "moment": "2026-12-08T19:30:00"
+        }
+      }
     },
     "posts/20261215-geschiedenis-kunstgras-1976": {
       "render": {
@@ -1044,16 +1051,33 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261211-junior-zaalsticks-midbow-short-cover.png"
         }
       },
-      "fout": null
+      "fout": null,
+      "kanalen": {
+        "reels": {
+          "id": 445839463,
+          "uuid": "2602120435505187192",
+          "moment": "2026-12-11T19:30:00"
+        },
+        "shorts": {
+          "id": 445839778,
+          "uuid": "7450942903091478909",
+          "moment": "2026-12-11T19:30:00"
+        },
+        "tiktok": {
+          "id": 445840044,
+          "uuid": "7097412680585003473",
+          "moment": "2026-12-11T19:30:00"
+        }
+      }
     }
   },
-  "laatsteRun": "2026-12-04T02:09:03.432Z",
+  "laatsteRun": "2026-12-04T03:09:53Z",
   "tegoed": {
     "maand": "2026-12",
-    "gebruikt": 27,
+    "gebruikt": 14,
     "grens": 100
   },
-  "wijziging": "9e7937ed-3662-4be0-9d53-414d40e86f09",
+  "wijziging": "8ec09033-65d7-4948-9506-86e7a0bc5353",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
