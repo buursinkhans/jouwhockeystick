@@ -173,7 +173,7 @@ export const BLACK_FRIDAY = {
     items: [
       { title: 'Hockeysticks', body: 'Veldsticks voor volwassenen, met prijzen bij meerdere winkels.', href: '#bf-sticks' },
       { title: 'Junior hockeysticks', body: 'Kortere sticks voor kinderen, in de maat die nu past.', href: '#bf-junior' },
-      { title: 'Zaalhockeysticks', body: 'Sticks voor de zaal, met een keuzehulp op lengte en budget.', href: '#bf-zaal' },
+      { title: 'Zaalhockeysticks', body: 'Sticks voor de zaal, met filters op lengte en budget.', href: '#bf-zaal' },
       { title: 'Hockeyschoenen', body: 'Schoenen voor veld en zaal, met de prijs per winkel.', href: '#bf-schoenen' },
     ],
   },
@@ -269,7 +269,7 @@ export const BLACK_FRIDAY = {
       },
       {
         question: 'Zijn zaalhockeysticks in de aanbieding?',
-        answer: 'Zaalsticks met een actuele prijs bij meerdere winkels staan hierboven. Alle zaalsticks, met een keuzehulp op lengte en budget, vind je op [zaalhockeysticks](/zaalsticks).',
+        answer: 'Zaalsticks met een actuele prijs bij meerdere winkels staan hierboven. Alle zaalsticks, met filters op lengte en budget, vind je op [zaalhockeysticks](/zaalsticks).',
       },
       {
         question: 'Welke hockeywinkels staan op deze pagina?',

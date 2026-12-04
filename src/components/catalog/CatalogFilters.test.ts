@@ -41,3 +41,23 @@ describe('the length and budget filters', () => {
     expect(isUntouched({ lengte: '', budget: '', brand: '', niveau: '', bow: '' })).toBe(false);
   });
 });
+
+describe('the same form on /zaalsticks (decision log 2026-12-04)', () => {
+  const zaal = (preselected: { lengte?: number; budget?: number }) =>
+    renderToStaticMarkup(
+      createElement(CatalogFilters, { action: '/zaalsticks', anchor: 'alle-zaalsticks', preselected, filters: {}, brands: [], bows: [], lengths, untouched: true }),
+    );
+
+  it('lands on its own list', () => {
+    expect(zaal({})).toContain('action="/zaalsticks#alle-zaalsticks"');
+    expect(render()).toContain('action="/sticks#alle-veldsticks"');
+  });
+
+  it('preselects only the values the page passes', () => {
+    const html = zaal({ budget: 100 });
+    expect(chosen(html, 'filter-lengte')).toBe('');
+    expect(chosen(html, 'filter-budget')).toBe('100');
+    expect(html).toContain('tot €100 staat alvast klaar');
+    expect(zaal({})).not.toContain('alvast klaar');
+  });
+});

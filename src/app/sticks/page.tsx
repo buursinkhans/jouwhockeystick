@@ -6,7 +6,7 @@ import { getFeedReadDates } from '@/catalog/feedDates';
 import { pickVaried } from '@/catalog/picks';
 import { BOW_LABELS } from '@/catalog/labels';
 import type { BowProfile } from '@/catalog/types';
-import { applyCatalogFilters, filterQuery, hasFilters, isUntouched, parseCatalogFilters } from '@/catalog/filters';
+import { applyCatalogFilters, hasFilters, isUntouched, parseCatalogFilters } from '@/catalog/filters';
 import { CatalogFilters } from '@/components/catalog/CatalogFilters';
 
 /** Bows from straight to strongly curved, as the filter lists them. */
@@ -23,7 +23,8 @@ import { PageBody, PageHeader } from '@/components/ui/PageHeader';
 import { CampaignNote } from '@/components/campaign/CampaignNote';
 import { VELD, veldFaq, veldMetaDescription } from '@/content/veld';
 import { splitListNote } from '@/content/catalogLists';
-import { nlDate } from '@/lib/dates';
+import { BrandPills, FeedDatesLine, PageLinks } from '@/components/catalog/CatalogList';
+import { FilterTracking } from '@/components/catalog/FilterTracking';
 
 /** The counts in the description come from the same stats as the page. */
 export function generateMetadata(): Metadata {
@@ -89,21 +90,7 @@ export default async function SticksPage({
           { label: 'Veldhockeysticks', href: '/sticks' },
         ]}
       >
-        {feedDates && (
-          <p className="text-sm text-lijngrijs">
-            Aanbod en winkelprijzen gelezen{' '}
-            {feedDates.from === feedDates.to ? (
-              <>
-                op <time dateTime={feedDates.to}>{nlDate(feedDates.to)}</time>
-              </>
-            ) : (
-              <>
-                tussen <time dateTime={feedDates.from}>{nlDate(feedDates.from)}</time> en{' '}
-                <time dateTime={feedDates.to}>{nlDate(feedDates.to)}</time>
-              </>
-            )}
-          </p>
-        )}
+        <FeedDatesLine dates={feedDates} />
         <TrackedBlock page="sticks" block="intro">
           <p className="mt-5 lead">
             <InlineText text={VELD.intro} />
@@ -183,33 +170,9 @@ export default async function SticksPage({
 
         {/* With filters active the form above already holds the brand. */}
         {!filtered && (
-          <div className="mt-6 flex flex-wrap gap-2">
-            <Link
-              href="/sticks"
-              aria-current={!activeBrand ? 'page' : undefined}
-              className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium ${
-                !activeBrand
-                  ? 'border-veld bg-veld text-white'
-                  : 'border-lijngrijs text-inkt/80 hover:border-veld'
-              }`}
-            >
-              Alle merken
-            </Link>
-            {brands.map((b) => (
-              <Link
-                key={b}
-                href={`/sticks?brand=${encodeURIComponent(b)}`}
-                aria-current={activeBrand === b ? 'page' : undefined}
-                className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium ${
-                  activeBrand === b
-                    ? 'border-veld bg-veld text-white'
-                    : 'border-lijngrijs text-inkt/80 hover:border-veld'
-                }`}
-              >
-                {b}
-              </Link>
-            ))}
-          </div>
+          <FilterTracking page="sticks">
+            <BrandPills path="/sticks" brands={brands} active={activeBrand} />
+          </FilterTracking>
         )}
 
         <h3 className="mt-8 text-xl font-bold">
@@ -253,22 +216,7 @@ export default async function SticksPage({
           )}
           <ProductGrid products={products} />
         </div>
-        {filtered && pageCount > 1 && (
-          <nav aria-label="Pagina's" className="mt-8 flex flex-wrap items-center gap-2">
-            {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
-              <Link
-                key={n}
-                href={`/sticks${filterQuery(filters, n > 1 ? { pagina: String(n) } : {})}#alle-veldsticks`}
-                aria-current={n === pageNumber ? 'page' : undefined}
-                className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-3 text-sm font-medium ${
-                  n === pageNumber ? 'border-veld bg-veld text-white' : 'border-rand text-inkt/80 hover:border-veld'
-                }`}
-              >
-                {n}
-              </Link>
-            ))}
-          </nav>
-        )}
+        {filtered && <PageLinks path="/sticks" anchor="alle-veldsticks" filters={filters} pageCount={pageCount} current={pageNumber} />}
         <ImportedSticks
           page="sticks"
           file="aanbod-veld.json"

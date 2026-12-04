@@ -106,27 +106,23 @@ export type AnalyticsEvent =
     }
   | {
       /**
-       * The zaalstick finder on /zaalsticks: all three questions answered (or
-       * changed after that). No height: only the length it gave. Since
-       * 2026-11-09 the finder filters the list live; sizeSource says whether
-       * the length was picked ('maat') or came from a height ('lengte').
+       * Filters used on /sticks or /zaalsticks (2026-12-04): the filter form was
+       * submitted ('form') or a brand button clicked ('merkknop'). Only the
+       * chosen filter values; `lengte` is a stick length, never a body height.
        */
-      name: 'indoor_selection';
-      player: string;
-      budget: string;
-      sizes: string;
-      resultCount: number;
-      sizeSource?: 'maat' | 'lengte';
-    }
-  | {
-      /** The first answer in the zaalstick finder (2026-11-09): the start of the funnel. */
-      name: 'indoor_finder_start';
-      first: 'speler' | 'maat' | 'lengte' | 'budget';
+      name: 'catalog_filter';
+      page: 'sticks' | 'zaalsticks';
+      source: 'form' | 'merkknop';
+      niveau?: string;
+      lengte?: string;
+      budget?: string;
+      bow?: string;
+      brand?: string;
     }
   | {
       /**
        * A click on a stick card that opens its page (2026-11-09). Position in
-       * the list as shown (1 = top); `filtered` = after an answer in the finder.
+       * the list as shown (1 = top); `filtered` = on a filtered list.
        */
       name: 'product_card_click';
       page: 'zaalsticks';

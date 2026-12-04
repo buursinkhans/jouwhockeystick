@@ -14,9 +14,9 @@ export const STICK_USE_TEXT = {
   ] as const satisfies readonly { value: StickUse; label: string }[],
   exits: {
     zaal: {
-      title: 'Voor de zaal hebben we een eigen keuzehulp',
-      body: 'Een zaalstick is lichter en dunner dan een veldstick, en deze stickwijzer adviseert alleen veldsticks. De zaalkeuze vraagt naar de speler, de lengte en het budget, en toont de zaalsticks die passen.',
-      cta: 'Naar de zaalkeuze',
+      title: 'Zaalsticks kies je op een eigen pagina',
+      body: 'Een zaalstick is lichter en dunner dan een veldstick, en deze stickwijzer adviseert alleen veldsticks. Bij de zaalsticks filter je op niveau, lengte, budget, kromming en merk.',
+      cta: 'Naar de zaalsticks',
       href: '/zaalsticks#zaal-selector-heading',
     },
     keeper: {

@@ -1,8 +1,10 @@
 /**
- * Copy for the /zaalsticks page. Rule statements cite the FIH rule books;
+ * Copy for the /zaalsticks page. Same layout as /sticks since 2026-12-04. Rule statements cite the FIH rule books;
  * product-specific statements stay on the product records with their own
  * sources. Everything else is labelled as our editorial reading.
  */
+import type { ExperienceLevel } from '@/catalog/types';
+
 export const ZAAL_SOURCES = {
   indoorRules: {
     label: 'FIH, Rules of Indoor Hockey, geldig vanaf 01-12-2023',
@@ -25,7 +27,7 @@ export const ZAAL_SOURCES = {
 } as const;
 
 export const ZAAL = {
-  title: 'Zaalhockeystick kiezen: waar let je op in de zaal?',
+  title: 'Zaalhockeysticks vergelijken',
   /** Search-result title (<title>), aimed at the queries in Search Console; the H1 stays `title`. */
   seoTitle: 'Zaalhockeystick kiezen en kopen: zaalsticks vergeleken',
   navLabel: 'Zaalsticks',
@@ -41,10 +43,51 @@ export const ZAAL = {
     'Zaalhockeystick kiezen of kopen? Kies op lengte, bow en budget, voor kind of volwassene, en vergelijk alle zaalsticks met wekelijks bijgewerkte winkelprijzen.',
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-10-05',
-  updatedAt: '2026-11-11',
+  updatedAt: '2026-12-04',
   /** Answers the main question within the first 80 words. */
   intro:
-    'Een zaalhockeystick kies je net als een veldstick op lengte, niveau en gevoel, maar met het zaalspel in gedachten. In de zaal mag je de bal niet slaan en alleen omhoog spelen bij een schot op doel. Zaalhockey draait daardoor om pushen, balcontrole en snelle acties in een kleine ruimte. Voor de stick zelf gelden volgens de spelregels dezelfde maximale eisen als op het veld; merken ontwerpen zaalsticks wel voor dat andere spel. Hieronder vergelijk je alle zaalhockeysticks uit onze catalogus op lengte, bow en prijs, met bij elke stick een link naar de partnerwinkels die hem verkopen.',
+    'Alle zaalhockeysticks uit onze catalogus, voor junioren en senioren. Je vergelijkt ze op lengte, kromming (bow), niveau en prijs. Met de filters zie je alleen zaalsticks in jouw maat en budget. Winkelprijzen komen van onze partnerwinkels en kunnen veranderen; de knoppen zijn partnerlinks. Twijfel je of je een aparte stick nodig hebt? Lees [kun je met een veldstick zaalhockeyen?](/kennis/veldstick-zaalhockey)',
+  /** Under the filters. The counts come from the catalog on the page. */
+  filterNotes: {
+    level: (estimated: number, total: number) =>
+      `Het niveau komt van het merk of een winkel, of is onze inschatting. Bij ${estimated} van de ${total} zaalsticks is het onze inschatting.`,
+    bow: (missing: number) =>
+      `Bij ${missing} zaalsticks is geen bow-profiel bekend. Die vallen weg als je op kromming filtert.`,
+  },
+  /** The folded helper under the filters: height in, advised stick length out (the stickwijzer's method). */
+  sizeHelp: {
+    summary: 'Weet je je maat niet?',
+    heightLabel: 'Lichaamslengte',
+    heightUnit: 'cm, zonder schoenen',
+    help: 'We gebruiken dezelfde lengtetabel als de stickwijzer. Je lichaamslengte blijft in je browser.',
+    invalid: (min: number, max: number) => `Vul een hele lengte in tussen ${min} en ${max} cm.`,
+    advice: 'Lengteadvies',
+    show: (size: string) => `Bekijk zaalsticks in ${size}`,
+    none: (size: string) => `In ${size} hebben we op dit moment geen zaalstick.`,
+    shorter: (size: string) =>
+      `Bekijk één maat korter: ${size}. Pas die stick bij voorkeur eerst in de hand. Een langere stick raden we niet aan.`,
+    table: 'Bekijk de lengtetabel',
+  },
+  levels: {
+    heading: 'Zaalsticks per niveau',
+    intro:
+      'Per niveau een paar zaalsticks om mee te beginnen, van verschillende merken. We kiezen ze uit de met de hand nagekeken sticks. Het niveau komt van het merk of een winkel, of is onze inschatting; op de pagina van elke stick zie je welke van de drie.',
+    groups: [
+      { level: 'beginner', heading: 'Voor beginners' },
+      { level: 'gevorderd', heading: 'Voor gevorderde spelers' },
+      { level: 'ervaren', heading: 'Voor ervaren spelers' },
+    ] satisfies readonly { level: ExperienceLevel; heading: string }[],
+    allLink: 'Bekijk alle zaalsticks',
+  },
+  list: {
+    heading: 'Alle zaalhockeysticks in onze catalogus',
+    all: 'Alle zaalsticks',
+    filtered: (count: number) => (count === 1 ? '1 zaalstick past bij je filters' : `${count} zaalsticks passen bij je filters`),
+    sortNote: (shops: number) =>
+      `Van laag naar hoog in prijs, met winkelprijzen van ${shops} partnerwinkels. Dit is een selectie, geen persoonlijk advies.`,
+    none: 'Geen zaalstick past bij al deze filters tegelijk. Kies een ruimer budget of een andere lengte, of',
+    personalAdvice: 'vraag persoonlijk advies',
+  },
   differences: {
     heading: 'Wat is er anders in de zaal?',
     items: [
@@ -64,15 +107,6 @@ export const ZAAL = {
         source: 'FIH Rules of Indoor Hockey, terminologie en regel 7',
       },
     ],
-  },
-  /** The hand-checked sticks side by side (2026-11-11). Nothing here is a claim: the table holds catalog data. */
-  compare: {
-    heading: 'Zaalsticks naast elkaar',
-    caption: 'De met de hand nagekeken zaalsticks met lengtes, carbon, bow-profiel en richtprijs',
-    intro:
-      'De met de hand nagekeken zaalsticks op een rij, van laag naar hoog in richtprijs. Noemt het merk een gegeven niet, dan staat er "niet vermeld": we vullen niets aan.',
-    unknown: 'niet vermeld',
-    note: 'Richtprijzen en specificaties uit onze catalogus, met de bron per gegeven op de pagina van elke stick. Geen live winkelprijzen: die zie je op de stickpagina en in de lijst hierboven.',
   },
   stickRules: {
     heading: 'Gelden er andere eisen voor de stick?',
@@ -103,74 +137,12 @@ export const ZAAL = {
       },
     ],
   },
-  /** The finder (2026-11-09): three questions that filter the one list of sticks below. */
-  finder: {
-    heading: 'Vind je zaalstick',
-    intro:
-      'Beantwoord een, twee of alle drie de vragen. De lijst eronder past zich meteen aan, van laag naar hoog in prijs.',
-    playerLabel: 'Voor wie zoek je een zaalstick?',
-    sizeLabel: 'Welke sticklengte zoek je?',
-    sizeUnknown: 'Ik weet mijn maat niet',
-    heightLabel: 'Lichaamslengte',
-    heightUnit: 'cm, zonder schoenen',
-    heightHelp: 'We gebruiken dezelfde lengtetabel als de stickwijzer.',
-    budgetLabel: 'Wat wil je uitgeven?',
-    budgetNone: 'Geen voorkeur',
-    budgetNote: 'Op de prijs die op de kaart staat: de laagste winkelprijs uit de feeds van hooguit 14 dagen oud, inclusief verzending, anders de richtprijs.',
-    clear: 'Wis je keuze',
-    resultsHeading: 'Alle zaalhockeysticks in onze catalogus',
-    resultsHeadingFiltered: 'Zaalsticks die bij je keuze passen',
-    sortNote:
-      'Van laag naar hoog in prijs. Dit is een selectie op maat en budget, geen persoonlijk advies: op de pagina van elke stick zie je het profiel, de bronnen en de prijzen per winkel.',
-    importedHeading: 'Uit de winkelfeeds, nog niet met de hand gecontroleerd',
-    importedNote:
-      'Deze gegevens komen uit de productfeeds van PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports. Controleer maat en specificaties bij de winkel.',
-    loading: 'Sticks uit de winkelfeeds laden…',
-    counting: 'Even tellen…',
-    loadError: 'Laden lukte niet. Probeer het nog een keer.',
-    more: 'Toon meer sticks',
-    noneInBudget: (count: number) =>
-      `Geen zaalstick in deze prijsklasse. Met een andere prijsklasse zijn er ${count}.`,
-    showAllBudgets: 'Toon alle prijsklassen',
-    noneInSize: 'In deze lengte hebben we op dit moment geen zaalstick.',
-    shorterHeading: 'Eén maat korter',
-    shorterNote:
-      'Deze sticks zijn één maat korter dan het lengteadvies. Dat kan werken, maar pas de stick bij voorkeur eerst in de hand. Een langere stick tonen we bewust niet.',
-    personalAdvice: 'Vraag persoonlijk advies',
-  },
-  /**
-   * Short, self-contained answers to the questions people ask (and AI search
-   * quotes), each pointing to the article that goes deeper, so the long
-   * explanations are not repeated here (2026-11-09). Editorial reading.
-   */
-  whoFits: {
-    heading: 'Welke zaalstick past bij wie?',
-    note: 'Redactioneel advies op basis van de spelregels en de productgegevens van de merken; geen eigen test.',
-    items: [
-      {
-        title: 'Voor een kind',
-        body: 'Kies eerst de lengte uit de [lengtetabel](/kennis/hockeystick-lengte-tabel): dezelfde maat als op het veld, niet groter ‘op de groei’. Daarna is een lichte stick met weinig of geen carbon een logische richting, omdat balcontrole in de zaal zwaarder weegt dan slagkracht. Meer in [zaalstick voor kinderen](/kennis/zaalstick-voor-kinderen).',
-      },
-      {
-        title: 'Voor een beginner',
-        body: 'Er is geen beste zaalstick voor iedereen. Wie nog aan de basis werkt, heeft vaak het meeste aan een stick met weinig carbon en een rustig bow-profiel: die vergeeft een bal die je net niet goed raakt. [Is meer carbon altijd beter?](/kennis/meer-carbon-hockeystick-beter)',
-      },
-      {
-        title: 'Hoeveel carbon?',
-        body: 'Meer carbon maakt een stick stijver en directer. Dat kan passen bij een ervaren speler die hard en precies wil pushen; een kind of beginner merkt vooral dat zo’n stick minder vergeeft. Op elke stickpagina zie je of het percentage van het merk komt of van een winkel.',
-      },
-      {
-        title: 'Wanneer is een duurdere stick zinvol?',
-        body: 'Als je vaak speelt, je techniek staat en je weet welk profiel je fijn vindt. Het zaalseizoen is kort; speel je ook veldhockey, dan is een betaalbare tweede stick een logische afweging. Per prijsklasse zie je wat je krijgt in [wat krijg je voor een klein of ruim budget?](/kennis/zaalstick-budget)',
-      },
-    ],
-  },
   /** Who makes this page and where the data comes from (2026-11-09). */
   howWeWork: {
     heading: 'Zo maken we deze pagina',
     items: [
       'De redactie van jouwhockeystick.nl schrijft het advies. Wie dat zijn, lees je op [over ons](/over-ons); hoe we tot een advies komen in [zo werkt ons advies](/methodiek).',
-      'Productgegevens komen van de website van het merk, of van een winkel als het merk ze niet noemt. Op de pagina van elke stick staat per gegeven de bron en de datum. Sticks uit de winkelfeeds zijn nog niet met de hand gecontroleerd en staan apart.',
+      'Productgegevens komen van de website van het merk, of van een winkel als het merk ze niet noemt. Op de pagina van elke stick staat per gegeven de bron en de datum. Sticks uit de winkelfeeds zijn nog niet met de hand gecontroleerd; zonder filter laad je ze met de knop onder de lijst.',
       'Prijzen komen uit de productfeeds van onze partnerwinkels, worden wekelijks bijgewerkt en zijn hooguit 14 dagen oud, inclusief verzendkosten voor zover bekend.',
       'We krijgen een vergoeding als je via een link koopt. Dat verandert de volgorde niet: de lijst staat op prijs, en de winkel is de verkoper. Hoe de winkels verschillen lees je in [waar koop je een hockeystick?](/kennis/waar-koop-je-een-hockeystick)',
     ],
@@ -188,7 +160,7 @@ export const ZAAL = {
       {
         question: 'Welke lengte zaalhockeystick heb je nodig?',
         answer:
-          'Dezelfde lengte als je veldstick. Weet je die niet, gebruik dan de [lengtetabel](/kennis/hockeystick-lengte-tabel) of vul in de keuzehulp bovenaan je lichaamslengte in; die laat ook zien in welke maten de zaalsticks er zijn. Koop een kinderstick niet extra groot ‘op de groei’.',
+          'Dezelfde lengte als je veldstick. Weet je die niet, gebruik dan de [lengtetabel](/kennis/hockeystick-lengte-tabel) of open ‘Weet je je maat niet?’ onder de filters en vul je lichaamslengte in. Koop een kinderstick niet extra groot ‘op de groei’.',
       },
       {
         question: 'Kun je met je veldstick zaalhockeyen?',
@@ -219,5 +191,5 @@ export const ZAAL = {
     },
   },
   stickwijzerNote:
-    'De stickwijzer geeft op dit moment alleen advies voor veldsticks. Voor zaalsticks kies je hier zelf, met de drie vragen bovenaan. Speel je ook veldhockey? Dan helpt de [stickwijzer](/stickwijzer) je aan een advies voor een veldstick.',
+    'De stickwijzer geeft op dit moment alleen advies voor veldsticks. Voor zaalsticks kies je hier zelf, met de filters. Speel je ook veldhockey? Dan helpt de [stickwijzer](/stickwijzer) je aan een advies voor een veldstick.',
 } as const;

@@ -181,7 +181,7 @@ export const hockeystickLengteTabel: Article = {
       heading: 'Geldt dezelfde lengte in de zaal?',
       level: 2,
       body: [
-        'Ja, als startpunt wel. Onze [zaalkeuze](/zaalsticks) gebruikt voor kinderen dezelfde tabel. Volwassen zaalsticks vind je meestal in 36,5 en 37,5 inch.',
+        'Ja, als startpunt wel. Op de pagina met [zaalsticks](/zaalsticks) rekent ‘Weet je je maat niet?’ met dezelfde tabel. Volwassen zaalsticks vind je meestal in 36,5 en 37,5 inch.',
       ],
     },
     {

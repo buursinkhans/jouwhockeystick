@@ -17,28 +17,22 @@ export function ProductCard({
   product,
   placement = 'catalogus',
   showLengths = false,
-  compact = false,
 }: {
   product: Product;
   /** Where the card sits, for the shop links (bol.com sub-ID and the other networks). */
   placement?: RetailerPlacement;
-  /** The lengths it comes in (on /zaalsticks, where the finder filters on length; 2026-11-09). */
+  /** The lengths it comes in (on /zaalsticks, where visitors filter on length; 2026-11-09). */
   showLengths?: boolean;
-  /**
-   * Shorter card for a long filtered list (/zaalsticks, 2026-11-09): a smaller
-   * photo and no strengths and points of attention; those are on the stick page.
-   */
-  compact?: boolean;
 }) {
   const lengths = product.lengthsInches.value;
   return (
     // Fase 7: the whole card opens the stick page (the name's link is stretched
     // over it); the shop row sits above that layer so it stays its own link.
     <article className="card card-link group relative flex h-full flex-col p-5">
-      <div className={`flex items-center justify-center ${compact ? 'h-32' : 'h-48'}`}>
+      <div className="flex h-48 items-center justify-center">
         <ProductImage
           product={product}
-          className={`${compact ? 'h-28 w-28' : 'h-44 w-44'} transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
+          className="h-44 w-44 transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       </div>
       <p className="mt-4 text-xs font-semibold tracking-[0.06em] text-veld uppercase">
@@ -61,11 +55,9 @@ export function ProductCard({
       <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-lijngrijs">
         {product.summary}
       </p>
-      {!compact && (
-        <div className="mt-4 border-t border-rand/70 pt-4">
-          <ProductProsAndCons product={product} limit={1} stacked compact />
-        </div>
-      )}
+      <div className="mt-4 border-t border-rand/70 pt-4">
+        <ProductProsAndCons product={product} limit={1} stacked compact />
+      </div>
       <div className="relative z-10 mt-auto pt-5">
         <OfferSummary product={product} placement={placement} />
         <div className="mt-1 flex justify-center">

@@ -85,11 +85,12 @@ export default async function BrandPage({ params }: { params: Promise<{ merk: st
             </h2>
             <p className="mt-2 max-w-3xl text-inkt/80">
               Per groep van beginner naar ervaren en van weinig naar veel carbon. Het niveau is de aanduiding van de bron of onze
-              eigen inschatting, en een hoger niveau of meer carbon is niet automatisch beter. Zonder zeker te weten wat past: de{' '}
+              eigen inschatting, en een hoger niveau of meer carbon is niet automatisch beter. Zonder zeker te weten wat past:{' '}
+              {fieldPage ? 'de' : 'bij de'}{' '}
               <Link href={fieldPage ? '/stickwijzer' : '/zaalsticks'} className="font-semibold text-veld hover:underline">
-                {fieldPage ? 'stickwijzer' : 'zaalkeuze'}
+                {fieldPage ? 'stickwijzer' : 'zaalsticks'}
               </Link>{' '}
-              geeft een advies op jouw spel.
+              {fieldPage ? 'geeft een advies op jouw spel.' : 'filter je op niveau, lengte en budget.'}
             </p>
 
             {evaluation.groups.map((group) => (

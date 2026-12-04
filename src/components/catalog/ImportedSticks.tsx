@@ -5,6 +5,7 @@ import type { Product } from '@/catalog/types';
 import { trackEvent } from '@/lib/analytics/track';
 import { Button } from '@/components/ui/Button';
 import type { ProductGrid } from './ProductGrid';
+import type { RetailerPlacement } from '@/lib/retailers';
 
 type State =
   | { kind: 'idle' }
@@ -22,10 +23,15 @@ export function ImportedSticks({
   page,
   file,
   count,
+  placement,
+  showLengths,
 }: {
   page: 'sticks' | 'zaalsticks';
   file: 'aanbod-veld.json' | 'aanbod-zaal.json';
   count: number;
+  /** Passed to the cards, like the list above. */
+  placement?: RetailerPlacement;
+  showLengths?: boolean;
 }) {
   const [state, setState] = useState<State>({ kind: 'idle' });
 
@@ -62,7 +68,7 @@ export function ImportedSticks({
           met de hand gecontroleerd.
         </p>
         <div className="mt-4">
-          <Grid products={products} />
+          <Grid products={products} placement={placement} showLengths={showLengths} />
         </div>
       </div>
     );

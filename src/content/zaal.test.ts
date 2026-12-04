@@ -4,6 +4,8 @@ import ZaalsticksPage, { metadata } from '@/app/zaalsticks/page';
 import { MAX_DESCRIPTION_LENGTH } from '@/lib/site';
 import { getIndoorProducts, isFeedImport } from '@/catalog';
 import { productPath } from '@/catalog/paths';
+import { applyCatalogFilters, parseCatalogFilters } from '@/catalog/filters';
+import { getAllBrands } from '@/catalog';
 import { ZAAL } from './zaal';
 
 /** Claims the data does not support: prices are weekly, shipping is sometimes unknown (decision log 2026-10-29). */
@@ -11,11 +13,25 @@ const OVERCLAIMS = /actuele prijs|actuele winkelprijs|altijd inclusief verzendin
 
 const words = (text: string) => text.split(/\s+/).filter(Boolean);
 
-describe('/zaalsticks copy (SEO change of 2026-10-29)', () => {
-  it('keeps the search title, H1 and the catalog anchor', () => {
+const render = async (params: Record<string, string> = {}) =>
+  renderToStaticMarkup(await ZaalsticksPage({ searchParams: Promise.resolve(params) }));
+const all = getIndoorProducts(new Date(), { includeImported: true });
+const checked = all.filter((p) => !isFeedImport(p));
+const jsonLdTypes = (html: string) =>
+  [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
+    (m) => (JSON.parse(m[1] ?? '{}') as { '@type'?: string })['@type'],
+  );
+/** The stick cards in the "all sticks" list, in page order. */
+const listed = (html: string) => [...html.slice(html.indexOf('id="alle-zaalsticks"')).matchAll(/<li[^>]*data-slug="([^"]+)"/g)].map((m) => m[1]!);
+
+describe('/zaalsticks copy', () => {
+  it('keeps the search title and has the H1 of 2026-12-04', async () => {
     expect(ZAAL.seoTitle).toBe('Zaalhockeystick kiezen en kopen: zaalsticks vergeleken');
-    expect(ZAAL.title).toBe('Zaalhockeystick kiezen: waar let je op in de zaal?');
+    expect(ZAAL.title).toBe('Zaalhockeysticks vergelijken');
     expect(JSON.stringify(metadata.title)).toContain(ZAAL.seoTitle);
+    expect(metadata.alternates?.canonical).toMatch(/\/zaalsticks$/);
+    const html = await render();
+    expect(html.match(/<h1/g)).toHaveLength(1);
   });
 
   it('has a meta description that fits and claims only what the data supports', () => {
@@ -26,143 +42,116 @@ describe('/zaalsticks copy (SEO change of 2026-10-29)', () => {
     expect(ZAAL.metaDescription).not.toMatch(OVERCLAIMS);
   });
 
-  it('still answers the main question in the first 80 words of the intro', () => {
-    const first80 = words(ZAAL.intro).slice(0, 80).join(' ');
-    expect(first80).toMatch(/Een zaalhockeystick kies je/);
-    expect(ZAAL.intro).toMatch(/alle zaalhockeysticks uit onze catalogus/);
+  it('answers the main question in a short intro with the partner-link disclosure, without promising advice', () => {
+    expect(words(ZAAL.intro).length).toBeLessThanOrEqual(80);
+    expect(ZAAL.intro.startsWith('Alle zaalhockeysticks uit onze catalogus')).toBe(true);
+    expect(ZAAL.intro).toMatch(/partnerlinks/);
+    expect(ZAAL.intro).not.toMatch(/stickwijzer/i);
+    expect(ZAAL.stickwijzerNote).toMatch(/alleen advies voor veldsticks/);
+    expect(ZAAL.stickwijzerNote).toMatch(/\]\(\/stickwijzer\)/);
   });
 
   it('words the buying question from the visitor, with the partner-link disclosure', () => {
     const buying = ZAAL.faq.items.find((item) => /kopen/.test(item.question));
     expect(buying?.question).toBe('Waar kun je een zaalhockeystick kopen?');
-    expect(buying?.answer).toMatch(/Waar je wilt/);
     expect(buying?.answer).toMatch(/partnerlinks/);
     expect(buying?.answer).toMatch(/de winkel is de verkoper/);
-    expect(buying?.answer).toContain('(/kennis/waar-koop-je-een-hockeystick)');
     expect(buying?.answer).not.toMatch(/\bbeste\b|voordelig|aanrader|bestel nu|nu kopen/i);
   });
 
-  it('says how current the shop prices are and that shipping is not always known', () => {
-    const answer = ZAAL.faq.price.answer(20, '€30', '€250');
-    expect(answer).toMatch(/richtprijs van €30 tot €250/);
-    expect(answer).toMatch(/inclusief verzendkosten voor zover die bekend zijn/);
-    expect(answer).toMatch(/wekelijks/);
-    for (const text of [answer, ZAAL.intro, ZAAL.stickwijzerNote, ...ZAAL.faq.items.map((i) => i.answer)]) {
-      expect(text).not.toMatch(OVERCLAIMS);
-    }
-    expect(ZAAL.stickwijzerNote).not.toMatch(/winkel-listing op bol\.com/);
-  });
-
-  it('only promises what the stick cards show: the full list of shops is on the stick page', () => {
-    // A card in the list shows the shop with the lowest price and "Vergelijk alle N winkels".
-    for (const text of [ZAAL.intro, ZAAL.stickwijzerNote, ZAAL.faq.price.answer(1, '€1', '€2'), ...ZAAL.faq.items.map((i) => i.answer)]) {
-      expect(text).not.toMatch(/bij elke stick zie je bij welke|per stick bij welke partnerwinkels/i);
-    }
-    // Since 2026-11-09 "Zo maken we deze pagina" says where the sources and shops are.
-    expect(ZAAL.howWeWork.items.join(' ')).toMatch(/Op de pagina van elke stick/);
-  });
-
-  it('shows the change date of this edit, also as dateModified', () => {
-    expect(ZAAL.updatedAt).toBe('2026-11-11');
-    const html = renderToStaticMarkup(ZaalsticksPage());
-    expect(html).toContain('"dateModified":"2026-11-11"');
-    expect(html).toContain('<time dateTime="2026-11-11">11-11-2026</time>');
-  });
-
-  it('renders Article, breadcrumbs, the hand-checked sticks as ItemList and the visible FAQ as FAQPage (2026-11-09), with the same anchors', () => {
-    const html = renderToStaticMarkup(ZaalsticksPage());
-    const types = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
-      (m) => (JSON.parse(m[1] ?? '{}') as { '@type'?: string })['@type'],
-    );
-    expect([...types].sort()).toEqual(['Article', 'BreadcrumbList', 'FAQPage', 'ItemList']);
-    expect(html).toContain('id="alle-zaalsticks"');
-    expect(html).toContain('id="zaal-selector-heading"');
-    expect(html).toContain('Alle zaalhockeysticks in onze catalogus');
-    expect(html).toContain('Waar kun je een zaalhockeystick kopen?');
-  });
-});
-
-describe('/zaalsticks without JavaScript (redesign 2026-11-09)', () => {
-  const html = renderToStaticMarkup(ZaalsticksPage());
-  const all = getIndoorProducts(new Date(), { includeImported: true });
-
-  it('has every hand-checked stick as a crawlable link, and no shop-feed stick in the first load', () => {
-    for (const product of all.filter((p) => !isFeedImport(p))) {
-      expect(html, product.slug).toContain(`href="${productPath(product)}"`);
-    }
-    for (const product of all.filter(isFeedImport).slice(0, 20)) {
-      expect(html, product.slug).not.toContain(`href="${productPath(product)}"`);
-    }
-  });
-
-  it('shows the three questions, the advice per player and how the page is made', () => {
-    for (const text of [ZAAL.finder.playerLabel, ZAAL.finder.budgetLabel, ZAAL.whoFits.heading, ZAAL.howWeWork.heading]) {
-      expect(html).toContain(text);
-    }
-    for (const item of ZAAL.whoFits.items) expect(html).toContain(item.title);
-    expect(html).toContain(`${all.length} zaalsticks`);
-  });
-
-  it('keeps the advice honest: no best stick, no overclaims, no em dash in running text', () => {
-    const texts = [ZAAL.finder.intro, ZAAL.finder.sortNote, ZAAL.finder.budgetNote, ...ZAAL.whoFits.items.map((i) => i.body), ...ZAAL.howWeWork.items];
+  it('stays honest: no overclaims, no best stick, no exclamation mark or dash in running text, no old finder', () => {
+    const price = ZAAL.faq.price.answer(20, '€30', '€250');
+    expect(price).toMatch(/inclusief verzendkosten voor zover die bekend zijn/);
+    const texts = [
+      ZAAL.intro,
+      ZAAL.stickwijzerNote,
+      ZAAL.levels.intro,
+      ZAAL.list.sortNote(7),
+      ZAAL.filterNotes.level(1, 2),
+      ZAAL.filterNotes.bow(1),
+      ZAAL.sizeHelp.help,
+      price,
+      ...ZAAL.howWeWork.items,
+      ...ZAAL.faq.items.map((i) => i.answer),
+    ];
     for (const text of texts) {
       expect(text).not.toMatch(OVERCLAIMS);
-      // "Er is geen beste zaalstick voor iedereen" is allowed; a claim that one is best is not.
       expect(text).not.toMatch(/(?<!geen )beste zaalstick|aanrader|!/i);
       expect(text).not.toMatch(/ [–—] /);
+      expect(text).not.toMatch(/drie vragen|keuzehulp/i);
     }
   });
 });
 
-describe('/zaalsticks SEO and conversion sprint (2026-11-11)', () => {
-  const html = renderToStaticMarkup(ZaalsticksPage());
-  const checked = getIndoorProducts(new Date(), { includeImported: true }).filter((p) => !isFeedImport(p));
-
-  it('compares every hand-checked stick in a table with a heading, caption and column headers', () => {
-    expect(html).toContain(`<h2 id="zaal-vergelijk-heading"`);
-    expect(html).toContain(ZAAL.compare.heading);
-    expect(html).toContain('<caption');
-    for (const column of ['Stick', 'Lengtes', 'Carbon', 'Bow-profiel', 'Richtprijs']) expect(html).toContain(`>${column}</th>`);
-    const table = html.slice(html.indexOf('zaal-vergelijk-heading'), html.indexOf('</table>'));
-    for (const product of checked) expect(table, product.slug).toContain(`href="${productPath(product)}"`);
-  });
-
-  it('marks a missing carbon percentage or bow profile as "niet vermeld" instead of filling it in', () => {
-    const missing = checked.filter((p) => !p.carbonPercentage || !p.bowProfile);
-    if (missing.length > 0) expect(html).toContain(`>${ZAAL.compare.unknown}</td>`);
-    expect(ZAAL.compare.note).toMatch(/Geen live winkelprijzen/);
-    expect(ZAAL.compare.note).not.toMatch(OVERCLAIMS);
-  });
-
-  it('keeps the protected search elements: title, H1, intro and anchors', () => {
-    expect(ZAAL.seoTitle).toBe('Zaalhockeystick kiezen en kopen: zaalsticks vergeleken');
-    expect(ZAAL.title).toBe('Zaalhockeystick kiezen: waar let je op in de zaal?');
-    expect(ZAAL.intro.startsWith('Een zaalhockeystick kies je net als een veldstick')).toBe(true);
+describe('/zaalsticks without a filter (and without JavaScript)', () => {
+  it('has the filters on top, both anchors, the structured data and the change date', async () => {
+    const html = await render();
     expect(html).toContain('id="zaal-selector-heading"');
     expect(html).toContain('id="alle-zaalsticks"');
-    expect((html.match(/<h1/g) ?? []).length).toBe(1);
+    expect(html).toContain('action="/zaalsticks#alle-zaalsticks"');
+    expect(html.indexOf('id="zaal-selector-heading"')).toBeLessThan(html.indexOf(ZAAL.levels.heading));
+    expect([...jsonLdTypes(html)].sort()).toEqual(['Article', 'BreadcrumbList', 'FAQPage', 'ItemList']);
+    expect(ZAAL.updatedAt).toBe('2026-12-04');
+    expect(html).toContain('"dateModified":"2026-12-04"');
+    expect(html).toContain('<time dateTime="2026-12-04">04-12-2026</time>');
+    expect(html).toContain(ZAAL.sizeHelp.summary);
+    expect(html).toContain('href="/kennis/hockeystick-lengte-tabel"');
   });
 
-  it('answers the child, beginner and carbon questions in the visible FAQ and in its FAQPage markup', () => {
-    for (const question of ['Welke zaalhockeystick past bij een kind of beginner?', 'Hoeveel carbon heeft een zaalstick nodig?']) {
-      expect(ZAAL.faq.items.map((i) => i.question)).toContain(question);
-      expect(html).toContain(question);
-    }
-    const faqJson = html.match(/<script type="application\/ld\+json">([^<]*"FAQPage"[^<]*)<\/script>/)?.[1] ?? '';
-    expect(faqJson).toContain('Hoeveel carbon heeft een zaalstick nodig?');
+  it('shows how many levels are our estimate and how many sticks miss a bow profile', async () => {
+    const html = await render();
+    const estimated = all.filter((p) => p.experienceLevel.source === 'editorial-estimate').length;
+    expect(html).toContain(ZAAL.filterNotes.level(estimated, all.length));
+    expect(html).toContain(ZAAL.filterNotes.bow(all.filter((p) => !p.bowProfile).length));
   });
 
-  it('links to the stickwijzer for a field stick, without claiming it advises indoor sticks', () => {
-    expect(ZAAL.stickwijzerNote).toMatch(/\]\(\/stickwijzer\)/);
-    expect(ZAAL.stickwijzerNote).toMatch(/alleen advies voor veldsticks/);
-    expect(html).toContain('href="/stickwijzer"');
+  it('has every hand-checked stick as a crawlable link, and no shop-feed stick in the first load', async () => {
+    const html = await render();
+    for (const product of checked) expect(html, product.slug).toContain(`href="${productPath(product)}"`);
+    for (const product of all.filter(isFeedImport)) expect(html, product.slug).not.toContain(`href="${productPath(product)}"`);
+    expect(html).toContain(`Toon ook ${all.length - checked.length} sticks`);
+  });
+});
+
+describe('/zaalsticks with a filter', () => {
+  const brands = getAllBrands(new Date(), 'zaal', { includeImported: true });
+  const expected = (params: Record<string, string>) => applyCatalogFilters(all, parseCatalogFilters(params, brands), new Date()).map((p) => p.slug);
+
+  it('lists only sticks in the chosen length, never a longer one', async () => {
+    const params = { lengte: '33' };
+    const html = await render(params);
+    const slugs = listed(html);
+    expect(slugs.length).toBeGreaterThan(0);
+    for (const slug of slugs) expect(all.find((p) => p.slug === slug)!.lengthsInches.value, slug).toContain(33);
+    expect(slugs).toHaveLength(Math.min(48, expected(params).length));
   });
 
-  it('keeps the new copy honest: no best stick, no overclaims, no exclamation mark', () => {
-    for (const text of [ZAAL.compare.intro, ZAAL.compare.note, ZAAL.metaDescription, ...ZAAL.faq.items.map((i) => i.answer)]) {
-      expect(text).not.toMatch(OVERCLAIMS);
-      expect(text).not.toMatch(/(?<!geen )beste zaalstick|aanrader|!/i);
-      expect(text).not.toMatch(/ [–—] /);
-    }
+  it('combines the filters, includes shop-feed sticks and leaves out the landing blocks and their markup', async () => {
+    const params = { lengte: '36.5', budget: '100' };
+    const html = await render(params);
+    const slugs = listed(html);
+    const all365 = expected(params);
+    for (const slug of slugs) expect(all365, slug).toContain(slug);
+    expect(html).toContain(ZAAL.list.filtered(all365.length));
+    expect(html).not.toContain(ZAAL.levels.heading);
+    expect(html).not.toContain(ZAAL.faq.heading);
+    expect(jsonLdTypes(html)).toEqual(['BreadcrumbList']);
+    expect(html).toContain('Wis filters');
+  });
+
+  it('pages a long list and keeps the filter in the page links', async () => {
+    const params = { lengte: '36.5' };
+    expect(expected(params).length).toBeGreaterThan(48);
+    const html = await render({ ...params, pagina: '2' });
+    expect(listed(html)[0]).toBeDefined();
+    expect(html).toContain('href="/zaalsticks?lengte=36.5#alle-zaalsticks"');
+  });
+
+  it('says so when nothing fits, without loosening the filter', async () => {
+    const params = { lengte: '24', niveau: 'ervaren' };
+    expect(expected(params)).toHaveLength(0);
+    const html = await render(params);
+    expect(html).toContain(ZAAL.list.none);
+    expect(listed(html)).toHaveLength(0);
   });
 });

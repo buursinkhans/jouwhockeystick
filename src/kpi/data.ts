@@ -25,8 +25,19 @@ export const KPI_MAX_DAYS = 430;
 /** The breakdowns (sources, pages, shops) cover the last full days. */
 export const BREAKDOWN_DAYS = 28;
 
-/** "Use of the comparison": a session with at least one of these (owner, 2026-11-27). */
-export const COMPARE_EVENTS = ['offer_compare_click', 'product_card_click', 'indoor_selection', 'versus_view', 'catalog_block_click'] as const;
+/**
+ * "Use of the comparison": a session with at least one of these (owner, 2026-11-27).
+ * indoor_selection stopped on 2026-12-04 (replaced by catalog_filter); it stays
+ * in the list so the days before that keep their count.
+ */
+export const COMPARE_EVENTS = [
+  'offer_compare_click',
+  'product_card_click',
+  'catalog_filter',
+  'indoor_selection',
+  'versus_view',
+  'catalog_block_click',
+] as const;
 
 const EVENTS = ['$pageview', 'retailer_click', 'advice_started', 'advice_completed', ...COMPARE_EVENTS];
 
