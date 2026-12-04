@@ -275,7 +275,9 @@ const attributeCache = new Map<string, ReturnType<typeof shoeAttributes>>();
 const attributesOf = (slug: string) => {
   if (!attributeCache.has(slug)) {
     const shoe = getShoeBySlug(slug);
-    attributeCache.set(slug, shoe ? shoeAttributes(shoe, getShoeListings(slug), SHOE_ATTRIBUTES) : { colours: [], listPriceEur: null, listPriceSpread: null });
+    const feed = shoe ? shoeAttributes(shoe, getShoeListings(slug), SHOE_ATTRIBUTES) : { colours: [], listPriceEur: null, listPriceSpread: null };
+    // The brand's own list price goes before the shops' (owner, 2026-12-04).
+    attributeCache.set(slug, shoe?.listPriceEur ? { ...feed, listPriceEur: shoe.listPriceEur.value } : feed);
   }
   return attributeCache.get(slug)!;
 };

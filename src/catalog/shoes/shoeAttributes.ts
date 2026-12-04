@@ -1,11 +1,10 @@
 import type { AttributeEntry } from './attributeFeed';
 import { COLOUR_FAMILIES, type ColourFamily } from './colours';
-import { median } from './segments';
 import type { Shoe, ShoeListing } from './types';
 
 export type ShoeAttributes = {
   colours: ColourFamily[];
-  /** The median over shops of each shop's regular price for this model; null when no shop gives one. */
+  /** The highest regular price any shop gives for this model (owner, 2026-12-04); null when no shop gives one. */
   listPriceEur: number | null;
   /** Set when the shops' list prices differ more than 25%: for the report, never on the site. */
   listPriceSpread: string | null;
@@ -24,7 +23,8 @@ export function shoeAttributes(
   // One price per shop: its highest regular price over the colours (a sale colour can carry a lower one).
   const perShop = [...byShop].map(([shop, prices]) => ({ shop, price: Math.max(...prices) }));
   const prices = perShop.map((p) => p.price);
-  const listPriceEur = median(prices);
+  // The highest, not the median (owner, 2026-12-04): a shop that lowers its "van"-price must not move a shoe down.
+  const listPriceEur = prices.length ? Math.max(...prices) : null;
   const spread = prices.length > 1 && Math.max(...prices) > Math.min(...prices) * 1.25 ? perShop.map((p) => `${p.shop} €${p.price}`).join(', ') : null;
   return { colours, listPriceEur, listPriceSpread: spread };
 }

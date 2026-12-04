@@ -56,9 +56,11 @@ export const basisFrom =
     return prices.length ? { priceEur: Math.min(...prices), kind: 'winkelprijs' } : null;
   };
 
-/** The median, over the versions (models) of a group, of each version's basis price; null without prices. */
+/** The highest basis price over the versions (models) of a group; null without prices. */
 export function groupPrice(line: Pick<ShoeLine, 'versions'>, group: ShoeGroup, basisOf: BasisOf): number | null {
-  return median(groupSlugs(line, group).flatMap((slug) => basisOf(slug)?.priceEur ?? []));
+  // The highest over the versions (owner, 2026-12-04): heren and dames of one model usually share a list price.
+  const prices = groupSlugs(line, group).flatMap((slug) => basisOf(slug)?.priceEur ?? []);
+  return prices.length ? Math.max(...prices) : null;
 }
 
 /** Whether every priced version of the group has a list price. */

@@ -4104,3 +4104,24 @@ De lijst "Lengte" op `/sticks` bood 39,5" aan, maar het filter nam hoogstens 39"
 | **Totaal** | 148 | 24 / 56 / 43 | 13 / 23 / 5 |
 
 **Aandachtspunten:** bij Grays staan vijf juniorlijnen in top; mogelijk noemen winkels bij junior de adviesprijs van de volwassen versie. Het syncrapport toont dat soort verschillen niet automatisch; graag met de hand nalopen.
+
+**Besluiten eigenaar op de aandachtspunten (2026-12-04):**
+1. **Grays** is duur en heeft geen instapmodel; vijf juniorlijnen in top klopt. Niets aangepast.
+2. **Adviesprijs van de merksite** gaat voor die van de winkels. Daarvoor is er een veld `listPriceEur` (bron `brand-website`, met datum) op een schoen. De merksites van Grays, Osaka en Brabo weigerden geautomatiseerde verzoeken (HTTP 429, botcontrole) en de Mizuno-pagina toont bij een uitverkochte schoen geen prijs; dat is niet omzeild. De bedragen voor de 15 gecontroleerde modellen worden met de hand ingevuld zodra de eigenaar ze aanlevert; tot dan telt de winkelprijs.
+3. **De hoogste prijs** telt voor de indeling, niet de mediaan: de hoogste gewone prijs over de winkels per model, en de hoogste over de versies van een lijn. Een winkel die zijn van-prijs verlaagt, haalt een schoen zo niet naar beneden.
+
+**Aantallen na deze wijziging:**
+
+| Merk | Lijnen | Heren en dames: instap / midden / top | Junior: instap / midden / top |
+|---|---|---|---|
+| adidas | 40 | 9 / 9 / 18 | 2 / 6 / 0 |
+| ASICS | 22 | 2 / 11 / 6 | 1 / 3 / 1 |
+| Brabo | 14 | 1 / 3 / 0 | 4 / 7 / 0 |
+| Grays | 9 | 1 / 7 / 0 | 1 / 1 / 5 |
+| Mizuno | 22 | 2 / 7 / 8 | 2 / 3 / 0 |
+| Nike | 11 | 1 / 6 / 4 | 0 / 0 / 0 |
+| Osaka | 17 | 5 / 6 / 6 | 0 / 1 / 0 |
+| Puma | 1 | 1 / 0 / 0 | 1 / 0 / 0 |
+| Reece | 1 | 0 / 0 / 0 | 0 / 1 / 0 |
+| The Indian Maharadja | 11 | 1 / 5 / 4 | 0 / 2 / 0 |
+| **Totaal** | 148 | 23 / 54 / 46 | 11 / 24 / 6 |

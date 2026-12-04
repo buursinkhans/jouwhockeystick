@@ -61,16 +61,17 @@ describe('segment price', () => {
     expect(ladderEntry(line, 'senior', deps)!.segment).toBe('top');
   });
 
-  it('falls back to the lowest shop price without a list price, and says so', () => {
+  it('falls back to the lowest shop price without a list price, takes the highest over the versions, and says so', () => {
     const deps = depsFor(shoes, prices);
-    expect(groupPrice(line, 'senior', deps.basisOf)).toBe(90);
+    // Heren 80 (lowest of 90 and 80), dames 100: the highest counts (owner, 2026-12-04).
+    expect(groupPrice(line, 'senior', deps.basisOf)).toBe(100);
     expect(groupBasis(line, 'senior', deps.basisOf)).toBe('winkelprijs');
-    expect(makeSnapshot([line], deps.basisOf, '2026-12-04').lines[line.key]).toEqual({ senior: 90 });
+    expect(makeSnapshot([line], deps.basisOf, '2026-12-04').lines[line.key]).toEqual({ senior: 100 });
   });
 
   it('uses the current prices without a snapshot, the one snapshot with one, and only the last four', () => {
     const { basisOf } = depsFor(shoes, prices);
-    expect(segmentPrice([], line, 'senior', basisOf)).toBe(90);
+    expect(segmentPrice([], line, 'senior', basisOf)).toBe(100);
     expect(segmentPrice([snap('2026-11-27', 50)], line, 'senior', basisOf)).toBe(50);
     const history = [snap('2026-11-06', 10), snap('2026-11-13', 60), snap('2026-11-20', 70), snap('2026-11-27', 80), snap('2026-12-04', 90)];
     expect(segmentPrice(history, line, 'senior', basisOf)).toBe(75);
@@ -87,13 +88,13 @@ describe('segment price', () => {
 });
 
 describe('list price and colour from the feeds', () => {
-  it('takes the median over shops of each shop\'s highest regular price, and flags a spread over 25%', () => {
+  it('takes the highest regular price over the shops (owner, 2026-12-04), and flags a spread over 25%', () => {
     const table = {
       '1': [{ shop: 'passasports' as const, listPriceEur: 99.95, colours: ['wit' as const] }],
       '2': [{ shop: 'jumbosports' as const, listPriceEur: 99.99 }, { shop: 'hockeycity' as const, listPriceEur: 130, colours: ['roze' as const] }],
     };
     const result = shoeAttributes({ eans: ['1', '2'] }, [], table);
-    expect(result.listPriceEur).toBe(99.99);
+    expect(result.listPriceEur).toBe(130);
     expect(result.colours).toEqual(['wit', 'roze']);
     expect(result.listPriceSpread).toContain('hockeycity €130');
   });
@@ -155,6 +156,11 @@ describe('the shoe finder', () => {
     const entry = ladderEntry(lines.find((l) => l.name === 'Beide')!, 'senior', old)!;
     expect(entry.priceRange).toBeNull();
     expect(entry.segment).toBe('top');
+  });
+
+  it('puts the brand\'s own list price before the shops\'', () => {
+    const own = basisFrom(() => 149.95, () => [listing(60)]);
+    expect(own('x')).toEqual({ priceEur: 149.95, kind: 'adviesprijs' });
   });
 
   it('writes a brand as a slug without capitals and spaces', () => {
