@@ -4143,3 +4143,8 @@ De lijst "Lengte" op `/sticks` bood 39,5" aan, maar het filter nam hoogstens 39"
 **Besluiten eigenaar (2026-12-04, vervolg):**
 - **Privacyverklaring 1.10:** "schoenenwijzer" heet daar nu ook "schoenwijzer" (vier plekken). Alleen de naam; wat er met gegevens gebeurt, is niet veranderd. Datum 2026-12-04.
 - **Osaka Ryu (zonder "Court", artikel FTW00049) is een veldschoen.** Vastgelegd in `src/catalog/shoes/categoryConfirmed.ts`, apart van de gegenereerde importbestanden zodat de sync het niet overschrijft; bron "redactie" (`editorial-estimate`). Alleen voor modellen die de feeds op onbekend laten; een categorie van de winkel gaat voor. Osaka Ryu Court wordt zaal via de naamregel van #366.
+
+## 2026-12-04 — Wekelijkse sync: PR-tekst past weer, schoennamen in één lijn
+**Wat ging mis:** de sync van 04-12-2026 (met de hand gestart) haalde alle importstappen, maar het openen van de pull request mislukte: de rapporttekst was langer dan de 65.536 tekens die GitHub toestaat, door de lijst "per model" in de schoenrapporten (#366). De PR (#370) is met de hand geopend.
+**Fix:** de workflow zet de volledige rapporten in de samenvatting van de run en maakt de PR-tekst daarna passend (`scripts/fit-pr-body.ts`: eerst de ingeklapte lijsten weg, daarna afkappen met een verwijzing).
+**Schoennamen:** Decathlon en Plutosport zetten sport, kleur en "voor volwassenen" in de naam, waardoor één model meerdere lijnen kreeg ("Volleybalschoenen Sky Elite Ff4 …"). Die woorden tellen niet meer mee in de lijnsleutel, en "Ff4" is hetzelfde als "FF 4". Alleen weergave; koppelen blijft op EAN.
