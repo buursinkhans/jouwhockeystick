@@ -31,7 +31,7 @@
     { "id": "fih", "naam": "Wist je dat FIH", "label": "Volgens de FIH-spelregels" },
     { "id": "nieuw", "naam": "Nieuw in de catalogus", "label": "Nieuw in onze catalogus" }
   ],
-  "partnerlinkZin": "Op de site staan partnerlinks naar bol.com en andere winkels; daarvoor krijgen we een kleine vergoeding. Die speelt geen rol in ons advies.",
+  "partnerlinkZin": "Op de site staan partnerlinks naar bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports. Koop je via zo'n link, dan krijgen wij een kleine vergoeding. Die speelt geen rol in ons advies.",
   "verbodenClaims": [
     "goedkoopst", "beste prijs", "scherpste prijs", "laagste prijs", "\\bde beste\\b", "\\bbeste (zaal)?stick\\b",
     "gegarandeerd", "bewezen", "\\bkorting\\b", "\\breview\\b", "voorkomt blessures", "\\baanrader\\b"
