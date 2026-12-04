@@ -50,7 +50,7 @@ export const ADVICE_DISCLAIMER =
 
 /** Short version of the fixed transparency text (spec addendum §11). */
 export const TRANSPARENCY_NOTE =
-  'We vertellen niet alleen wát we adviseren, maar ook waarop dat is gebaseerd. Per stick maken we onderscheid tussen gegevens van de fabrikant en onze eigen redactionele adviesregels. Eigen metingen en praktijktests hebben we nog niet; dat staat er dan ook bij.';
+  'We vertellen niet alleen wát we adviseren, maar ook waarop dat is gebaseerd. Per stick maken we onderscheid tussen gegevens van de fabrikant, gegevens van een winkel en onze eigen redactionele adviesregels. Eigen metingen en praktijktests hebben we nog niet; dat staat er dan ook bij.';
 
 /**
  * "Hoe we dit advies maakten" (fase 8): the three steps the engine takes,
@@ -75,7 +75,7 @@ export function candidateCountText(candidates: number, shown: number): string {
 }
 
 export const SELLER_NOTE =
-  'jouwhockeystick.nl verkoopt zelf geen sticks. Je koopt bij de winkel waar je naartoe klikt; die winkel is de verkoper. De getoonde prijs is een richtprijs, geen actuele winkelprijs.';
+  'jouwhockeystick.nl verkoopt zelf geen sticks. Je koopt bij de winkel waar je naartoe klikt; die winkel is de verkoper. De winkelprijzen komen uit hun productfeeds, met de datum erbij. Zonder actuele winkelprijs zie je een richtprijs.';
 
 export const GROWTH_WARNING =
   'Koop niet extra groot ‘op de groei’; een te lange stick kan balcontrole en houding bemoeilijken.';
@@ -168,11 +168,11 @@ const FEEL_LABELS: Record<StickFeel, string> = {
 
 const EXPERIENCE_REASON: Record<ExperienceLevel, string> = {
   beginner:
-    'Deze stick is gepositioneerd voor beginnende spelers; dat sluit aan bij de opgegeven ervaring.',
+    'Deze stick is bedoeld voor beginnende spelers; dat sluit aan bij de opgegeven ervaring.',
   gevorderd:
-    'Deze stick is gepositioneerd voor spelers die de basis beheersen en zich verder ontwikkelen.',
+    'Deze stick is bedoeld voor spelers die de basis beheersen en zich verder ontwikkelen.',
   ervaren:
-    'Deze stick is gepositioneerd voor ervaren spelers; dat sluit aan bij de opgegeven ervaring.',
+    'Deze stick is bedoeld voor ervaren spelers; dat sluit aan bij de opgegeven ervaring.',
 };
 
 function listGoals(goals: Goal[]): string {
@@ -347,7 +347,7 @@ export function playerLevelText(level: AdviceResult['playerLevel']): string {
       ? 'op basis van de leeftijd'
       : 'op basis van het aantal seizoenen';
   return level.basis.steppedUp
-    ? `We adviseren voor een ${name}: ${why}, en een stap hoger omdat de speler op prestatieniveau speelt of al lang en zeker speelt.`
+    ? `We adviseren voor een ${name}: ${why}, en een stap hoger omdat de speler 4 seizoenen of langer speelt en een harde bal ook onder druk goed aanneemt.`
     : `We adviseren voor een ${name}, ${why}.`;
 }
 

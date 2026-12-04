@@ -52,7 +52,7 @@ export default function StickwijzerPage() {
         {/* The number of steps is in the step counter right below. */}
         {[
           'Geen account, naam of e-mailadres',
-          'Antwoorden blijven in je browser',
+          'Antwoorden niet opgeslagen bij een naam of account',
           'Vergoedingen tellen niet mee',
         ].map((item) => (
           <li key={item} className="inline-flex items-center gap-1.5 rounded-full border border-rand bg-white px-3 py-1.5 text-inkt/80">
@@ -82,8 +82,9 @@ export default function StickwijzerPage() {
         <h2 className="text-2xl font-bold">Drie routes in de stickwijzer</h2>
         <p className="mt-2 text-inkt/80">
           Een eerste stick vraagt om andere vragen dan een stick voor een
-          gevorderde speler. Daarom begint de stickwijzer met de keuze voor een
-          route; daarna volgen alleen de vragen die voor die route nodig zijn.
+          gevorderde speler. Kies je voor uitgebreid advies, dan kies je eerst een
+          route en volgen alleen de vragen die daarvoor nodig zijn. Snel advies
+          slaat die keuze over en vraagt alleen naar de speler en het budget.
         </p>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           {ROUTE_OPTIONS.map((option) => (

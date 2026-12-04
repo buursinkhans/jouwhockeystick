@@ -314,7 +314,7 @@ export function RecommendationCard({
               <span className="font-medium">
                 {SOURCE_DISPLAY_LABEL[source.sourceType]}
               </span>{' '}
-              — {source.publisher}: {datesInText(source.claimSummary)}. Gecontroleerd op{' '}
+              ({source.publisher}): {datesInText(source.claimSummary)}. Gecontroleerd op{' '}
               <time dateTime={source.checkedAt}>{nlDate(source.checkedAt)}</time>.
               {source.url && (
                 <>

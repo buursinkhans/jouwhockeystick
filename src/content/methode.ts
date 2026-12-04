@@ -24,7 +24,7 @@ export const METHODE = {
   /** Shorter and longer versions of the same description. */
   s25: 'De Jouwhockeystick-methode kiest een hockeystick in de volgorde speler, stick, maat: eerst niveau, speelwensen en budget, dan bow-profiel en stickgevoel, en als laatste de lengte.',
   m50: 'De Jouwhockeystick-methode is de volgorde waarin jouwhockeystick.nl een hockeystick adviseert. Eerst de speler: niveau, speelwensen en budget. Dan de stick: bow-profiel en stickgevoel, waarvoor het carbonpercentage een indicatie is. Als laatste de maat: past de stick niet in de juiste lengte, dan adviseren we hem niet. Winkelvergoedingen tellen niet mee.',
-  l100: 'De Jouwhockeystick-methode is de volgorde waarin jouwhockeystick.nl een hockeystick adviseert: eerst de speler, dan de stick, als laatste de maat. Bij de speler tellen niveau, speelwensen en budget; bij jeugd tot en met 15 jaar telt ook de leeftijd. Bij de stick tellen bow-profiel en stickgevoel, waarvoor het carbonpercentage een indicatie is. Positie is alleen een verfijning. Wat niet past, valt af, ook als de stick niet in de juiste lengte bestaat. Je krijgt maximaal drie sticks, met redenen en bron. Winkelvergoedingen tellen niet mee. Het is een redactionele werkwijze en niet wetenschappelijk getoetst; specificaties komen van merk of winkel.',
+  l100: 'De Jouwhockeystick-methode is de volgorde waarin jouwhockeystick.nl een hockeystick adviseert: eerst de speler, dan de stick, als laatste de maat. Bij de speler tellen niveau, speelwensen en budget; bij jeugd tot en met 15 jaar telt ook de leeftijd. Bij de stick tellen bow-profiel en stickgevoel, waarvoor het carbonpercentage een indicatie is. Positie telt niet mee. Wat niet past, valt af, ook als de stick niet in de juiste lengte bestaat. Je krijgt maximaal drie sticks, met redenen en bron. Winkelvergoedingen tellen niet mee. Het is een redactionele werkwijze en niet wetenschappelijk getoetst; specificaties komen van merk of winkel.',
 
   /** /methodiek: page title (H1 and metadata). */
   h1: 'De Jouwhockeystick-methode: hoe wij een hockeystick adviseren',
@@ -61,7 +61,7 @@ export const METHODE = {
       lead: 'Eerst kijken we naar de speler: het niveau, de speelwensen (je speelstijl) en het budget. Bij jeugd tot en met 15 jaar telt ook de leeftijd.',
       counts: ['Niveau', 'Speelwensen (je speelstijl)', 'Budget'],
       origin:
-        'Herkomst: jouw antwoorden en onze redactionele adviesregels. Positie is een verfijning en nooit de beslissende factor.',
+        'Herkomst: jouw antwoorden en onze redactionele adviesregels. Positie telt niet mee in de score.',
       articles: ['hockeystick-kinderen-en-beginners'],
     },
     {
@@ -91,7 +91,7 @@ export const METHODE = {
     'De regels zijn door de redactie opgesteld en niet extern beoordeeld.',
     'Er zijn geen eigen metingen of praktijktests. Specificaties komen van het merk of de winkel.',
     'Een advies is geen garantie en geen diagnose. Een stick even vasthouden blijft de moeite waard.',
-    'Positie is een verfijning en geen reden op zich voor een advies.',
+    'Positie telt niet mee: ze is nooit een reden voor een advies.',
     'Winkelvergoedingen tellen niet mee in de score.',
   ],
 } as const;
