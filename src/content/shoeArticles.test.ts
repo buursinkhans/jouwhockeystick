@@ -41,8 +41,8 @@ describe('quiet pointers to the shoes', () => {
     expect(JSON.stringify(last.body)).toContain('](/hockeyschoenen)');
   });
 
-  it('from /zaalsticks, to the indoor shoes', () => {
+  it('from /zaalsticks, to the indoor shoes', async () => {
     expect(ZAAL.shoesNote).toContain('](/hockeyschoenen?type=zaal)');
-    expect(renderToStaticMarkup(ZaalsticksPage())).toContain('href="/hockeyschoenen?type=zaal"');
+    expect(renderToStaticMarkup(await ZaalsticksPage({ searchParams: Promise.resolve({}) }))).toContain('href="/hockeyschoenen?type=zaal"');
   });
 });

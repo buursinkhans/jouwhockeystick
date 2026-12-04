@@ -4152,3 +4152,22 @@ De lijst "Lengte" op `/sticks` bood 39,5" aan, maar het filter nam hoogstens 39"
 ## 2026-12-04 — Hockeyschoenen: geen basketbalschoenen meer
 **Besluit eigenaar** (na de eerste sync met de bredere zaalregel): basketbalschoenen gaan er weer uit. Dit herziet het akkoord van 2026-12-04 op de keuze "basketbal telt als courtsport".
 **Wat:** een basketbalcategorie maakt een schoen niet meer tot zaalschoen, en "basketbal" in de naam sluit uit (met reden in het rapport). Een schoen die een winkel ook onder hockey, volleybal, handbal of badminton zet, blijft, zoals PassaHockey doet met Nike G.T. Cut, Giannis Immortality en Precision 8. Handbal-, volleybal-, badminton- en squashschoenen die Decathlon onder basketbal zet, blijven zaal op hun naam. De bestanden van de laatste sync zijn niet aangepast; de catalogus verbergt de basketbalschoenen direct en de volgende sync laat ze weg.
+
+## 2026-12-04 — /zaalsticks: dezelfde opzet als /sticks
+
+**Opdracht eigenaar (2026-12-04):** `/zaalsticks` ombouwen naar de opzet van `/sticks`, zodat een bezoeker direct bovenaan filtert en vergelijkt, met meer doorklikken naar stickpagina's en partnerwinkels. Nu bouwen, niet wachten op de SEO-meting van 2026-12-09. Dit vervangt de keuzehulp van 2026-11-09 en de vergelijkingstabel van 2026-11-11.
+
+**Wat er verandert:**
+- **H1:** "Zaalhockeysticks vergelijken". SEO-titel, meta-beschrijving, URL en canonical zijn gelijk gebleven.
+- **Volgorde:** datum van aanbod en winkelprijzen, korte intro met de partnerlinkvermelding, filterbox (niveau, lengte, budget, kromming, merk), "Weet je je maat niet?", "Zaalsticks per niveau", veelgestelde vragen (FAQPage), alle zaalsticks met merkknoppen, paginering en de knop voor de sticks uit de winkelfeeds. Daaronder spelregels en verschillen met FIH-bron, waar je op let, zo maken we deze pagina, bronnen, auteur en datums, en de link naar de zaalschoenen.
+- **Filters:** hetzelfde formulier als op `/sticks`; anker en klaargezette waarden zijn nu een instelling per pagina. 36,5" en tot €100 staan alleen klaar als de zaallijst daar iets voor heeft. Het lengtefilter toont nooit een langere maat dan gekozen.
+- **Volgorde van de lijst:** van laag naar hoog in prijs, zoals de zaalpagina al deed.
+- **Weet je je maat niet:** de lichaamslengte geeft het lengteadvies van de stickwijzer en een link naar de lijst in die sticklengte. De lichaamslengte gaat niet naar het adres of de statistieken. Is de geadviseerde maat er niet, dan wijst de link naar één maat korter, nooit langer.
+- **Eerlijk over de data:** onder de filters staat bij hoeveel sticks het niveau onze eigen inschatting is (bij het schrijven 123 van de 148) en hoeveel sticks geen bow-profiel hebben (32) en dus wegvallen bij een filter op kromming. Beide aantallen komen uit de catalogus; er is niets ingevuld.
+- **Per niveau:** alleen met de hand nagekeken sticks. Daarin zit op dit moment geen stick voor ervaren spelers, dus die groep ontbreekt.
+- **Vervallen:** de keuzehulp (drie vragen, kind of volwassene), de vergelijkingstabel, "Welke zaalstick past bij wie" (de veelgestelde vragen zeggen hetzelfde), de compacte kaart en `/data/zaal-index.json`. Oude adressen met `?voor=&maat=&budget=` tonen de pagina zonder die keuze.
+- **Behouden:** de ankers `#zaal-selector-heading` (op de filterbox) en `#alle-zaalsticks`, de plek `zaalkeuze` bij winkelklikken, de structured data (Article, BreadcrumbList, FAQPage, ItemList) en geen sticks uit de winkelfeeds in de eerste HTML zonder filter (2026-10-24). Met een filter staan, zoals op `/sticks`, alle passende sticks op de pagina.
+- **Meten:** `indoor_finder_start` en `indoor_selection` zijn weg. Nieuw is `catalog_filter` op `/sticks` en `/zaalsticks`, met alleen de filterwaarden. `product_card_click` blijft op `/zaalsticks`. In de KPI telt `catalog_filter` als vergelijkactie; `indoor_selection` blijft in die lijst voor de dagen van vóór vandaag. De privacytekst is niet gewijzigd.
+- **Teksten:** verwijzingen naar "drie vragen" en de keuzehulp aangepast in de stickwijzer, vier artikelen, de reekspagina's, de merkpagina's en de Black Friday-pagina.
+
+**Meetmomenten:** de SEO-meting van 2026-12-09 is voor `/zaalsticks` vervangen: conversie op 2026-12-18, SEO op 2027-01-05. De meting van 2026-12-09 voor de link van de stickwijzer naar de gids blijft staan.

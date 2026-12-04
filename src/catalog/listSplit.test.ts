@@ -30,8 +30,8 @@ describe('server HTML of the catalog lists (decision log 2026-10-24)', () => {
     );
   });
 
-  it('/zaalsticks has every hand-checked indoor stick and no imported one', () => {
-    const html = renderToStaticMarkup(ZaalsticksPage());
+  it('/zaalsticks has every hand-checked indoor stick and no imported one', async () => {
+    const html = renderToStaticMarkup(await ZaalsticksPage({ searchParams: Promise.resolve({}) }));
     const links = linksIn(html);
     const all = getIndoorProducts(new Date(), query);
     for (const p of all.filter((p) => !isFeedImport(p)))

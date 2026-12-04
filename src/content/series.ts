@@ -140,7 +140,7 @@ export function seriesFaq(evaluation: SeriesEvaluation): FaqItem[] {
   const follow =
     series.discipline === 'veld'
       ? 'Twijfel je? In de [stickwijzer](/stickwijzer) kom je in een paar vragen bij een eerste selectie.'
-      : 'Bij de [zaalsticks](/zaalsticks) maak je in drie vragen een eerste selectie.';
+      : 'Bij de [zaalsticks](/zaalsticks) filter je op niveau, lengte en budget voor een eerste selectie.';
   const shops = shopsOf(evaluation);
 
   return [
@@ -184,7 +184,7 @@ export function seriesReadMore(evaluation: SeriesEvaluation): { href: string; la
   return evaluation.series.discipline === 'veld'
     ? [{ href: '/stickwijzer', label: 'Doe de stickwijzer voor een advies op jouw spel' }, ...brand, ...base]
     : [
-        { href: '/zaalsticks', label: 'Zaalsticks: kies in drie vragen' },
+        { href: '/zaalsticks', label: 'Zaalsticks: filter op lengte en budget' },
         ...brand,
         { href: '/kennis/veldstick-zaalhockey', label: 'Kun je met een veldstick zaalhockeyen?' },
         ...base,

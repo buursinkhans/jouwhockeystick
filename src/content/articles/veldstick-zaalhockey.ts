@@ -113,7 +113,7 @@ export const veldstickZaalhockey: Article = {
       heading: 'Hulp bij je keuze',
       level: 2,
       body: [
-        'Bij de [zaalsticks](/zaalsticks) maak je in drie vragen een eerste selectie. Voor een advies over een veldstick gebruik je de [stickwijzer](/stickwijzer).',
+        'Bij de [zaalsticks](/zaalsticks) filter je op niveau, lengte en budget voor een eerste selectie. Voor een advies over een veldstick gebruik je de [stickwijzer](/stickwijzer).',
       ],
     },
   ],

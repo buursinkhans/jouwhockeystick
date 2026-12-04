@@ -114,7 +114,7 @@ export function brandReadMore(e: BrandEvaluation): { href: string; label: string
   const last = e.sticks.at(-1);
   const links: { href: string; label: string }[] = [];
   if (e.counts.field > 0) links.push({ href: '/stickwijzer', label: 'Doe de stickwijzer voor een advies op jouw spel' });
-  if (e.counts.indoor > 0) links.push({ href: '/zaalsticks', label: 'Zaalsticks: kies in drie vragen' });
+  if (e.counts.indoor > 0) links.push({ href: '/zaalsticks', label: 'Zaalsticks: filter op lengte en budget' });
   for (const series of indexableSeries().filter((s) => s.series.brand === brand)) {
     links.push({ href: seriesPath(series.series.slug), label: seriesTitle(series) });
   }
