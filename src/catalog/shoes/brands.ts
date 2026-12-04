@@ -99,6 +99,9 @@ export function groupByBrand(lines: readonly ShoeLine[]): ShoeBrand[] {
     .sort((a, b) => a.brand.localeCompare(b.brand, 'nl', { sensitivity: 'base' }));
 }
 
+/** Field or indoor as the finder shows it: unknown is assumed field, visibly (decision log 2026-12-04). */
+export const fieldOrIndoor = (line: Pick<ShoeLine, 'category'>): TypeFilter => (line.category === 'zaal' ? 'zaal' : 'veld');
+
 /** Which versions count for a choice of "voor wie": unisex ("Algemeen") counts for heren and for dames. */
 const WHO_LABELS: Record<Who, readonly ShoeLineVersion['label'][]> = {
   heren: ['Heren', 'Algemeen'],
@@ -145,8 +148,9 @@ export function lineSegment(line: ShoeLine, group: ShoeGroup, deps: Deps) {
 function matchSlugs(line: ShoeLine, group: ShoeGroup, filters: ShoeFilters, deps: Deps): string[] {
   if (filters.merk && filters.merk !== 'alle' && brandSlug(line.brand) !== filters.merk) return [];
   const type = real(filters.type);
-  // An unknown field/indoor line never shows under a type filter: unknown is never a match.
-  if (type && line.category !== type) return [];
+  // Unknown field/indoor counts as field in the finder (owner, 2026-12-04): most of these are hockey shoes from a
+  // shop's general category. The card says "niet bevestigd"; the catalog itself keeps it unknown. Never as indoor.
+  if (type && fieldOrIndoor(line) !== type) return [];
   const slugs = versionSlugs(line, group, filters, deps);
   if (!slugs.length) return [];
   const budget = real(filters.budget);
@@ -257,7 +261,8 @@ export function brandFacts(brand: Pick<ShoeBrand, 'lines'>, deps: Deps): BrandFa
   const prices = shoes.flatMap((s) => deps.offersOf(s)).filter((o) => isPriceFresh(o, deps.now) && o.priceEur !== null).map((o) => o.priceEur as number);
   return {
     lines: brand.lines.length,
-    veld: brand.lines.filter((l) => l.category === 'veld').length,
+    // Field includes the lines assumed field (unknown); `unknown` says how many of those are not confirmed.
+    veld: brand.lines.filter((l) => fieldOrIndoor(l) === 'veld').length,
     zaal: brand.lines.filter((l) => l.category === 'zaal').length,
     unknown: brand.lines.filter((l) => l.category === 'onbekend').length,
     junior: brand.lines.filter((l) => groupSlugs(l, 'junior').length > 0).length,

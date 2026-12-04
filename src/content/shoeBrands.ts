@@ -16,7 +16,7 @@ export const SHOE_BRAND_TEXT = {
   gridIntro: 'Of begin bij een merk. Heren, dames, junior en kleuren van één model staan samen.',
   cardLink: (brand: string) => `Bekijk ${brand}`,
   checkedBadge: 'Gecontroleerd',
-  categoryLabel: { veld: 'Veld', zaal: 'Zaal', onbekend: 'Veld of zaal nog niet bekend' } satisfies Record<ShoeCategory | 'onbekend', string>,
+  categoryLabel: { veld: 'Veld', zaal: 'Zaal', onbekend: 'Veld (niet bevestigd)' } satisfies Record<ShoeCategory | 'onbekend', string>,
   versions: 'Versies',
   shops: (count: number) => (count === 1 ? 'bij 1 winkel' : `bij ${count} winkels`),
   noCurrentPrice: 'Geen actuele winkelprijs',
@@ -90,7 +90,8 @@ export const brandLead = (brand: string) =>
 export function brandTiles(facts: BrandFacts): { value: string; label: string }[] {
   return [
     { value: String(facts.lines), label: facts.lines === 1 ? 'model' : 'modellen' },
-    { value: String(facts.veld), label: 'veld' },
+    // Field includes the lines assumed field; the label says how many are not confirmed (owner, 2026-12-04).
+    { value: String(facts.veld), label: facts.unknown ? `veld, ${facts.unknown} niet bevestigd` : 'veld' },
     { value: String(facts.zaal), label: 'zaal' },
     { value: String(facts.junior), label: 'junior' },
   ];

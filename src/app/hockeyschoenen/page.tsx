@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { SHOES_PATH, getCuratedShoes, getImportedShoes } from '@/catalog/shoes';
-import { buildLadders, catalogDeps, catalogLines, countLines, facetCounts, filterQuery, getShoeBrands, parseShoeFilters, type FilterKey } from '@/catalog/shoes/brands';
+import { buildLadders, catalogDeps, fieldOrIndoor, catalogLines, countLines, facetCounts, filterQuery, getShoeBrands, parseShoeFilters, type FilterKey } from '@/catalog/shoes/brands';
 import { ShoeFinder } from '@/components/shoes/ShoeFinder';
 import { ShoeResults } from '@/components/shoes/ShoeResults';
 import { ShoeStatTiles } from '@/components/shoes/ShoeStatTiles';
@@ -49,7 +49,7 @@ export default async function HockeyschoenenPage({
   const tiles = [
     { value: String(lines.length), label: 'modellen' },
     { value: String(brands.length), label: 'merken' },
-    { value: String(lines.filter((l) => l.category === 'veld').length), label: 'veld' },
+    { value: String(lines.filter((l) => fieldOrIndoor(l) === 'veld').length), label: `veld, ${lines.filter((l) => l.category === 'onbekend').length} niet bevestigd` },
     { value: String(lines.filter((l) => l.category === 'zaal').length), label: 'zaal' },
   ];
 

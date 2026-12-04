@@ -4125,3 +4125,5 @@ De lijst "Lengte" op `/sticks` bood 39,5" aan, maar het filter nam hoogstens 39"
 | Reece | 1 | 0 / 0 / 0 | 0 / 1 / 0 |
 | The Indian Maharadja | 11 | 1 / 5 / 4 | 0 / 2 / 0 |
 | **Totaal** | 148 | 23 / 54 / 46 | 11 / 24 / 6 |
+
+**Besluit eigenaar (2026-12-04): onbekend veld of zaal telt als veld** in de keuzehulp, op de merkpagina's en in het merkraster. Uitgevoerd als zichtbare aanname: de kaart zegt "Veld (niet bevestigd)", en de tegels en merkkaarten noemen hoeveel daarvan niet bevestigd zijn. Nooit als zaal. **Bewust niet gewijzigd:** in de catalogus, op de modelpagina's, in de schoenenwijzer (`schoen-v1.0`) en in structured data blijft het "onbekend". Daar zou een zaalschoen anders als veldschoen worden aangeraden, en de schoenenwijzer mag een onbekende ondergrond niet als passend tellen (CLAUDE.md, Hockeyschoenen). Na de bredere zaalregel (#366) zijn de onbekende modellen vooral hockeyschoenen uit de algemene categorie van een winkel, meestal veldschoenen.

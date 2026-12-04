@@ -11,7 +11,7 @@ export function ShoeBrandGrid({ brands }: { brands: readonly ShoeBrand[] }) {
       {shown.map((brand) => {
         const facts = brandFacts(brand, deps);
         const kinds = [
-          ...(facts.veld ? [`veld ${facts.veld}`] : []),
+          ...(facts.veld ? [`veld ${facts.veld}${facts.unknown ? ` (${facts.unknown} niet bevestigd)` : ''}`] : []),
           ...(facts.zaal ? [`zaal ${facts.zaal}`] : []),
           ...(facts.junior ? [`junior ${facts.junior}`] : []),
         ];

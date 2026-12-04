@@ -132,10 +132,10 @@ describe('the shoe finder', () => {
     expect(countLines(lines, { wie: 'junior' }, deps)).toBe(2);
   });
 
-  it('filters on colour and leaves an unknown field/indoor line out of a type filter', () => {
+  it('filters on colour, and counts an unknown field/indoor line as field, never as indoor (owner, 2026-12-04)', () => {
     expect(countLines(lines, { kleur: 'roze' }, deps)).toBe(1);
     expect(countLines(lines, { type: 'zaal' }, deps)).toBe(2);
-    expect(countLines(lines, { type: 'veld' }, deps)).toBe(0);
+    expect(countLines(lines, { type: 'veld' }, deps)).toBe(1);
     expect(countLines(lines, { type: 'alle' }, deps)).toBe(3);
   });
 
