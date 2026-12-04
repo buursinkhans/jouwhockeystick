@@ -18,7 +18,7 @@ import { PAIN_NOTICE } from './fitNotes';
 import { SHOE_SHARE_PATH, toServerAnswers } from './share';
 import { fieldAnswers } from './testFixtures';
 
-/** The schoenenwijzer around the rules: questions, privacy of question 7, sharing and the outcome (decision log 2026-11-01). */
+/** The schoenwijzer around the rules: questions, privacy of question 7, sharing and the outcome (decision log 2026-11-01). */
 const FORBIDDEN = /beste (hockey)?schoen|voorkomt (enkel)?blessures|gegarandeerd|perfecte pasvorm|\d+\s?% match|gripscore|diagnose:|geneest|corrigeert/i;
 
 const render = (answers: ShoeAnswers, fitParticulars: ('inlegzool-brace' | 'pijn-blessure' | 'blaren-schuiven' | 'geen')[] = []) =>
@@ -26,7 +26,7 @@ const render = (answers: ShoeAnswers, fitParticulars: ('inlegzool-brace' | 'pijn
     createElement(ShoeAdviceView, { advice: getShoeAdvice(answers, shoeAdviceCatalog(), new Date('2026-11-01')), answers, fitParticulars, shareHref: null }),
   );
 
-describe('schoenenwijzer questions', () => {
+describe('schoenwijzer questions', () => {
   it('has the eight main questions of the keuzemodel plus the size', () => {
     expect([...new Set(SHOE_QUESTIONS.map((q) => q.number))]).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
     expect(SHOE_QUESTIONS.find((q) => q.id === 'size')?.number).toBe(9);
@@ -140,19 +140,19 @@ describe('the outcome page', () => {
 });
 
 describe('privacy statement 1.5 (decision log 2026-11-01)', () => {
-  const section = PRIVACY.sections.find((s) => s.heading === 'De schoenenwijzer');
+  const section = PRIVACY.sections.find((s) => s.heading === 'De schoenwijzer');
   const text = (section?.paragraphs ?? []).join(' ');
 
-  it('describes the schoenenwijzer as built: not stored, question 7 only in the browser, no answers in the statistics', () => {
+  it('describes the schoenwijzer as built: not stored, question 7 only in the browser, no answers in the statistics', () => {
     // 1.6 since 2026-11-03 (HockeyCity); the 1.5 statements stay.
-    expect(['1.5', '1.6', '1.7', '1.8', '1.9']).toContain(PRIVACY.version);
+    expect(['1.5', '1.6', '1.7', '1.8', '1.9', '1.10']).toContain(PRIVACY.version);
     expect(PRIVACY.updatedAt >= '2026-11-01').toBe(true);
     expect(text).toMatch(/We slaan ze daar niet op en koppelen ze niet aan jou/);
     expect(text).toMatch(/blijft in je browser\. Het gaat niet naar onze server, niet in de statistieken en niet in een deellink/);
     expect(text).toMatch(/we stellen geen diagnose/);
-    expect(text).toMatch(/Van je antwoorden in de schoenenwijzer komt niets in de statistieken/);
+    expect(text).toMatch(/Van je antwoorden in de schoenwijzer komt niets in de statistieken/);
     expect(text).toMatch(/behalve die over bijzonderheden bij het passen/);
-    expect(PRIVACY.intro.join(' ')).toMatch(/stickwijzer en de schoenenwijzer/);
+    expect(PRIVACY.intro.join(' ')).toMatch(/stickwijzer en de schoenwijzer/);
   });
 });
 

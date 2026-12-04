@@ -4139,3 +4139,7 @@ De lijst "Lengte" op `/sticks` bood 39,5" aan, maar het filter nam hoogstens 39"
 - **Kop van de site:** op alle pagina's onder `/hockeyschoenen` is de hoofdknop rechtsboven een blauwe knop "Schoenwijzer" (naar `/hockeyschoenen/wijzer`) in plaats van de oranje Stickwijzer. Oranje blijft alleen voor de stickwijzer (designsysteem §2).
 - **Naam:** "schoenenwijzer" heet overal op de site "schoenwijzer" (paginatitel, H1, kruimelpad, artikelen, llms.txt, deeltekst, verkooprapport). De URL `/hockeyschoenen/wijzer`, de mapnamen in de code en `ruleSetVersion` `schoen-v1.0` zijn niet gewijzigd.
 - **Niet gewijzigd: de privacyverklaring.** Daar staat vier keer "schoenenwijzer"; tekst in de privacyverklaring verandert alleen op uitdrukkelijke opdracht (CLAUDE.md), en een wijziging vraagt een nieuwe versie. Besluit voor de eigenaar.
+
+**Besluiten eigenaar (2026-12-04, vervolg):**
+- **Privacyverklaring 1.10:** "schoenenwijzer" heet daar nu ook "schoenwijzer" (vier plekken). Alleen de naam; wat er met gegevens gebeurt, is niet veranderd. Datum 2026-12-04.
+- **Osaka Ryu (zonder "Court", artikel FTW00049) is een veldschoen.** Vastgelegd in `src/catalog/shoes/categoryConfirmed.ts`, apart van de gegenereerde importbestanden zodat de sync het niet overschrijft; bron "redactie" (`editorial-estimate`). Alleen voor modellen die de feeds op onbekend laten; een categorie van de winkel gaat voor. Osaka Ryu Court wordt zaal via de naamregel van #366.

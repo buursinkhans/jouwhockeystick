@@ -57,7 +57,8 @@ describe('shoe catalog health', () => {
     for (const shoe of getImportedShoes()) {
       expect(shoe.feedImport, shoe.slug).toBeDefined();
       for (const property of SHOE_CONTENT_PROPERTIES) expect(shoe[property].value, `${shoe.slug}.${property}`).toBe('onbekend');
-      if (shoe.category.value !== 'onbekend') expect(shoe.category, shoe.slug).toMatchObject({ source: 'partner-shop' });
+      // From the shop, or confirmed by hand by the editors (categoryConfirmed.ts, 2026-12-04).
+      if (shoe.category.value !== 'onbekend') expect(['partner-shop', 'editorial-estimate'], shoe.slug).toContain((shoe.category as { source: string }).source);
     }
   });
 
