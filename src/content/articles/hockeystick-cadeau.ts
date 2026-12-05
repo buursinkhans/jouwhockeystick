@@ -1,3 +1,4 @@
+import { SOFT_MAX_CARBON } from '@/advice-engine/carbon';
 import { getFieldProducts } from '@/catalog';
 import { isJuniorStick } from '@/catalog/similar';
 import type { Article } from '../types';
@@ -95,7 +96,7 @@ export const hockeystickCadeau: Article = {
         {
           type: 'productLinks',
           links: [
-            { label: 'Juniorsticks tot 30% carbon', to: { category: 'veld', filters: { groep: 'junior', carbon: 'tot-30' } } },
+            { label: `Juniorsticks tot ${SOFT_MAX_CARBON}% carbon`, to: { category: 'veld', filters: { groep: 'junior', carbon: 'tot-30' } } },
           ],
         },
       ],

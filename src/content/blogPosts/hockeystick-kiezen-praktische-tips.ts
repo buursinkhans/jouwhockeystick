@@ -1,3 +1,4 @@
+import { SOFT_MAX_CARBON } from '@/advice-engine/carbon';
 import type { Article } from '../types';
 
 /**
@@ -36,7 +37,7 @@ export const hockeystickKiezenPraktischeTips: Article = {
         {
           type: 'productLinks',
           links: [
-            { label: 'Veldsticks tot 30% carbon', to: { category: 'veld', filters: { carbon: 'tot-30' } } },
+            { label: `Veldsticks tot ${SOFT_MAX_CARBON}% carbon`, to: { category: 'veld', filters: { carbon: 'tot-30' } } },
           ],
         },
       ],

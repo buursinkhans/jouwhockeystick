@@ -1,3 +1,4 @@
+import { SOFT_MAX_CARBON } from '@/advice-engine/carbon';
 import { getFieldProducts } from '@/catalog';
 import { isJuniorStick } from '@/catalog/similar';
 import type { Article } from '../types';
@@ -74,7 +75,7 @@ export const hockeystickKinderenEnBeginners: Article = {
         {
           type: 'productLinks',
           links: [
-            { label: 'Juniorsticks tot 30% carbon', to: { category: 'veld', filters: { groep: 'junior', carbon: 'tot-30' } } },
+            { label: `Juniorsticks tot ${SOFT_MAX_CARBON}% carbon`, to: { category: 'veld', filters: { groep: 'junior', carbon: 'tot-30' } } },
             { label: 'Juniorsticks met mid bow', to: { category: 'veld', filters: { groep: 'junior', bow: 'midbow' } } },
           ],
         },
@@ -111,7 +112,7 @@ export const hockeystickKinderenEnBeginners: Article = {
         {
           type: 'productLinks',
           links: [
-            { label: 'Sticks in 36,5 inch tot 30% carbon', to: { category: 'veld', filters: { groep: 'volwassen', lengte: 36.5, carbon: 'tot-30' } } },
+            { label: `Sticks in 36,5 inch tot ${SOFT_MAX_CARBON}% carbon`, to: { category: 'veld', filters: { groep: 'volwassen', lengte: 36.5, carbon: 'tot-30' } } },
           ],
         },
       ],

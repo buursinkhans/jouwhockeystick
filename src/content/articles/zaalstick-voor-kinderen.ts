@@ -1,3 +1,4 @@
+import { SOFT_MAX_CARBON } from '@/advice-engine/carbon';
 import { getIndoorProducts } from '@/catalog';
 import { BOW_LABELS, EXPERIENCE_LABELS } from '@/catalog/labels';
 import { isJuniorStick } from '@/catalog/similar';
@@ -112,8 +113,8 @@ export const zaalstickVoorKinderen: Article = {
         {
           type: 'productLinks',
           links: [
-            { label: 'Junior zaalsticks met winkelprijzen', to: { category: 'zaal', filters: { groep: 'junior' } } },
-            { label: 'Junior zaalsticks tot 30% carbon', to: { category: 'zaal', filters: { groep: 'junior', carbon: 'tot-30' } } },
+            { label: 'Junior zaalsticks', to: { category: 'zaal', filters: { groep: 'junior' } } },
+            { label: `Junior zaalsticks tot ${SOFT_MAX_CARBON}% carbon`, to: { category: 'zaal', filters: { groep: 'junior', carbon: 'tot-30' } } },
           ],
         },
         {
