@@ -5,6 +5,7 @@ import { getAllBrands, getFieldProducts, isFeedImport } from '@/catalog';
 import { getFeedReadDates } from '@/catalog/feedDates';
 import { pickVaried } from '@/catalog/picks';
 import { BOW_LABELS } from '@/catalog/labels';
+import { CARBON_BANDS, inCarbonBand, statedCarbon } from '@/catalog/carbonBands';
 import type { BowProfile } from '@/catalog/types';
 import { applyCatalogFilters, hasFilters, isUntouched, parseCatalogFilters } from '@/catalog/filters';
 import { CatalogFilters } from '@/components/catalog/CatalogFilters';
@@ -23,7 +24,8 @@ import { PageBody, PageHeader } from '@/components/ui/PageHeader';
 import { CampaignNote } from '@/components/campaign/CampaignNote';
 import { VELD, veldFaq, veldMetaDescription } from '@/content/veld';
 import { splitListNote } from '@/content/catalogLists';
-import { BrandPills, FeedDatesLine, PageLinks } from '@/components/catalog/CatalogList';
+import { ActiveFilters, BrandPills, FeedDatesLine, PageLinks } from '@/components/catalog/CatalogList';
+import { FilteredViewEvent } from '@/components/catalog/FilteredViewEvent';
 import { FilterTracking } from '@/components/catalog/FilterTracking';
 
 /** The counts in the description come from the same stats as the page. */
@@ -70,6 +72,7 @@ export default async function SticksPage({
   const total = getCatalogStats(now).fieldSticks;
   const bows = BOW_ORDER.filter((bow) => allProducts.some((p) => p.bowProfile?.value === bow));
   const lengths = [...new Set(allProducts.flatMap((p) => p.lengthsInches.value))].sort((a, b) => a - b);
+  const carbons = CARBON_BANDS.filter((band) => allProducts.some((p) => inCarbonBand(p, band.id))).map((band) => band.id);
   // The landing blocks only on the unfiltered page; with a filter the
   // visitor wants the list (the canonical stays /sticks either way).
   const showLanding = !filtered;
@@ -98,7 +101,7 @@ export default async function SticksPage({
         </TrackedBlock>
 
         <div className="mt-8">
-          <CatalogFilters action="/sticks" filters={filters} brands={brands} bows={bows} lengths={lengths} untouched={isUntouched(params)} />
+          <CatalogFilters action="/sticks" filters={filters} brands={brands} bows={bows} lengths={lengths} carbons={carbons} untouched={isUntouched(params)} />
         </div>
         <CampaignNote page="sticks" />
       </PageHeader>
@@ -183,6 +186,12 @@ export default async function SticksPage({
             : 'Alle veldsticks'}{' '}
           {!filtered && <span className="font-normal text-lijngrijs">({total})</span>}
         </h3>
+        {filtered && (
+          <>
+            <ActiveFilters path="/sticks" anchor="alle-veldsticks" filters={filters} withoutCarbon={allProducts.filter((p) => statedCarbon(p) === undefined).length} />
+            <FilteredViewEvent category="veld" filters={filters} resultCount={matching.length} />
+          </>
+        )}
         {importedCount > 0 && (
           <p className="mt-2 text-sm text-inkt/80">
             {splitListNote(products.length, importedCount)}

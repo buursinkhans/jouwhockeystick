@@ -84,7 +84,7 @@ describe('length table improvements (decision log 2026-10-29)', () => {
     LENGTH_GUIDE.forEach((band, i) => {
       const [height, stick, also] = LENGTH_ROWS[i]!;
       expect(height).toContain(`${band.minCm}`);
-      expect(stick).toEqual({
+      expect(stick).toMatchObject({
         text: band.sizes.map((s) => String(s).replace('.', ',')).join(' of '),
         note: `ca. ${band.sizes.map((s) => Math.round(s * 2.54)).join(' / ')} cm`,
       });
@@ -92,8 +92,8 @@ describe('length table improvements (decision log 2026-10-29)', () => {
       expect(also).toBe(alternatives.length ? alternatives.join(' of ') : '–');
     });
     // 2026-11-15: 36 inch is the largest junior size, and an adult gets no junior size as the other one.
-    expect(LENGTH_ROWS[10]).toEqual(['159–162 cm', { text: '36', note: 'ca. 91 cm' }, '35']);
-    expect(LENGTH_ROWS[11]).toEqual(['163–184 cm', { text: '36,5', note: 'ca. 93 cm' }, '37,5']);
+    expect(LENGTH_ROWS[10]).toMatchObject(['159–162 cm', { text: '36', note: 'ca. 91 cm', links: [{ label: 'Sticks in 36"' }] }, '35']);
+    expect(LENGTH_ROWS[11]).toMatchObject(['163–184 cm', { text: '36,5', note: 'ca. 93 cm', links: [{ href: '/sticks?lengte=36.5#alle-veldsticks' }] }, '37,5']);
     expect(article.sections[0]?.body).toContain('1 inch = 2,54 cm.');
   });
 

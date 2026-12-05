@@ -113,11 +113,60 @@ export type AnalyticsEvent =
       name: 'catalog_filter';
       page: 'sticks' | 'zaalsticks';
       source: 'form' | 'merkknop';
+      groep?: string;
+      carbon?: string;
       niveau?: string;
       lengte?: string;
       budget?: string;
       bow?: string;
       brand?: string;
+    }
+  | {
+      /**
+       * A link in a knowledge article or blog to a product page (2026-12-05):
+       * a filtered or full list, a stick, a brand page or a comparison. Links in
+       * the length table and the calculator have their own events, never both.
+       */
+      name: 'knowledge_to_product_click';
+      sourcePage: string;
+      sourcePageType: 'kennis' | 'blog';
+      /** The theme of the article on /kennis, or 'blog'. */
+      category: string;
+      destinationPage: string;
+      destinationType: 'lijst' | 'product' | 'merk' | 'vergelijking';
+      filterTypes: string;
+      filterValues: string;
+      componentType: 'tekstlink' | 'productblok';
+    }
+  | {
+      /** A size link in the length table. `lengthInch` is a stick length. */
+      name: 'length_table_click';
+      sourcePage: string;
+      lengthInch: string;
+      productCategory: 'veld' | 'zaal';
+      destinationPage: string;
+    }
+  | {
+      /** The height calculator showed a length advice (once per advised length). Never the body height. */
+      name: 'length_calculator_used';
+      sourcePage: string;
+      lengthInch: string;
+      productCategory: 'veld' | 'zaal';
+    }
+  | {
+      /** A link from the calculator's advice to the sticks in that length. */
+      name: 'length_calculator_product_click';
+      sourcePage: string;
+      lengthInch: string;
+      destinationPage: string;
+    }
+  | {
+      /** A filtered list was shown, with how many results it has (0 = nothing fitted). */
+      name: 'filtered_product_view';
+      productCategory: 'veld' | 'zaal' | 'schoenen';
+      filterTypes: string;
+      filterValues: string;
+      resultCount: number;
     }
   | {
       /**

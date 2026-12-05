@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { SHOES_PATH, getCuratedShoes, getImportedShoes } from '@/catalog/shoes';
 import { brandFacts, buildLadders, catalogDeps, catalogLines, countLines, facetCounts, filterQuery, getShoeBrands, parseShoeFilters, type FilterKey } from '@/catalog/shoes/brands';
 import { ShoeFinder } from '@/components/shoes/ShoeFinder';
+import { FilteredViewEvent } from '@/components/catalog/FilteredViewEvent';
 import { ShoeResults } from '@/components/shoes/ShoeResults';
 import { ShoeBrandGrid } from '@/components/shoes/ShoeBrandGrid';
 import type { Shoe } from '@/catalog/shoes/types';
@@ -83,6 +84,7 @@ export default async function HockeyschoenenPage({
 
       <PageBody>
 
+        {chosen && <FilteredViewEvent category="schoenen" filters={filters} resultCount={count} />}
         <TrackedBlock page="hockeyschoenen" block="modellen">
           {chosen ? (
             // With a choice made: the shoes that fit, nine per segment, the rest one click away.

@@ -80,6 +80,12 @@ export const lowBowVsMidBow: Article = {
             'Je speelt overal een beetje en maakt af en toe een lift of 3D-actie.',
           ],
         },
+        {
+          type: 'productLinks',
+          links: [
+            { label: 'Veldsticks met mid bow', to: { category: 'veld', filters: { bow: 'midbow' } } },
+          ],
+        },
       ],
     },
     {
@@ -95,6 +101,13 @@ export const lowBowVsMidBow: Article = {
           ],
         },
         'Een **extreme low bow** gaat nog een stapje verder. Echt iets voor specialisten, bijvoorbeeld voor de sleeppush. Als eerste stick raden we hem niet aan.',
+        {
+          type: 'productLinks',
+          links: [
+            { label: 'Veldsticks met low bow', to: { category: 'veld', filters: { bow: 'lowbow' } } },
+            { label: 'Veldsticks met extreme low bow', to: { category: 'veld', filters: { bow: 'extreme_lowbow' } } },
+          ],
+        },
       ],
     },
     {
@@ -102,6 +115,14 @@ export const lowBowVsMidBow: Article = {
       level: 3,
       body: [
         'Elk merk geeft zijn profielen een eigen naam, en dat maakt het soms verwarrend. Een standaardprofiel, zoals de Ultrabow van [Grays](/merken#merk-grays), is nog rustiger dan een mid bow. Pro bow en dynabow zitten tussen mid en low bow in. Kijk dus niet alleen naar het woord op de stick, maar ook naar de omschrijving van dat ene model.',
+        {
+          type: 'productLinks',
+          links: [
+            { label: 'Veldsticks met pro bow', to: { category: 'veld', filters: { bow: 'probow' } } },
+            { label: 'Veldsticks met dynabow', to: { category: 'veld', filters: { bow: 'dynabow' } } },
+            { label: 'Veldsticks met Ultrabow of standaardprofiel', to: { category: 'veld', filters: { bow: 'ultrabow' } } },
+          ],
+        },
       ],
     },
     {
@@ -132,7 +153,7 @@ export const lowBowVsMidBow: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-10-08',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-05',
   sources: [
     { label: ZAAL_SOURCES.fieldRules.label, url: ZAAL_SOURCES.fieldRules.url },
     { label: 'PassaHockey: Zaalhockeyadvies', url: PASSAHOCKEY_INDOOR },

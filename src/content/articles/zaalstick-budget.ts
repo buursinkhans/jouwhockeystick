@@ -143,6 +143,16 @@ export const zaalstickBudget: Article = {
       heading: 'Verder kiezen',
       level: 2,
       body: [
+        {
+          type: 'productLinks',
+          title: 'Vergelijk zaalsticks op de prijs van nu',
+          text: 'Het budgetfilter telt de laagste actuele winkelprijs inclusief verzending, of de richtprijs. Daardoor kan de lijst afwijken van de richtprijzen hierboven.',
+          links: [
+            { label: 'Zaalsticks tot €50', to: { category: 'zaal', filters: { budget: 50 } } },
+            { label: 'Zaalsticks tot €100', to: { category: 'zaal', filters: { budget: 100 } } },
+            { label: 'Zaalsticks tot €200', to: { category: 'zaal', filters: { budget: 200 } } },
+          ],
+        },
         'Zaalsticks van één merk op een rij, met de prijs per stick, zie je bij [Grays zaalsticks naast elkaar](/vergelijk/grays-zaalsticks).',
         'Over de spelregels en de lengte lees je meer in [zaalhockeystick kiezen](/zaalsticks), en daar filter je ook op budget. Zoek je voor je dochter of zoon? Lees dan [zaalstick voor kinderen](/kennis/zaalstick-voor-kinderen). Of je veldstick in de zaal volstaat, lees je in [kun je met een veldstick zaalhockeyen?](/kennis/veldstick-zaalhockey). En speel je ook op het veld, dan geeft de [stickwijzer](/stickwijzer) je persoonlijk advies, met de redenen erbij.',
       ],
@@ -150,7 +160,7 @@ export const zaalstickBudget: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-10-11',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-05',
   sources: [
     {
       label: ZAAL_SOURCES.indoorRules.label,

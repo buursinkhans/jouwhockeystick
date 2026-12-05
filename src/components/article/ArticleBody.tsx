@@ -2,11 +2,20 @@ import type { Article, ArticleBlock } from '@/content/types';
 import { BowProfileFigure } from './BowProfileFigure';
 import { StickPriceExamples } from './StickPriceExamples';
 import { InlineText } from './InlineText';
+import { ProductLinks } from './ProductLinks';
+import { LengthCalculator } from '@/components/length/LengthCalculator';
+import Link from 'next/link';
+
+/** Body text a size up on a wide screen, where the column is wider. */
+const PROSE = 'leading-relaxed text-inkt/80 lg:text-[1.0625rem]';
+
+/** Tables and the calculator are wider than the text column on a wide screen, evenly on both sides. */
+const WIDE = 'lg:-mx-16';
 
 function Block({ block }: { block: ArticleBlock }) {
   if (typeof block === 'string') {
     return (
-      <p className="mt-3 leading-relaxed text-inkt/80">
+      <p className={`mt-3 ${PROSE}`}>
         <InlineText text={block} />
       </p>
     );
@@ -17,7 +26,7 @@ function Block({ block }: { block: ArticleBlock }) {
       const List = block.ordered ? 'ol' : 'ul';
       return (
         <List
-          className={`mt-3 space-y-1.5 pl-6 leading-relaxed text-inkt/80 ${
+          className={`mt-3 space-y-1.5 pl-6 ${PROSE} ${
             block.ordered ? 'list-decimal' : 'list-disc'
           }`}
         >
@@ -31,15 +40,15 @@ function Block({ block }: { block: ArticleBlock }) {
     }
     case 'table':
       return (
-        <div className="mt-4 overflow-x-auto rounded-lg border border-rand">
-          <table className="w-full text-left text-sm">
+        <div className={`mt-5 overflow-x-auto rounded-xl border border-rand ${WIDE}`}>
+          <table className="w-full text-left text-sm sm:text-base">
             <thead className="bg-krijt">
               <tr>
                 {block.columns.map((column) => (
                   <th
                     key={column}
                     scope="col"
-                    className="px-3 py-2 font-semibold sm:px-4"
+                    className="px-3 py-2 align-bottom font-semibold sm:px-5 sm:py-3"
                   >
                     {column}
                   </th>
@@ -50,19 +59,34 @@ function Block({ block }: { block: ArticleBlock }) {
               {block.rows.map((row) => (
                 <tr
                   key={row.map((cell) => (typeof cell === 'string' ? cell : cell.text)).join('|')}
-                  className="border-t border-rand"
+                  className="border-t border-rand even:bg-krijt/50"
                 >
                   {row.map((cell, index) => (
                     <td
                       key={index}
-                      className="px-3 py-2 align-top text-inkt/80 sm:px-4"
+                      className="px-3 py-2 align-top text-inkt/80 sm:px-5 sm:py-3"
                     >
                       {typeof cell === 'string' ? (
                         <InlineText text={cell} />
                       ) : (
                         <>
                           <InlineText text={cell.text} />
-                          <span className="block text-xs text-lijngrijs">{cell.note}</span>
+                          <span className="block text-xs text-lijngrijs sm:ml-2 sm:inline sm:text-sm">{cell.note}</span>
+                          {cell.links && (
+                            // Stacked on a phone, side by side where the column has room.
+                            <span className="flex flex-col items-start sm:flex-row sm:flex-wrap sm:gap-x-5">
+                              {cell.links.map((link) => (
+                                <Link
+                                  key={link.href}
+                                  href={link.href}
+                                  data-component="lengtetabel"
+                                  className="py-1 whitespace-nowrap text-veld underline underline-offset-2 hover:text-inkt"
+                                >
+                                  {link.label}
+                                </Link>
+                              ))}
+                            </span>
+                          )}
                         </>
                       )}
                     </td>
@@ -84,6 +108,14 @@ function Block({ block }: { block: ArticleBlock }) {
         <p className="mt-6 border-t border-rand pt-4 text-sm leading-relaxed text-lijngrijs">
           <InlineText text={block.text} />
         </p>
+      );
+    case 'productLinks':
+      return <ProductLinks block={block} />;
+    case 'lengthCalculator':
+      return (
+        <div className={WIDE}>
+          <LengthCalculator />
+        </div>
       );
     case 'figure':
       return <BowProfileFigure />;

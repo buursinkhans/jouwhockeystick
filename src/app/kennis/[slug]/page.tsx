@@ -3,6 +3,8 @@ import { absoluteUrl, pageMetadata, SITE_NAME } from '@/lib/site';
 import { notFound } from 'next/navigation';
 import { getAllArticles, getArticleBySlug } from '@/content';
 import { ArticleBody } from '@/components/article/ArticleBody';
+import { ArticleProductTracking } from '@/components/article/ArticleProductTracking';
+import { themeOf } from '@/content/kennisThemes';
 import { ArticleMeta } from '@/components/article/ArticleMeta';
 import { SourceList } from '@/components/article/SourceList';
 import { ScheduledNotice } from '@/components/article/ScheduledNotice';
@@ -55,7 +57,7 @@ export default async function ArticlePage({
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }}
@@ -73,7 +75,9 @@ export default async function ArticlePage({
         <ArticleMeta article={article} />
       </div>
       <div className="mt-6">
-        <ArticleBody article={article} />
+        <ArticleProductTracking sourcePage={`/kennis/${article.slug}`} sourcePageType="kennis" category={themeOf(article.slug)}>
+          <ArticleBody article={article} />
+        </ArticleProductTracking>
       </div>
       <SourceList sources={article.sources} />
     </div>

@@ -1,4 +1,27 @@
 import { z } from 'zod';
+import { CARBON_BAND_IDS } from '@/catalog/carbonBands';
+import { bowProfileSchema } from '@/catalog/types';
+
+/** A filtered list an article can point to; the filters are the ones in the list's own address. */
+export const productTargetSchema = z.discriminatedUnion('category', [
+  z.object({
+    category: z.enum(['veld', 'zaal']),
+    filters: z
+      .object({
+        groep: z.enum(['junior', 'volwassen']).optional(),
+        lengte: z.number().optional(),
+        budget: z.number().optional(),
+        bow: bowProfileSchema.optional(),
+        carbon: z.enum(CARBON_BAND_IDS).optional(),
+      })
+      .strict(),
+  }),
+  z.object({
+    category: z.literal('schoenen'),
+    filters: z.object({ wie: z.literal('junior').optional(), type: z.enum(['veld', 'zaal']).optional() }).strict(),
+  }),
+]);
+export type ProductTarget = z.infer<typeof productTargetSchema>;
 
 /**
  * Text inside blocks may use a small inline markup: **bold**, *italic* and
@@ -15,7 +38,21 @@ export const articleBlockSchema = z.union([
     type: z.literal('table'),
     columns: z.array(z.string()).min(2),
     /** A cell is text, or text with a smaller note below it (e.g. the length in cm). */
-    rows: z.array(z.array(z.union([z.string(), z.object({ text: z.string(), note: z.string() })]))).min(1),
+    rows: z
+      .array(
+        z.array(
+          z.union([
+            z.string(),
+            z.object({
+              text: z.string(),
+              note: z.string(),
+              /** Small links under the note, e.g. to the sticks in that length. */
+              links: z.array(z.object({ label: z.string(), href: z.string().startsWith('/') })).optional(),
+            }),
+          ]),
+        ),
+      )
+      .min(1),
   }),
   z.object({
     type: z.literal('note'),
@@ -33,6 +70,20 @@ export const articleBlockSchema = z.union([
      * a current price at two or more shops, never by fee. See StickPriceExamples.
      */
     type: z.literal('stickPrices'),
+  }),
+  z.object({
+    /**
+     * Links to filtered product lists, right after the text that explains the
+     * choice (2026-12-05). A link without results is left out.
+     */
+    type: z.literal('productLinks'),
+    title: z.string().optional(),
+    text: z.string().optional(),
+    links: z.array(z.object({ label: z.string(), to: productTargetSchema })).min(1),
+  }),
+  z.object({
+    /** The height calculator next to the length table; uses the stickwijzer's length rules. */
+    type: z.literal('lengthCalculator'),
   }),
   z.object({
     /** An interactive explainer figure; see src/components/article. */

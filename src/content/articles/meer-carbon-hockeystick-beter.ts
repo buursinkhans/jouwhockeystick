@@ -115,6 +115,12 @@ export const meerCarbonHockeystickBeter: Article = {
         'Ben je net begonnen of oefen je nog veel op aannemen en pushen, neem dan een soepele stick. Die vangt een pass deels voor je op, dus de bal blijft ook bij een niet helemaal zuivere aanname in de buurt. Deze sticks zijn vaak ook goedkoper.',
         'Bij harde slagen voelt een soepele stick minder direct. Dat merk je pas als je slagtechniek goed genoeg is.',
         'Voor beginnende volwassenen geldt hetzelfde. Met een goede balcoördinatie kan 40 of 50% ook prettig zijn. Van een dure stick met veel carbon word je niet sneller beter, en overstappen kan later altijd nog.',
+        {
+          type: 'productLinks',
+          links: [
+            { label: `Veldsticks tot ${SOFT_MAX_CARBON}% carbon`, to: { category: 'veld', filters: { carbon: 'tot-30' } } },
+          ],
+        },
       ],
     },
     {
@@ -123,6 +129,12 @@ export const meerCarbonHockeystickBeter: Article = {
       body: [
         'Train en speel je elke week, dan is 50% een logisch startpunt. Zo’n stick is stijver dan een beginnersmodel, maar je hoeft de bal nog niet perfect te dempen.',
         'Veel spelers denken dat ze na een paar jaar hockey door moeten naar 70% of 90%. Dat hoeft niet. Ook met 50% carbon kun je op hoog niveau spelen.',
+        {
+          type: 'productLinks',
+          links: [
+            { label: `Veldsticks met ${BALANCED_FROM} tot ${BALANCED_TO}% carbon`, to: { category: 'veld', filters: { carbon: '31-69' } } },
+          ],
+        },
       ],
     },
     {
@@ -131,6 +143,12 @@ export const meerCarbonHockeystickBeter: Article = {
       body: [
         'Bij 70% begin je aan de stijve sticks. Met een goede slagtechniek voelen passen, flatsen en slaan directer aan. Harder slaan gaat niet vanzelf: je moet de bal nog steeds zuiver raken, met genoeg snelheid in je slag.',
         'Bij het aannemen moet je zelf meer dempen, omdat de stick minder meegeeft. Reken ook op een hogere prijs dan bij vergelijkbare sticks met minder carbon.',
+        {
+          type: 'productLinks',
+          links: [
+            { label: `Veldsticks met ${DIRECT_MIN_CARBON} tot ${DIRECT_TO}% carbon`, to: { category: 'veld', filters: { carbon: '70-84' } } },
+          ],
+        },
       ],
     },
     {
@@ -139,6 +157,12 @@ export const meerCarbonHockeystickBeter: Article = {
       body: [
         'Een stick met 90% carbon is zeer stijf. Een technisch sterke speler die van een direct gevoel houdt, kan er bij harde passes en slagen voordeel van hebben.',
         'Het gevoel is harder en een slordige aanname kaatst sneller weg. Bij dribbelen en passen heb je weinig aan de extra stijfheid, en de prijs ligt meestal hoger. Twijfel je, probeer dan ook een stick met 70% en kijk welke prettiger speelt.',
+        {
+          type: 'productLinks',
+          links: [
+            { label: `Veldsticks met ${HIGH_CARBON}% carbon of meer`, to: { category: 'veld', filters: { carbon: '85-plus' } } },
+          ],
+        },
       ],
     },
     {
@@ -165,6 +189,12 @@ export const meerCarbonHockeystickBeter: Article = {
       body: [
         'Een kind dat nog leert hockeyen, heeft weinig aan een stijve stick. Een model met weinig of geen carbon werkt meestal beter. Voor technisch sterke jeugdspelers worden sticks met 30 tot 50% carbon interessant, en een ervaren jeugdspeler kan ook met 70% goed uit de voeten.',
         'Selectieniveau is op zich geen reden voor meer carbon. Speelt je dochter of zoon goed met een stick van 40%, dan is een overstap naar 70% niet nodig omdat teamgenoten dat doen. Lengte, gewicht en hanteerbaarheid zijn bij kinderen belangrijker dan het percentage.',
+        {
+          type: 'productLinks',
+          links: [
+            { label: `Juniorsticks tot ${SOFT_MAX_CARBON}% carbon`, to: { category: 'veld', filters: { groep: 'junior', carbon: 'tot-30' } } },
+          ],
+        },
         'Let bij het kopen op deze punten:',
         {
           type: 'list',
@@ -282,7 +312,7 @@ export const meerCarbonHockeystickBeter: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-05',
   sources: [
     {
       label:

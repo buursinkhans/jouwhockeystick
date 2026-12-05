@@ -40,6 +40,9 @@ export const KENNIS_THEMES: ReadonlyArray<{ id: string; heading: string; intro: 
   },
 ];
 
+/** The theme id of one article, for the statistics. */
+export const themeOf = (slug: string) => KENNIS_THEMES.find((theme) => theme.slugs.includes(slug))?.id ?? 'meer';
+
 const OTHER = { id: 'meer', heading: 'Meer uitleg', intro: '' };
 
 /** The themes with their visible articles, in theme order; empty themes are left out. */

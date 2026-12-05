@@ -22,6 +22,14 @@ export const welkeHockeyschoenenHebJeNodig: Article = {
           type: 'note',
           text: 'Staat bij een schoen alleen "hockeyschoen" in de winkelcategorie? Dat zegt nog niet of het een veld- of zaalmodel is. Bij ons staat zo’n model op "onbekend" tot een bron het bevestigt.',
         },
+        {
+          type: 'productLinks',
+          text: 'In de keuzehulp telt een model waarvan veld of zaal niet bevestigd is als veld, met die melding op de kaart.',
+          links: [
+            { label: 'Veldhockeyschoenen vergelijken', to: { category: 'schoenen', filters: { type: 'veld' } } },
+            { label: 'Zaalhockeyschoenen vergelijken', to: { category: 'schoenen', filters: { type: 'zaal' } } },
+          ],
+        },
       ],
     },
     {
@@ -105,7 +113,7 @@ export const welkeHockeyschoenenHebJeNodig: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-11-01',
-  updatedAt: '2026-11-01',
+  updatedAt: '2026-12-05',
   sources: [
     {
       label: 'Redactioneel uitgangspunt jouwhockeystick.nl: keuzemodel hockeyschoenen (volgorde van de stappen, pascontrole)',

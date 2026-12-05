@@ -63,6 +63,13 @@ export const hockeyschoenenWaterveldZandveld: Article = {
       body: [
         `Van de ${field.length} veldmodellen die we met de hand hebben nagelopen, bevestigt een bron bij ${water} waterveld en bij ${sand} zandveld. Bij ${both} noemt de bron allebei. Bij ${semi} noemt een bron semi-water of hybride.`,
         'Per model zie je wat er precies bevestigd is, wie dat zegt en wanneer we het controleerden. Alle modellen vind je op [hockeyschoenen](/hockeyschoenen).',
+        {
+          type: 'productLinks',
+          text: 'De keuzehulp filtert niet op water- of zandveld. Waar niet bevestigd is of het een veld- of zaalschoen is, staat dat op de kaart.',
+          links: [
+            { label: 'Veldhockeyschoenen vergelijken', to: { category: 'schoenen', filters: { type: 'veld' } } },
+          ],
+        },
       ],
     },
     {
@@ -95,7 +102,7 @@ export const hockeyschoenenWaterveldZandveld: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-11-02',
-  updatedAt: '2026-11-02',
+  updatedAt: '2026-12-05',
   sources: [
     {
       label: 'Redactioneel uitgangspunt jouwhockeystick.nl: keuzemodel hockeyschoenen (ondergrond meenemen, geen kunstmatige scheiding)',

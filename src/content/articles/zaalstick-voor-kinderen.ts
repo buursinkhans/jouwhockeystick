@@ -1,3 +1,4 @@
+import { SOFT_MAX_CARBON } from '@/advice-engine/carbon';
 import { getIndoorProducts } from '@/catalog';
 import { BOW_LABELS, EXPERIENCE_LABELS } from '@/catalog/labels';
 import { isJuniorStick } from '@/catalog/similar';
@@ -110,6 +111,13 @@ export const zaalstickVoorKinderen: Article = {
         'Op volgorde van richtprijs, met bij elke stick het niveau en het profiel.',
         { type: 'list', items: juniorIndoorSticks.map(juniorListItem) },
         {
+          type: 'productLinks',
+          links: [
+            { label: 'Junior zaalsticks', to: { category: 'zaal', filters: { groep: 'junior' } } },
+            { label: `Junior zaalsticks tot ${SOFT_MAX_CARBON}% carbon`, to: { category: 'zaal', filters: { groep: 'junior', carbon: 'tot-30' } } },
+          ],
+        },
+        {
           type: 'note',
           text: 'Is je dochter of zoon kleiner dan de maten hierboven? Dan is de veldstick in de juiste lengte voorlopig de logische keuze, ook voor de zaal.',
         },
@@ -125,7 +133,7 @@ export const zaalstickVoorKinderen: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-10-09',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-05',
   sources: [
     {
       label: ZAAL_SOURCES.indoorRules.label,

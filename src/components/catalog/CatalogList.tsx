@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { filterQuery, type CatalogFilters } from '@/catalog/filters';
+import { filterLabels, filterQuery, type CatalogFilters } from '@/catalog/filters';
+import { LIST_TEXT } from '@/content/catalogLists';
 import type { Brand } from '@/catalog/types';
 import { nlDate } from '@/lib/dates';
 
@@ -46,6 +47,53 @@ export function BrandPills({ path, brands, active }: { path: string; brands: rea
           {brand}
         </Link>
       ))}
+    </div>
+  );
+}
+
+/**
+ * The active filters above a filtered list. Each one is a link to the same
+ * list without it, so removing works without JavaScript.
+ */
+export function ActiveFilters({
+  path,
+  anchor,
+  filters,
+  withoutCarbon,
+}: {
+  path: string;
+  anchor: string;
+  filters: CatalogFilters;
+  /** Sticks without a stated carbon percentage: they never match a carbon range. */
+  withoutCarbon: number;
+}) {
+  const active = filterLabels(filters);
+  return (
+    <div className="mt-3">
+      <ul aria-label={LIST_TEXT.active} className="flex flex-wrap items-center gap-2">
+        {active.map(({ key, label }) => {
+          const query = filterQuery({ ...filters, [key]: undefined });
+          return (
+            <li key={key}>
+              <Link
+                href={`${path}${query}${query ? `#${anchor}` : ''}`}
+                aria-label={LIST_TEXT.remove(label)}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-veld bg-white px-4 text-sm font-medium text-veld hover:bg-krijt"
+              >
+                {label}
+                <span aria-hidden="true">×</span>
+              </Link>
+            </li>
+          );
+        })}
+        <li>
+          <Link href={path} className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-veld underline hover:no-underline">
+            {LIST_TEXT.clear}
+          </Link>
+        </li>
+      </ul>
+      {filters.lengte !== undefined && <p className="mt-2 text-xs text-inkt/80">{LIST_TEXT.lengthNote}</p>}
+      {filters.carbon && withoutCarbon > 0 && <p className="mt-1 text-xs text-inkt/80">{LIST_TEXT.carbonNote(withoutCarbon)}</p>}
     </div>
   );
 }
