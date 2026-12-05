@@ -4241,7 +4241,7 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Opdracht eigenaar (2026-12-05):** vanuit kennisartikelen, de lengtetabel en een rekenhulp direct naar een passend, gefilterd aanbod.
 
-**Meetrust:** de wijzigingen raken de lengtetabel, `/zaalsticks` en `/kennis/veldstick-zaalhockey`. De meetrust tot en met 2026-12-09 geldt: **mergen vanaf 2026-12-10**. `/stickwijzer` is niet gewijzigd.
+**Meetrust:** de wijzigingen raken de lengtetabel, `/zaalsticks` en `/kennis/veldstick-zaalhockey`, waarvoor de meetrust tot en met 2026-12-09 gold. **Besluit eigenaar (2026-12-05): toch nu mergen.** Gevolg: de SEO-meting van 2026-12-09 is voor die drie pagina's niet zuiver, en de conversiemeting van `/zaalsticks` op 2026-12-18 krijgt er halverwege deze wijziging bij; lees die cijfers vanaf de datum van livegang apart. `/stickwijzer` is niet gewijzigd; de meting daarvan blijft zuiver.
 
 **Wat:**
 - **Twee nieuwe stickfilters** op `/sticks` en `/zaalsticks`: voor wie (`groep`: junior = alleen maten onder 36,5 inch; volwassen = vanaf 36,5) en carbon in bereiken (`carbon`: tot 30, 31 tot 69, 70 tot 84, 85 en meer, dezelfde grenzen als het carbonartikel). Alleen een percentage van een merk of winkel telt; onbekend valt buiten elk bereik. Geen exacte percentages als filter.
@@ -4259,4 +4259,4 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Opdracht eigenaar (2026-12-05):** tekst en tabellen breder en leesbaarder, alleen opmaak.
 
-**Wat:** de artikelkolom gaat van 768 naar 896 pixels. Op een breed scherm is de lopende tekst iets groter, en tabellen en de rekenhulp steken aan beide kanten uit tot ongeveer 975 pixels. Tabellen hebben meer witruimte, grotere letters en om en om een lichte achtergrond. In de lengtetabel staan maat, centimeters en links compacter. Op de telefoon verandert alleen de lichte achtergrond per rij. Geen wijziging in tekst, titels of structured data. Geldt voor alle kennisartikelen en blogs en gaat mee met de PR hierboven (mergen vanaf 2026-12-10).
+**Wat:** de artikelkolom gaat van 768 naar 896 pixels. Op een breed scherm is de lopende tekst iets groter, en tabellen en de rekenhulp steken aan beide kanten uit tot ongeveer 975 pixels. Tabellen hebben meer witruimte, grotere letters en om en om een lichte achtergrond. In de lengtetabel staan maat, centimeters en links compacter. Op de telefoon verandert alleen de lichte achtergrond per rij. Geen wijziging in tekst, titels of structured data. Geldt voor alle kennisartikelen en blogs en gaat mee met de PR hierboven.
