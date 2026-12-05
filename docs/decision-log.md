@@ -4254,3 +4254,9 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 - **SEO:** titels, omschrijvingen, H1, canonicals en structured data zijn gelijk (vergeleken over alle 192 adressen in de sitemap). Gefilterde adressen houden de canonical van de lijst en staan niet in de sitemap. `updatedAt` van de aangepaste artikelen is 2026-12-05.
 - **Meten:** `knowledge_to_product_click`, `length_table_click`, `length_calculator_used`, `length_calculator_product_click`, `filtered_product_view` (zie `docs/analytics.md`). De privacytekst is niet gewijzigd.
 - **Hersteld:** het artikel voor kinderen en beginners noemde nog "drie vragen" bij de zaalsticks.
+
+## 2026-12-05 — Opmaak van artikelen en blogs: bredere kolom en bredere tabellen
+
+**Opdracht eigenaar (2026-12-05):** tekst en tabellen breder en leesbaarder, alleen opmaak.
+
+**Wat:** de artikelkolom gaat van 768 naar 896 pixels. Op een breed scherm is de lopende tekst iets groter, en tabellen en de rekenhulp steken aan beide kanten uit tot ongeveer 975 pixels. Tabellen hebben meer witruimte, grotere letters en om en om een lichte achtergrond. In de lengtetabel staan maat, centimeters en links compacter. Op de telefoon verandert alleen de lichte achtergrond per rij. Geen wijziging in tekst, titels of structured data. Geldt voor alle kennisartikelen en blogs en gaat mee met de PR hierboven (mergen vanaf 2026-12-10).
