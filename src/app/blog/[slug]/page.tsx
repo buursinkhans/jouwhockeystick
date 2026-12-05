@@ -3,6 +3,7 @@ import { absoluteUrl, pageMetadata, SITE_NAME } from '@/lib/site';
 import { notFound } from 'next/navigation';
 import { getAllBlogPosts, getBlogPostBySlug } from '@/content/blog';
 import { ArticleBody } from '@/components/article/ArticleBody';
+import { ArticleProductTracking } from '@/components/article/ArticleProductTracking';
 import { ArticleMeta } from '@/components/article/ArticleMeta';
 import { SourceList } from '@/components/article/SourceList';
 import { ScheduledNotice } from '@/components/article/ScheduledNotice';
@@ -73,7 +74,9 @@ export default async function BlogPostPage({
         <ArticleMeta article={post} />
       </div>
       <div className="mt-6">
-        <ArticleBody article={post} />
+        <ArticleProductTracking sourcePage={`/blog/${post.slug}`} sourcePageType="blog" category="blog">
+          <ArticleBody article={post} />
+        </ArticleProductTracking>
       </div>
       <SourceList sources={post.sources} />
     </div>

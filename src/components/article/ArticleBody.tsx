@@ -2,6 +2,9 @@ import type { Article, ArticleBlock } from '@/content/types';
 import { BowProfileFigure } from './BowProfileFigure';
 import { StickPriceExamples } from './StickPriceExamples';
 import { InlineText } from './InlineText';
+import { ProductLinks } from './ProductLinks';
+import { LengthCalculator } from '@/components/length/LengthCalculator';
+import Link from 'next/link';
 
 function Block({ block }: { block: ArticleBlock }) {
   if (typeof block === 'string') {
@@ -63,6 +66,16 @@ function Block({ block }: { block: ArticleBlock }) {
                         <>
                           <InlineText text={cell.text} />
                           <span className="block text-xs text-lijngrijs">{cell.note}</span>
+                          {cell.links?.map((link) => (
+                            <Link
+                              key={link.href}
+                              href={link.href}
+                              data-component="lengtetabel"
+                              className="block w-fit py-1 whitespace-nowrap text-veld underline underline-offset-2 hover:text-inkt"
+                            >
+                              {link.label}
+                            </Link>
+                          ))}
                         </>
                       )}
                     </td>
@@ -85,6 +98,10 @@ function Block({ block }: { block: ArticleBlock }) {
           <InlineText text={block.text} />
         </p>
       );
+    case 'productLinks':
+      return <ProductLinks block={block} />;
+    case 'lengthCalculator':
+      return <LengthCalculator />;
     case 'figure':
       return <BowProfileFigure />;
     case 'stickPrices':

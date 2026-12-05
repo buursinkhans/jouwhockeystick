@@ -33,6 +33,12 @@ export const hockeystickKiezenPraktischeTips: Article = {
       body: [
         'Meer carbon maakt een stick stijver en directer, maar ook minder vergevingsgezind als je de bal net niet goed raakt. Veel carbon is pas een voordeel als je spel erom vraagt.',
         '**Slimmer:** vraag je eerst af of je de bal fijn kunt aannemen en rustig kunt doorspelen. Voor de meeste beginners en veel gevorderde spelers voelt een gemiddeld carbonpercentage prettiger.',
+        {
+          type: 'productLinks',
+          links: [
+            { label: 'Veldsticks tot 30% carbon', to: { category: 'veld', filters: { carbon: 'tot-30' } } },
+          ],
+        },
       ],
     },
     {
@@ -41,6 +47,12 @@ export const hockeystickKiezenPraktischeTips: Article = {
       body: [
         'Een lage kromming helpt bij liften en 3D-acties, maar vraagt meer techniek bij de aanname en vlakke passes. Wat bij een international past, past niet vanzelf bij jou.',
         '**Slimmer:** kies op de acties die jij het meest maakt. Het verschil lees je in [low bow of mid bow](/kennis/low-bow-vs-mid-bow).',
+        {
+          type: 'productLinks',
+          links: [
+            { label: 'Veldsticks met mid bow', to: { category: 'veld', filters: { bow: 'midbow' } } },
+          ],
+        },
       ],
     },
     {
@@ -69,7 +81,7 @@ export const hockeystickKiezenPraktischeTips: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-09-27',
-  updatedAt: '2026-11-11',
+  updatedAt: '2026-12-05',
   sources: [
     { label: 'FIH Rules of Hockey (technische grenzen aan lengte en gewicht)' },
     {

@@ -4236,3 +4236,21 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 2. **Weekcoördinatie:** proef van vier weken met een wekelijks overzicht door Claude (cijfers, wat vastzit, hooguit drie acties). De Orchestrator blijft zoals hij is. Evaluatie rond 2027-01-04.
 
 **Documentatie:** `business-model.md` noemt nu zeven partnerwinkels. `dagbericht.md` beschermt een bestaand `bericht` en zet cijfers nooit op het document van een andere dag. De geplande taak Dagbericht is op 2026-12-05 ingekort en verwijst naar dat document.
+
+## 2026-12-05 — Van kennisartikelen naar gefilterde productlijsten
+
+**Opdracht eigenaar (2026-12-05):** vanuit kennisartikelen, de lengtetabel en een rekenhulp direct naar een passend, gefilterd aanbod.
+
+**Meetrust:** de wijzigingen raken de lengtetabel, `/zaalsticks` en `/kennis/veldstick-zaalhockey`. De meetrust tot en met 2026-12-09 geldt: **mergen vanaf 2026-12-10**. `/stickwijzer` is niet gewijzigd.
+
+**Wat:**
+- **Twee nieuwe stickfilters** op `/sticks` en `/zaalsticks`: voor wie (`groep`: junior = alleen maten onder 36,5 inch; volwassen = vanaf 36,5) en carbon in bereiken (`carbon`: tot 30, 31 tot 69, 70 tot 84, 85 en meer, dezelfde grenzen als het carbonartikel). Alleen een percentage van een merk of winkel telt; onbekend valt buiten elk bereik. Geen exacte percentages als filter.
+- **Actieve filters** staan boven de lijst en zijn los te verwijderen (gewone links). Bij een lengtefilter staat erbij dat het om de maten van het model gaat, niet om winkelvoorraad.
+- **Productblok** in artikelen (`productLinks`): een rustige tekstlink naar de gefilterde lijst, met het aantal uit dezelfde filtercode. Bij een budgetfilter geen aantal, omdat dat van de dagprijs afhangt. Een link zonder resultaat wordt niet getoond.
+- **Lengtetabel:** per geadviseerde maat een link naar de veldsticks in die lengte. De kolom "Kan ook" heeft geen links, om de tabel rustig te houden. De tabellen op leeftijd, `/clubs` en `/methodiek` hebben bewust geen productlinks.
+- **Rekenhulp** onder de tabel, dezelfde onderdelen als "Weet je je maat niet?" op `/zaalsticks`, met de regels van de stickwijzer. De lichaamslengte blijft in de browser.
+- **Niveau niet als filterlink:** bij ongeveer negen van de tien veldsticks is het niveau onze eigen inschatting. Beginnersartikelen linken daarom op maat en op genoemd carbon, en naar de stickwijzer.
+- **Schoenen:** alleen links op junior, veld en zaal. Geen maatfilter: geen artikel noemt een maat, en een maatfilter op winkelvoorraad is een eigen besluit.
+- **SEO:** titels, omschrijvingen, H1, canonicals en structured data zijn gelijk (vergeleken over alle 192 adressen in de sitemap). Gefilterde adressen houden de canonical van de lijst en staan niet in de sitemap. `updatedAt` van de aangepaste artikelen is 2026-12-05.
+- **Meten:** `knowledge_to_product_click`, `length_table_click`, `length_calculator_used`, `length_calculator_product_click`, `filtered_product_view` (zie `docs/analytics.md`). De privacytekst is niet gewijzigd.
+- **Hersteld:** het artikel voor kinderen en beginners noemde nog "drie vragen" bij de zaalsticks.

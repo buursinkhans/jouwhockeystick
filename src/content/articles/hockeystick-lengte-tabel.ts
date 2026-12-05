@@ -1,5 +1,6 @@
 import { LENGTH_GUIDE, alsoFitsInch, getSizeAdvice } from '@/advice-engine/sizeAdvice';
 import type { Article } from '../types';
+import { productTargetHref } from '@/catalog/productLinks';
 import { ZAAL_SOURCES } from '../zaal';
 import { AGE_TABLE_ROWS, CHILD_HEIGHT_SOURCE } from '../childHeight';
 import { formatDutchDate } from '../schedule';
@@ -43,6 +44,10 @@ export const LENGTH_ROWS = LENGTH_GUIDE.map((band, index) => {
     {
       text: band.sizes.map(formatInch).join(' of '),
       note: `ca. ${band.sizes.map(formatCm).join(' / ')} cm`,
+      links: band.sizes.map((size) => ({
+        label: `Sticks in ${formatInch(size)}"`,
+        href: productTargetHref({ category: 'veld', filters: { lengte: size } }),
+      })),
     },
     also.length > 0 ? also.map(formatInch).join(' of ') : '–',
   ];
@@ -85,6 +90,7 @@ export const hockeystickLengteTabel: Article = {
         },
         '1 inch = 2,54 cm.',
         'Merken hanteren eigen lengtegrenzen en bieden verschillende stickmaten aan. Kijk bij een specifiek model ook naar de maattabel van het merk.',
+        { type: 'lengthCalculator' },
       ],
     },
     {
@@ -207,7 +213,7 @@ export const hockeystickLengteTabel: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-10-08',
-  updatedAt: '2026-11-18',
+  updatedAt: '2026-12-05',
   sources: [
     {
       label:

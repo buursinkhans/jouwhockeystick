@@ -71,6 +71,13 @@ export const hockeystickKinderenEnBeginners: Article = {
       body: [
         'Carbon maakt een stick stijver. Dat voelt directer, maar de bal springt ook sneller weg als je hem niet helemaal zuiver aanneemt. Juist voor beginners en voor controle is een soepele stick daarom zo fijn.',
         'Een lage kromming (low bow) helpt bij liften en 3D-acties, maar vraagt meer techniek bij het aannemen en vlak passen. Voor een beginner is dat zelden het eerste waar je aan werkt. Het verschil lees je in [low bow of mid bow](/kennis/low-bow-vs-mid-bow).',
+        {
+          type: 'productLinks',
+          links: [
+            { label: 'Juniorsticks tot 30% carbon', to: { category: 'veld', filters: { groep: 'junior', carbon: 'tot-30' } } },
+            { label: 'Juniorsticks met mid bow', to: { category: 'veld', filters: { groep: 'junior', bow: 'midbow' } } },
+          ],
+        },
       ],
     },
     {
@@ -101,13 +108,25 @@ export const hockeystickKinderenEnBeginners: Article = {
       body: [
         `Ook als volwassene start je het makkelijkst met een rustige, soepele stick in 36,5 inch. In onze catalogus liggen de richtprijzen van beginnerssticks voor volwassenen ${adultPriceRange}. Deze sticks zijn gemaakt voor beginners:`,
         { type: 'list', items: adultSticks.map(stickListItem) },
+        {
+          type: 'productLinks',
+          links: [
+            { label: 'Sticks in 36,5 inch tot 30% carbon', to: { category: 'veld', filters: { groep: 'volwassen', lengte: 36.5, carbon: 'tot-30' } } },
+          ],
+        },
       ],
     },
     {
       heading: 'Zaalhockey',
       level: 3,
       body: [
-        'Gaat je dochter of zoon ook de zaal in? Een aparte zaalstick is volgens de spelregels niet verplicht. Wil je er toch een, dan lees je waar je op let in [zaalstick voor kinderen](/kennis/zaalstick-voor-kinderen). Bij de [zaalsticks](/zaalsticks) maak je in drie vragen een eerste selectie.',
+        'Gaat je dochter of zoon ook de zaal in? Een aparte zaalstick is volgens de spelregels niet verplicht. Wil je er toch een, dan lees je waar je op let in [zaalstick voor kinderen](/kennis/zaalstick-voor-kinderen). Bij de [zaalsticks](/zaalsticks) filter je op lengte en budget voor een eerste selectie.',
+        {
+          type: 'productLinks',
+          links: [
+            { label: 'Junior zaalsticks', to: { category: 'zaal', filters: { groep: 'junior' } } },
+          ],
+        },
       ],
     },
     {
@@ -120,7 +139,7 @@ export const hockeystickKinderenEnBeginners: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-10-08',
-  updatedAt: '2026-11-26',
+  updatedAt: '2026-12-05',
   sources: [
     {
       label:

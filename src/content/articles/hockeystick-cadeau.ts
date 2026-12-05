@@ -78,6 +78,12 @@ export const hockeystickCadeau: Article = {
       body: [
         'Hockeyt het kind in de winter in de zaal, vraag dan na of het een zaalstick nodig heeft. In de zaal mag je de bal niet slaan en blijft hij laag; zaalsticks zijn daarvoor gemaakt. Een aparte zaalstick is volgens de spelregels niet verplicht: met een veldstick mag een kind ook in de zaal spelen.',
         'Waar je bij een zaalstick op let, lees je in [zaalstick voor kinderen](/kennis/zaalstick-voor-kinderen).',
+        {
+          type: 'productLinks',
+          links: [
+            { label: 'Junior zaalsticks', to: { category: 'zaal', filters: { groep: 'junior' } } },
+          ],
+        },
       ],
     },
     {
@@ -86,6 +92,12 @@ export const hockeystickCadeau: Article = {
       body: [
         'Voor een kind dat net begint of een paar seizoenen speelt, werkt een eenvoudige stick het best: weinig of geen carbon en een rustige kromming. Een duurdere stick met veel carbon is stijver en vergeeft minder, en daar heeft een kind dat nog leert weinig aan.',
         `In onze catalogus staan ${facts.count} kindersticks (sticks die alleen in juniormaten bestaan), met richtprijzen van ${formatEuro(facts.min)} tot ${formatEuro(facts.max)}; ${facts.under100} daarvan kosten minder dan €100. Welke sticks dat zijn en waar je verder op let, staat in [hockeystick voor kinderen en beginners](/kennis/hockeystick-kinderen-en-beginners).`,
+        {
+          type: 'productLinks',
+          links: [
+            { label: 'Juniorsticks tot 30% carbon', to: { category: 'veld', filters: { groep: 'junior', carbon: 'tot-30' } } },
+          ],
+        },
       ],
     },
     {
@@ -168,7 +180,7 @@ export const hockeystickCadeau: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-11-13',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-05',
   sources: [
     { label: CHILD_HEIGHT_SOURCE.guidelineLabel, url: CHILD_HEIGHT_SOURCE.guidelineUrl },
     { label: CHILD_HEIGHT_SOURCE.studyLabel, url: CHILD_HEIGHT_SOURCE.studyUrl },

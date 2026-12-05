@@ -16,9 +16,28 @@ Hoe de site meet, wat een shop-klik uit de stickwijzer vastlegt, hoe je je eigen
 | `catalog_filter` | `src/components/catalog/FilterTracking.tsx` | Sinds 2026-12-04. "Filters gebruikt" op `/sticks` en `/zaalsticks` (`page`): het filterformulier verstuurd (`source` `form`) of een merkknop aangeklikt (`merkknop`). Alleen de gekozen filterwaarden (`niveau`, `lengte` = sticklengte in inch, `budget`, `bow`, `brand`); geen lichaamslengte en geen persoonsgegevens. Een formulier met de klaargezette waarden telt mee met die waarden. Zonder JavaScript geen event. |
 | `product_card_click` | `src/components/catalog/CardClickTracking.tsx` | Een klik op een stickkaart op `/zaalsticks` die de stickpagina opent: plek in de lijst (`position`), met de hand nagekeken of uit een feed (`checked`), op een gefilterde lijst of niet (`filtered`). Sinds 2026-12-04 telt de plek per lijst (de niveaukeuze of "Alle zaalsticks"). |
 | `indoor_finder_start`, `indoor_selection` | vervallen | Tot 2026-12-04, de keuzehulp van drie vragen op `/zaalsticks`. In de KPI telt `indoor_selection` voor oudere dagen nog mee als vergelijkactie. |
+| `knowledge_to_product_click` | `src/components/article/ArticleProductTracking.tsx` | Sinds 2026-12-05. Een link in een kennisartikel of blog naar een productpagina: `sourcePage`, `sourcePageType` (`kennis`, `blog`), `category` (thema op `/kennis`), `destinationPage`, `destinationType` (`lijst`, `product`, `merk`, `vergelijking`), `filterTypes`, `filterValues`, `componentType` (`tekstlink`, `productblok`). Links in de lengtetabel en de rekenhulp hebben een eigen event; een klik telt nooit dubbel. |
+| `length_table_click` | idem | Sinds 2026-12-05. Een maatlink in de lengtetabel: `sourcePage`, `lengthInch` (sticklengte), `productCategory`, `destinationPage`. |
+| `length_calculator_used`, `length_calculator_product_click` | `src/components/length/HeightAdvice.tsx` | Sinds 2026-12-05. De rekenhulp toonde een advies (een keer per geadviseerde maat) en de klik van daaruit naar de sticks: `sourcePage` (lengtetabel of `/zaalsticks`), `lengthInch`, `destinationPage`. De lichaamslengte gaat nergens heen. |
+| `filtered_product_view` | `src/components/catalog/FilteredViewEvent.tsx` | Sinds 2026-12-05. Een gefilterde lijst getoond op `/sticks`, `/zaalsticks` of `/hockeyschoenen`: `productCategory`, `filterTypes`, `filterValues`, `resultCount` (0 = niets paste). |
 | `shoe_brand_card_click`, `shoe_filter` | `src/components/shoes/ShoeBrandLinks.tsx` | Sinds 2026-12-04. `shoe_brand_card_click`: een klik op een merkkaart op `/hockeyschoenen` of op "Meer [merk]-schoenen" op een modelpagina (`merk` = merkslug). `shoe_filter`: een keuze in de schoenenkiezer, met `page` (`overzicht` of `merk`), `merk` op een merkpagina, `filter` (`wie`, `type`, `budget`, `kleur`, `merk`, of `wijzig` en `opnieuw`) en `value`. `retailer_click` op een schoen met een prijssegment krijgt `segment` (`instap`, `midden`, `top`) en `group` (`senior`, `junior`). Geen persoonsgegevens; vraag 7 van de schoenenwijzer blijft buiten analytics. |
 | Conversie-rapport | `conversion-report.yml`, `src/analytics-report/conversion.ts` | Maandag 05:53 UTC: de trechter, afhaken per vraag en kliks per winkel, plek, stick en pagina, uit PostHog. Sinds 2026-11-24 ook het zoeken in de header, de merkpagina's en de reekspagina's (zie "Zoeken, merkpagina's en reekspagina's in het Conversie-rapport"). |
 | Verkooprapport | `sales-report.yml`, `src/analytics-report/sales.ts` | Aantallen kliks en bestellingen per plek: bol.com en PassaHockey, en sinds 2026-11-03 HockeyCity. |
+
+## Van kennisartikel naar winkel (2026-12-05)
+
+De events hierboven zijn in PostHog zo te gebruiken. Cookieloos meten koppelt stappen alleen binnen dezelfde dag.
+
+| Vraag | PostHog |
+|---|---|
+| Hoeveel bezoekers gaan vanuit artikelen naar producten? | Trend, unieke bezoekers, van `knowledge_to_product_click`, `length_table_click` en `length_calculator_product_click` samen. |
+| Welke artikelen geven de meeste productinteresse? | Dezelfde trend, uitgesplitst op `sourcePage`. |
+| Hoe vaak worden lengtetabel en rekenhulp gebruikt? | `length_table_click` en `length_calculator_used`, uitgesplitst op `lengthInch`. |
+| Welke filters worden het meest gebruikt? | `filtered_product_view`, uitgesplitst op `filterTypes` en `filterValues`. |
+| Welke artikelen leiden tot een winkelklik? | Trechter: `knowledge_to_product_click` (of een van de lengte-events) gevolgd door `retailer_click`, uitgesplitst op `sourcePage` van de eerste stap. |
+| Welke filters leveren niets op? | `filtered_product_view` met filter `resultCount = 0`, uitgesplitst op `filterTypes` en `filterValues`. |
+
+De KPI "Gebruik productvergelijker" is niet gewijzigd: de nieuwe events tellen daar niet apart in mee.
 
 ## Wat een klik uit de stickwijzer nu vastlegt (2026-11-11)
 

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getAllBrands, getIndoorProducts, isFeedImport } from '@/catalog';
 import { getFeedReadDates } from '@/catalog/feedDates';
 import { applyCatalogFilters, hasFilters, isUntouched, parseCatalogFilters, shownPrice } from '@/catalog/filters';
+import { CARBON_BANDS, inCarbonBand, statedCarbon } from '@/catalog/carbonBands';
 import { BOW_LABELS } from '@/catalog/labels';
 import { getOffers } from '@/catalog/offers';
 import { productPath } from '@/catalog/paths';
@@ -15,7 +16,8 @@ import { InlineText } from '@/components/article/InlineText';
 import { CampaignNote } from '@/components/campaign/CampaignNote';
 import { CardClickTracking } from '@/components/catalog/CardClickTracking';
 import { CatalogFilters, PRESELECTED } from '@/components/catalog/CatalogFilters';
-import { BrandPills, FeedDatesLine, PageLinks } from '@/components/catalog/CatalogList';
+import { ActiveFilters, BrandPills, FeedDatesLine, PageLinks } from '@/components/catalog/CatalogList';
+import { FilteredViewEvent } from '@/components/catalog/FilteredViewEvent';
 import { FilterTracking } from '@/components/catalog/FilterTracking';
 import { ImportedSticks } from '@/components/catalog/ImportedSticks';
 import { ProductGrid } from '@/components/catalog/ProductGrid';
@@ -23,6 +25,7 @@ import { TrackedBlock } from '@/components/catalog/TrackedBlock';
 import { CheckIcon } from '@/components/ui/icons';
 import { PageBody, PageHeader } from '@/components/ui/PageHeader';
 import { SizeHelp } from '@/components/zaal/SizeHelp';
+import { lengthCounts } from '@/catalog/lengthCounts';
 import { datesInText, nlDate } from '@/lib/dates';
 import { itemListJsonLd, jsonLdHtml } from '@/lib/jsonLd';
 import { absoluteUrl, pageMetadata, SITE_NAME } from '@/lib/site';
@@ -85,6 +88,7 @@ export default async function ZaalsticksPage({
 
   const bows = BOW_ORDER.filter((bow) => allProducts.some((p) => p.bowProfile?.value === bow));
   const lengths = [...new Set(allProducts.flatMap((p) => p.lengthsInches.value))].sort((a, b) => a - b);
+  const carbons = CARBON_BANDS.filter((band) => allProducts.some((p) => inCarbonBand(p, band.id))).map((band) => band.id);
   // Preselected only when the indoor list has something for it.
   const preselected = {
     ...(lengths.includes(PRESELECTED.lengte) && { lengte: PRESELECTED.lengte }),
@@ -145,11 +149,12 @@ export default async function ZaalsticksPage({
             brands={brands}
             bows={bows}
             lengths={lengths}
+            carbons={carbons}
             untouched={isUntouched(params)}
           />
         </div>
         <div className="mt-3">
-          <SizeHelp lengths={lengths} />
+          <SizeHelp counts={lengthCounts(allProducts)} />
         </div>
         <p className="mt-3 text-xs text-inkt/80">
           {ZAAL.filterNotes.level(estimatedLevels, allProducts.length)}
@@ -223,7 +228,13 @@ export default async function ZaalsticksPage({
           {filtered ? ZAAL.list.filtered(matching.length) : ZAAL.list.all}{' '}
           {!filtered && <span className="font-normal text-lijngrijs">({allProducts.length})</span>}
         </h3>
-        <p className="mt-1 max-w-3xl text-sm text-inkt/80">
+        {filtered && (
+          <>
+            <ActiveFilters path="/zaalsticks" anchor="alle-zaalsticks" filters={filters} withoutCarbon={allProducts.filter((p) => statedCarbon(p) === undefined).length} />
+            <FilteredViewEvent category="zaal" filters={filters} resultCount={matching.length} />
+          </>
+        )}
+        <p className="mt-2 max-w-3xl text-sm text-inkt/80">
           {ZAAL.list.sortNote(shops)}
         </p>
         {importedCount > 0 && <p className="mt-2 text-sm text-inkt/80">{splitListNote(curated.length, importedCount)}</p>}

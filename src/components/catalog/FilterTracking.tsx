@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { trackEvent } from '@/lib/analytics/track';
 
-const FIELDS = ['niveau', 'lengte', 'budget', 'bow', 'brand'] as const;
+const FIELDS = ['groep', 'niveau', 'lengte', 'budget', 'bow', 'carbon', 'brand'] as const;
 
 /**
  * Reports "filters used" on /sticks and /zaalsticks (catalog_filter,

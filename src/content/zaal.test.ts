@@ -7,6 +7,7 @@ import { productPath } from '@/catalog/paths';
 import { applyCatalogFilters, parseCatalogFilters } from '@/catalog/filters';
 import { getAllBrands } from '@/catalog';
 import { ZAAL } from './zaal';
+import { LENGTH_HELP } from './lengthHelp';
 
 /** Claims the data does not support: prices are weekly, shipping is sometimes unknown (decision log 2026-10-29). */
 const OVERCLAIMS = /actuele prijs|actuele winkelprijs|altijd inclusief verzending|goedkoopst|beste prijs|korting/i;
@@ -69,7 +70,7 @@ describe('/zaalsticks copy', () => {
       ZAAL.list.sortNote(7),
       ZAAL.filterNotes.level(1, 2),
       ZAAL.filterNotes.bow(1),
-      ZAAL.sizeHelp.help,
+      LENGTH_HELP.help,
       price,
       ...ZAAL.howWeWork.items,
       ...ZAAL.faq.items.map((i) => i.answer),

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { BOW_LABELS, EXPERIENCE_LABELS } from '@/catalog/labels';
-import { BUDGET_STEPS, hasFilters, type CatalogFilters as Filters } from '@/catalog/filters';
+import { CARBON_BANDS, type CarbonBandId } from '@/catalog/carbonBands';
+import { BUDGET_STEPS, hasFilters, STICK_GROUP_LABELS, STICK_GROUPS, type CatalogFilters as Filters } from '@/catalog/filters';
 import type { BowProfile, Brand, ExperienceLevel } from '@/catalog/types';
 import { buttonBaseClasses, buttonVariantClasses } from '@/components/ui/Button';
 import { FilterTracking } from './FilterTracking';
@@ -27,6 +28,7 @@ export function CatalogFilters({
   brands,
   bows,
   lengths,
+  carbons = [],
   untouched = false,
   anchor = 'alle-veldsticks',
   preselected = PRESELECTED,
@@ -36,6 +38,8 @@ export function CatalogFilters({
   brands: readonly Brand[];
   bows: readonly BowProfile[];
   lengths: readonly number[];
+  /** The carbon ranges that occur in the list. */
+  carbons?: readonly CarbonBandId[];
   /** True while the address carries no filter field at all: only then the preselection applies, so a chosen "Alle lengtes" stays. */
   untouched?: boolean;
   /** The heading of the list on that page: the form lands there. */
@@ -61,7 +65,20 @@ export function CatalogFilters({
         aria-label="Sticks filteren"
         className="card p-4 sm:p-5"
       >
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <div>
+            <label htmlFor="filter-groep" className={label}>
+              Voor wie
+            </label>
+            <select id="filter-groep" name="groep" defaultValue={filters.groep ?? ''} className={`mt-1 ${field}`}>
+              <option value="">Junior en volwassen</option>
+              {STICK_GROUPS.map((group) => (
+                <option key={group} value={group}>
+                  {STICK_GROUP_LABELS[group]}
+                </option>
+              ))}
+            </select>
+          </div>
           <div>
             <label htmlFor="filter-niveau" className={label}>
               Niveau
@@ -114,7 +131,20 @@ export function CatalogFilters({
               ))}
             </select>
           </div>
-          <div className="col-span-2 sm:col-span-1">
+          <div>
+            <label htmlFor="filter-carbon" className={label}>
+              Carbon
+            </label>
+            <select id="filter-carbon" name="carbon" defaultValue={filters.carbon ?? ''} className={`mt-1 ${field}`}>
+              <option value="">Elk percentage</option>
+              {CARBON_BANDS.filter((band) => carbons.includes(band.id)).map((band) => (
+                <option key={band.id} value={band.id}>
+                  {band.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="col-span-2 sm:col-span-3 lg:col-span-2">
             <label htmlFor="filter-merk" className={label}>
               Merk
             </label>

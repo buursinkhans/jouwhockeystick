@@ -107,6 +107,13 @@ export const veldstickZaalhockey: Article = {
         'Gebruik hetzelfde lengteadvies als voor een veldstick. In de [hockeystick lengte tabel](/kennis/hockeystick-lengte-tabel) zie je per lichaamslengte welke maat een goed startpunt is. En koop voor een kind niet extra groot ‘op de groei’.',
         'Omdat je in de zaal niet slaat, telt balcontrole meestal meer dan slagkracht. Zoek je voor je dochter of zoon? Dan staat alles op een rij in [zaalstick voor kinderen](/kennis/zaalstick-voor-kinderen).',
         priceSentence,
+        {
+          type: 'productLinks',
+          links: [
+            { label: 'Zaalsticks in 36,5 inch', to: { category: 'zaal', filters: { lengte: 36.5 } } },
+            { label: 'Junior zaalsticks', to: { category: 'zaal', filters: { groep: 'junior' } } },
+          ],
+        },
       ],
     },
     {
@@ -119,7 +126,7 @@ export const veldstickZaalhockey: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-10-11',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-05',
   sources: [
     {
       label: ZAAL_SOURCES.indoorRules.label,

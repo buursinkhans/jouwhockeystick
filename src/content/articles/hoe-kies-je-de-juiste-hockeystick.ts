@@ -1,4 +1,4 @@
-import { DIRECT_MIN_CARBON, SOFT_MAX_CARBON } from '@/advice-engine/carbon';
+import { DIRECT_MIN_CARBON, HIGH_CARBON, SOFT_MAX_CARBON } from '@/advice-engine/carbon';
 import { BUDGET_RANGE } from '@/advice-engine/playerContext';
 import { getFieldProducts } from '@/catalog';
 import { isJuniorStick } from '@/catalog/similar';
@@ -163,6 +163,14 @@ export const hoeKiesJeDeJuisteHockeystick: Article = {
           ],
         },
         'Het verschil tussen de twee populairste profielen lees je in [low bow of mid bow](/kennis/low-bow-vs-mid-bow).',
+        {
+          type: 'productLinks',
+          links: [
+            { label: 'Veldsticks met mid bow', to: { category: 'veld', filters: { bow: 'midbow' } } },
+            { label: 'Veldsticks met pro bow', to: { category: 'veld', filters: { bow: 'probow' } } },
+            { label: 'Veldsticks met low bow', to: { category: 'veld', filters: { bow: 'lowbow' } } },
+          ],
+        },
       ],
     },
     {
@@ -171,6 +179,13 @@ export const hoeKiesJeDeJuisteHockeystick: Article = {
       body: [
         `Carbon maakt een stick stijver. Dat voelt directer, maar een stijve stick vergeeft minder als je de bal net niet goed raakt. Voor beginners is 0 tot ${SOFT_MAX_CARBON}% carbon meestal genoeg; een stick met ${DIRECT_MIN_CARBON}% of meer past vooral bij wie de bal al zuiver aanneemt en slaat. Het carbonpercentage is een indicatie: ook de kromming, het gewicht en de balans bepalen hoe een stick voelt, en niet elk merk vermeldt het percentage.`,
         'In de stickwijzer kies je daarom een stickgevoel: **zacht en controlegericht** (vaak prettiger bij aannemen), **in balans**, of **direct en krachtig** (vooral als de eerste aanname op tempo betrouwbaar is). Meer over carbon lees je in [hoeveel carbon heeft je hockeystick nodig?](/kennis/meer-carbon-hockeystick-beter)',
+        {
+          type: 'productLinks',
+          links: [
+            { label: `Veldsticks tot ${SOFT_MAX_CARBON}% carbon`, to: { category: 'veld', filters: { carbon: 'tot-30' } } },
+            { label: `Veldsticks met ${DIRECT_MIN_CARBON} tot ${HIGH_CARBON - 1}% carbon`, to: { category: 'veld', filters: { carbon: '70-84' } } },
+          ],
+        },
       ],
     },
     {
@@ -227,7 +242,7 @@ export const hoeKiesJeDeJuisteHockeystick: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-09-22',
-  updatedAt: '2026-11-26',
+  updatedAt: '2026-12-05',
   sources: [
     { label: 'Methodiek van de stickwijzer', url: 'https://jouwhockeystick.nl/methodiek' },
     { label: 'FIH: Rules of Hockey, geldig vanaf 01-11-2026 (specificaties van de stick)', url: FIH_RULES },

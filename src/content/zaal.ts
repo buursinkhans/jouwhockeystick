@@ -57,16 +57,6 @@ export const ZAAL = {
   /** The folded helper under the filters: height in, advised stick length out (the stickwijzer's method). */
   sizeHelp: {
     summary: 'Weet je je maat niet?',
-    heightLabel: 'Lichaamslengte',
-    heightUnit: 'cm, zonder schoenen',
-    help: 'We gebruiken dezelfde lengtetabel als de stickwijzer. Je lichaamslengte blijft in je browser.',
-    invalid: (min: number, max: number) => `Vul een hele lengte in tussen ${min} en ${max} cm.`,
-    advice: 'Lengteadvies',
-    show: (size: string) => `Bekijk zaalsticks in ${size}`,
-    none: (size: string) => `In ${size} hebben we op dit moment geen zaalstick.`,
-    shorter: (size: string) =>
-      `Bekijk één maat korter: ${size}. Pas die stick bij voorkeur eerst in de hand. Een langere stick raden we niet aan.`,
-    table: 'Bekijk de lengtetabel',
   },
   levels: {
     heading: 'Zaalsticks per niveau',

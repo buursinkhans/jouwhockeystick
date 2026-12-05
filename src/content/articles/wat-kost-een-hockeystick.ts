@@ -129,6 +129,16 @@ export const watKostEenHockeystick: Article = {
           rows: priceTableRows(),
         },
         `Dit zijn richtprijzen: de adviesprijs van het merk of een winkelprijs, ${peildatum}. Op de pagina van elke stick staan de bron en de datum, en de actuele prijzen bij onze partnerwinkels. Staat er geen carbonpercentage of bow bij een stick, dan telt hij daar niet mee; we gokken niet.`,
+        {
+          type: 'productLinks',
+          title: 'Vergelijk veldsticks binnen je budget',
+          text: 'Het filter telt de laagste actuele winkelprijs inclusief verzending, of de richtprijs.',
+          links: [
+            { label: 'Veldsticks tot €50', to: { category: 'veld', filters: { budget: 50 } } },
+            { label: 'Veldsticks tot €100', to: { category: 'veld', filters: { budget: 100 } } },
+            { label: 'Veldsticks tot €200', to: { category: 'veld', filters: { budget: 200 } } },
+          ],
+        },
       ],
     },
     {
@@ -210,7 +220,7 @@ export const watKostEenHockeystick: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-11-13',
-  updatedAt: '2026-11-14',
+  updatedAt: '2026-12-05',
   sources: [
     {
       label: `Richtprijzen, carbonpercentage, bow-profiel en niveau: de productpagina's op deze site (${facts.count} veldhockeysticks), met bron en datum per gegeven; ${peildatum}`,
