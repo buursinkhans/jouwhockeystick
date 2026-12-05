@@ -8,7 +8,7 @@
 
 ## 1. Gekozen model: contentplatform + affiliate-samenwerking
 
-> **Stand van zaken (2026-10-18):** de site verwijst door naar twee partnerwinkels: **bol.com** (bol.com Partnerprogramma) en **PassaHockey**, de hockeywinkel van PassaSports (via TradeTracker). Er is geen eigen winkel, voorraad of checkout. Hoe de links werken, staat in `src/lib/retailers.ts` en `docs/decision-log.md` (2026-09-26 en 2026-10-16). Hieronder volgt het oorspronkelijke model met een lokale winkelpartner. Dat blijft een mogelijke latere stap, maar is nu niet in gebruik; de pitch daarvoor staat in `docs/archief/partner-pitch.md`.
+> **Stand van zaken (2026-12-05):** de site verwijst door naar zeven partnerwinkels: **bol.com**, **PassaHockey**, **Plutosport**, **HockeyCity**, **Daka**, **Decathlon** en **Jumbo Sports**. De actuele regels per winkel staan in `CLAUDE.md` (Commerce). Er is geen eigen winkel, voorraad of checkout. Hoe de links werken, staat in `src/lib/retailers.ts` en `docs/decision-log.md` (2026-09-26 en 2026-10-16). Hieronder volgt het oorspronkelijke model met een lokale winkelpartner. Dat blijft een mogelijke latere stap, maar is nu niet in gebruik; de pitch daarvoor staat in `docs/archief/partner-pitch.md`.
 
 jouwhockeystick.nl start **niet** als eigen webshop met eigen inkoop, voorraad en checkout. De site bouwt vertrouwen en vindbaarheid op via de stickwijzer en kennisbank, en verwijst de aankoop door naar bol.com.
 
@@ -89,12 +89,11 @@ De ontwikkelinstructie hecht terecht veel waarde aan uitlegbaar advies en betrou
 
 ---
 
-## 5. Huidige situatie: twee partnerwinkels
+## 5. Huidige situatie: zeven partnerwinkels
 
-- **bol.com:** elke stick die bol.com verkoopt, krijgt een knop met een partnerlink (site ID en sub-ID per plek op de site).
-- **PassaHockey:** elke stick die PassaHockey verkoopt, krijgt een rode knop met een TradeTracker-link. De referentie is de plek op de site.
-- **PassaHockey-productfeed (TradeTracker):** het assortiment van PassaHockey wordt wekelijks geïmporteerd. Prijzen en voorraad van die sticks volgen de feed.
-- **Bij beide te koop:** de stick krijgt twee knoppen. De pagina `/kennis/waar-koop-je-een-hockeystick` legt het verschil tussen de winkels uit.
+- **Winkels:** bol.com (eigen Partnerprogramma), PassaHockey en HockeyCity (TradeTracker), Plutosport (Awin), Daka en Jumbo Sports (Daisycon), Decathlon (Odyssey Partnerships). Koppelregels en tracking per winkel staan in `CLAUDE.md` (Commerce); die zijn leidend.
+- **Knoppen:** een stick krijgt een knop voor elke partnerwinkel die hem verkoopt. De pagina `/kennis/waar-koop-je-een-hockeystick` legt het verschil tussen de winkels uit.
+- **Prijzen:** de feeds worden wekelijks geïmporteerd; het blok "Waar te koop" sorteert op totaalprijs.
 - **Vergoedingen** lopen via de voorwaarden van die programma's: volgens de eigenaar 7% bij bol.com (categorie Sport) en 5% bij PassaHockey. Deze percentages staan alleen in dit document als rekengrondslag; ze komen nergens in code of sitetekst, en ze tellen niet mee in het advies.
 - **Bestellen bij een lokale winkel** blijft een optie voor later (zie hieronder).
 
@@ -112,9 +111,9 @@ Het eerdere plan voor deze tussenstap, met een mailto-bestelformulier en aanname
 | TradeTracker | actief | PassaHockey (campagne 39608) |
 | Daisycon | aangemaakt 2026-10-24 | media "jouwhockeystick" (441384) geverifieerd via bestand in `public/` (PR #91) |
 | Awin | aangemaakt 2026-10-24 | |
-| Odyssey Partnerships | aangevraagd | nodig voor Decathlon NL; vóór gebruik checken waar het bedrijf zit en waar de data staat (EU-afspraak) |
+| Odyssey Partnerships | actief | nodig voor Decathlon NL; vóór gebruik checken waar het bedrijf zit en waar de data staat (EU-afspraak) |
 
-**Programma's per winkel (stand 2026-10-26, opgave eigenaar uit de dashboards):**
+**Programma's per winkel (opgave eigenaar uit de dashboards, 2026-10-26; status bijgewerkt 2026-12-05 uit `CLAUDE.md`):**
 
 | Winkel | Netwerk | Commissie | Cookieduur | Status | Opmerking |
 |---|---|---|---|---|---|
@@ -122,9 +121,9 @@ Het eerdere plan voor deze tussenstap, met een mailto-bestelformulier en aanname
 | PassaHockey | TradeTracker | 5% | 14 dagen | goedgekeurd, live | |
 | Plutosport NL | Awin | 5% | 15 dagen | goedgekeurd, live (knop bij zekere feedkoppelingen, 2026-10-27) | adverteerder-ID 8342; feed (Awin) bevat 113 hockeysticks op plutosport.nl: Indian Maharadja, Brabo, Osaka, adidas, Princess, Reece; geen Grays of JDH. Overlapmeting in issue #99 |
 | HockeyCity.nl | TradeTracker | 5% | onbekend | goedgekeurd, live (2026-11-03; knop bij zekere of met de hand bevestigde koppelingen) | campagne 27931; feed (TradeTracker, #1633756) met ongeveer 620 producten, waarvan ongeveer 260 sticks en 70 schoenen; stick-GTIN's zijn eigen nummers van HockeyCity, geen EAN |
-| Jumbo Sports | Daisycon | 12% | 100 dagen | aangevraagd | golf- en hockeywinkel; productfeed en deeplinks |
+| Jumbo Sports | Daisycon | 12% | 100 dagen | goedgekeurd 2026-12-01, live | golf- en hockeywinkel; productfeed en deeplinks |
 | Daka | Daisycon | 5% | 30 dagen | goedgekeurd, live na merge (2026-11-04; knop bij zekere of met de hand bevestigde koppelingen) | programma 7290, media 441384; feed "Daka.nl: Fashion" (Daisycon) met ongeveer 48.700 regels, één per maat; ongeveer 300 sticks en 75 hockeyschoenen; bijna nooit een EAN |
-| Decathlon NL | Odyssey Partnerships | onbekend | onbekend | aangevraagd | verkoopt via de marketplace o.a. Grays; EU-check Odyssey nodig |
+| Decathlon NL | Odyssey Partnerships | onbekend | onbekend | actief sinds 2026-11-26 | verkoopt via de marketplace o.a. Grays; EU-check Odyssey nodig |
 
 **Afgevallen of onzeker:**
 - **Hockeygear.eu:** bestaat niet meer.
