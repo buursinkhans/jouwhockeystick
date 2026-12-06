@@ -1100,7 +1100,14 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-youtube-cover.png"
         }
       },
-      "kanalen": {},
+      "kanalen": {
+        "reels": {
+          "id": 456501887,
+          "uuid": "-3696885104191321475",
+          "moment": "2026-12-09T19:30:00",
+          "op": "2026-12-06T15:27:34Z"
+        }
+      },
       "fout": null
     },
     "videos/20261216-maat-niet-op-leeftijd": {
@@ -1129,7 +1136,7 @@
     "gebruikt": 14,
     "grens": 100
   },
-  "wijziging": "4b35d13f-8478-4822-80df-fe6074ed2c70",
+  "wijziging": "e4af7b45-3f1d-4e96-b5a9-eb7b966af8fd",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
