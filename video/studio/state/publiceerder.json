@@ -1105,28 +1105,28 @@
           "id": 456501808,
           "uuid": "-1869074572778386434",
           "moment": "2026-12-09T19:30:00",
-          "op": "2026-12-06T15:32:36Z"
+          "op": "2026-12-06T15:27:00Z"
         },
         "shorts": {
           "id": 456501829,
           "uuid": "7955046136173576487",
           "moment": "2026-12-09T19:30:00",
-          "op": "2026-12-06T15:32:36Z"
+          "op": "2026-12-06T15:27:00Z"
         },
         "tiktok": {
           "id": 456501843,
           "uuid": "-3954247823385081641",
           "moment": "2026-12-09T19:30:00",
-          "op": "2026-12-06T15:32:36Z"
+          "op": "2026-12-06T15:27:00Z"
         },
         "youtube": {
           "id": 456501883,
           "uuid": "-6529041513304538047",
           "moment": "2026-12-09T17:00:00",
-          "op": "2026-12-06T15:32:36Z"
+          "op": "2026-12-06T15:27:00Z"
         }
       },
-      "fout": null
+      "fout": "Metricool heeft naast de ingeplande reel een extra concept van dezelfde reel; verwijder dat concept handmatig in Metricool."
     },
     "videos/20261216-maat-niet-op-leeftijd": {
       "render": {
@@ -1239,7 +1239,7 @@
     "gebruikt": 24,
     "grens": 100
   },
-  "wijziging": "adbc6441-9238-469b-9a20-32127985ea57",
+  "wijziging": "2f82d6d6-a9bc-4f99-946d-67c58130169d",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
