@@ -1072,9 +1072,9 @@
     },
     "videos/20261209-sticks-vergelijken": {
       "render": {
-        "gestart": "2026-12-06T15:23:43Z"
+        "gestart": "2026-12-06T15:24:34Z"
       },
-      "kanalen": {}
+      "fout": null
     }
   },
   "laatsteRun": "2026-12-06T15:09:20Z",
@@ -1083,7 +1083,7 @@
     "gebruikt": 14,
     "grens": 100
   },
-  "wijziging": "25eb4860-3cf9-4773-b1e1-8fabbf39e2c0",
+  "wijziging": "746bc563-ff98-4c4b-b0b1-b4404b6620c7",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
