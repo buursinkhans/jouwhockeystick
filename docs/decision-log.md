@@ -4260,3 +4260,10 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Opdracht eigenaar (2026-12-05):** tekst en tabellen breder en leesbaarder, alleen opmaak.
 
 **Wat:** de artikelkolom gaat van 768 naar 896 pixels. Op een breed scherm is de lopende tekst iets groter, en tabellen en de rekenhulp steken aan beide kanten uit tot ongeveer 975 pixels. Tabellen hebben meer witruimte, grotere letters en om en om een lichte achtergrond. In de lengtetabel staan maat, centimeters en links compacter. Op de telefoon verandert alleen de lichte achtergrond per rij. Geen wijziging in tekst, titels of structured data. Geldt voor alle kennisartikelen en blogs en gaat mee met de PR hierboven.
+
+## 2026-12-06 — Artikel "Wanneer zijn je hockeyschoenen versleten?" (#132)
+
+- **Wat:** kennisartikel `hockeyschoenen-versleten` (publicatiedatum 2026-11-06 uit de brief), geregistreerd in `src/content/index.ts` en het thema Hockeyschoenen. De schoenpagina's linken er via `shoeArticles.ts` automatisch naartoe.
+- **Waarom:** de hoofdvraag is een veelgestelde vervolgvraag na het kiezen van schoenen en botst niet met een bestaande pagina.
+- **Bron:** er is geen merk- of testbron voor slijtage. Het artikel is daarom uitdrukkelijk onze eigen tip (redactioneel uitgangspunt) over wat je zelf kunt zien en voelen, en zegt dat ook.
+- **Bewust niet:** levensduur in maanden of uren, slijtagescores of merk- en modelclaims, prijzen en maten in vaste tekst, een millimeterregel, diagnose of een schoenkeuze bij pijn of blessure.

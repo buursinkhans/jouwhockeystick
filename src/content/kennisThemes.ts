@@ -29,8 +29,8 @@ export const KENNIS_THEMES: ReadonlyArray<{ id: string; heading: string; intro: 
   {
     id: 'hockeyschoenen',
     heading: 'Hockeyschoenen',
-    intro: 'Veld of zaal, ondergrond en de juiste maat.',
-    slugs: ['welke-hockeyschoenen-heb-je-nodig', 'hockeyschoenen-waterveld-zandveld', 'hockeyschoenen-kinderen-maat'],
+    intro: 'Veld of zaal, ondergrond, de juiste maat en wanneer ze versleten zijn.',
+    slugs: ['welke-hockeyschoenen-heb-je-nodig', 'hockeyschoenen-waterveld-zandveld', 'hockeyschoenen-kinderen-maat', 'hockeyschoenen-versleten'],
   },
   {
     id: 'kopen',
