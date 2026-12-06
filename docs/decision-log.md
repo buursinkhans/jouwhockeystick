@@ -4344,3 +4344,15 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 - **Browsertests:** complete stickwijzer- en schoenwijzerflow op de productiebuild met lokaal onderschepte analytics en geblokkeerde partnerhosts; zie `posthog-2027-phase03-results.md`, onderdeel 17. Een verborgen of ingeklapte rij was in die flows niet uitlokbaar (hoogstens twee winkels per advies; de uitklapknop wordt in de UI niet gebruikt).
 - **IndexNow:** besluit van de eigenaar dat de trigger in een aparte PR wordt aangepast, niet in #391. Voorwaarden: IndexNow pas na een geslaagde publicatie van de gewijzigde pagina's, de dagelijkse deployfrequentie blijft gelijk, geen betaalde tooling, geen onnodige polling, geen verlies van indexeringsmeldingen en geen groene run wanneer de vereiste publicatie niet plaatsvond.
 - **Merge:** pas na validatie van opdracht 02 in productie (eerstvolgende dagelijkse build, ongeveer 2026-12-07 04:05 UTC). De werkelijke livegang wordt pas daarna in de handover ingevuld.
+
+## 2026-12-06 — IndexNow alleen na de geplande publicatie, en rood als er niet gepubliceerd is
+
+**Besluit (eigenaar, 2026-12-06):** de trigger van `indexnow.yml` wordt aangepast in een aparte PR, los van de PostHog-opdrachten. De dagelijkse deployfrequentie (decision log 2026-11-08 en 2026-12-06) blijft ongewijzigd.
+
+- **Probleem:** de workflow startte ook bij elke push naar main en wachtte dan tot 25 minuten (50 keer 30 seconden) op `version.txt`. Productie bouwt maar één keer per dag, dus die wachttijd was altijd verloren en eindigde in een melding of waarschuwing met een groene status. Dezelfde workflow eindigde ook groen als een geplande build niet live kwam, terwijl de vereiste publicatie niet had plaatsgevonden.
+- **Nieuw:** alleen `workflow_dispatch`. "Geplande publicatie" start IndexNow na de build met de vorige live commit (uit `version.txt`) en de nieuwe commit. De pagina's die een merge wijzigde, worden zo bij de eerstvolgende geplande publicatie gemeld.
+- **Alleen na een geslaagde publicatie:** staat de commit na 25 minuten niet live, dan faalt de run (rode status, foutmelding) en meldt niets. Eerder was dat een waarschuwing met groene status.
+- **Geen verlies van meldingen:** de volgende geplande publicatie neemt als "vorige live commit" weer de nog oude commit uit `version.txt`, en meldt dus hetzelfde bereik opnieuw. Gaat het mis nadat de site wel live kwam (de run faalt bij het melden zelf), dan kan dat met de hand worden hersteld: *Run workflow* met `before` en `after` ingevuld.
+- **Niet gewijzigd:** deployfrequentie, `netlify.toml`, `DAILY_BUILD_ONLY`, de publicatieworkflow, `scripts/indexnow.ts`, de handmatige modi `changed` en `all`. Geen betaalde tooling, geen nieuwe polling (de bestaande wachtlus draait alleen in de dagelijkse run), geen secrets.
+- **Controle na de merge:** bij de eerstvolgende geplande publicatie die bouwt, moet de run *IndexNow* groen eindigen nadat de commit live staat. Een rode run betekent dat er niets is gemeld en dat de volgende dag dezelfde pagina's opnieuw worden aangeboden.
+- **Betrokken bestanden:** `.github/workflows/indexnow.yml`, `docs/decision-log.md`.
