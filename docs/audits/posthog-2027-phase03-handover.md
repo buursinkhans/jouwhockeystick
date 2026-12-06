@@ -79,7 +79,7 @@ Een knop die niet getoond wordt, wordt niet geregistreerd: een ingeklapte rij st
 
 ## 3. Ontdubbeling
 
-Per **paginaweergave** hoogstens één vertoning per `retailer | productSlug (of productName) | placement | position | priceShown | totalShownEur | shippingKnown` (`impressionKey`). De administratie zit in het geheugen van de pagina, niet in opslag, cookie of identificatie, en wordt gewist bij een nieuwe pagina.
+Per **paginaweergave** hoogstens één vertoning per `retailer | productSlug (of productName) | placement | position | priceShown | priceEur | shippingEur | totalShownEur | shippingKnown | isStrictlyLowest | lowestTied | pricedCount` (`impressionKey`): de winkel, het product, de plek, de positie en alles wat de knop over de prijs zegt. De administratie zit in het geheugen van de pagina, niet in opslag, cookie of identificatie, en wordt gewist bij een nieuwe pagina.
 
 | Situatie | Resultaat |
 |---|---|
@@ -89,11 +89,15 @@ Per **paginaweergave** hoogstens één vertoning per `retailer | productSlug (of
 | Inklappen en opnieuw openen van dezelfde rij | geen nieuwe vertoning |
 | Een andere winkel, een ander product of een andere plek op de pagina | een eigen vertoning |
 | Hetzelfde product in een kaart en in de tabel | twee vertoningen (twee plekken) |
-| Maatkeuze verandert bedrag of positie | één extra vertoning voor wat nu getoond wordt; terug naar een eerder getoonde stand telt niet nog eens |
-| Winkelvolgorde verandert | zelfde als hierboven: andere `position`, dus een nieuwe vertoning |
+| Maat- of lengtekeuze die niets verandert wat de bezoeker ziet (zelfde bedrag, positie en laagste-prijsstand) | geen nieuwe vertoning |
+| Maat- of lengtekeuze die het bedrag, de verzendkosten, de positie of de laagste-prijsstand verandert | één extra vertoning voor wat nu getoond wordt; terug naar een eerder getoonde stand telt niet nog eens |
+| Andere verzendkosten, ook bij hetzelfde totaal met een andere verdeling | nieuwe vertoning (de knop toont de verdeling) |
+| Laagste-prijsstand verandert (de badge "Laagste totaalprijs" komt of gaat; aantoonbaar laagste, gedeeld, niet, onbekend) | nieuwe vertoning |
+| Winkelvolgorde verandert | andere `position`, dus een nieuwe vertoning |
+| Alleen `presentedCount` of `offerCount` verandert (een blok wordt uitgeklapt) | geen nieuwe vertoning voor rijen die al geteld zijn; de nieuwe rijen tellen als ze in beeld komen |
 | Nieuwe paginaweergave (andere pagina, of dezelfde pagina na weggaan en terugkomen) | alles telt opnieuw |
 
-Een gewijzigde commerciële context rechtvaardigt een nieuwe vertoning als de bezoeker iets anders ziet: een ander bedrag, een andere positie, een andere verzendstatus. `presentedCount`, `pricedCount` en `isStrictlyLowest` horen er niet bij: een rij die al geteld is, krijgt niet opnieuw een vertoning omdat het blok daarna uitgeklapt is.
+Een gewijzigde commerciële context rechtvaardigt een nieuwe vertoning als de bezoeker iets anders ziet: een ander bedrag, een andere verdeling van prijs en verzending, een andere positie of een andere laagste-prijsstand. Zo heeft een klik altijd een vertoning met precies zijn eigen prijseigenschappen, en kan een prijsgerelateerde conversie niet scheeftrekken doordat vertoning en klik in verschillende groepen vallen. `offerCount` en `presentedCount` horen er niet bij: een rij die al geteld is, krijgt niet opnieuw een vertoning omdat het blok daarna is uitgeklapt. Na een maatkeuze zijn dat hoogstens enkele extra events (de zichtbare rijen van één blok).
 
 ## 4. KPI-definities
 
@@ -103,9 +107,17 @@ Alle maten gebruiken **dezelfde periode, dezelfde plek, dezelfde verkeersfilters
 |---|---|
 | Winkelvertoningen | Aantal `retailer_impression` |
 | Winkelklikken | Aantal `retailer_click` |
-| **Klikken per 100 vertoningen** | `100 * klikken / vertoningen` in dezelfde context. Een bezoeker kan meer dan eens klikken, dus dit kan boven 100 komen en is **geen percentage unieke bezoekers** |
+| Alle vertoningen | `retailer_impression`, beide soorten |
+| Viewportvertoningen | `trigger = 'visible'`: minstens 500 ms voor minstens de helft in beeld |
+| Door klik bevestigde vertoningen | `trigger = 'click'`: de knop was niet lang genoeg in beeld voor een viewportvertoning, maar de bezoeker klikte. Bestaat alleen **omdat** er een klik is |
+| Klikken bij viewportvertoningen | klikken in een context (sessie, winkel, product, plek, positie, bedrag, stand) die ook een viewportvertoning heeft |
+| Klikken bij door klik bevestigde vertoningen | klikken in een context die alleen een door klik bevestigde vertoning heeft |
+| Klikken zonder vertoning | klikken in een context zonder enige vertoning (een tabblad met oude code, of een ontbrekende koppeling) |
+| **Klikken per 100 viewportvertoningen** | **De hoofdmaat.** `100 * klikken bij viewportvertoningen / viewportvertoningen`. Teller en noemer horen bij dezelfde contexten. Een bezoeker kan meer dan eens klikken, dus dit kan boven 100 komen en is **geen percentage unieke bezoekers** |
+| Klikken per 100 alle vertoningen | `100 * alle klikken / alle vertoningen`. **Minder geschikt:** elke door klik bevestigde vertoning is een klik die er alleen is door de klik, dus teller en noemer krijgen er beide één bij en de maat wordt naar 100 getrokken. Alleen als bovengrens bij de hoofdmaat, nooit als vergelijking tussen winkels |
+| Niet doen | Alle klikken delen door alleen viewportvertoningen: de klikken bij door klik bevestigde vertoningen hebben geen viewportvertoning in de noemer |
 | Vertoningsconversie | Vertoningen waarop minstens één klik volgt, gedeeld door vertoningen. Alleen te gebruiken met de contextsleutel `sessie, winkel, productSlug, placement, position` (query 10) en alleen als query 10 laat zien dat vrijwel geen klik zonder vertoning bestaat |
-| Sessieconversie per winkel | Sessies met minstens één klik op die winkel, gedeeld door sessies met minstens één vertoning van die winkel (query 3). Sessies met een klik maar zonder vertoning staan er apart bij |
+| Sessieconversie per winkel | Sessies met een viewportvertoning én een klik op die winkel, gedeeld door sessies met een viewportvertoning van die winkel (query 3). Sessies met alleen een door klik bevestigde vertoning en sessies met een klik zonder enige vertoning staan er apart bij |
 | Conversie per positie | Klikken en vertoningen per `position` (query 4); positie 1 en overige posities apart |
 | Keuze versus één aanbieder | `offerCount = 1` (één aanbieder), `offerCount > 1` en `presentedCount = 1` (meerdere beschikbaar, één getoond), `presentedCount > 1` (meerdere getoond), telkens positie 1 apart van positie 2 en hoger (query 5) |
 | Prijsgerelateerde conversie | Per prijspositie: aantoonbaar laagste, gedeeld laagste, aantoonbaar niet de laagste, onbekend, geen prijs getoond (query 6). Alleen blokken waar vergeleken kan worden (`pricedCount >= 2`) |
@@ -116,7 +128,7 @@ Regels voor de rapportage:
 - Een ontbrekende vertoning is geen nul. Staat een winkel niet in de vertoningen maar wel in de klikken, dan is dat een ontbrekende koppeling (query 10); geen conversie van 0 of oneindig.
 - Gebruik geen join tussen klikken en vertoningen. Tel beide in één `GROUP BY` met `countIf` (queries 3 en 10); een join op winkel, product en plek vermenigvuldigt de aantallen.
 - Meng klikken van vóór de livegang niet met vertoningen van erna.
-- Toon aantallen naast elk percentage. **Voorstel voor leesbaarheid (nog geen besluit):** onder 100 vertoningen of 10 klikken in een rij: "indicatief"; daarboven pas vergelijken. De huidige aantallen (45 klikken in 30 dagen) zijn klein; de eerste weken geven richting, geen bewijs.
+- Toon aantallen naast elk percentage en **verberg kleine aantallen niet**. **Interpretatiegrenzen (besluit eigenaar 2026-12-06)**, op de viewportvertoningen en de klikken bij viewportvertoningen van die rij (kolom `niveau` in de queries): minder dan 100 vertoningen OF minder dan 10 klikken is **indicatief**; minstens 100 vertoningen EN 10 klikken is **voorlopig inzicht**; minstens 500 vertoningen EN 30 klikken is **beter onderbouwd inzicht**. Deze grenzen zijn geen bewijs van statistische significantie. De huidige aantallen (45 klikken in 30 dagen) zijn klein; de eerste weken geven richting, geen bewijs.
 - Eén winkel zonder concurrent (`offerCount = 1`) zegt niets over de aantrekkingskracht van een positie. De 25 van de 45 klikken die uit zo'n blok kwamen, waren er geen keuze: houd ze apart.
 
 ## 5. Verkeer en filters
@@ -162,49 +174,105 @@ Alle queries zijn syntactisch getest op de huidige gegevens (zonder vertoningen 
 
 ### 1. Vertoningen en klikken per winkel
 
+Alle vijf aantallen naast elkaar: viewportvertoningen, door klik bevestigde vertoningen, klikken bij elke soort en klikken zonder vertoning. De kolom `klikken_per_100_alle_vertoningen` is de minder geschikte maat uit onderdeel 4; gebruik `klikken_per_100_viewportvertoningen`.
+
 ```sql
-SELECT toString(properties.retailer) AS winkel, countIf(event = 'retailer_impression') AS vertoningen, countIf(event = 'retailer_click') AS klikken
-FROM events
-WHERE event IN ('retailer_impression', 'retailer_click') AND toString(properties.linkType) != 'actie' AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
-GROUP BY winkel ORDER BY vertoningen DESC
+SELECT winkel, sum(v_vp) AS vertoningen_viewport,
+  sum(v_kl) AS vertoningen_klikbevestigd,
+  sum(v_vp) + sum(v_kl) AS vertoningen_alle,
+  sum(k) AS klikken_alle,
+  sumIf(k, v_vp > 0) AS klikken_bij_viewportvertoning,
+  sumIf(k, v_vp = 0 AND v_kl > 0) AS klikken_bij_klikbevestigde_vertoning,
+  sumIf(k, v_vp = 0 AND v_kl = 0) AS klikken_zonder_vertoning,
+  round(100 * sumIf(k, v_vp > 0) / nullIf(sum(v_vp), 0), 1) AS klikken_per_100_viewportvertoningen,
+  round(100 * sum(k) / nullIf(sum(v_vp) + sum(v_kl), 0), 1) AS klikken_per_100_alle_vertoningen
+FROM (
+  SELECT toString(properties.$session_id) AS sessie, toString(properties.retailer) AS winkel, toString(properties.productSlug) AS product, toString(properties.placement) AS plek, toString(properties.position) AS positie,
+    toString(properties.totalShownEur) AS bedrag, multiIf(toString(properties.priceShown) != 'true', '5 geen prijs getoond', NOT JSONHas(toString(properties), 'isStrictlyLowest'), '4 onbekend', toString(properties.isStrictlyLowest) = 'true', '1 aantoonbaar laagste', JSONHas(toString(properties), 'lowestTied'), '2 gedeeld laagste', '3 aantoonbaar niet de laagste') AS stand,
+    any(toString(properties.page)) AS pagina, any(toString(properties.productType)) AS soort,
+    max(toInt(properties.offerCount)) AS aanbod, max(toInt(properties.presentedCount)) AS getoond, max(toInt(properties.pricedCount)) AS met_prijs,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'visible') AS v_vp,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'click') AS v_kl,
+    countIf(event = 'retailer_click') AS k
+  FROM events
+  WHERE event IN ('retailer_impression', 'retailer_click') AND toString(properties.linkType) != 'actie' AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
+  GROUP BY sessie, winkel, product, plek, positie, bedrag, stand
+)
+GROUP BY winkel ORDER BY vertoningen_viewport DESC
 ```
 
-### 2. Klikken per 100 vertoningen per winkel
+### 2. Klikken per 100 viewportvertoningen per winkel
 
-Alleen winkels met minstens 100 vertoningen. Toon altijd de aantallen ernaast.
+De hoofdmaat met zijn niveau (indicatief, voorlopig, beter onderbouwd). Alle winkels staan erin, ook bij kleine aantallen.
 
 ```sql
-SELECT toString(properties.retailer) AS winkel, countIf(event = 'retailer_impression') AS vertoningen, countIf(event = 'retailer_click') AS klikken,
-  round(100 * countIf(event = 'retailer_click') / nullIf(countIf(event = 'retailer_impression'), 0), 1) AS klikken_per_100_vertoningen
-FROM events
-WHERE event IN ('retailer_impression', 'retailer_click') AND toString(properties.linkType) != 'actie' AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
-GROUP BY winkel HAVING vertoningen >= 100 ORDER BY klikken_per_100_vertoningen DESC
+SELECT winkel, sum(v_vp) AS vertoningen_viewport, sumIf(k, v_vp > 0) AS klikken_bij_viewportvertoning,
+  round(100 * sumIf(k, v_vp > 0) / nullIf(sum(v_vp), 0), 1) AS klikken_per_100_viewportvertoningen, multiIf(sum(v_vp) >= 500 AND sumIf(k, v_vp > 0) >= 30, '3 beter onderbouwd', sum(v_vp) >= 100 AND sumIf(k, v_vp > 0) >= 10, '2 voorlopig inzicht', '1 indicatief') AS niveau
+FROM (
+  SELECT toString(properties.$session_id) AS sessie, toString(properties.retailer) AS winkel, toString(properties.productSlug) AS product, toString(properties.placement) AS plek, toString(properties.position) AS positie,
+    toString(properties.totalShownEur) AS bedrag, multiIf(toString(properties.priceShown) != 'true', '5 geen prijs getoond', NOT JSONHas(toString(properties), 'isStrictlyLowest'), '4 onbekend', toString(properties.isStrictlyLowest) = 'true', '1 aantoonbaar laagste', JSONHas(toString(properties), 'lowestTied'), '2 gedeeld laagste', '3 aantoonbaar niet de laagste') AS stand,
+    any(toString(properties.page)) AS pagina, any(toString(properties.productType)) AS soort,
+    max(toInt(properties.offerCount)) AS aanbod, max(toInt(properties.presentedCount)) AS getoond, max(toInt(properties.pricedCount)) AS met_prijs,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'visible') AS v_vp,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'click') AS v_kl,
+    countIf(event = 'retailer_click') AS k
+  FROM events
+  WHERE event IN ('retailer_impression', 'retailer_click') AND toString(properties.linkType) != 'actie' AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
+  GROUP BY sessie, winkel, product, plek, positie, bedrag, stand
+)
+GROUP BY winkel ORDER BY vertoningen_viewport DESC
 ```
 
 ### 3. Sessieconversie per winkel
 
-Eén `GROUP BY` per sessie en winkel, geen join: klikken en vertoningen kunnen niet vermenigvuldigen. `sessies_klik_zonder_vertoning` hoort bij nieuwe code 0 te zijn; een positief aantal zijn tabbladen met oude code of een ontbrekende koppeling.
+Eén `GROUP BY` per sessie en winkel, geen join: klikken en vertoningen kunnen niet vermenigvuldigen. De noemer zijn sessies met een viewportvertoning. `sessies_alleen_klikbevestigd` en `sessies_klik_zonder_vertoning` staan apart; de laatste hoort bij nieuwe code 0 te zijn, een positief aantal zijn tabbladen met oude code of een ontbrekende koppeling.
 
 ```sql
-SELECT winkel, countIf(v > 0) AS sessies_met_vertoning, countIf(v > 0 AND k > 0) AS sessies_met_klik, countIf(k > 0 AND v = 0) AS sessies_klik_zonder_vertoning,
-  round(100 * countIf(v > 0 AND k > 0) / nullIf(countIf(v > 0), 0), 1) AS sessieconversie_pct
+SELECT winkel, countIf(v_vp > 0) AS sessies_met_viewportvertoning, countIf(v_vp > 0 AND k > 0) AS daarvan_met_klik,
+  round(100 * countIf(v_vp > 0 AND k > 0) / nullIf(countIf(v_vp > 0), 0), 1) AS sessieconversie_pct,
+  countIf(v_vp = 0 AND v_kl > 0) AS sessies_alleen_klikbevestigd, countIf(v_vp = 0 AND v_kl = 0 AND k > 0) AS sessies_klik_zonder_vertoning
 FROM (
-  SELECT toString(properties.$session_id) AS sessie, toString(properties.retailer) AS winkel, countIf(event = 'retailer_impression') AS v, countIf(event = 'retailer_click') AS k
+  SELECT sessie, winkel, sum(v_vp) AS v_vp, sum(v_kl) AS v_kl, sum(k) AS k FROM (
+  SELECT toString(properties.$session_id) AS sessie, toString(properties.retailer) AS winkel, toString(properties.productSlug) AS product, toString(properties.placement) AS plek, toString(properties.position) AS positie,
+    toString(properties.totalShownEur) AS bedrag, multiIf(toString(properties.priceShown) != 'true', '5 geen prijs getoond', NOT JSONHas(toString(properties), 'isStrictlyLowest'), '4 onbekend', toString(properties.isStrictlyLowest) = 'true', '1 aantoonbaar laagste', JSONHas(toString(properties), 'lowestTied'), '2 gedeeld laagste', '3 aantoonbaar niet de laagste') AS stand,
+    any(toString(properties.page)) AS pagina, any(toString(properties.productType)) AS soort,
+    max(toInt(properties.offerCount)) AS aanbod, max(toInt(properties.presentedCount)) AS getoond, max(toInt(properties.pricedCount)) AS met_prijs,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'visible') AS v_vp,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'click') AS v_kl,
+    countIf(event = 'retailer_click') AS k
   FROM events
   WHERE event IN ('retailer_impression', 'retailer_click') AND toString(properties.linkType) != 'actie' AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
-  GROUP BY sessie, winkel
+  GROUP BY sessie, winkel, product, plek, positie, bedrag, stand
+) GROUP BY sessie, winkel
 )
-GROUP BY winkel ORDER BY sessies_met_vertoning DESC
+GROUP BY winkel ORDER BY sessies_met_viewportvertoning DESC
 ```
 
 ### 4. Conversie per positie
 
 ```sql
-SELECT if(toInt(properties.position) >= 4, '4+', toString(toInt(properties.position))) AS positie, countIf(event = 'retailer_impression') AS vertoningen, countIf(event = 'retailer_click') AS klikken,
-  round(100 * countIf(event = 'retailer_click') / nullIf(countIf(event = 'retailer_impression'), 0), 1) AS klikken_per_100_vertoningen
-FROM events
-WHERE event IN ('retailer_impression', 'retailer_click') AND JSONHas(toString(properties), 'position') AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
-GROUP BY positie ORDER BY positie
+SELECT if(toInt(positie) >= 4, '4+', positie) AS positie_groep, sum(v_vp) AS vertoningen_viewport,
+  sum(v_kl) AS vertoningen_klikbevestigd,
+  sum(v_vp) + sum(v_kl) AS vertoningen_alle,
+  sum(k) AS klikken_alle,
+  sumIf(k, v_vp > 0) AS klikken_bij_viewportvertoning,
+  sumIf(k, v_vp = 0 AND v_kl > 0) AS klikken_bij_klikbevestigde_vertoning,
+  sumIf(k, v_vp = 0 AND v_kl = 0) AS klikken_zonder_vertoning,
+  round(100 * sumIf(k, v_vp > 0) / nullIf(sum(v_vp), 0), 1) AS klikken_per_100_viewportvertoningen, multiIf(sum(v_vp) >= 500 AND sumIf(k, v_vp > 0) >= 30, '3 beter onderbouwd', sum(v_vp) >= 100 AND sumIf(k, v_vp > 0) >= 10, '2 voorlopig inzicht', '1 indicatief') AS niveau
+FROM (
+  SELECT toString(properties.$session_id) AS sessie, toString(properties.retailer) AS winkel, toString(properties.productSlug) AS product, toString(properties.placement) AS plek, toString(properties.position) AS positie,
+    toString(properties.totalShownEur) AS bedrag, multiIf(toString(properties.priceShown) != 'true', '5 geen prijs getoond', NOT JSONHas(toString(properties), 'isStrictlyLowest'), '4 onbekend', toString(properties.isStrictlyLowest) = 'true', '1 aantoonbaar laagste', JSONHas(toString(properties), 'lowestTied'), '2 gedeeld laagste', '3 aantoonbaar niet de laagste') AS stand,
+    any(toString(properties.page)) AS pagina, any(toString(properties.productType)) AS soort,
+    max(toInt(properties.offerCount)) AS aanbod, max(toInt(properties.presentedCount)) AS getoond, max(toInt(properties.pricedCount)) AS met_prijs,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'visible') AS v_vp,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'click') AS v_kl,
+    countIf(event = 'retailer_click') AS k
+  FROM events
+  WHERE event IN ('retailer_impression', 'retailer_click') AND toString(properties.linkType) != 'actie' AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
+  GROUP BY sessie, winkel, product, plek, positie, bedrag, stand
+)
+WHERE positie != '' AND positie != 'null'
+GROUP BY positie_groep ORDER BY positie_groep
 ```
 
 ### 5. Eén aanbieder, meerdere beschikbaar of meerdere getoond
@@ -212,13 +280,29 @@ GROUP BY positie ORDER BY positie
 De drie groepen uit onderdeel 4, met positie 1 apart. Alleen events met `presentedCount` (dus van na de livegang).
 
 ```sql
-SELECT multiIf(toInt(properties.offerCount) <= 1, '1 één aanbieder', toInt(properties.presentedCount) <= 1, '2 meerdere beschikbaar, één getoond', '3 meerdere getoond') AS keuze,
-  if(toInt(properties.position) = 1, 'positie 1', 'positie 2+') AS plek,
-  countIf(event = 'retailer_impression') AS vertoningen, countIf(event = 'retailer_click') AS klikken,
-  round(100 * countIf(event = 'retailer_click') / nullIf(countIf(event = 'retailer_impression'), 0), 1) AS klikken_per_100_vertoningen
-FROM events
-WHERE event IN ('retailer_impression', 'retailer_click') AND JSONHas(toString(properties), 'presentedCount') AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
-GROUP BY keuze, plek ORDER BY keuze, plek
+SELECT multiIf(aanbod <= 1, '1 een aanbieder', getoond <= 1, '2 meerdere beschikbaar, een getoond', '3 meerdere getoond') AS keuze,
+  if(toInt(positie) = 1, 'positie 1', 'positie 2+') AS plek_in_lijst, sum(v_vp) AS vertoningen_viewport,
+  sum(v_kl) AS vertoningen_klikbevestigd,
+  sum(v_vp) + sum(v_kl) AS vertoningen_alle,
+  sum(k) AS klikken_alle,
+  sumIf(k, v_vp > 0) AS klikken_bij_viewportvertoning,
+  sumIf(k, v_vp = 0 AND v_kl > 0) AS klikken_bij_klikbevestigde_vertoning,
+  sumIf(k, v_vp = 0 AND v_kl = 0) AS klikken_zonder_vertoning,
+  round(100 * sumIf(k, v_vp > 0) / nullIf(sum(v_vp), 0), 1) AS klikken_per_100_viewportvertoningen, multiIf(sum(v_vp) >= 500 AND sumIf(k, v_vp > 0) >= 30, '3 beter onderbouwd', sum(v_vp) >= 100 AND sumIf(k, v_vp > 0) >= 10, '2 voorlopig inzicht', '1 indicatief') AS niveau
+FROM (
+  SELECT toString(properties.$session_id) AS sessie, toString(properties.retailer) AS winkel, toString(properties.productSlug) AS product, toString(properties.placement) AS plek, toString(properties.position) AS positie,
+    toString(properties.totalShownEur) AS bedrag, multiIf(toString(properties.priceShown) != 'true', '5 geen prijs getoond', NOT JSONHas(toString(properties), 'isStrictlyLowest'), '4 onbekend', toString(properties.isStrictlyLowest) = 'true', '1 aantoonbaar laagste', JSONHas(toString(properties), 'lowestTied'), '2 gedeeld laagste', '3 aantoonbaar niet de laagste') AS stand,
+    any(toString(properties.page)) AS pagina, any(toString(properties.productType)) AS soort,
+    max(toInt(properties.offerCount)) AS aanbod, max(toInt(properties.presentedCount)) AS getoond, max(toInt(properties.pricedCount)) AS met_prijs,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'visible') AS v_vp,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'click') AS v_kl,
+    countIf(event = 'retailer_click') AS k
+  FROM events
+  WHERE event IN ('retailer_impression', 'retailer_click') AND toString(properties.linkType) != 'actie' AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
+  GROUP BY sessie, winkel, product, plek, positie, bedrag, stand
+)
+WHERE getoond > 0
+GROUP BY keuze, plek_in_lijst ORDER BY keuze, plek_in_lijst
 ```
 
 ### 6. Conversie naar de aantoonbaar goedkoopste aanbieder
@@ -226,14 +310,27 @@ GROUP BY keuze, plek ORDER BY keuze, plek
 Alleen blokken met minstens twee winkels met een actuele prijs. "Onbekend" is een eerlijke groep, geen fout.
 
 ```sql
-SELECT multiIf(toString(properties.priceShown) != 'true', '5 geen prijs getoond',
-    NOT JSONHas(toString(properties), 'isStrictlyLowest'), '4 onbekend',
-    toString(properties.isStrictlyLowest) = 'true', '1 aantoonbaar laagste',
-    JSONHas(toString(properties), 'lowestTied'), '2 gedeeld laagste', '3 aantoonbaar niet de laagste') AS prijspositie,
-  countIf(event = 'retailer_impression') AS vertoningen, countIf(event = 'retailer_click') AS klikken,
-  round(100 * countIf(event = 'retailer_click') / nullIf(countIf(event = 'retailer_impression'), 0), 1) AS klikken_per_100_vertoningen
-FROM events
-WHERE event IN ('retailer_impression', 'retailer_click') AND JSONHas(toString(properties), 'pricedCount') AND toInt(properties.pricedCount) >= 2 AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
+SELECT stand AS prijspositie, sum(v_vp) AS vertoningen_viewport,
+  sum(v_kl) AS vertoningen_klikbevestigd,
+  sum(v_vp) + sum(v_kl) AS vertoningen_alle,
+  sum(k) AS klikken_alle,
+  sumIf(k, v_vp > 0) AS klikken_bij_viewportvertoning,
+  sumIf(k, v_vp = 0 AND v_kl > 0) AS klikken_bij_klikbevestigde_vertoning,
+  sumIf(k, v_vp = 0 AND v_kl = 0) AS klikken_zonder_vertoning,
+  round(100 * sumIf(k, v_vp > 0) / nullIf(sum(v_vp), 0), 1) AS klikken_per_100_viewportvertoningen, multiIf(sum(v_vp) >= 500 AND sumIf(k, v_vp > 0) >= 30, '3 beter onderbouwd', sum(v_vp) >= 100 AND sumIf(k, v_vp > 0) >= 10, '2 voorlopig inzicht', '1 indicatief') AS niveau
+FROM (
+  SELECT toString(properties.$session_id) AS sessie, toString(properties.retailer) AS winkel, toString(properties.productSlug) AS product, toString(properties.placement) AS plek, toString(properties.position) AS positie,
+    toString(properties.totalShownEur) AS bedrag, multiIf(toString(properties.priceShown) != 'true', '5 geen prijs getoond', NOT JSONHas(toString(properties), 'isStrictlyLowest'), '4 onbekend', toString(properties.isStrictlyLowest) = 'true', '1 aantoonbaar laagste', JSONHas(toString(properties), 'lowestTied'), '2 gedeeld laagste', '3 aantoonbaar niet de laagste') AS stand,
+    any(toString(properties.page)) AS pagina, any(toString(properties.productType)) AS soort,
+    max(toInt(properties.offerCount)) AS aanbod, max(toInt(properties.presentedCount)) AS getoond, max(toInt(properties.pricedCount)) AS met_prijs,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'visible') AS v_vp,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'click') AS v_kl,
+    countIf(event = 'retailer_click') AS k
+  FROM events
+  WHERE event IN ('retailer_impression', 'retailer_click') AND toString(properties.linkType) != 'actie' AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
+  GROUP BY sessie, winkel, product, plek, positie, bedrag, stand
+)
+WHERE met_prijs >= 2
 GROUP BY prijspositie ORDER BY prijspositie
 ```
 
@@ -242,62 +339,108 @@ GROUP BY prijspositie ORDER BY prijspositie
 `card_chips` is de directe knop op een productkaart, `compare_table` de rijen van "Waar te koop". Oude plekwaarden worden gelezen als het onderdeel dat ze waren (`src/analytics-report/placements.ts`).
 
 ```sql
-SELECT onderdeel, countIf(event = 'retailer_impression') AS vertoningen, countIf(event = 'retailer_click') AS klikken,
-  round(100 * countIf(event = 'retailer_click') / nullIf(countIf(event = 'retailer_impression'), 0), 1) AS klikken_per_100_vertoningen
+SELECT multiIf(plek = 'productpagina', 'compare_table', plek IN ('catalogus', 'zaalkeuze', 'vergelijk', 'artikel', 'schoenencatalogus', 'blackfriday'), 'card_chips', plek) AS onderdeel, sum(v_vp) AS vertoningen_viewport,
+  sum(v_kl) AS vertoningen_klikbevestigd,
+  sum(v_vp) + sum(v_kl) AS vertoningen_alle,
+  sum(k) AS klikken_alle,
+  sumIf(k, v_vp > 0) AS klikken_bij_viewportvertoning,
+  sumIf(k, v_vp = 0 AND v_kl > 0) AS klikken_bij_klikbevestigde_vertoning,
+  sumIf(k, v_vp = 0 AND v_kl = 0) AS klikken_zonder_vertoning,
+  round(100 * sumIf(k, v_vp > 0) / nullIf(sum(v_vp), 0), 1) AS klikken_per_100_viewportvertoningen, multiIf(sum(v_vp) >= 500 AND sumIf(k, v_vp > 0) >= 30, '3 beter onderbouwd', sum(v_vp) >= 100 AND sumIf(k, v_vp > 0) >= 10, '2 voorlopig inzicht', '1 indicatief') AS niveau
 FROM (
-  SELECT event, multiIf(toString(properties.placement) = 'productpagina', 'compare_table', toString(properties.placement) IN ('catalogus', 'zaalkeuze', 'vergelijk', 'artikel', 'schoenencatalogus'), 'card_chips', toString(properties.placement) = 'blackfriday' AND toString(properties.linkType) = 'actie', 'actie_link', toString(properties.placement) = 'blackfriday', 'card_chips', toString(properties.placement)) AS onderdeel
+  SELECT toString(properties.$session_id) AS sessie, toString(properties.retailer) AS winkel, toString(properties.productSlug) AS product, toString(properties.placement) AS plek, toString(properties.position) AS positie,
+    toString(properties.totalShownEur) AS bedrag, multiIf(toString(properties.priceShown) != 'true', '5 geen prijs getoond', NOT JSONHas(toString(properties), 'isStrictlyLowest'), '4 onbekend', toString(properties.isStrictlyLowest) = 'true', '1 aantoonbaar laagste', JSONHas(toString(properties), 'lowestTied'), '2 gedeeld laagste', '3 aantoonbaar niet de laagste') AS stand,
+    any(toString(properties.page)) AS pagina, any(toString(properties.productType)) AS soort,
+    max(toInt(properties.offerCount)) AS aanbod, max(toInt(properties.presentedCount)) AS getoond, max(toInt(properties.pricedCount)) AS met_prijs,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'visible') AS v_vp,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'click') AS v_kl,
+    countIf(event = 'retailer_click') AS k
   FROM events
-  WHERE event IN ('retailer_impression', 'retailer_click') AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
+  WHERE event IN ('retailer_impression', 'retailer_click') AND toString(properties.linkType) != 'actie' AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
+  GROUP BY sessie, winkel, product, plek, positie, bedrag, stand
 )
-GROUP BY onderdeel ORDER BY vertoningen DESC
+GROUP BY onderdeel ORDER BY vertoningen_viewport DESC
 ```
 
 ### 8. Winkelprestaties per productcategorie en paginasoort
 
 ```sql
-SELECT toString(properties.productType) AS soort, toString(properties.page) AS pagina, toString(properties.retailer) AS winkel,
-  countIf(event = 'retailer_impression') AS vertoningen, countIf(event = 'retailer_click') AS klikken
-FROM events
-WHERE event IN ('retailer_impression', 'retailer_click') AND toString(properties.linkType) != 'actie' AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
-GROUP BY soort, pagina, winkel ORDER BY vertoningen DESC LIMIT 100
+SELECT soort, pagina, winkel, sum(v_vp) AS vertoningen_viewport,
+  sum(v_kl) AS vertoningen_klikbevestigd,
+  sum(v_vp) + sum(v_kl) AS vertoningen_alle,
+  sum(k) AS klikken_alle,
+  sumIf(k, v_vp > 0) AS klikken_bij_viewportvertoning,
+  sumIf(k, v_vp = 0 AND v_kl > 0) AS klikken_bij_klikbevestigde_vertoning,
+  sumIf(k, v_vp = 0 AND v_kl = 0) AS klikken_zonder_vertoning,
+  round(100 * sumIf(k, v_vp > 0) / nullIf(sum(v_vp), 0), 1) AS klikken_per_100_viewportvertoningen, multiIf(sum(v_vp) >= 500 AND sumIf(k, v_vp > 0) >= 30, '3 beter onderbouwd', sum(v_vp) >= 100 AND sumIf(k, v_vp > 0) >= 10, '2 voorlopig inzicht', '1 indicatief') AS niveau
+FROM (
+  SELECT toString(properties.$session_id) AS sessie, toString(properties.retailer) AS winkel, toString(properties.productSlug) AS product, toString(properties.placement) AS plek, toString(properties.position) AS positie,
+    toString(properties.totalShownEur) AS bedrag, multiIf(toString(properties.priceShown) != 'true', '5 geen prijs getoond', NOT JSONHas(toString(properties), 'isStrictlyLowest'), '4 onbekend', toString(properties.isStrictlyLowest) = 'true', '1 aantoonbaar laagste', JSONHas(toString(properties), 'lowestTied'), '2 gedeeld laagste', '3 aantoonbaar niet de laagste') AS stand,
+    any(toString(properties.page)) AS pagina, any(toString(properties.productType)) AS soort,
+    max(toInt(properties.offerCount)) AS aanbod, max(toInt(properties.presentedCount)) AS getoond, max(toInt(properties.pricedCount)) AS met_prijs,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'visible') AS v_vp,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'click') AS v_kl,
+    countIf(event = 'retailer_click') AS k
+  FROM events
+  WHERE event IN ('retailer_impression', 'retailer_click') AND toString(properties.linkType) != 'actie' AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
+  GROUP BY sessie, winkel, product, plek, positie, bedrag, stand
+)
+GROUP BY soort, pagina, winkel ORDER BY vertoningen_viewport DESC LIMIT 100
 ```
 
 ### 9. Verkeerskwaliteit van de vertoningen
 
-Ruwe vertoningen per verkeersgroep, **zonder** het bezoekersfilter, over alle hosts. Hier zie je hoeveel van de ruwe vertoningen buiten de commerciële rapportage vallen.
+Ruwe vertoningen per verkeersgroep en soort (`visible` of `click`), **zonder** het bezoekersfilter, over alle hosts. Hier zie je hoeveel van de ruwe vertoningen buiten de commerciële rapportage vallen.
 
 ```sql
-SELECT {TRAFFIC_SEGMENT} AS groep, count() AS vertoningen, uniq(toString(properties.$session_id)) AS sessies
+SELECT {TRAFFIC_SEGMENT} AS groep, toString(properties.trigger) AS soort, count() AS vertoningen, uniq(toString(properties.$session_id)) AS sessies
 FROM events
 WHERE event = 'retailer_impression' AND timestamp >= <start>
-GROUP BY groep ORDER BY vertoningen DESC
+GROUP BY groep, soort ORDER BY vertoningen DESC
 ```
 
 ### 10. Klikken zonder passende vertoning
 
-Eén `GROUP BY` op sessie, winkel, product, plek en positie. Verwacht na een dag na de livegang bijna nul; elke klik zonder vertoning is een koppelfout of een oude tab.
+Eén `GROUP BY` op sessie, winkel, product, plek, positie, bedrag en stand. Verwacht een dag na de livegang bijna nul in `zonder_vertoning`; elke klik zonder vertoning is een koppelfout of een oude tab. `alleen_klikbevestigd` is geen fout: de knop was niet lang genoeg in beeld.
 
 ```sql
-SELECT count() AS contexten_met_klik, countIf(vertoningen = 0) AS contexten_zonder_vertoning, sumIf(klikken, vertoningen = 0) AS klikken_zonder_vertoning, sum(klikken) AS klikken_totaal
+SELECT count() AS contexten_met_klik, countIf(v_vp > 0) AS met_viewportvertoning, countIf(v_vp = 0 AND v_kl > 0) AS alleen_klikbevestigd,
+  countIf(v_vp = 0 AND v_kl = 0) AS zonder_vertoning, sumIf(k, v_vp = 0 AND v_kl = 0) AS klikken_zonder_vertoning, sum(k) AS klikken_alle
 FROM (
   SELECT toString(properties.$session_id) AS sessie, toString(properties.retailer) AS winkel, toString(properties.productSlug) AS product, toString(properties.placement) AS plek, toString(properties.position) AS positie,
-    countIf(event = 'retailer_click') AS klikken, countIf(event = 'retailer_impression') AS vertoningen
+    toString(properties.totalShownEur) AS bedrag, multiIf(toString(properties.priceShown) != 'true', '5 geen prijs getoond', NOT JSONHas(toString(properties), 'isStrictlyLowest'), '4 onbekend', toString(properties.isStrictlyLowest) = 'true', '1 aantoonbaar laagste', JSONHas(toString(properties), 'lowestTied'), '2 gedeeld laagste', '3 aantoonbaar niet de laagste') AS stand,
+    any(toString(properties.page)) AS pagina, any(toString(properties.productType)) AS soort,
+    max(toInt(properties.offerCount)) AS aanbod, max(toInt(properties.presentedCount)) AS getoond, max(toInt(properties.pricedCount)) AS met_prijs,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'visible') AS v_vp,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'click') AS v_kl,
+    countIf(event = 'retailer_click') AS k
   FROM events
   WHERE event IN ('retailer_impression', 'retailer_click') AND toString(properties.linkType) != 'actie' AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
-  GROUP BY sessie, winkel, product, plek, positie
+  GROUP BY sessie, winkel, product, plek, positie, bedrag, stand
 )
-WHERE klikken > 0
+WHERE k > 0
 ```
 
-### 11. Gewone en door klik bevestigde vertoningen
+### 11. Viewportvertoningen en door klik bevestigde vertoningen
 
-Het aandeel `click` zegt hoe vaak een klik sneller was dan 500 ms of een knop nooit lang genoeg in beeld was. Een hoog aandeel wijst op een te strenge drempel.
+`aandeel_klikbevestigd_van_vertoningen_pct` en `klikbevestigde_vertoningen_per_100_klikken` zeggen hoe vaak een klik sneller was dan 500 ms of op een knop kwam die nooit lang genoeg in beeld was. Een hoog aandeel wijst op een te strenge drempel of een knop die vlak onder de rand van het scherm staat. De door klik bevestigde vertoningen zelf horen niet in de noemer van de hoofdmaat.
 
 ```sql
-SELECT toString(properties.trigger) AS soort, count() AS vertoningen, round(100 * count() / sum(count()) OVER (), 1) AS aandeel_pct
-FROM events
-WHERE event = 'retailer_impression' AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
-GROUP BY soort ORDER BY vertoningen DESC
+SELECT sum(v_vp) AS vertoningen_viewport, sum(v_kl) AS vertoningen_klikbevestigd,
+  round(100 * sum(v_kl) / nullIf(sum(v_vp) + sum(v_kl), 0), 1) AS aandeel_klikbevestigd_van_vertoningen_pct,
+  round(100 * sum(v_kl) / nullIf(sum(k), 0), 1) AS klikbevestigde_vertoningen_per_100_klikken
+FROM (
+  SELECT toString(properties.$session_id) AS sessie, toString(properties.retailer) AS winkel, toString(properties.productSlug) AS product, toString(properties.placement) AS plek, toString(properties.position) AS positie,
+    toString(properties.totalShownEur) AS bedrag, multiIf(toString(properties.priceShown) != 'true', '5 geen prijs getoond', NOT JSONHas(toString(properties), 'isStrictlyLowest'), '4 onbekend', toString(properties.isStrictlyLowest) = 'true', '1 aantoonbaar laagste', JSONHas(toString(properties), 'lowestTied'), '2 gedeeld laagste', '3 aantoonbaar niet de laagste') AS stand,
+    any(toString(properties.page)) AS pagina, any(toString(properties.productType)) AS soort,
+    max(toInt(properties.offerCount)) AS aanbod, max(toInt(properties.presentedCount)) AS getoond, max(toInt(properties.pricedCount)) AS met_prijs,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'visible') AS v_vp,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'click') AS v_kl,
+    countIf(event = 'retailer_click') AS k
+  FROM events
+  WHERE event IN ('retailer_impression', 'retailer_click') AND toString(properties.linkType) != 'actie' AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
+  GROUP BY sessie, winkel, product, plek, positie, bedrag, stand
+)
 ```
 
 ### 12. Dagelijks en maandelijks volume
@@ -305,10 +448,10 @@ GROUP BY soort ORDER BY vertoningen DESC
 Voor het bewaken van de kosten (onderdeel 9). Voor het maandtotaal: dezelfde query met `toStartOfMonth(timestamp)` in plaats van `toDate(timestamp)`.
 
 ```sql
-SELECT toDate(timestamp) AS dag, event, count() AS aantal
+SELECT toDate(timestamp) AS dag, event, toString(properties.trigger) AS soort, count() AS aantal
 FROM events
 WHERE event IN ('retailer_impression', 'retailer_click', 'offer_block_view') AND timestamp >= now() - INTERVAL 30 DAY
-GROUP BY dag, event ORDER BY dag DESC, event
+GROUP BY dag, event, soort ORDER BY dag DESC, event, soort
 ```
 
 ### 13. Aandeel in vertoningen en in klikken
@@ -316,14 +459,24 @@ GROUP BY dag, event ORDER BY dag DESC, event
 Een winkel met een groter aandeel klikken dan vertoningen wordt vaker gekozen dan hij getoond wordt; omgekeerd wordt hij vaak getoond zonder gekozen te worden.
 
 ```sql
-SELECT winkel, vertoningen, klikken, round(100 * vertoningen / sum(vertoningen) OVER (), 1) AS aandeel_vertoningen_pct, round(100 * klikken / nullIf(sum(klikken) OVER (), 0), 1) AS aandeel_klikken_pct
+SELECT winkel, vertoningen_viewport, klikken_alle,
+  round(100 * vertoningen_viewport / nullIf(sum(vertoningen_viewport) OVER (), 0), 1) AS aandeel_viewportvertoningen_pct,
+  round(100 * klikken_alle / nullIf(sum(klikken_alle) OVER (), 0), 1) AS aandeel_klikken_pct
 FROM (
-  SELECT toString(properties.retailer) AS winkel, countIf(event = 'retailer_impression') AS vertoningen, countIf(event = 'retailer_click') AS klikken
+  SELECT winkel, sum(v_vp) AS vertoningen_viewport, sum(k) AS klikken_alle FROM (
+  SELECT toString(properties.$session_id) AS sessie, toString(properties.retailer) AS winkel, toString(properties.productSlug) AS product, toString(properties.placement) AS plek, toString(properties.position) AS positie,
+    toString(properties.totalShownEur) AS bedrag, multiIf(toString(properties.priceShown) != 'true', '5 geen prijs getoond', NOT JSONHas(toString(properties), 'isStrictlyLowest'), '4 onbekend', toString(properties.isStrictlyLowest) = 'true', '1 aantoonbaar laagste', JSONHas(toString(properties), 'lowestTied'), '2 gedeeld laagste', '3 aantoonbaar niet de laagste') AS stand,
+    any(toString(properties.page)) AS pagina, any(toString(properties.productType)) AS soort,
+    max(toInt(properties.offerCount)) AS aanbod, max(toInt(properties.presentedCount)) AS getoond, max(toInt(properties.pricedCount)) AS met_prijs,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'visible') AS v_vp,
+    countIf(event = 'retailer_impression' AND toString(properties.trigger) = 'click') AS v_kl,
+    countIf(event = 'retailer_click') AS k
   FROM events
   WHERE event IN ('retailer_impression', 'retailer_click') AND toString(properties.linkType) != 'actie' AND timestamp >= <start> AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND {VISITOR}
-  GROUP BY winkel
+  GROUP BY sessie, winkel, product, plek, positie, bedrag, stand
+) GROUP BY winkel
 )
-ORDER BY vertoningen DESC
+ORDER BY vertoningen_viewport DESC
 ```
 
 ## 9. Voorbeelden van betrouwbare aggregaties
@@ -336,7 +489,7 @@ ORDER BY vertoningen DESC
 ## 10. Controles op ontbrekende vertoningen
 
 1. Query 10: klikken zonder vertoning (verwacht bijna nul vanaf een dag na de livegang).
-2. Query 11: het aandeel `click` onder de vertoningen. Een groot aandeel wijst op te weinig tijd in beeld, een winkelknop die meteen bovenaan staat, of een drempel die niet past.
+2. Query 11: het aandeel door klik bevestigde vertoningen. Een groot aandeel wijst op een te strenge drempel; bereken de hoofdmaat dan alleen over de viewportvertoningen en meld het aandeel erbij.
 3. Query 12: de verhouding vertoningen en klikken per dag. Een plotseling lage verhouding na een deploy wijst op een kapotte observer.
 4. Vergelijk het aantal `offer_block_view` per dag met de vertoningen: elke blokweergave met minstens één rij hoort minstens één vertoning te hebben.
 5. Query 9: de ruwe vertoningen per verkeersgroep; stijgt `visitor` plotseling zonder dat het verkeer stijgt, dan komt er nieuw verdacht verkeer bij.
@@ -350,6 +503,7 @@ ORDER BY vertoningen DESC
 - **Wachtrij:** een vertoning die vóór het laden van PostHog klaar is, wacht in de wachtrij. Vertoningen mogen hoogstens 30 van de 50 plaatsen bezetten, zodat ze `quiz_start` en klikken niet verdringen. Boven die grens vallen ze weg tijdens het laden (hoogstens een seconde na de eerste weergave).
 - **`presentedCount` en `pricedCount` zijn van dat moment.** Opent de bezoeker een ingeklapt blok, dan hebben rijen die later in beeld komen een groter `presentedCount` dan rijen die al geteld waren. Een klik op een rij die al geteld was, heeft het `presentedCount` van het klikmoment.
 - **Hetzelfde product tweemaal op dezelfde plek met dezelfde positie en hetzelfde bedrag** telt in één paginaweergave één keer.
+- **Een klik bij een door klik bevestigde vertoning is geen gewone conversie.** De knop was niet lang genoeg in beeld, bijvoorbeeld door een snelle tik of een knop onderaan het scherm. Houd die klikken uit de hoofdmaat en rapporteer ze apart (kolom `klikken_bij_klikbevestigde_vertoning`).
 - **Alleen de schoenwijzer en de rijen daarin:** de vraag over pijn, blessure en blaren (vraag 7) komt niet in het event; de vertoning heeft alleen de gewone winkelcontext.
 
 ## 12. Verwacht volume en kosten

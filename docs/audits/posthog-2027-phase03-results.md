@@ -10,7 +10,7 @@ Datum: 2026-12-06 (bouw en tests). Branch `feature/posthog-retailer-impressions`
 - **Nieuw naast de klik:** `presentedCount` (hoeveel knoppen het blok toonde) en `pricedCount` (hoeveel winkels een actuele prijs hadden), zodat beschikbaar, gepresenteerd en met prijs te onderscheiden zijn. Ook toegevoegd aan `retailer_click`; verder is de klik ongewijzigd.
 - **Schoenwijzer:** het advies stuurt nu ook `offer_block_view` (ontbrak).
 - **Volume en kosten:** verwacht 1 tot 10 extra events per bezoek (3 als uitgangspunt). Onder 100.000 bezoeken per maand blijft het totaal onder de gratis 1 miljoen events van PostHog bij het verwachte scenario. Geen extra kosten verwacht bij de huidige omvang.
-- **Niet gedaan:** geen wijziging aan winkelrangschikking, prijsvergelijking, SEO, privacyverklaring, deployment of PostHog-instellingen.
+- **Niet gedaan:** geen wijziging aan winkelrangschikking, prijsvergelijking, SEO, deployment of PostHog-instellingen. De privacyverklaring kreeg wel één zin (versie 1.11, besluit eigenaar 2026-12-06, zie onderdeel 17).
 
 ## 2. Gekozen implementatieontwerp
 
@@ -76,7 +76,7 @@ Waarom de twee extra eigenschappen: zonder `presentedCount` is "positie 1 bij me
 
 ## 7. Ontdubbelingslogica
 
-Per paginaweergave hoogstens één vertoning per winkel, product, plek, positie en getoond bedrag. Tabel met alle situaties (terugscrollen, StrictMode, tabwissel, inklappen, maatkeuze, nieuwe paginaweergave): handover, onderdeel 3. Een gewijzigd bedrag of een gewijzigde positie is een andere vertoning, want de bezoeker ziet iets anders; een gewijzigd `presentedCount` niet.
+Per paginaweergave hoogstens één vertoning per winkel, product, plek, positie en getoond bedrag. Tabel met alle situaties (terugscrollen, StrictMode, tabwissel, inklappen, maatkeuze, nieuwe paginaweergave): handover, onderdeel 3. Een gewijzigd bedrag of een gewijzigde positie is een andere vertoning, want de bezoeker ziet iets anders; een gewijzigd `offerCount` of `presentedCount` niet. Na de eindreview zitten ook de verzendkosten, de bekende verzendkosten, de prijsstand (`isStrictlyLowest`, `lowestTied`) en `pricedCount` in de sleutel, want ook dan ziet de bezoeker iets anders; een wissel van lengte of maat zonder ander getoond bedrag geeft geen nieuwe vertoning.
 
 Geteste randen: de timer die in het midden van de halve seconde door een StrictMode-remount wordt onderbroken geeft precies één vertoning; een nieuwe pagina met knoppen wist de set, een pagina zonder knoppen daarna ook; elke terugkeer naar een eerder bezochte pagina telt als een nieuwe paginaweergave.
 
@@ -89,7 +89,7 @@ Klikken per 100 vertoningen, vertoningsconversie, sessieconversie per winkel, co
 - **Geen nieuwe gegevens:** de eigenschappen zijn die van `retailer_click`. Geen zoektekst, lichaamslengte, advies- of schoenwijzerantwoorden (vraag 7 blijft in de browser), geen volledige affiliate-URL, geen persoonlijke kenmerken.
 - **Geen nieuwe identificatie:** de ontdubbeling staat in het geheugen van de pagina en wordt bij het verlaten gewist; er is niets opgeslagen en er is geen presentatie-ID.
 - **Bestaande instellingen onaangeroerd:** cookieless mode, persistence, `person_profiles: identified_only`, IP-anonimisering, de schoonmaak van opdracht 02 (`before_send`) en de uitsluiting van intern en eigen geautomatiseerd verkeer. De eindtoets met de echte PostHog-bibliotheek (alle verzoeken lokaal onderschept, niets verstuurd) liet zien dat een zoekpagina-bezoek geen zoekterm in een event achterlaat.
-- **Privacyverklaring:** de tekst noemt het tellen van klikken op winkellinks, maar niet dat ook wordt geteld welke winkelknoppen in beeld waren. Dat is dezelfde soort anonieme statistiek, zonder koppeling aan een persoon. **Voorstel voor de eigenaar (niet doorgevoerd, de tekst is niet gewijzigd):** één zin erbij, bijvoorbeeld "en welke winkelknoppen in beeld waren". Besluit aan de eigenaar.
+- **Privacyverklaring:** aangevuld in versie 1.11 (2026-12-06, besluit eigenaar) met de zin "Om onze product- en prijsvergelijking te verbeteren, meten wij onder andere welke winkelaanbiedingen op het scherm zichtbaar zijn en welke links naar webwinkels worden aangeklikt." Geen claim van volledige anonimiteit.
 - **Risico:** het verdachte verkeerssegment (opdracht 02) genereert ook vertoningen. Het filter in de queries houdt dat uit de rapportage; de ruwe vertoningen blijven in PostHog (query 9).
 
 ## 10. Performancebeoordeling
@@ -119,11 +119,11 @@ Klikken per 100 vertoningen, vertoningsconversie, sessieconversie per winkel, co
 
 ## 12. Testresultaten
 
-- **Eenheids- en integratietests:** 2.987 tests groen in 194 bestanden, waarvan 37 nieuw (23 voor de observer en de ontdubbeling, 9 voor de context van knoppen en klikken, 5 voor de bestemming van het event) en twee bestaande testbestanden aangepast. Nieuw: zichtbaarheid (halve knop, korter dan 500 ms, tabblad op de achtergrond, tabwissel in het midden, ingeklapte knop), ontdubbeling (terugscrollen, re-render, StrictMode, remount, heropenen, andere winkel, product of plek, nieuw bedrag of positie, nieuwe paginaweergave), snelle klik (impressie eerst, nooit dubbel, herhaalde klik, zonder `IntersectionObserver`), context (productkaart met één van meerdere winkels, kaart met één winkel, ingeklapte rijen, gelijke eigenschappen voor klik en vertoning, rechterklik zonder event), bestemming (alleen PostHog, geen Simple Analytics-wachtrij, intern en geautomatiseerd verkeer uitgesloten, grens in de wachtrij).
+- **Eenheids- en integratietests:** 3.000 tests groen in 194 bestanden, waarvan 50 nieuw (37 plus 13 na de eindreview: ontdubbeling en laagste-stand, privacyzin) (23 voor de observer en de ontdubbeling, 9 voor de context van knoppen en klikken, 5 voor de bestemming van het event) en twee bestaande testbestanden aangepast. Nieuw: zichtbaarheid (halve knop, korter dan 500 ms, tabblad op de achtergrond, tabwissel in het midden, ingeklapte knop), ontdubbeling (terugscrollen, re-render, StrictMode, remount, heropenen, andere winkel, product of plek, nieuw bedrag of positie, nieuwe paginaweergave), snelle klik (impressie eerst, nooit dubbel, herhaalde klik, zonder `IntersectionObserver`), context (productkaart met één van meerdere winkels, kaart met één winkel, ingeklapte rijen, gelijke eigenschappen voor klik en vertoning, rechterklik zonder event), bestemming (alleen PostHog, geen Simple Analytics-wachtrij, intern en geautomatiseerd verkeer uitgesloten, grens in de wachtrij).
 - **Lint** (3 bestaande waarschuwingen, geen fouten), **typecheck** en **build:** groen.
 - **Browsertest op de productiebuild**, met de echte PostHog-bibliotheek, de host omgezet naar localhost en alle PostHog-verzoeken lokaal onderschept (er is niets naar PostHog verstuurd); winkelhosts geblokkeerd, geen echte klik op een partnerlink: een catalogus (5 vertoningen na zes scrolstappen met pauzes, geen dubbele sleutel bij een tweede ronde), snel scrollen (alleen de knoppen op de eindplek), een stickpagina (vier rijen met de juiste positie, prijs en `presentedCount`), een snelle klik op een nog niet geziene rij (`trigger: click` vóór de klik, tweede klik zonder nieuwe vertoning), mobiel (375 breed), navigatie naar een product en terug (nieuwe paginaweergave telt opnieuw), en geen zoekterm in welk event dan ook.
 - **SEO:** zie onderdeel 10.
-- **Niet kunnen uitvoeren:** de stickwijzer en schoenwijzer als complete flow in de browser (de antwoorden zijn afhankelijk van invoer); de gedeelde componenten zijn getest via de rijen en kaarten, en het schoenadvies via de type- en renderproef.
+- **Niet kunnen uitvoeren:** niets meer van de gevraagde browserflows; zie onderdeel 17 voor de complete stickwijzer- en schoenwijzerflow en voor wat daarin niet uitlokbaar was.
 
 ## 13. Historische compatibiliteit
 
@@ -134,7 +134,7 @@ Zie handover, onderdeel 7. `retailer_click` en `offer_block_view` blijven in bet
 - PostHog-metingen blijven een ondergrens (blokkers, contextmenu, vertoning in de laatste halve seconde van een bezoek).
 - Een knop die door een andere laag wordt bedekt telt als in beeld.
 - Cookieloos: koppeling van vertoning en klik alleen binnen één sessie en dag.
-- De steekproef is klein; de eerste weken geven richting, geen bewijs. De leesregel voor "indicatief" in de handover is een voorstel.
+- De steekproef is klein; de eerste weken geven richting, geen bewijs. De leesregels in de handover (indicatief, voorlopig inzicht, beter onderbouwd) zijn door de eigenaar vastgesteld; ze zijn geen statistische significantie en kleine aantallen blijven altijd zichtbaar.
 - Het verdachte verkeerssegment blijft een vermoeden; het filter is een rapportagefilter.
 - De drempels (50%, 500 ms) zijn voorgesteld en onbewezen voor deze site; query 11 helpt ze te beoordelen.
 - Een winkelknop buiten `RetailerLink` en `ShopPromoLink` zou niet gemeten worden.
@@ -154,4 +154,22 @@ Pas **na de eerste dagelijkse build na de merge**, en niet voor opdracht 02 in p
 
 - **Opdracht 04 (funnels):** de koppeling vertoning en klik werkt alleen binnen een sessie; geen funnel over dagen. De stappen "blok gezien" (`offer_block_view`), "knop gezien" (`retailer_impression`) en "klik" (`retailer_click`) zijn bruikbaar binnen één sessie. De steekproef bepaalt of een funnel zinvol is.
 - **Opdracht 05 (dashboards):** gebruik de dertien queries uit de handover; toon altijd aantallen naast percentages, houd positie 1 bij één aanbieder gescheiden, en lees het bezoekersfilter als rapportagefilter, niet als bewijs van menselijke bezoekers.
-- **Vragen voor de eigenaar:** akkoord op de leesregel "indicatief onder 100 vertoningen of 10 klikken"; besluit over de zin in de privacyverklaring; besluit over de 72 events met zoektekst (opdracht 02).
+- **Vragen voor de eigenaar:** besluit over de 72 events met zoektekst (opdracht 02). De leesregels en de privacyzin zijn besloten (onderdeel 17).
+
+## 17. Eindreview (2026-12-06)
+
+**Besluiten van de eigenaar.** (1) Drempel 50% en 500 ms aanvaard, met aparte registratie van vertoningen via zichtbaarheid (`trigger: visible`) en via een klik (`trigger: click`). (2) Leesregels: onder 100 vertoningen of onder 10 klikken is het *indicatief*; vanaf 100 vertoningen en 10 klikken *voorlopig inzicht*; vanaf 500 vertoningen en 30 klikken *beter onderbouwd*. Dit is geen statistische significantie en kleine aantallen worden nooit verborgen. (3) Eén zin erbij in de privacyverklaring (versie 1.11). (4) IndexNow krijgt een aparte PR; niet in #391.
+
+**HogQL en `trigger`.** De queries in de handover onderscheiden nu: alle vertoningen, vertoningen via zichtbaarheid, vertoningen via een klik, klikken bij een zichtbare vertoning en klikken bij een klikvertoning. Elke verhouding heeft een eigen teller en noemer; nooit alle klikken gedeeld door alleen de zichtbare vertoningen. Het niveau (indicatief, voorlopig, beter onderbouwd) staat als kolom bij de hoofdverhouding.
+
+**Extra ontdubbelingstests.** Een wissel van lengte of maat zonder andere prijs geeft geen nieuwe vertoning; een ander `presentedCount` of `offerCount` ook niet; andere verzendkosten, een andere prijsstand en een ander `pricedCount` wel; hetzelfde product in twee commerciële blokken telt apart per plek. Eén echte fout gevonden en gerepareerd: de sleutel miste de verzendkosten, de prijsstand en `pricedCount`, waardoor een zichtbare wijziging (bijvoorbeeld een nieuwe "laagste totaalprijs"-stand) niet als nieuwe vertoning telde. Verder geen extra events.
+
+**Browsertests met de volledige flows** (productiebuild, echte PostHog-bibliotheek, alle PostHog-verzoeken lokaal onderschept, partnerhosts geblokkeerd, klik zonder navigatie):
+- *Stickwijzer:* van start tot "Onze aanbevelingen": `quiz_start` en `quiz_complete` één keer; twee `offer_block_view` en twee vertoningen (positie 1, `presentedCount` 1, `pricedCount` 1, `adviceRank` 1 en 2, bedrag zoals getoond); geen dubbele vertoningen; een gesimuleerde klik gaf één `retailer_click` met dezelfde commerciële eigenschappen als de vertoning en geen tweede vertoning.
+- *Schoenwijzer:* alle vragen tot "Jouw schoenadvies", inclusief de pasvraag "eigen inlegzolen of een brace": `offer_block_view` met plek `schoenwijzer` (twee blokken), drie vertoningen met de juiste positie, `offerCount`, `presentedCount`, `pricedCount` en de laagste-stand (bij twee winkels met bekende verzendkosten: de goedkoopste `isStrictlyLowest: true`, de ander `false`). Geen enkel event bevatte een antwoord uit de wijzer of een zoekterm. Klik: één `retailer_click`, geen extra vertoning.
+- *Niet uitlokbaar:* een verborgen of ingeklapte rij. In de twee flows toonde elk advies hoogstens twee winkels, dus er was niets verborgen. De uitklapknop ("Toon nog N winkels") wordt in de productie-UI nergens gebruikt; alleen de link "Vergelijk alle N winkels" bestaat, en de rest wordt dan niet gerenderd en dus niet gemeten. Dat gedrag is gedekt door de unit-tests (`presentedCount` en `offerCount` op de knoppen) en de stickpagina-test uit onderdeel 12.
+- Het enige verzoek buiten localhost was een productafbeelding van bol.com (geblokkeerd); geen enkele partnerlink of tracker is aangeroepen.
+
+**Opdracht 02 in deze PR.** De correcties voor de laagste prijs zijn onderdeel van de branch (`clickPriceFor`, vier standen plus `isLowestShown`). Onbekende verzendkosten worden nooit als laagste bevestigd (`isStrictlyLowest` is dan afwezig, zie de stickwijzer: `shippingKnown` waar en alleen dan een stand); de vertoning en de klik gebruiken dezelfde functie, dus ze kunnen niet uiteenlopen (test "lowest-price consistency"). De volgorde van de winkels is ongewijzigd.
+
+**IndexNow.** Aparte PR, buiten #391 (zie de decision log van 2026-12-06).

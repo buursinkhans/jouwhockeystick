@@ -159,3 +159,121 @@ describe('the impression says the same as the click (same context, no other pric
     expect(sent).toEqual([]);
   });
 });
+
+// Final review of opdracht 03: when does a changed context count as another thing seen?
+const { retailerContext } = await import('@/lib/analytics/retailerClick');
+const { clickPriceFor } = await import('@/lib/analytics/retailerClick');
+const stateKey = (over: Record<string, unknown> = {}, price: Record<string, unknown> = {}, offerOver: Record<string, unknown> = {}) =>
+  impressionKey(
+    retailerContext({
+      retailer: 'passasports',
+      brand: 'Grays',
+      productName: 'Grays Test',
+      placement: 'compare_table',
+      linkType: 'product',
+      network: 'tradetracker',
+      offer: { position: 2, offerCount: 4, presentedCount: 4, pricedCount: 4, priceShown: true, ...offerOver },
+      product: { productSlug: 'grays-test', productType: 'stick', checked: true },
+      price: { priceEur: 100, shippingEur: 0, totalShownEur: 100, shippingKnown: true, isStrictlyLowest: false, ...price },
+      ...over,
+    }),
+  );
+
+describe('what counts as another impression (key of the thing seen)', () => {
+  it('a size or length choice that changes nothing the visitor sees is not a new impression', () => {
+    expect(stateKey()).toBe(stateKey());
+  });
+
+  it('a changed number of buttons or shops is not: opening a folded block does not count its open rows again', () => {
+    expect(stateKey({}, {}, { presentedCount: 2 })).toBe(stateKey({}, {}, { presentedCount: 4 }));
+    expect(stateKey({}, {}, { offerCount: 3 })).toBe(stateKey({}, {}, { offerCount: 4 }));
+  });
+
+  it('a changed amount, shipping or position is another impression', () => {
+    expect(stateKey({}, { priceEur: 110, totalShownEur: 110 })).not.toBe(stateKey());
+    expect(stateKey({}, { shippingEur: 4.95, totalShownEur: 104.95 })).not.toBe(stateKey());
+    // The same total with another split of price and shipping is a different line on the button.
+    expect(stateKey({}, { priceEur: 95, shippingEur: 5, totalShownEur: 100 })).not.toBe(stateKey());
+    expect(stateKey({}, {}, { position: 1 })).not.toBe(stateKey());
+  });
+
+  it('unknown shipping against known shipping is another impression', () => {
+    const unknown = { priceEur: 100, totalShownEur: 100, shippingKnown: false };
+    expect(stateKey({}, { shippingEur: undefined, ...unknown })).not.toBe(stateKey());
+  });
+
+  it('a changed standing among the shops (the badge appears or goes) is another impression', () => {
+    const lowest = stateKey({}, { isStrictlyLowest: true });
+    const notLowest = stateKey({}, { isStrictlyLowest: false });
+    const tied = stateKey({}, { isStrictlyLowest: false, lowestTied: true });
+    const unknown = stateKey({}, { isStrictlyLowest: undefined });
+    expect(new Set([lowest, notLowest, tied, unknown]).size).toBe(4);
+  });
+
+  it('a changed number of shops with a price is another impression', () => {
+    expect(stateKey({}, {}, { pricedCount: 3 })).not.toBe(stateKey({}, {}, { pricedCount: 4 }));
+  });
+
+  it('the same product in two commercial blocks is two impressions', () => {
+    expect(stateKey({ placement: 'card_chips' })).not.toBe(stateKey({ placement: 'compare_table' }));
+    expect(stateKey({ placement: 'stickwijzer' })).not.toBe(stateKey({ placement: 'compare_table' }));
+  });
+
+  it('another shop or another product is another impression', () => {
+    expect(stateKey({ retailer: 'daka' })).not.toBe(stateKey());
+    expect(stateKey({ product: { productSlug: 'other', productType: 'stick', checked: true } })).not.toBe(stateKey());
+  });
+});
+
+describe('lowest total price: impression and click agree, and unknown shipping is never provably the lowest', () => {
+  const impressionAndClick = (offers: Offer[], index: number) => {
+    sent.length = 0;
+    resetImpressions();
+    const link = rows(offers, 99)[index]!;
+    let element!: ReactElement<{ onClick: (e: unknown) => void }>;
+    const Probe = () => {
+      element = (RetailerLink as unknown as (p: unknown) => ReactElement<{ onClick: (e: unknown) => void }>)(link.props);
+      return null;
+    };
+    renderToStaticMarkup(createElement(Probe));
+    element.props.onClick({ nativeEvent: { type: 'click', button: 0, detail: 1 } });
+    const impression = sent.find((e) => e.name === 'retailer_impression')!;
+    const click = sent.find((e) => e.name === 'retailer_click')!;
+    return { impression, click };
+  };
+
+  it('unknown shipping on the cheapest price: no isStrictlyLowest, on both events', () => {
+    const offers = [offer({ ...BOL, priceEur: 100, shippingEur: null }), offer({ ...PASSA, priceEur: 105, shippingEur: 0 })];
+    const first = impressionAndClick(offers, 0);
+    expect(first.click).not.toHaveProperty('isStrictlyLowest');
+    expect(first.impression).not.toHaveProperty('isStrictlyLowest');
+    expect(first.click).toMatchObject({ shippingKnown: false, totalShownEur: 100 });
+    expect(first.click).not.toHaveProperty('shippingEur');
+  });
+
+  it('free shipping is 0, a provably lower total is the lowest, a higher one is provably not', () => {
+    const offers = [offer({ ...BOL, priceEur: 100, shippingEur: 0 }), offer({ ...PASSA, priceEur: 100, shippingEur: 4.95 })];
+    const low = impressionAndClick(offers, 0);
+    expect(low.click).toMatchObject({ shippingEur: 0, shippingKnown: true, isStrictlyLowest: true });
+    const high = impressionAndClick(offers, 1);
+    expect(high.click).toMatchObject({ isStrictlyLowest: false });
+    expect(high.click).not.toHaveProperty('lowestTied');
+  });
+
+  it('an equal total is shared: false with lowestTied, on both events', () => {
+    const offers = [offer({ ...BOL, priceEur: 100, shippingEur: 0 }), offer({ ...PASSA, priceEur: 95, shippingEur: 5 })];
+    const a = impressionAndClick(offers, 0);
+    expect(a.click).toMatchObject({ isStrictlyLowest: false, lowestTied: true });
+    expect(a.impression).toMatchObject({ isStrictlyLowest: false, lowestTied: true });
+  });
+
+  it('the impression and the click carry the same price facts as clickPriceFor gives', () => {
+    const offers = [offer({ ...BOL, priceEur: 99.999, shippingEur: 0 }), offer({ ...PASSA, priceEur: 120, shippingEur: 4.95 })];
+    const { impression, click } = impressionAndClick(offers, 1);
+    const expected = clickPriceFor(offers[1]!, offers, true);
+    for (const key of ['priceEur', 'shippingEur', 'totalShownEur', 'shippingKnown', 'isStrictlyLowest', 'isLowestShown'] as const) {
+      expect(impression[key]).toEqual(expected[key]);
+      expect(click[key]).toEqual(expected[key]);
+    }
+  });
+});

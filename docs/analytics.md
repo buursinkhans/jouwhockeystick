@@ -381,7 +381,8 @@ Een winkelvertoning is iets anders dan `offer_block_view`: dat event meldt dat h
 - **Niet gemeten:** knoppen buiten beeld, bedekte knoppen worden wel als in beeld gezien, en vertoningen in de laatste halve seconde van een bezoek.
 - **Koppeling met de klik:** dezelfde sessie, winkel, `productSlug`, `placement` en `position`, binnen één dag; geen join, tel beide in één `GROUP BY`. Geen klik-ID.
 - **Verkeer:** dezelfde verkeersgroepen en hetzelfde bezoekersfilter op klik en vertoning; het filter is een rapportagefilter, geen bewijs dat elke sessie een mens is.
-- **Schoenwijzer:** het advies stuurt nu ook `offer_block_view` (plek `schoenwijzer`).
+$1- **Twee soorten vertoning:** `trigger: visible` (knop in beeld) en `trigger: click` (klik vóór de halve seconde). Analyseer ze apart en noem bij elke verhouding teller en noemer; deel nooit alle klikken door alleen de zichtbare vertoningen.
+- **Leesregels (besluit eigenaar 2026-12-06):** onder 100 vertoningen of onder 10 klikken is het indicatief; vanaf 100 en 10 voorlopig inzicht; vanaf 500 en 30 beter onderbouwd. Geen statistische significantie; verberg kleine aantallen niet.
 
 ### Eigen automatisering (2026-12-06)
 

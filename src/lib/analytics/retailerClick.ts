@@ -142,8 +142,13 @@ export function retailerContext(input: RetailerContextInput): RetailerCommercial
 
 /**
  * What makes two impressions of one shop button the same thing seen: the shop, the product, the place on
- * the page, the position in the list and the amount shown. A new amount or a new position (after a size
- * choice, say) is a new thing seen; scrolling back, a re-render or a remount is not.
+ * the page, the position in the list and everything the button says about the price (amount, its split into
+ * price and shipping, whether the shipping is known, the standing among the shops and the number of shops
+ * with a price). When one of those changes (after a size choice, say) the visitor sees something else and it
+ * is a new impression, so the click that follows has an impression with exactly its own properties.
+ * Not part of it: `offerCount` and `presentedCount`. Opening a folded block changes the number of buttons
+ * but not what an open button shows, so it does not count its rows again. A size choice that changes nothing
+ * the visitor sees (same amount, same position, same standing) is not a new impression either.
  */
 export function impressionKey(context: RetailerCommercial): string {
   return [
@@ -152,7 +157,12 @@ export function impressionKey(context: RetailerCommercial): string {
     context.placement,
     context.position ?? '',
     context.priceShown ?? '',
+    context.priceEur ?? '',
+    context.shippingEur ?? '',
     context.totalShownEur ?? '',
     context.shippingKnown ?? '',
+    context.isStrictlyLowest ?? '',
+    context.lowestTied ?? '',
+    context.pricedCount ?? '',
   ].join('|');
 }
