@@ -32,10 +32,18 @@ export function withoutPrivateQuery(value: string): string {
     .replace(SEARCH_PARAM, (_match, separator: string, next: string) => (next ? separator : ''));
 }
 
-/** Any value of an event, cleaned: strings, and the strings inside arrays and plain objects. */
+/**
+ * How deep a value is cleaned. An event is JSON from the SDK and is not nested this deep; a value that is
+ * (or that points back to itself) is dropped rather than sent unclean, so the guard can never let a
+ * search text through.
+ */
+const MAX_DEPTH = 32;
+
+/** Any value of an event, cleaned: strings, and the strings inside arrays and plain objects, at any depth. */
 export function cleanValue(value: unknown, depth = 0): unknown {
   if (typeof value === 'string') return withoutPrivateQuery(value);
-  if (depth > 6 || value === null || typeof value !== 'object') return value;
+  if (value === null || typeof value !== 'object') return value;
+  if (depth >= MAX_DEPTH) return null;
   if (Array.isArray(value)) return value.map((item) => cleanValue(item, depth + 1));
   return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, cleanValue(item, depth + 1)]));
 }

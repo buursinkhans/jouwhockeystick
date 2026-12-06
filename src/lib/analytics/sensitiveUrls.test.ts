@@ -77,6 +77,20 @@ describe('search text and shared answers stay out of the statistics', () => {
     expect(withoutSharedAnswers(null)).toBeNull();
   });
 
+  it('cleans a value however deep it sits, and drops what is nested absurdly deep or loops back', () => {
+    const url = `${SITE}/zoeken?q=${TERM}`;
+    let deep: unknown = { href: url };
+    for (let level = 0; level < 12; level += 1) deep = { inner: [deep] };
+    expect(JSON.stringify(cleanValue(deep))).not.toContain(TERM);
+    expect(JSON.stringify(cleanValue(deep))).toContain(`${SITE}/zoeken`);
+    let tooDeep: unknown = { href: url };
+    for (let level = 0; level < 60; level += 1) tooDeep = { inner: tooDeep };
+    expect(JSON.stringify(cleanValue(tooDeep))).not.toContain(TERM);
+    const loop: Record<string, unknown> = { href: url };
+    loop.self = loop;
+    expect(JSON.stringify(cleanValue(loop))).not.toContain(TERM);
+  });
+
   it('does not change the event it was given', () => {
     const event = { properties: { $current_url: `${SITE}/zoeken?q=${TERM}` } };
     withoutSharedAnswers(event);

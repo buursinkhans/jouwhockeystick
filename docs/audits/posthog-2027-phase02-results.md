@@ -132,6 +132,7 @@ Per winkel getest (alle zeven): het sub-ID staat in het juiste veld van elk netw
 ## 8. Privacyverbeteringen
 
 - Zoektekst en gedeelde antwoorden gaan niet meer mee in adressen, ook niet in `$referrer`, `$initial_*`, `$session_entry_*`, links in een autocapture of geneste waarden.
+- De schoonmaak loopt door elke diepte van een event (tot 32 niveaus); wat dieper zit of naar zichzelf terugwijst wordt weggelaten, nooit ongewijzigd verstuurd (punt van de review-agent).
 - Geen autocapture op de zoekpagina; de lege-resultaattekst die de zoekopdracht herhaalt is van autocapture uitgesloten.
 - Een test controleert dat geen `trackEvent`-aanroep een eigenschap heeft die naar getypte tekst klinkt.
 - Simple Analytics: standaard alleen `utm_*`, `ref` en `source`, van scriptversie 12 de namen van overige parameters zonder waarden; `allow-params` staat niet aan.
