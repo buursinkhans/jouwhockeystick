@@ -1,26 +1,70 @@
 export type RetailerId = 'bolcom' | 'passasports' | 'plutosport' | 'hockeycity' | 'daka' | 'decathlon' | 'jumbosports';
 
-/** Where on the site a shop link sits; sent as bol.com sub-ID to see which pages convert. */
-export type RetailerPlacement =
-  | 'stickwijzer'
-  | 'productpagina'
-  | 'catalogus'
-  | 'vergelijk'
-  | 'zaalkeuze'
-  /** Hockey shoes (decision log 2026-11-01): model page, overview, shoe advice. */
-  | 'schoenpagina'
-  | 'schoenencatalogus'
-  | 'schoenwijzer'
-  /** The yearly Black Friday page /black-friday-hockey (decision log 2026-11-10). */
-  | 'blackfriday'
-  /** A series comparison under /vergelijk/<reeks> (decision log 2026-11-22). */
-  | 'versus'
-  /** The shop prices in a knowledge article (decision log 2026-11-22). */
-  | 'artikel'
-  /** The rows of "Waar te koop" on a stick page (decision log 2026-12-01; was 'productpagina'). */
-  | 'compare_table'
-  /** The direct link to a shop on a stick card (2026-12-01; the card keeps its own place for the compare click). */
-  | 'card_chips';
+/** The affiliate network behind each shop, for the statistics (not a commission, only the name of the network). */
+export const RETAILER_NETWORK = {
+  bolcom: 'bol_partner',
+  passasports: 'tradetracker',
+  hockeycity: 'tradetracker',
+  plutosport: 'awin',
+  daka: 'daisycon',
+  jumbosports: 'daisycon',
+  decathlon: 'odyssey',
+} as const satisfies Record<RetailerId, string>;
+export type RetailerNetwork = (typeof RETAILER_NETWORK)[RetailerId];
+
+/**
+ * Where on the site a shop link sits; sent as the sub-ID of the partner link to see which places convert.
+ * The allowed values of `placement` in retailer_click, offer_block_view and offer_compare_click.
+ * - 'stickwijzer': the shops in a stick advice.
+ * - 'productpagina': the rows of "Waar te koop" on a stick page; since 2026-12-01 'compare_table'.
+ * - 'catalogus', 'vergelijk', 'zaalkeuze', 'artikel', 'schoenencatalogus': the product card of a list, the
+ *   page /vergelijk, the zaalsticks, an article and the shoe overview. Since 2026-12-01 the direct shop
+ *   button of a card says 'card_chips'; these values remain on the card's compare click.
+ * - 'schoenpagina', 'schoenwijzer': hockey shoes (decision log 2026-11-01): model page, shoe advice.
+ * - 'blackfriday': the yearly Black Friday page (decision log 2026-11-10).
+ * - 'versus': a series comparison under /vergelijk/<reeks> (decision log 2026-11-22).
+ * - 'compare_table', 'card_chips': see above (decision log 2026-12-01).
+ */
+export const RETAILER_PLACEMENTS = [
+  'stickwijzer',
+  'productpagina',
+  'catalogus',
+  'vergelijk',
+  'zaalkeuze',
+  'schoenpagina',
+  'schoenencatalogus',
+  'schoenwijzer',
+  'blackfriday',
+  'versus',
+  'artikel',
+  'compare_table',
+  'card_chips',
+] as const;
+export type RetailerPlacement = (typeof RETAILER_PLACEMENTS)[number];
+
+/** The place of the fixed bar at the bottom of a stick page on a phone (offer_compare_click only). */
+export type ComparePlacement = RetailerPlacement | 'sticky_bar';
+
+/**
+ * Placements that say nothing about the page: the same button sits on /sticks, /zaalsticks, in an
+ * article and in search results. Since 2026-12-01 every product card says `card_chips`, so the partner
+ * reports lost the page. (decision log 2026-12-06)
+ */
+const GENERIC_PLACEMENTS: readonly string[] = ['card_chips'];
+
+/**
+ * The sub-ID that goes into the partner link (bol.com `subid`, TradeTracker reference, Awin `clickref`,
+ * Daisycon `ws`, Odyssey `utm_content`). A generic placement gets the page in front of it,
+ * `zaalsticks_card_chips`; every other placement already names its page and stays as it was, so the
+ * reports of those places stay comparable. Only lowercase letters and underscores, at most 40
+ * characters, like the values that were already in use; TradeTracker links turn "_" into "-".
+ * Without a known page nothing changes.
+ */
+export function affiliateSubId(placement: string, page: string | null | undefined): string {
+  if (!page || page === 'overig' || !GENERIC_PLACEMENTS.includes(placement)) return placement;
+  const subId = `${page}_${placement}`;
+  return subId.length <= 40 ? subId : placement;
+}
 
 /**
  * bol.com Partnerprogramma site ID of jouwhockeystick.nl. Not a secret — it is
@@ -392,7 +436,8 @@ export function shopPageTrackingUrl(
       if (host !== HOCKEYCITY_HOST) return null;
       const { campaignId, materialId, affiliateSiteId } = HOCKEYCITY_TRADETRACKER;
       const params = new URLSearchParams({
-        tt: [campaignId, materialId, affiliateSiteId, placement].join('_'),
+        // The reference may not contain "_", the separator inside `tt`, as in hockeyCityTrackingUrl.
+        tt: [campaignId, materialId, affiliateSiteId, placement.replaceAll('_', '-')].join('_'),
         r: target.toString(),
       });
       return `https://${HOCKEYCITY_HOST}/tracking/tradetracker/redirect/?${params.toString()}`;
@@ -579,7 +624,8 @@ export type Retailer = {
     productName: string;
     /** Stick or shoe brand (shoe brands are not in the stick Brand list). */
     brand: string;
-    placement: RetailerPlacement;
+    /** The sub-ID of the partner link: a placement, or page and placement (affiliateSubId). */
+    placement: string;
     /** Direct product page at this retailer; without it the link is a search. */
     productUrl?: string;
   }) => string | null;

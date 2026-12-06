@@ -1,5 +1,8 @@
 import type { AdviceRoute } from '@/advice-engine/answers';
 import type { ResultRole } from '@/advice-engine/types';
+import type { ComparePlacement, RetailerNetwork, RetailerPlacement } from '@/lib/retailers';
+import type { ShopPage } from './shopPage';
+import type { ClickType } from './retailerClick';
 
 /**
  * Keuzehulp funnel events (implementation spec §10). The spec also lists
@@ -53,9 +56,37 @@ export type AnalyticsEvent =
       retailer: string;
       brand: string;
       productName: string;
-      placement: string;
+      placement: RetailerPlacement;
       /** Direct product page or a search; 'actie' = a shop's action or sale page (/black-friday-hockey). */
       linkType: 'product' | 'search' | 'actie';
+      /**
+       * Added 2026-12-06; absent on older clicks. The affiliate network behind the shop ('bol_partner',
+       * 'tradetracker', 'awin', 'daisycon', 'odyssey'), the kind of page the link sits on, and how it was
+       * activated (a middle-button click is only reported since this date; the context menu never).
+       */
+      network?: RetailerNetwork;
+      page?: ShopPage;
+      clickType?: ClickType;
+      /**
+       * Added 2026-12-06: the product behind the click ('stick' and 'schoen' with its slug, 'actie' for a
+       * shop's action page without one), whether we checked it by hand, and what the visitor saw at that
+       * shop at that moment. Amounts only when a current price was on screen; `shippingEur` only when the
+       * shipping is known (`shippingKnown`; false = `totalShownEur` is the price alone), so unknown is
+       * never zero. `isStrictlyLowest`: true = provably the strictly lowest total, false = provably not,
+       * absent = unknown; `lowestTied`: another shop has exactly the same lowest total. `isLowestShown`: the
+       * amount on screen was the lowest shown (a shop with unknown shipping shows its price alone), which says
+       * nothing about the real total.
+       */
+      productSlug?: string;
+      productType?: 'stick' | 'schoen' | 'actie';
+      checked?: boolean;
+      priceEur?: number;
+      shippingEur?: number;
+      totalShownEur?: number;
+      shippingKnown?: boolean;
+      isStrictlyLowest?: boolean;
+      lowestTied?: true;
+      isLowestShown?: boolean;
       /** In "Waar te koop": place in the sorted list (1 = top), number of shops, and whether an amount was shown. */
       position?: number;
       offerCount?: number;
@@ -97,7 +128,7 @@ export type AnalyticsEvent =
   | {
       /** The "Waar te koop" block came into view (once per page view and placement). */
       name: 'offer_block_view';
-      placement: string;
+      placement: RetailerPlacement;
       offerCount: number;
       /** Shops in the block with a current price. */
       pricedCount: number;
@@ -259,7 +290,7 @@ export type AnalyticsEvent =
        * placement 'productpagina' or 'schoenpagina'.
        */
       name: 'offer_compare_click';
-      placement: string;
+      placement: ComparePlacement;
       offerCount: number;
     }
   | {

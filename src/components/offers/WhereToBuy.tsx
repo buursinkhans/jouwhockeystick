@@ -164,6 +164,7 @@ export function WhereToBuy({
               <OfferRows
                 brand={product.brand}
                 productName={product.name}
+                item={{ productSlug: product.slug, productType: 'stick', checked: product.feedImport === undefined }}
                 placement={placement}
                 offers={offers}
                 nowIso={now.toISOString()}
@@ -198,6 +199,7 @@ export function WhereToBuy({
             <OfferRows
               brand={product.brand}
               productName={product.name}
+              item={{ productSlug: product.slug, productType: 'stick', checked: product.feedImport === undefined }}
               placement={placement}
               offers={offers}
               nowIso={now.toISOString()}
@@ -226,6 +228,7 @@ export function OfferSummary({ product, placement }: { product: Product; placeme
     <OfferCardSummary
       brand={product.brand}
       productName={product.name}
+      item={{ productSlug: product.slug, productType: 'stick', checked: product.feedImport === undefined }}
       placement={placement}
       offers={getOffers(product)}
       compareHref={compareHref(product, null)}

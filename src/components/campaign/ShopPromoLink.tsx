@@ -1,8 +1,11 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
+import type { MouseEvent, ReactNode } from 'react';
 import { trackEvent } from '@/lib/analytics/track';
-import { RETAILERS, shopPageTrackingUrl, type RetailerId, type RetailerPlacement } from '@/lib/retailers';
+import { clickTypeOf } from '@/lib/analytics/retailerClick';
+import { shopPageOf } from '@/lib/analytics/shopPage';
+import { RETAILERS, RETAILER_NETWORK, shopPageTrackingUrl, type RetailerId, type RetailerPlacement } from '@/lib/retailers';
 import { buttonBaseClasses, buttonVariantClasses } from '@/components/ui/Button';
 
 /**
@@ -21,24 +24,35 @@ export function ShopPromoLink({
   placement: RetailerPlacement;
   children: ReactNode;
 }) {
+  const page = shopPageOf(usePathname());
   const href = shopPageTrackingUrl(retailer, url, placement);
   if (!href) return null;
+
+  function report(event: MouseEvent<HTMLAnchorElement>) {
+    const clickType = clickTypeOf(event.nativeEvent);
+    if (!clickType) return;
+    trackEvent({
+      name: 'retailer_click',
+      retailer,
+      brand: 'actie',
+      productName: `${RETAILERS[retailer].label} actiepagina`,
+      placement,
+      linkType: 'actie',
+      network: RETAILER_NETWORK[retailer],
+      ...(page && { page }),
+      clickType,
+      productType: 'actie',
+    });
+  }
+
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer sponsored"
       className={`${buttonBaseClasses} ${buttonVariantClasses.secondary}`}
-      onClick={() =>
-        trackEvent({
-          name: 'retailer_click',
-          retailer,
-          brand: 'actie',
-          productName: `${RETAILERS[retailer].label} actiepagina`,
-          placement,
-          linkType: 'actie',
-        })
-      }
+      onClick={report}
+      onAuxClick={report}
     >
       {children}
     </a>

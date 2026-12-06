@@ -1,9 +1,10 @@
 import Link from 'next/link';
-import { cardPrice, pricedShopNames, sortOffers, type Offer } from '@/catalog/offers/sort';
+import { cardPrice, comparableOffers, pricedShopNames, sortOffers, type Offer } from '@/catalog/offers/sort';
 import { RETAILERS, type RetailerPlacement } from '@/lib/retailers';
 import { OFFER_TEXT, euro, shippingAt } from '@/content/offers';
 import { PARTNER_LINK_LABEL, PARTNER_LINK_URL } from '@/content/partnerLinks';
 import { RetailerLink } from '@/components/ui/RetailerLink';
+import { clickPriceFor, type ClickProduct } from '@/lib/analytics/retailerClick';
 import { CompareLink } from './CompareLink';
 
 function Arrow({ external = false }: { external?: boolean }) {
@@ -39,6 +40,7 @@ function Arrow({ external = false }: { external?: boolean }) {
 export function OfferCardSummary({
   brand,
   productName,
+  item,
   placement,
   offers,
   compareHref,
@@ -46,6 +48,8 @@ export function OfferCardSummary({
 }: {
   brand: string;
   productName: string;
+  /** The stick or shoe, for the shop click (decision log 2026-12-06). */
+  item?: ClickProduct;
   placement: RetailerPlacement;
   offers: readonly Offer[];
   /** The "Waar te koop" block on the product page. */
@@ -66,6 +70,8 @@ export function OfferCardSummary({
   const label = price.kind === 'shop' ? OFFER_TEXT.cardPrice : OFFER_TEXT.cardIndicative;
   // "Laagste totaalprijs" with something to compare (2026-11-09); one shop or unknown shipping: no claim.
   const strictLowest = price.kind === 'shop' && price.lowest;
+  // What the direct link shows: the shop's price only when it is the price on the card.
+  const directPrice = direct ? clickPriceFor(direct, comparableOffers(offers, { size: null, now }), lowest !== null && direct === lowest) : {};
 
   return (
     <div>
@@ -106,6 +112,8 @@ export function OfferCardSummary({
                 placement="card_chips"
                 productUrl={direct.productUrl}
                 offer={{ position: 1, offerCount: count, priceShown: lowest !== null }}
+                product={item}
+                price={directPrice}
                 className="mx-auto inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-sm font-semibold text-veld hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-veld"
               >
                 {strictLowest ? OFFER_TEXT.cardLowestAt(RETAILERS[direct.retailer].label) : OFFER_TEXT.cardDirect(RETAILERS[direct.retailer].label)}
@@ -121,6 +129,8 @@ export function OfferCardSummary({
                 placement="card_chips"
                 productUrl={direct.productUrl}
                 offer={{ position: 1, offerCount: 1, priceShown: lowest !== null }}
+                product={item}
+                price={directPrice}
                 variant="primary"
                 className="w-full"
               >

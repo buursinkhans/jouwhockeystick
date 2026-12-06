@@ -7,7 +7,8 @@
  * revenue or commission (owner's choice, 2026-10-18). Pure functions; the
  * network calls live in scripts/sales-report.ts.
  */
-import type { RetailerPlacement } from '@/lib/retailers';
+import { RETAILER_PLACEMENTS, type RetailerPlacement } from '@/lib/retailers';
+import { SHOP_PAGES } from '@/lib/analytics/shopPage';
 import { ODYSSEY_CLICKS_NOTE } from './odyssey';
 
 export type Period = { from: string; to: string };
@@ -60,7 +61,7 @@ const PLACEMENT_LABELS: Record<RetailerPlacement, string> = {
   stickwijzer: 'Stickwijzer',
   productpagina: 'Stickpagina (oude plek, tot 1 dec)',
   compare_table: 'Stickpagina: vergelijkingsblok',
-  card_chips: 'Stickkaart: winkelknop',
+  card_chips: 'Productkaart: winkelknop (pagina niet bekend)',
   catalogus: 'Catalogus',
   vergelijk: 'Vergelijken',
   zaalkeuze: 'Zaalkeuze',
@@ -73,10 +74,43 @@ const PLACEMENT_LABELS: Record<RetailerPlacement, string> = {
 };
 const OTHER = 'Overig (andere of oude link)';
 
-function placementLabel(value: string | null): string {
-  return value !== null && value in PLACEMENT_LABELS
-    ? PLACEMENT_LABELS[value as RetailerPlacement]
-    : OTHER;
+/** The pages that can stand in front of `card_chips` since 2026-12-06 (affiliateSubId). */
+const PAGE_LABELS: Record<string, string> = {
+  home: 'Startpagina',
+  sticks: 'Veldsticks',
+  zaalsticks: 'Zaalsticks',
+  stickpagina: 'Stickpagina',
+  stickwijzer: 'Stickwijzer',
+  vergelijk: 'Vergelijken',
+  versus: 'Reeksvergelijking',
+  merk: 'Merkpagina',
+  kennis: 'Kennisartikel',
+  blog: 'Blog',
+  hockeyschoenen: 'Schoenenoverzicht',
+  schoenpagina: 'Schoenpagina',
+  schoenmerk: 'Schoenenmerkpagina',
+  schoenwijzer: 'Schoenwijzer',
+  zoeken: 'Zoekresultaten',
+  blackfriday: 'Black Friday-pagina',
+};
+
+/**
+ * The label of a sub-ID. TradeTracker returns "_" as "-" (`card-chips`), which used to land in "Overig";
+ * both spellings are read now. A sub-ID with a page, `zaalsticks_card_chips`, says page and place. An old
+ * sub-ID (`card_chips`, `catalogus`, `productpagina`) keeps the label it had: the report does not say
+ * which page it was, and none is made up (decision log 2026-12-06).
+ */
+export function placementLabel(value: string | null): string {
+  const raw = value === null ? null : value.replaceAll('-', '_');
+  if (raw !== null && (RETAILER_PLACEMENTS as readonly string[]).includes(raw)) {
+    return PLACEMENT_LABELS[raw as RetailerPlacement];
+  }
+  const withPage = raw === null ? null : /^([a-z]+)_card_chips$/.exec(raw);
+  const page = withPage?.[1];
+  if (page && (SHOP_PAGES as readonly string[]).includes(page) && page in PAGE_LABELS) {
+    return `${PAGE_LABELS[page]}: productkaart, winkelknop`;
+  }
+  return OTHER;
 }
 
 function toNumber(value: unknown): number {

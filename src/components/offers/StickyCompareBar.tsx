@@ -10,7 +10,7 @@ import { OFFER_TEXT } from '@/content/offers';
  * (the page decides; N comes from the offers), and it hides itself while "Waar te koop" is in view.
  * No cookie and no storage; the one event it sends has no personal data.
  */
-export function StickyCompareBar({ count, targetId, placement }: { count: number; targetId: string; placement: string }) {
+export function StickyCompareBar({ count, targetId, placement }: { count: number; targetId: string; placement: 'sticky_bar' }) {
   const [targetInView, setTargetInView] = useState(false);
 
   useEffect(() => {

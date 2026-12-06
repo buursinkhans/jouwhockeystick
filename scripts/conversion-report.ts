@@ -13,6 +13,7 @@ import {
   readPosthogConfig as readConfig,
   type PosthogConfig,
 } from '../src/analytics-report/hogql';
+import { placementComponentSql } from '../src/analytics-report/placements';
 import { collectBrandPages, collectSiteSearch, collectVersus, countBreakdown, type QueryContext } from '../src/analytics-report/siteSections';
 import {
   AI_REFERRER_DOMAINS,
@@ -224,7 +225,8 @@ async function main() {
     adviceByRoute: await breakdown(config, 'advice_completed', 'properties.route', 'visitors'),
     adviceOutcomes: await breakdown(config, 'advice_completed', 'properties.answerKey'),
     feedback: await breakdown(config, 'advice_feedback_submitted', 'properties.answerKey'),
-    clicksByPlacement: await breakdown(config, 'retailer_click', 'properties.placement'),
+    // The place as the component it stands for: the places changed on 2026-12-01 (placements.ts).
+    clicksByPlacement: await breakdown(config, 'retailer_click', placementComponentSql()),
     clicksByLinkType: await breakdown(config, 'retailer_click', 'properties.linkType'),
     clicksByRetailer: await breakdown(config, 'retailer_click', 'properties.retailer'),
     clicksByAdviceRole: await breakdown(

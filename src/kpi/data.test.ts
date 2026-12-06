@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LIVE_VISITORS } from '../analytics-report/hogql';
+import { COMPARISON_DEFINITION_FROM, LEGACY_COMPARE_EVENTS } from './definitions';
 import { COMPARE_EVENTS, DAY_COLUMNS, DAY_FIELDS, daysQuery, excludedQuery, Kpi, KpiDay, pageGroup, parseBreakdown, parseDays } from './data';
 
 // DEMO — GEEN WERKELIJKE DATA: every figure below is synthetic.
@@ -9,7 +10,9 @@ describe('KPI queries', () => {
     expect(q).toContain('GROUP BY sid HAVING pv > 0');
     expect(q).toContain(LIVE_VISITORS);
     expect(q).toContain("toDateTime('2026-11-04 00:00:00', 'Europe/Amsterdam')");
-    for (const event of COMPARE_EVENTS) expect(q).toContain(`'${event}'`);
+    for (const event of [...COMPARE_EVENTS, ...LEGACY_COMPARE_EVENTS]) expect(q).toContain(`'${event}'`);
+    // The old definition for the days before the change, the new one from then on.
+    expect(q).toContain(`if(d < toDate('${COMPARISON_DEFINITION_FROM}'), verg_oud > 0, verg > 0)`);
   });
   it('telt de uitgefilterde sessies apart, zonder het bezoekersfilter', () => {
     const q = excludedQuery('2026-11-01', '2026-11-03');

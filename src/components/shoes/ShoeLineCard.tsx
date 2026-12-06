@@ -40,6 +40,7 @@ export function ShoeLineCard({ entry }: { entry: LadderEntry }) {
           <OfferCardSummary
             brand={cheapest.brand}
             productName={`${cheapest.brand} ${cheapest.model}`}
+            item={{ productSlug: cheapest.slug, productType: 'schoen', checked: entry.checked }}
             placement="schoenencatalogus"
             offers={entry.offers}
             compareHref={shoePath(cheapest)}

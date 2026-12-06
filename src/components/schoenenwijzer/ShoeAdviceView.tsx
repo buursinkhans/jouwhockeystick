@@ -97,6 +97,7 @@ function Item({ item, extraChecks, certaintyOf }: { item: ShoeAdviceItem; extraC
           <OfferRows
             brand={item.shoe.brand}
             productName={`${item.shoe.brand} ${item.shoe.model}`}
+            item={{ productSlug: item.shoe.slug, productType: 'schoen', checked: item.shoe.feedImport === undefined }}
             placement="schoenwijzer"
             offers={item.offers}
             nowIso={new Date().toISOString()}
