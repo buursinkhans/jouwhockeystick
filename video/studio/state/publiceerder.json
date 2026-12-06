@@ -1071,29 +1071,55 @@
     },
     "videos/20261209-sticks-vergelijken": {
       "render": {
-        "gestart": "2026-12-06T15:25:50Z"
+        "gestart": "2026-12-06T15:25:50Z",
+        "klaar": "2026-12-06T15:27:10Z"
       },
-      "kanalen": {
-        "reels": {
-          "bezig": "2026-12-06T15:26:47Z"
+      "media": {
+        "reel": {
+          "name": "20261209-sticks-vergelijken-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-reel.mp4"
         },
-        "shorts": {
-          "bezig": "2026-12-06T15:26:47Z"
+        "reelCover": {
+          "name": "20261209-sticks-vergelijken-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-reel-cover.png"
         },
-        "tiktok": {
-          "bezig": "2026-12-06T15:26:47Z"
+        "short": {
+          "name": "20261209-sticks-vergelijken-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-short.mp4"
         },
-        "youtube": {
-          "bezig": "2026-12-06T15:26:47Z"
+        "shortCover": {
+          "name": "20261209-sticks-vergelijken-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-short-cover.png"
+        },
+        "uitleg": {
+          "name": "20261209-sticks-vergelijken-youtube.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-youtube.mp4"
+        },
+        "uitlegCover": {
+          "name": "20261209-sticks-vergelijken-youtube-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-youtube-cover.png"
         }
       },
+      "kanalen": {},
       "fout": null
     },
     "videos/20261216-maat-niet-op-leeftijd": {
       "render": {
-        "gestart": "2026-12-06T15:25:55Z"
+        "gestart": "2026-12-06T15:27:03Z"
       },
       "kanalen": {},
+      "fout": null
+    },
+    "videos/20261218-zaal-10-cm": {
+      "render": {
+        "gestart": "2026-12-06T15:27:04Z"
+      },
+      "fout": null
+    },
+    "posts/20261217-kerstcadeau-veld-of-zaal": {
+      "render": {
+        "gestart": "2026-12-06T15:27:06Z"
+      },
       "fout": null
     }
   },
@@ -1103,7 +1129,7 @@
     "gebruikt": 14,
     "grens": 100
   },
-  "wijziging": "dd4dd94d-838b-4532-bf81-fef22dbaec5a",
+  "wijziging": "4b35d13f-8478-4822-80df-fe6074ed2c70",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
