@@ -1071,7 +1071,34 @@
     },
     "videos/20261209-sticks-vergelijken": {
       "render": {
-        "gestart": "2026-12-06T15:24:34Z"
+        "gestart": "2026-12-06T15:24:34Z",
+        "klaar": "2026-12-06T15:25:40Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261209-sticks-vergelijken-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261209-sticks-vergelijken-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-reel-cover.png"
+        },
+        "short": {
+          "name": "20261209-sticks-vergelijken-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261209-sticks-vergelijken-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-short-cover.png"
+        },
+        "uitleg": {
+          "name": "20261209-sticks-vergelijken-youtube.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-youtube.mp4"
+        },
+        "uitlegCover": {
+          "name": "20261209-sticks-vergelijken-youtube-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-youtube-cover.png"
+        }
       },
       "fout": null
     }
@@ -1082,7 +1109,7 @@
     "gebruikt": 14,
     "grens": 100
   },
-  "wijziging": "2525c84f-b3e9-4394-8f54-f86eaa06b4e2",
+  "wijziging": "5418478a-d065-4626-9355-1510c0d1a126",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
