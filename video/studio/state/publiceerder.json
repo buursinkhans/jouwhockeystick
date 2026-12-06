@@ -1133,7 +1133,20 @@
         "gestart": "2026-12-06T15:25:55Z",
         "klaar": "2026-12-06T15:40:42Z"
       },
-      "kanalen": {},
+      "kanalen": {
+        "reels": {
+          "bezig": "2026-12-06T15:43:30Z"
+        },
+        "shorts": {
+          "bezig": "2026-12-06T15:43:30Z"
+        },
+        "tiktok": {
+          "bezig": "2026-12-06T15:43:30Z"
+        },
+        "youtube": {
+          "bezig": "2026-12-06T15:43:30Z"
+        }
+      },
       "fout": null,
       "media": {
         "reel": {
@@ -1164,9 +1177,39 @@
     },
     "videos/20261218-zaal-10-cm": {
       "render": {
-        "gestart": "2026-12-06T15:40:42Z"
+        "gestart": "2026-12-06T15:40:42Z",
+        "klaar": "2026-12-06T15:43:30Z"
       },
-      "fout": null
+      "fout": null,
+      "media": {
+        "reel": {
+          "name": "20261218-zaal-10-cm-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261218-zaal-10-cm-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261218-zaal-10-cm-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261218-zaal-10-cm-reel-cover.png"
+        },
+        "short": {
+          "name": "20261218-zaal-10-cm-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261218-zaal-10-cm-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261218-zaal-10-cm-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261218-zaal-10-cm-short-cover.png"
+        }
+      },
+      "kanalen": {
+        "reels": {
+          "bezig": "2026-12-06T15:43:30Z"
+        },
+        "shorts": {
+          "bezig": "2026-12-06T15:43:30Z"
+        },
+        "tiktok": {
+          "bezig": "2026-12-06T15:43:30Z"
+        }
+      }
     },
     "posts/20261217-kerstcadeau-veld-of-zaal": {
       "render": {
@@ -1197,6 +1240,11 @@
             "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261217-kerstcadeau-veld-of-zaal-5.png"
           }
         ]
+      },
+      "kanalen": {
+        "insta": {
+          "bezig": "2026-12-06T15:43:30Z"
+        }
       }
     }
   },
@@ -1206,7 +1254,7 @@
     "gebruikt": 24,
     "grens": 100
   },
-  "wijziging": "821d2bb8-2c45-4e17-9ffe-8ae164061928",
+  "wijziging": "32ddf0fd-714e-4f71-95b7-cb48deaf2922",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
