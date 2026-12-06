@@ -15,6 +15,8 @@ import { z } from 'zod';
 import { sourceLabel } from '../analytics-report/conversion';
 import { LIVE_HOSTS, LIVE_VISITORS } from '../analytics-report/hogql';
 import { VISITOR_SEGMENT } from '../analytics-report/visitorFilter';
+import { placementComponentSql } from '../analytics-report/placements';
+import { COMPARISON_ACTION_EVENTS, COMPARISON_DEFINITION_FROM, LEGACY_COMPARE_EVENTS } from './definitions';
 
 const TZ = 'Europe/Amsterdam';
 
@@ -26,20 +28,15 @@ export const KPI_MAX_DAYS = 430;
 export const BREAKDOWN_DAYS = 28;
 
 /**
- * "Use of the comparison": a session with at least one of these (owner, 2026-11-27).
- * indoor_selection stopped on 2026-12-04 (replaced by catalog_filter); it stays
- * in the list so the days before that keep their count.
+ * "Use of the comparison": a session with at least one comparison action (src/kpi/definitions.ts).
+ * Until 2026-12-06 the list was LEGACY_COMPARE_EVENTS (owner, 2026-11-27); those days keep it, so the
+ * published series does not change. From COMPARISON_DEFINITION_FROM only COMPARISON_ACTION_EVENTS count:
+ * a shop click, a filter or a click in a content block is no comparison action (decision log 2026-12-06).
  */
-export const COMPARE_EVENTS = [
-  'offer_compare_click',
-  'product_card_click',
-  'catalog_filter',
-  'indoor_selection',
-  'versus_view',
-  'catalog_block_click',
-] as const;
+export const COMPARE_EVENTS = COMPARISON_ACTION_EVENTS;
+export { COMPARISON_DEFINITION_FROM, LEGACY_COMPARE_EVENTS };
 
-const EVENTS = ['$pageview', 'retailer_click', 'advice_started', 'advice_completed', ...COMPARE_EVENTS];
+const EVENTS = ['$pageview', 'retailer_click', 'advice_started', 'advice_completed', ...new Set([...COMPARE_EVENTS, ...LEGACY_COMPARE_EVENTS])];
 
 export const DAY_FIELDS = [
   'sessies',
@@ -112,12 +109,13 @@ const day = (expr: string) => `toDate(toTimeZone(${expr}, '${TZ}'))`;
 
 /** One row per day: date, then DAY_FIELDS in order. */
 export function daysQuery(start: string, end: string): string {
-  return `SELECT toString(d), count(), countIf(klik > 0), sum(klik), countIf(verg > 0), countIf(home > 0),
+  return `SELECT toString(d), count(), countIf(klik > 0), sum(klik), countIf(if(d < toDate('${COMPARISON_DEFINITION_FROM}'), verg_oud > 0, verg > 0)), countIf(home > 0),
   countIf(home > 0 AND gestart > 0), countIf(gestart > 0), countIf(gestart > 0 AND klaar > 0), countIf(klaar > 0), countIf(klaar > 0 AND wklik > 0)
 FROM (
   SELECT ${SID} AS sid, ${day('min(timestamp)')} AS d,
     countIf(event = '$pageview') AS pv,
     countIf(event = 'retailer_click') AS klik,
+    countIf(event IN (${list(LEGACY_COMPARE_EVENTS)})) AS verg_oud,
     countIf(event IN (${list(COMPARE_EVENTS)})) AS verg,
     countIf(event = '$pageview' AND properties.$pathname = '/') AS home,
     countIf(event = 'advice_started') AS gestart,
@@ -159,9 +157,13 @@ FROM (
 GROUP BY src, device, landing ORDER BY count() DESC LIMIT 5000`;
 }
 
-/** One row per shop and place: shop, placement, clicks. */
+/**
+ * One row per shop and place: shop, placement, clicks. The place is read as the component it stands for,
+ * so `productpagina` and `compare_table`, or `catalogus` and `card_chips`, are one place before and after
+ * 2026-12-01 (src/analytics-report/placements.ts).
+ */
 export function clicksQuery(start: string, end: string): string {
-  return `SELECT coalesce(toString(properties.retailer), ''), coalesce(toString(properties.placement), ''), count()
+  return `SELECT coalesce(toString(properties.retailer), ''), ${placementComponentSql()}, count()
 FROM events
 WHERE ${between(start, end)} AND ${LIVE_VISITORS} AND event = 'retailer_click'
 GROUP BY 1, 2 ORDER BY count() DESC LIMIT 500`;

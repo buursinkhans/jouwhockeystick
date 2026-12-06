@@ -1,5 +1,7 @@
 # PostHog-handover voor analyse (jouwhockeystick.nl)
 
+> **Bijgewerkt na opdracht 02 (2026-12-06):** zie `posthog-2027-phase02-handover.md` voor de nieuwe velden, definities, filters en de analyse van het verdachte verkeerssegment. Dit document blijft de nulmeting van vóór opdracht 02.
+
 **Datum:** 2026-12-06. Vastgesteld uit de code (branch `audit/posthog-2027`) en leesquery's op PostHog-project 296246. Details in `posthog-2027-baseline.md`, acties in `posthog-2027-backlog.md`.
 
 Dit document is bedoeld voor een analist met toegang tot de PostHog-data. Alle query's zijn HogQL.

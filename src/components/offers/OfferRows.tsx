@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { freshnessNow, hasLowestBadge, isPriceFresh, sortOffers, totalPrice, type Offer } from '@/catalog/offers/sort';
+import { comparableOffers, freshnessNow, hasLowestBadge, isPriceFresh, lowestStanding, sortOffers, totalPrice, type Offer } from '@/catalog/offers/sort';
 import { RETAILERS, type RetailerPlacement } from '@/lib/retailers';
 import { OFFER_TEXT, euro, inch, priceBreakdown, stockLine } from '@/content/offers';
 import { RetailerLink } from '@/components/ui/RetailerLink';
+import { shownPrice, type ClickProduct } from '@/lib/analytics/retailerClick';
 
 function Chevron() {
   return (
@@ -27,6 +28,7 @@ function Chevron() {
 export function OfferRows({
   brand,
   productName,
+  item,
   placement,
   offers,
   nowIso,
@@ -40,6 +42,8 @@ export function OfferRows({
   /** Stick or shoe brand (shoe brands are not in the stick Brand list). */
   brand: string;
   productName: string;
+  /** The stick or shoe, for the shop click (decision log 2026-12-06). */
+  item?: ClickProduct;
   placement: RetailerPlacement;
   offers: readonly Offer[];
   /**
@@ -83,6 +87,8 @@ export function OfferRows({
 
   const sorted = sortOffers(offers, { size, now });
   const badge = hasLowestBadge(sorted, { size, now });
+  // The offers the "Laagste totaalprijs" rule looks at, to say where the clicked shop stands among them.
+  const comparable = comparableOffers(sorted, { size, now });
   const shown = open ? sorted : sorted.slice(0, visible);
   const hidden = sorted.length - shown.length;
 
@@ -148,6 +154,9 @@ export function OfferRows({
                 placement={placement}
                 productUrl={offer.productUrl}
                 offer={{ position: index + 1, offerCount: sorted.length, priceShown: fresh }}
+                product={item}
+                // What this row shows: the same freshness and comparison set as the rows themselves.
+                price={shownPrice(offer, { priceShown: fresh, standing: lowestStanding(comparable, offer) })}
                 ariaLabel={
                   fresh
                     ? `Bekijk prijs bij ${label}, ${euro(totalPrice(offer))} inclusief verzending${withBadge ? `, ${OFFER_TEXT.lowestBadge.toLowerCase()}` : ''}`

@@ -31,7 +31,27 @@ export function applyInternalParam(search: string, store: Store | null = localSt
   }
 }
 
-export function isInternalVisitor(store: Store | null = localStore()): boolean {
+/**
+ * Own automation stays out of the statistics too (decision log 2026-12-06). Two ways to be recognised,
+ * both on the visitor's own side and neither stored anywhere:
+ * - `navigator.webdriver` is true: the browser is driven by Playwright, Puppeteer or Selenium. The
+ *   PostHog SDK already sends nothing from such a browser; this keeps our own funnel events and Simple
+ *   Analytics out as well.
+ * - the user agent contains `jhs-intern`: for a script of ours that drives a browser without
+ *   `webdriver` (for instance through a debugging port). Add it to the user agent of that script.
+ * Not a rule for Chrome, desktop, a missing referrer or any other trait of real visitors.
+ */
+export const AUTOMATION_TOKEN = 'jhs-intern';
+
+type NavigatorLike = { webdriver?: boolean; userAgent?: string };
+
+export function isAutomatedBrowser(nav: NavigatorLike | undefined = typeof navigator === 'undefined' ? undefined : navigator): boolean {
+  if (!nav) return false;
+  return nav.webdriver === true || (nav.userAgent ?? '').toLowerCase().includes(AUTOMATION_TOKEN);
+}
+
+export function isInternalVisitor(store: Store | null = localStore(), nav?: NavigatorLike): boolean {
+  if (isAutomatedBrowser(nav)) return true;
   try {
     return store?.getItem(INTERNAL_KEY) === '1';
   } catch {

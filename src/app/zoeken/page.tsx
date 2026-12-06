@@ -48,7 +48,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       <SearchTracker queryLength={query.length} sticks={sticks.length} shoes={shoes.length} />
       <PageBody>
         {query && total === 0 && (
-          <div className="max-w-prose space-y-3 text-inkt/80">
+          // ph-no-capture: this text repeats what was typed, so a click on it must not reach autocapture.
+          <div className="ph-no-capture max-w-prose space-y-3 text-inkt/80">
             <p>
               We vonden geen stick of schoen met &quot;{query}&quot; in de naam. Probeer alleen het merk of een deel van
               de modelnaam.

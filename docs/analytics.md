@@ -106,7 +106,7 @@ Alle rapporten (dagcijfers, Conversie-rapport, SEO-kansenrapport) gebruiken éé
 | `outside` | tijdzone buiten Europa | nee, apart te tellen |
 | `visitor` | al het overige | ja |
 
-De groepen staan in `src/analytics-report/visitorFilter.ts`. Het oude filter keek naar `$raw_user_agent`, een eigenschap die de site niet meestuurt: het filterde niets.
+De groepen staan in `src/analytics-report/visitorFilter.ts`. Het oude filter keek naar `$raw_user_agent`. De SDK stuurt die wel mee, maar PostHog haalt hem bij het verwerken weg, dus hij kwam nooit binnen en het filterde niets. Sinds 2026-12-06 leest de bot-test de browsernaam; zie "Verkeersgroepen" onderaan.
 
 - **Gemeten, 12 tot en met 25 november:** 101 sessies technisch, 39 buiten Europa, 81 bezoek. De eerste twee groepen hadden geen enkele winkelklik.
 - **Beperking:** sterke aanwijzing, geen bewijs. Een echte bezoeker buiten Europa valt weg; een bot die op een Europese telefoon lijkt blijft staan.
@@ -212,3 +212,170 @@ Het enige wat elke winkel en PostHog delen is de **plek** (`placement`): in het 
 - Een nieuw veld op `retailer_click` verandert een bestaand event; alle velden zijn optioneel, en de bestaande rapporten lezen alleen de oude velden.
 - Het rapport en de tabel "Per plek in het stickadvies" tonen pas iets na de eerste klikken na de livegang; oudere klikken hebben geen rol.
 - `?intern=aan` werkt per browser en per apparaat. Zonder opnieuw te openen na het wissen van browserdata telt een bezoek weer mee.
+
+## Winkelklik, herkomst en meetdefinities (2026-12-06, opdracht 02 van de PostHog-audit)
+
+Uitgangspunt en bewijs: `docs/audits/posthog-2027-baseline.md` (audit-commit `bda5e6f`). Wat er is gebouwd en getest: `docs/audits/posthog-2027-phase02-results.md`.
+
+### `retailer_click`: wat er bij kwam
+
+Het bestaande event en al zijn velden blijven. Nieuw, allemaal optioneel (voor 2026-12-06 ontbreken ze):
+
+| Veld | Waarden | Betekenis |
+|---|---|---|
+| `network` | `bol_partner`, `tradetracker`, `awin`, `daisycon`, `odyssey` | Het netwerk achter de winkel (vast per winkel) |
+| `page` | `home`, `sticks`, `zaalsticks`, `stickpagina`, `stickwijzer`, `vergelijk`, `versus`, `merk`, `kennis`, `blog`, `hockeyschoenen`, `schoenpagina`, `schoenmerk`, `schoenwijzer`, `zoeken`, `blackfriday`, `overig` | Soort pagina, uit het adres; `src/lib/analytics/shopPage.ts` |
+| `clickType` | `pointer`, `keyboard`, `aux` | Linkerklik of tik (ook Ctrl/Cmd), Enter op de link, middelste muisknop |
+| `productSlug`, `productType` | slug; `stick`, `schoen`, `actie` | Het product achter de klik; een actiepagina van een winkel heeft geen slug |
+| `checked` | `true`, `false` | Met de hand nagekeken (true) of uit een winkelfeed (false) |
+| `priceEur` | getal | De prijs die de bezoeker bij deze winkel zag |
+| `shippingKnown` | `true`, `false` | `false`: het getoonde bedrag is de prijs zonder verzendkosten |
+| `shippingEur` | getal | Alleen als de verzendkosten bekend zijn; gratis is 0, onbekend ontbreekt |
+| `totalShownEur` | getal | Het bedrag dat de bezoeker zag: prijs plus verzending, of alleen de prijs als `shippingKnown` false is |
+| `isStrictlyLowest` | `true`, `false`, ontbreekt | `true`: aantoonbaar de strikt laagste totaalprijs. `false`: aantoonbaar niet de laagste. Ontbreekt: onbekend |
+| `lowestTied` | `true` | Alleen samen met `isStrictlyLowest: false`: een andere winkel heeft precies dezelfde laagste totaalprijs |
+
+Regels:
+
+- **Onbekend is nooit nul of false.** Een veld dat niet getoond of niet bekend was, ontbreekt.
+- **Prijsvelden alleen met een actuele prijs in beeld.** Ouder dan 14 dagen of niet getoond: geen bedragen.
+- **De vier toestanden van "laagste"** (`lowestStanding` in `src/catalog/offers/sort.ts`), gemeten onder de aanbiedingen die de bezoeker kon vergelijken (actuele prijs, op voorraad, in de gekozen lengte):
+
+| Toestand | `isStrictlyLowest` | `lowestTied` |
+|---|---|---|
+| Aantoonbaar laagste | `true` | ontbreekt |
+| Meerdere winkels met dezelfde laagste totaalprijs | `false` | `true` |
+| Aantoonbaar niet de laagste (een winkel met bekende verzendkosten is lager) | `false` | ontbreekt |
+| Onbekend (eigen verzendkosten onbekend, een andere winkel met onbekende verzending kan lager of hoger zijn, één winkel, niet vergelijkbaar) | ontbreekt | ontbreekt |
+
+- Bij een winkel met onbekende verzendkosten telt alleen de prijs (ondergrens). Zo ziet een andere winkel er nooit goedkoper uit dan hij aantoonbaar is.
+- Er gaat geen webadres in het event. De volledige partnerlink staat alleen in de automatische klikregistratie.
+- **Dit zegt niets over zichtbaarheid van een winkelrij.** Zie "Voorbereiding opdracht 03".
+
+### Hoe de link is geactiveerd
+
+- Linkerklik, tik en Ctrl/Cmd-klik: `pointer`. Enter op de gefocuste link: `keyboard`. Middelste muisknop: `aux`, via `onAuxClick`. Eén functie voor beide handlers, dus nooit twee events voor één actie.
+- Niet gemeten: het contextmenu ("Openen in nieuw tabblad"), lang drukken op een telefoon en "kopieer link". De browser meldt daarbij niet dat de winkel is geopend; een klik wordt dan niet geforceerd. PostHog-winkelklikken blijven daardoor een ondergrens.
+- Het event gaat weg vóór de navigatie: de winkel opent in een nieuw tabblad en de eigen pagina blijft staan. PostHog stuurt in batches en leegt de wachtrij bij het sluiten van de pagina. Een klik vóór PostHog geladen is, wacht in `posthogClient.ts` (hoogstens 50 events).
+
+### Herkomst in de partnerlink
+
+Sinds 2026-12-01 zegt de winkelknop op elke productkaart `card_chips`, op elke pagina. Nu staat de pagina ervoor: `zaalsticks_card_chips`, `sticks_card_chips`, `kennis_card_chips`, `schoenmerk_card_chips` (`affiliateSubId` in `src/lib/retailers.ts`).
+
+| Netwerk | Waar de sub-ID staat | Opmerking |
+|---|---|---|
+| bol.com | `subid` | Zelfde tekens als de waarden die al in gebruik waren (kleine letters en `_`) |
+| TradeTracker (PassaHockey, HockeyCity) | vierde deel van `tt` | `_` wordt `-`: `zaalsticks-card-chips`; geen `_` in de referentie |
+| Awin (Plutosport) | `clickref` | Geen `&`, `#` of `+` |
+| Daisycon (Daka, Jumbo Sports) | `ws` | |
+| Odyssey (Decathlon) | `utm_content` | |
+
+- Alleen `card_chips` krijgt de pagina. Elke andere plek (`compare_table`, `stickwijzer`, `schoenpagina`, `schoenwijzer`, `versus`, `blackfriday`) zegt al welke pagina het is en blijft hetzelfde, zodat die rapporten vergelijkbaar blijven.
+- Hoogstens 40 tekens; onbekende pagina: geen voorvoegsel.
+- **Niet door ons te controleren:** de maximale lengte en toegestane tekens per netwerk staan niet in de repository. De nieuwe waarden gebruiken dezelfde tekens als de oude en zijn korter dan 30 tekens. Controleer na livegang in elk netwerkrapport dat de eerste klikken met `<pagina>_card_chips` of `<pagina>-card-chips` verschijnen.
+- **Ingangsdatum:** de dag van livegang van PR voor opdracht 02. Klikken ervoor staan als `card_chips` zonder pagina.
+- **Het verkooprapport** (`sales.ts`) leest beide spellingen (`card_chips` en `card-chips`, TradeTracker maakt er een streepje van; die vielen eerder in "Overig") en de nieuwe waarden met pagina. Een oude waarde zonder pagina houdt zijn oude label, met de aanvulling "pagina niet bekend". Er wordt geen herkomst verzonnen die het netwerk niet doorgaf.
+
+### Oude en nieuwe plekken in PostHog
+
+Op 2026-12-01 veranderden de plekken (`productpagina` werd `compare_table`, de winkelknop van een kaart werd `card_chips`). `src/analytics-report/placements.ts` leest de oude waarden als wat ze waren:
+
+| Oude waarde | Component |
+|---|---|
+| `productpagina` | `compare_table` |
+| `catalogus`, `zaalkeuze`, `vergelijk`, `artikel`, `schoenencatalogus` | `card_chips` |
+| `blackfriday` met `linkType = actie` | `actie_link` |
+| `blackfriday` anders | `card_chips` |
+
+De pagina van een oud event komt uit `$pathname`, met dezelfde regels als de site (`shopPageSql` in `src/lib/analytics/shopPage.ts`). De ruwe waarde blijft in PostHog; niets wordt herschreven. De KPI-klikken per plek (`clicksQuery`) en het Conversie-rapport (`clicksByPlacement`) gebruiken deze lezing. `offer_compare_click` houdt zijn eigen plek (`catalogus` enzovoort): dat is de klik op "Bekijk maten en prijzen", niet de winkelknop. Toegestane waarden van `placement`: `RETAILER_PLACEMENTS` in `src/lib/retailers.ts` (en `sticky_bar` bij `offer_compare_click`).
+
+### Wat wel en niet "vergelijken" is (KPI "Gebruik productvergelijker")
+
+`src/kpi/definitions.ts` legt vast welk event bij welke maat hoort. Elk event staat in één groep.
+
+| Maat | Events |
+|---|---|
+| Productinteresse | `product_card_click`, `brand_stick_click`, `advice_product_viewed` |
+| Filtergebruik | `catalog_filter`, `shoe_filter`, `filtered_product_view` |
+| Zoeken | `search`, `search_results`, `select_search_result` |
+| Actieve productvergelijking | `compare_select`, `compare_open`, `advice_compare_click`, `versus_view` |
+| Actieve prijsvergelijking | `offer_compare_click`, `compare_page_view` |
+| Vergelijkvertoning (geen actie) | `offer_block_view` met `pricedCount >= 2`; een blok in beeld betekent niet dat elke winkelrij zichtbaar was |
+| Winkelklik | `retailer_click` |
+| Affiliateconversie | Alleen uit het netwerk, met een eigen goedkeuringsstatus; nooit uit PostHog |
+
+- **"Gebruik productvergelijker"** telt vanaf **2026-12-07** een bezoek (sessie) met een van de events uit de twee vergelijkgroepen. Een winkelklik, een filter, een kaartklik of een klik in een contentblok telt niet.
+- **Daarvoor** gold de oude lijst (`LEGACY_COMPARE_EVENTS`: ook `product_card_click`, `catalog_filter`, `indoor_selection` en `catalog_block_click`). Die dagen blijven zoals gepubliceerd, dus de reeks maakt op 2026-12-07 een sprong omlaag. Geen echte daling van gedrag.
+- Het probleem was classificatie, geen dubbele telling van sessies: een sessie telde al maar één keer. `catalog_block_click` en `shoe_filter` zijn niet uit de code gehaald; ze bevatten ook een winkelklik (`target: winkel`, 2 in 30 dagen) of een filterkeuze, maar vallen buiten de nieuwe definitie.
+
+### Verkeersgroepen
+
+Elk event valt in precies één groep; de eerste die past wint, dus niets wordt dubbel afgetrokken en de groepen tellen op tot het totaal (`TRAFFIC_GROUPS` in `src/analytics-report/visitorFilter.ts`):
+
+| Volgorde | Groep | Kenmerk | In de cijfers |
+|---|---|---|---|
+| 1 | `development` | host is niet de live site (preview, localhost) | nee (komt niet voor in PostHog: `isTrackedHost`) |
+| 2 | `ai_agent` | browsernaam "Claude" (een AI-assistent die een pagina voor iemand ophaalt) | nee, apart te tellen |
+| 3 | `technical` | geen of UTC-tijdzone, scherm 800 x 600, venster meer dan 1,5 keer het scherm, of een browsernaam met bot, crawler, headless, lighthouse, pagespeed of preview | nee |
+| 4 | `outside` | tijdzone van de browser buiten Europa | nee, apart te tellen |
+| 5 | `visitor` | al het overige | ja |
+
+- **De twee defecte regels zijn hersteld.** (1) De bot-test las `$raw_user_agent`. De SDK stuurt die wel mee, maar PostHog haalt hem bij het verwerken weg: in 30 dagen kwam hij in geen enkel event binnen. De test leest nu de browsernaam (`$browser`). (2) De dagcijfers zochten de landen in `$geoip_country_code`, dat niet bestaat; `landen` in de dagcijfers is nu de tijdzone van de browser (bijvoorbeeld `Europe/Amsterdam`).
+- **Geen GeoIP.** "Buiten Europa" betekent: de browser staat op een tijdzone buiten Europa. Een VPN, een vakantie of een telefoon op een andere tijdzone valt er ook onder. Trek er geen conclusies over landen uit.
+- **Niet gebruikt als reden om iemand uit te sluiten:** desktop-Chrome, een ontbrekende verwijzer, één paginaweergave of een korte sessie. Die zijn gecontroleerd, niet aangenomen.
+- **Bekende crawlers** (Googlebot enzovoort) sturen niets: de SDK filtert hun user agent zelf (`opt_out_useragent_filter` staat niet aan). In PostHog staat dus alleen verkeer dat JavaScript uitvoert en niet als bekende bot wordt herkend. Een AI-assistent als "Claude" valt daar niet onder.
+- **Eigen testverkeer** is niet te herkennen behalve via `?intern=aan` (hieronder).
+- Overzicht per groep over een periode: `trafficGroupsQuery` in `visitorFilter.ts`.
+
+### Automatische klikregistratie: beleid
+
+- **Blijft aan**, als tweede, onafhankelijke telling van winkelklikken (controle op `retailer_click`) en voor heatmaps. Nooit optellen bij `retailer_click` en nooit een KPI.
+- **Privacy:** geen invoerwaarden en geen gekopieerde tekst (SDK-standaard, niet aangezet). Niet op de zoekresultatenpagina (`url_ignorelist: ['/zoeken']`), omdat die herhaalt wat is getypt. `ph-no-capture` op de schoenwijzer en de lengte-rekenhulp. De winkellinks verschijnen er met hun volledige partnerlink in (onze eigen ID's en sub-ID, geen bezoekergegevens).
+- **Volume:** 1.666 van circa 7.000 events in 30 dagen (24%). Het gebruikslimiet is geen probleem bij deze omvang; herzien als het verkeer vervijfvoudigt.
+- **Controle op individueel niveau:** twee tellingen met hetzelfde totaal zijn geen bewijs van overeenstemming. Vergelijk per event op dag, sessie en tijd (binnen enkele seconden); zie de handover voor de query en de uitkomst.
+
+### Zoekopdrachten en privacy
+
+- De getypte zoektekst staat in het adres van de zoekpagina (`/zoeken?q=...`). Vóór 2026-12-06 ging dat adres mee in `$current_url`, `$referrer` en de andere URL-velden van PostHog: 72 events van 5 (dag-)bezoekers tussen 2026-11-04 en 2026-12-03. Hersteld in `src/lib/analytics/sensitiveUrls.ts`: vlak vóór het versturen wordt elke waarde van een event schoongemaakt, ook geneste waarden (`$set_once`, `$elements`, arrays).
+- Het hele queryadres van de zoekpagina en van een gedeeld advies gaat eruit. Een zoekachtige parameter (`q`, `query`, `search`, `zoek`, `zoekterm`, `zoekopdracht`) gaat op elk ander adres eruit. Filters, UTM-tags en andere adressen blijven zoals ze waren.
+- Toegestaan: `queryLength`, aantal resultaten, de publieke naam van een gekozen resultaat (`itemName`) en een label van een voorgestelde zoekopdracht. **Nooit vrije zoektekst**, ook niet in toekomstige SEO-meting.
+- **Simple Analytics:** laat standaard alle URL-parameters weg behalve `utm_*`, `ref` en `source`; vanaf scriptversie 12 verzamelt het alleen de namen van parameters, niet de waarden. Er staat geen `data-allow-params` in de site. De zoektekst komt daar dus niet binnen (bron: documentatie van Simple Analytics, geraadpleegd 2026-12-06; niet vanuit de repository te toetsen).
+- **Historische events** zijn niet verwijderd of aangepast. Een beslisvoorstel staat in `docs/audits/posthog-2027-phase02-results.md`.
+
+### Cookieloze definities
+
+Vastgesteld uit de code, de SDK-versie 1.457.10 en PostHog-data van 30 dagen (635 bezoekers-id's):
+
+| Begrip | Definitie | Beperking |
+|---|---|---|
+| Bezoeker (`distinct_id`) | Een `cookieless_...`-hash die PostHog op de server maakt. Er staat niets in de browser. Het id verandert per dag: 2 van de 635 id's kwamen op meer dan één dag voor | Er zijn geen terugkerende bezoekers. Twee mensen met hetzelfde IP-adres en dezelfde browser kunnen één id delen; één persoon met twee apparaten telt als twee |
+| Unieke bezoeker | Aantal verschillende id's in een periode, binnen één dag betrouwbaar | Over meerdere dagen is "uniek" een overschatting van het aantal mensen. Noem het "bezoeken op verschillende dagen" |
+| Sessie (`$session_id`) | Loopt mee over navigaties binnen de site. 28 sessies met een winkelklik hadden gemiddeld 4,7 paginaweergaven | Een nieuw tabblad in dezelfde browser krijgt waarschijnlijk hetzelfde id; niet vastgesteld |
+| Winkelklikker | Een sessie, of een id op een dag, met minstens één `retailer_click` | Alleen binnen één dag betrouwbaar |
+| Conversie | Binnen een sessie of dag: paginaweergave, vergelijking, winkelklik, advies | Een artikel van gisteren en een klik van vandaag zijn niet te koppelen |
+| Nieuw tabblad | Winkellinks openen met `target="_blank"`; de eigen pagina blijft staan en het event gaat weg | Een klik in het winkeltabblad zien we niet |
+| Terugkerend | Niet meetbaar | |
+
+Rapporten tonen geen percentages met meer cijfers dan de aantallen dragen: 45 winkelklikken in 30 dagen zeggen niets over verschillen van een paar procent.
+
+### Eigen apparaten controleren
+
+1. Open op elk eigen apparaat en elke browser `https://jouwhockeystick.nl/?intern=aan` (ook in een nieuwe browser of na het wissen van gegevens).
+2. Controle: open de ontwikkelaarstools, tabblad Application, Local Storage, en zoek de sleutel `jhs-intern` met waarde `1`. Op een telefoon: surf nog eens naar dezelfde link en zie dat in PostHog (Live events) geen event van dat apparaat verschijnt.
+3. Houd een lijstje bij van apparaten met de vlag (naam, browser, datum). Zonder lijstje is niet te zien welk testverkeer nog meetelt.
+4. `?intern=uit` zet het terug.
+
+### Voorbereiding opdracht 03 (nog niet gebouwd)
+
+Een winkelvertoning is iets anders dan `offer_block_view`: dat event meldt dat het blok voor minstens 40% in beeld was, niet welke winkelrijen zichtbaar waren. Rijen kunnen ingeklapt zijn ("Toon nog N winkels", hoogstens 2 rijen in een advies), en een productkaart toont één winkel. De klikvelden hierboven zijn zo gekozen dat een vertoning er later op aansluit:
+
+- Dezelfde sleutels: `retailer`, `placement`, `page`, `productSlug`, `productType`, `checked`, `position`, `offerCount`, `priceShown`, `totalShownEur`, `shippingKnown`, `isStrictlyLowest`, `lowestTied`.
+- Een vertoning telt pas als de rij of de knop zelf in beeld is (per rij of kaartknop, niet per blok), één keer per paginaweergave en winkel.
+- Koppeling vertoning aan klik: dezelfde sessie, `productSlug`, `retailer` en `placement`. Dat is binnen één sessie of dag betrouwbaar, niet daarbuiten.
+
+### Eigen automatisering (2026-12-06)
+
+- **Wat meet niets:** een browser met `navigator.webdriver = true` (Playwright, Puppeteer, Selenium). De PostHog-SDK stuurt daar zelf al niets uit; de site behandelt zo'n browser nu ook als intern, dus ook geen eigen funnel-events en geen Simple Analytics-events (`isAutomatedBrowser` in `src/lib/analytics/internal.ts`).
+- **Een eigen script zonder `webdriver`** (bijvoorbeeld Chrome met een debugpoort): zet `jhs-intern` in de user agent, of open eenmalig `/?intern=aan` in het profiel van het script.
+- **Geen** regel voor Chrome, desktop, een ontbrekende verwijzer of een korte sessie: die raken ook gewone bezoekers en winkelklikken.
+- **Wat in de repository gebeurt:** geen geplande taak opent de live site in een browser met JavaScript. De workflows en scripts gebruiken `fetch` of `curl`; de Playwright-taken (`social-render`, `video-publiceren`) tekenen studio-HTML. Previews en localhost worden niet gemeten. Wat daarbuiten draait (uptimecontrole, linkchecker, SEO-tools, agents van de eigenaar) is niet vanuit de repository te zien.

@@ -166,7 +166,9 @@ async function posthog(yesterday: string): Promise<Dagcijfers['posthog']> {
 
     const countries = await hogql(
       config,
-      `SELECT coalesce(toString(properties.$geoip_country_code), '?') AS land, count(DISTINCT distinct_id) AS n
+      // The project stores no GeoIP (`$geoip_*` never arrives, IPs are anonymised), so "landen" is the
+      // time zone of the visitor, e.g. Europe/Amsterdam, as the visitor filter reads it (decision log 2026-12-06).
+      `SELECT coalesce(nullIf(toString(properties.$timezone), ''), '?') AS land, count(DISTINCT distinct_id) AS n
        FROM events WHERE event = '$pageview' AND ${yesterdayOnly} GROUP BY land ORDER BY n DESC LIMIT 10`,
       'dagcijfers-landen',
     );
