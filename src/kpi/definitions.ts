@@ -15,11 +15,19 @@ export const FILTER_USE_EVENTS = ['catalog_filter', 'shoe_filter', 'filtered_pro
 /** Searching the site. */
 export const SEARCH_EVENTS = ['search', 'search_results', 'select_search_result'] as const;
 
-/** Actively comparing sticks with each other: choosing sticks to put side by side, or opening a comparison of sticks. */
-export const PRODUCT_COMPARISON_EVENTS = ['compare_select', 'compare_open', 'advice_compare_click', 'versus_view'] as const;
+/** Actively using the comparison of sticks: choosing sticks to put side by side, opening the comparison, or asking for it from an advice. */
+export const PRODUCT_COMPARISON_EVENTS = ['compare_select', 'compare_open', 'advice_compare_click'] as const;
 
-/** Actively comparing prices: opening the prices of a stick at the shops, or the page that explains how they are compared. */
-export const PRICE_COMPARISON_EVENTS = ['offer_compare_click', 'compare_page_view'] as const;
+/** Actively using the comparison of prices: opening the prices of a stick at the shops from a product card. */
+export const PRICE_COMPARISON_EVENTS = ['offer_compare_click'] as const;
+
+/**
+ * Visiting a page that is about comparing, without using a function on it: a series comparison under
+ * /vergelijk/<reeks> (versus_view) and the page that explains how prices are compared (compare_page_view). A
+ * page view is a view, not an action: it is how often these pages are found, not how often the comparison is
+ * used. Both events stay as they are; they are not part of "Gebruik productvergelijker" (final review, 2026-12-06).
+ */
+export const COMPARISON_PAGE_VISIT_EVENTS = ['versus_view', 'compare_page_view'] as const;
 
 /**
  * An offer with several shops came into view. This is a view, not an action: it is the event
@@ -29,7 +37,7 @@ export const PRICE_COMPARISON_EVENTS = ['offer_compare_click', 'compare_page_vie
  */
 export const COMPARISON_VIEW = { event: 'offer_block_view', condition: 'pricedCount >= 2' } as const;
 
-/** "Gebruik productvergelijker": a visit with an active comparison of products or of prices. */
+/** "Gebruik productvergelijker": a visit with active use of the comparison of products or of prices. */
 export const COMPARISON_ACTION_EVENTS = [...PRODUCT_COMPARISON_EVENTS, ...PRICE_COMPARISON_EVENTS] as const;
 
 /** An outgoing click to a shop; counted once, with the automatic click registration only as a check. */
@@ -49,5 +57,14 @@ export const LEGACY_COMPARE_EVENTS = [
   'catalog_block_click',
 ] as const;
 
-/** The first day on which "Gebruik productvergelijker" counts COMPARISON_ACTION_EVENTS. */
+/**
+ * The first day (Amsterdam time) on which "Gebruik productvergelijker" counts COMPARISON_ACTION_EVENTS.
+ *
+ * This is a change in how the reports count, not in the site: every report that runs this code counts
+ * the days from this date on with the new definition, also days that were already published. The date
+ * must therefore be the first full day AFTER the day this change goes live. 2026-12-07 assumes a merge on
+ * 2026-12-06; if it goes live later, set this date to the day after the real go-live in the same commit
+ * as the merge, and write the real date and time in docs/audits/posthog-2027-phase02-handover.md and in the
+ * decision log. A test keeps this date and the decision log in step.
+ */
 export const COMPARISON_DEFINITION_FROM = '2026-12-07';

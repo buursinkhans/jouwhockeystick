@@ -1,10 +1,10 @@
 import Link from 'next/link';
-import { cardPrice, comparableOffers, lowestStanding, pricedShopNames, sortOffers, type Offer } from '@/catalog/offers/sort';
+import { cardPrice, comparableOffers, pricedShopNames, sortOffers, type Offer } from '@/catalog/offers/sort';
 import { RETAILERS, type RetailerPlacement } from '@/lib/retailers';
 import { OFFER_TEXT, euro, shippingAt } from '@/content/offers';
 import { PARTNER_LINK_LABEL, PARTNER_LINK_URL } from '@/content/partnerLinks';
 import { RetailerLink } from '@/components/ui/RetailerLink';
-import { shownPrice, type ClickProduct } from '@/lib/analytics/retailerClick';
+import { clickPriceFor, type ClickProduct } from '@/lib/analytics/retailerClick';
 import { CompareLink } from './CompareLink';
 
 function Arrow({ external = false }: { external?: boolean }) {
@@ -71,7 +71,7 @@ export function OfferCardSummary({
   // "Laagste totaalprijs" with something to compare (2026-11-09); one shop or unknown shipping: no claim.
   const strictLowest = price.kind === 'shop' && price.lowest;
   // What the direct link shows: the shop's price only when it is the price on the card.
-  const directPrice = direct ? shownPrice(direct, { priceShown: lowest !== null && direct === lowest, standing: lowestStanding(comparableOffers(offers, { size: null, now }), direct) }) : {};
+  const directPrice = direct ? clickPriceFor(direct, comparableOffers(offers, { size: null, now }), lowest !== null && direct === lowest) : {};
 
   return (
     <div>

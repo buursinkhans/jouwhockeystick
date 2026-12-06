@@ -234,6 +234,7 @@ Het bestaande event en al zijn velden blijven. Nieuw, allemaal optioneel (voor 2
 | `totalShownEur` | getal | Het bedrag dat de bezoeker zag: prijs plus verzending, of alleen de prijs als `shippingKnown` false is |
 | `isStrictlyLowest` | `true`, `false`, ontbreekt | `true`: aantoonbaar de strikt laagste totaalprijs. `false`: aantoonbaar niet de laagste. Ontbreekt: onbekend |
 | `lowestTied` | `true` | Alleen samen met `isStrictlyLowest: false`: een andere winkel heeft precies dezelfde laagste totaalprijs |
+| `isLowestShown` | `true`, `false`, ontbreekt | Het getoonde bedrag was het laagste (of gedeeld laagste) van de bedragen die de bezoeker kon vergelijken. Zegt niets over het echte totaal: een winkel met onbekende verzendkosten toont alleen zijn prijs |
 
 Regels:
 
@@ -249,6 +250,7 @@ Regels:
 | Onbekend (eigen verzendkosten onbekend, een andere winkel met onbekende verzending kan lager of hoger zijn, één winkel, niet vergelijkbaar) | ontbreekt | ontbreekt |
 
 - Bij een winkel met onbekende verzendkosten telt alleen de prijs (ondergrens). Zo ziet een andere winkel er nooit goedkoper uit dan hij aantoonbaar is.
+- **Drie dingen die niet door elkaar mogen:** het laagste getoonde bedrag (`isLowestShown`), de aantoonbaar laagste totaalprijs (`isStrictlyLowest`) en onbekend (het veld ontbreekt). Een winkel met onbekende verzendkosten is nooit `isStrictlyLowest: true`. Wanneer een ontbrekende prijs of ontbrekende verzendkosten de uitkomst kunnen veranderen, is de stand onbekend. Eén functie (`clickPriceFor`) beslist dit voor de rijen van "Waar te koop" en voor de productkaart.
 - Er gaat geen webadres in het event. De volledige partnerlink staat alleen in de automatische klikregistratie.
 - **Dit zegt niets over zichtbaarheid van een winkelrij.** Zie "Voorbereiding opdracht 03".
 
@@ -298,13 +300,15 @@ De pagina van een oud event komt uit `$pathname`, met dezelfde regels als de sit
 | Productinteresse | `product_card_click`, `brand_stick_click`, `advice_product_viewed` |
 | Filtergebruik | `catalog_filter`, `shoe_filter`, `filtered_product_view` |
 | Zoeken | `search`, `search_results`, `select_search_result` |
-| Actieve productvergelijking | `compare_select`, `compare_open`, `advice_compare_click`, `versus_view` |
-| Actieve prijsvergelijking | `offer_compare_click`, `compare_page_view` |
+| Actieve productvergelijking (gebruik van een functie) | `compare_select`, `compare_open`, `advice_compare_click` |
+| Actieve prijsvergelijking (gebruik van een functie) | `offer_compare_click` |
+| Bezoek aan een vergelijkingspagina (geen actie) | `versus_view`, `compare_page_view`: de events blijven, ze tellen niet mee in de KPI |
 | Vergelijkvertoning (geen actie) | `offer_block_view` met `pricedCount >= 2`; een blok in beeld betekent niet dat elke winkelrij zichtbaar was |
 | Winkelklik | `retailer_click` |
 | Affiliateconversie | Alleen uit het netwerk, met een eigen goedkeuringsstatus; nooit uit PostHog |
 
-- **"Gebruik productvergelijker"** telt vanaf **2026-12-07** een bezoek (sessie) met een van de events uit de twee vergelijkgroepen. Een winkelklik, een filter, een kaartklik of een klik in een contentblok telt niet.
+- **"Gebruik productvergelijker"** telt vanaf **2026-12-07** een bezoek (sessie) met een van de events uit de twee vergelijkgroepen: actief gebruik van een vergelijkfunctie. Een pagina openen (`versus_view`, `compare_page_view`) is een bezoek, geen gebruik, en telt niet.
+- **Ingangsdatum:** 2026-12-07 gaat uit van een livegang op 2026-12-06. De rapporten tellen de dagen vanaf die datum met de nieuwe definitie, ook als die al gepubliceerd waren. Gaat het later live, zet `COMPARISON_DEFINITION_FROM` dan op de dag na de werkelijke livegang (zie de handover, onderdeel 0). Een winkelklik, een filter, een kaartklik of een klik in een contentblok telt niet.
 - **Daarvoor** gold de oude lijst (`LEGACY_COMPARE_EVENTS`: ook `product_card_click`, `catalog_filter`, `indoor_selection` en `catalog_block_click`). Die dagen blijven zoals gepubliceerd, dus de reeks maakt op 2026-12-07 een sprong omlaag. Geen echte daling van gedrag.
 - Het probleem was classificatie, geen dubbele telling van sessies: een sessie telde al maar één keer. `catalog_block_click` en `shoe_filter` zijn niet uit de code gehaald; ze bevatten ook een winkelklik (`target: winkel`, 2 in 30 dagen) of een filterkeuze, maar vallen buiten de nieuwe definitie.
 

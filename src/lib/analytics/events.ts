@@ -73,7 +73,9 @@ export type AnalyticsEvent =
        * shop at that moment. Amounts only when a current price was on screen; `shippingEur` only when the
        * shipping is known (`shippingKnown`; false = `totalShownEur` is the price alone), so unknown is
        * never zero. `isStrictlyLowest`: true = provably the strictly lowest total, false = provably not,
-       * absent = unknown; `lowestTied`: another shop has exactly the same lowest total.
+       * absent = unknown; `lowestTied`: another shop has exactly the same lowest total. `isLowestShown`: the
+       * amount on screen was the lowest shown (a shop with unknown shipping shows its price alone), which says
+       * nothing about the real total.
        */
       productSlug?: string;
       productType?: 'stick' | 'schoen' | 'actie';
@@ -84,6 +86,7 @@ export type AnalyticsEvent =
       shippingKnown?: boolean;
       isStrictlyLowest?: boolean;
       lowestTied?: true;
+      isLowestShown?: boolean;
       /** In "Waar te koop": place in the sorted list (1 = top), number of shops, and whether an amount was shown. */
       position?: number;
       offerCount?: number;

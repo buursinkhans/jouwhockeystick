@@ -78,6 +78,7 @@ Behouden: `retailer`, `brand`, `productName`, `placement`, `linkType`, `position
 | `shippingEur` | getal | Alleen als bekend; 0 = gratis |
 | `isStrictlyLowest` | boolean of afwezig | Vier toestanden, zie analytics.md |
 | `lowestTied` | `true` of afwezig | Alleen bij een gedeelde laagste prijs |
+| `isLowestShown` | boolean of afwezig | Het getoonde bedrag was het laagste getoonde; zegt niets over het echte totaal |
 
 Onderscheid dat de eigenaar vroeg: onbekend (veld ontbreekt), aantoonbaar niet de laagste (`false`), aantoonbaar de laagste (`true`), gedeelde laagste (`false` plus `lowestTied`). Er is niet gekozen voor het eerder voorgestelde `lowestTotal`; de namen volgen de backlog (`isStrictlyLowest`, `totalShownEur`).
 
@@ -95,7 +96,7 @@ Zie `docs/analytics.md`, sectie "Winkelklik, herkomst en meetdefinities". Kort:
 |---|---|
 | Lint | 0 fouten, 3 bestaande waarschuwingen |
 | Typecheck | geen fouten |
-| Unit- en integratietests | 2.931 van 2.931 groen (130 nieuw) |
+| Unit- en integratietests | 2.950 van 2.950 groen (149 nieuw) |
 | SEO | Alle 192 sitemap-adressen vergeleken met de vorige momentopname: gelijk aantal, alles 200, geen verschil in titel, omschrijving, canonical, H1, robots of structured data |
 | Build | goed |
 | Browsertest, productie-build, winkelverkeer geblokkeerd, geen echte klik | Zie hieronder |
@@ -171,6 +172,13 @@ Zie `posthog-2027-phase02-handover.md`, onderdeel 4 en 5, voor de uitwerking. Sa
 - **Vijf events gevalideerd in een gecontroleerde browsertest:** `knowledge_to_product_click`, `length_table_click`, `length_calculator_used`, `length_calculator_product_click`, `homepage_hero_cta_click` (alle drie de hero-routes). Plus unit tests voor de artikelmeting (`ArticleProductTracking.test.ts`).
 - **Nuance voor opdracht 03:** van de 45 winkelklikken kwamen er 25 uit een blok met één winkel; positie 1 is daar geen keuze.
 
-## 12. Kostenimpact
+## 12. Aanpassingen na de eindbeoordeling (2026-12-06)
+
+- **Laagste totaalprijs.** Gecontroleerd en met regressietests vastgelegd: een winkel met onbekende verzendkosten is nooit `isStrictlyLowest: true`; als een ontbrekende prijs of verzending de uitkomst kan veranderen, is het veld afwezig (onbekend). Nieuw: `isLowestShown`, het laagste getoonde bedrag, apart van de aantoonbaar laagste totaalprijs. Eén functie (`clickPriceFor`) beslist het voor het blok en de kaart. Een test loopt alle combinaties van prijzen en verzendkosten door en controleert dat een uitspraak "laagste", "gedeeld" of "niet de laagste" blijft staan wat de onbekende verzending ook blijkt te zijn. De rangschikking en weergave op de site zijn niet veranderd.
+- **Vergelijk-KPI.** `versus_view` en `compare_page_view` zijn een bezoek aan een pagina, geen gebruik van een functie, en vallen buiten "Gebruik productvergelijker". De events blijven bestaan. De KPI telt `compare_select`, `compare_open`, `advice_compare_click` en `offer_compare_click`. De ingangsdatum is vastgelegd als regel: de dag na de werkelijke livegang, met een plek in de handover om die te noteren.
+- **Historische zoekdata.** Uitvoeringsvoorstel: `posthog-2027-search-data-deletion-proposal.md`. Anonimiseren van bestaande events wordt niet beschreven; gericht verwijderen loopt via support (of de self-service Data Deletion Requests API als die voor dit plan beschikbaar is). Niets uitgevoerd.
+- **Validatie na de deploy.** Query 1 houdt rekening met actiepagina's (geen `productSlug`, geen `checked`); alle queries noemen hun uitzonderingen en zijn syntactisch getest op de huidige data. Er is een proefbezoek met een verzonnen zoekterm om de privacyfix in productie te bewijzen. Het veld voor de werkelijke livegang staat in de handover, onderdeel 0.
+
+## 13. Kostenimpact
 
 Geen nieuwe tooling of diensten. De events groeien licht: elke winkelklik heeft circa 10 properties meer (45 klikken per maand). Autocapture is niet uitgebreid en op de zoekpagina uit.

@@ -2,11 +2,11 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { comparableOffers, freshnessNow, hasLowestBadge, isPriceFresh, lowestStanding, sortOffers, totalPrice, type Offer } from '@/catalog/offers/sort';
+import { comparableOffers, freshnessNow, hasLowestBadge, isPriceFresh, sortOffers, totalPrice, type Offer } from '@/catalog/offers/sort';
 import { RETAILERS, type RetailerPlacement } from '@/lib/retailers';
 import { OFFER_TEXT, euro, inch, priceBreakdown, stockLine } from '@/content/offers';
 import { RetailerLink } from '@/components/ui/RetailerLink';
-import { shownPrice, type ClickProduct } from '@/lib/analytics/retailerClick';
+import { clickPriceFor, type ClickProduct } from '@/lib/analytics/retailerClick';
 
 function Chevron() {
   return (
@@ -156,7 +156,7 @@ export function OfferRows({
                 offer={{ position: index + 1, offerCount: sorted.length, priceShown: fresh }}
                 product={item}
                 // What this row shows: the same freshness and comparison set as the rows themselves.
-                price={shownPrice(offer, { priceShown: fresh, standing: lowestStanding(comparable, offer) })}
+                price={clickPriceFor(offer, comparable, fresh)}
                 ariaLabel={
                   fresh
                     ? `Bekijk prijs bij ${label}, ${euro(totalPrice(offer))} inclusief verzending${withBadge ? `, ${OFFER_TEXT.lowestBadge.toLowerCase()}` : ''}`

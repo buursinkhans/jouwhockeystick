@@ -1,4 +1,4 @@
-import type { LowestStanding, Offer } from '@/catalog/offers/sort';
+import { lowestStanding, totalPrice, type LowestStanding, type Offer } from '@/catalog/offers/sort';
 
 /**
  * What a shop click reports besides the shop and the place (decision log 2026-12-06). Pure helpers,
@@ -45,12 +45,21 @@ export type ClickPrice = {
   shippingKnown?: boolean;
   isStrictlyLowest?: boolean;
   lowestTied?: true;
+  /**
+   * The amount on screen was the lowest (or the shared lowest) of the amounts the visitor could compare. This
+   * is about what was shown: a shop with unknown shipping is shown with its price alone, so it can be the
+   * lowest shown amount without being provably the lowest total (`isStrictlyLowest` then stays absent).
+   */
+  isLowestShown?: boolean;
 };
 
 const cents = (value: number) => Math.round(value * 100) / 100;
 
 /** The price facts of the offer as shown; nothing without a current price on screen. */
-export function shownPrice(offer: Pick<Offer, 'priceEur' | 'shippingEur'>, { priceShown, standing }: { priceShown: boolean; standing: LowestStanding }): ClickPrice {
+export function shownPrice(
+  offer: Pick<Offer, 'priceEur' | 'shippingEur'>,
+  { priceShown, standing, lowestShown }: { priceShown: boolean; standing: LowestStanding; lowestShown?: boolean },
+): ClickPrice {
   if (!priceShown || offer.priceEur === null) return {};
   const shippingKnown = offer.shippingEur !== null;
   return {
@@ -60,5 +69,24 @@ export function shownPrice(offer: Pick<Offer, 'priceEur' | 'shippingEur'>, { pri
     ...(offer.shippingEur !== null && { shippingEur: cents(offer.shippingEur) }),
     ...(standing !== 'unknown' && { isStrictlyLowest: standing === 'lowest' }),
     ...(standing === 'tied' && { lowestTied: true as const }),
+    ...(lowestShown !== undefined && { isLowestShown: lowestShown }),
   };
+}
+
+const inCents = (euro: number) => Math.round(euro * 100);
+
+/** Whether the amount shown for this offer is the lowest shown among the comparable ones (ties count); undefined when it is not one of them. */
+export function isLowestShown(comparable: readonly Offer[], offer: Offer): boolean | undefined {
+  if (!comparable.includes(offer)) return undefined;
+  return inCents(totalPrice(offer)) <= Math.min(...comparable.map((o) => inCents(totalPrice(o))));
+}
+
+/**
+ * The price facts of a click, from the offers the visitor could compare. The one place that decides what
+ * a click says about the lowest price, for the rows of "Waar te koop" and for the product card, so the two
+ * cannot differ: provably the lowest total, provably not, shared, or unknown (a missing shipping can
+ * change the answer), next to whether the amount shown was the lowest shown.
+ */
+export function clickPriceFor(offer: Offer, comparable: readonly Offer[], priceShown: boolean): ClickPrice {
+  return shownPrice(offer, { priceShown, standing: lowestStanding(comparable, offer), lowestShown: isLowestShown(comparable, offer) });
 }

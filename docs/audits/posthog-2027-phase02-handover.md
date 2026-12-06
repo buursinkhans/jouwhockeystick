@@ -4,6 +4,24 @@
 
 **Let op de ingangsdatum.** Alles hieronder over nieuwe velden en sub-ID's geldt vanaf de dag dat de PR van opdracht 02 live staat. Daarvoor ontbreken de nieuwe velden op oude events. Noteer die datum bij elke vergelijking. Datum van livegang: _in te vullen na de merge_.
 
+## 0. Livegang: werkelijke datum en tijd (in te vullen bij de merge)
+
+Alles hieronder geldt vanaf het moment dat de wijzigingen **in productie staan**, niet vanaf het moment van de merge of een aangenomen datum. De velden hieronder zijn leeg tot de eigenaar de merge meldt; ze worden dan ingevuld.
+
+| Onderdeel | Waarde |
+|---|---|
+| Merge-commit | _in te vullen_ |
+| **Livegang (UTC)** | _in te vullen_ |
+| Livegang (Amsterdam) | _in te vullen_ |
+| Eerste volle dag (Amsterdam) met de nieuwe KPI-definitie (`COMPARISON_DEFINITION_FROM`) | _in te vullen; standaard de dag na de livegang_ |
+| Proefbezoek privacy (onderdeel 6): datum, tijd, uitkomst a en b | _in te vullen_ |
+
+**Zo stel je de werkelijke livegang vast** (niet aannemen):
+
+1. `curl -s https://jouwhockeystick.nl/version.txt | head -1` toont de commit die live staat; hij moet gelijk zijn aan de merge-commit.
+2. De workflow IndexNow wacht na elke push tot `version.txt` die commit toont en eindigt dan. Zijn eindtijd is dus het moment van livegang: `gh run list --workflow indexnow.yml --limit 5 --json createdAt,updatedAt,headSha,conclusion` en neem `updatedAt` van de run met `headSha` gelijk aan de merge-commit (nauwkeurig tot de wachttijd van de workflow, enkele tientallen seconden). Alternatief: de publicatietijd van de deploy in Netlify.
+3. Gaat de wijziging na 2026-12-06 live, zet dan `COMPARISON_DEFINITION_FROM` in `src/kpi/definitions.ts` op de dag **na** de livegang, in dezelfde commit of een direct volgende, en noteer dat in het decision log. Een rapport dat de nieuwe code draait, telt namelijk ook al gepubliceerde dagen vanaf die datum met de nieuwe definitie.
+
 ## 1. Events en velden die veranderden
 
 ### `retailer_click`
@@ -24,6 +42,9 @@ Bestaande velden en waarden zijn gelijk gebleven (zie de eerste handover). Nieuw
 | `totalShownEur` | getal | het bedrag dat de bezoeker zag | geen prijs getoond |
 | `isStrictlyLowest` | boolean | zie hieronder | onbekend |
 | `lowestTied` | `true` | alleen samen met `isStrictlyLowest = false` | geen gedeelde laagste prijs |
+| `isLowestShown` | boolean | het getoonde bedrag was het laagste (of gedeeld laagste) van de bedragen die de bezoeker kon vergelijken; zegt niets over het echte totaal | niet vergelijkbaar of geen prijs getoond |
+
+**Drie dingen die niet door elkaar mogen:** `isLowestShown` (het laagste bedrag op het scherm; een winkel met onbekende verzendkosten toont alleen zijn prijs), `isStrictlyLowest` (aantoonbaar de laagste totaalprijs) en onbekend (het veld ontbreekt, omdat een ontbrekende prijs of verzendkosten de uitkomst kunnen veranderen). Een winkel met onbekende verzendkosten is nooit `isStrictlyLowest = true`; hij kan wel `isLowestShown = true` hebben.
 
 **De vier toestanden van "laagste"** (alleen onder aanbiedingen met een actuele prijs, op voorraad en in de gekozen lengte):
 
@@ -51,13 +72,14 @@ Filter nooit op `isStrictlyLowest != true` om "niet de laagste" te vinden: dat t
 | Productinteresse | `product_card_click`, `brand_stick_click`, `advice_product_viewed` |
 | Filtergebruik | `catalog_filter`, `shoe_filter`, `filtered_product_view` |
 | Zoeken | `search`, `search_results`, `select_search_result` |
-| Actieve productvergelijking | `compare_select`, `compare_open`, `advice_compare_click`, `versus_view` |
-| Actieve prijsvergelijking | `offer_compare_click`, `compare_page_view` |
+| Actieve productvergelijking (gebruik van een functie) | `compare_select`, `compare_open`, `advice_compare_click` |
+| Actieve prijsvergelijking (gebruik van een functie) | `offer_compare_click` |
+| Bezoek aan een vergelijkingspagina (een weergave, geen actie) | `versus_view`, `compare_page_view`; de events blijven bestaan, ze tellen niet mee in de KPI |
 | Vergelijkvertoning | `offer_block_view` met `pricedCount >= 2` (een blok in beeld; niet elke winkelrij) |
 | Winkelklik | `retailer_click` |
 | Affiliateconversie | alleen uit het netwerk, met goedkeuringsstatus |
 
-"Gebruik productvergelijker" = bezoeken (sessies) met een event uit de twee vergelijkgroepen. Vóór 2026-12-07 gold de oude lijst (ook kaartklikken, filters, `indoor_selection`, `catalog_block_click`); de reeks springt op die dag omlaag door de definitie, niet door gedrag.
+"Gebruik productvergelijker" = bezoeken (sessies) met een event uit de twee vergelijkgroepen, dus met actief gebruik van een vergelijkfunctie. Alleen een pagina openen (een reeksvergelijking, de uitlegpagina over prijzen) telt niet. Vóór 2026-12-07 gold de oude lijst (ook kaartklikken, filters, `indoor_selection`, `catalog_block_click`); de reeks springt op die dag omlaag door de definitie, niet door gedrag.
 
 **Cookieloos:** een bezoeker is een per dag wisselende hash (2 van 635 id's op meer dan één dag); een sessie loopt wel mee over navigaties. Terugkerende bezoekers en meerdaagse trechters zijn niet meetbaar. Zeg "bezoeken", niet "unieke mensen". Geen percentages met meer cijfers dan de aantallen dragen.
 
@@ -146,16 +168,97 @@ Eerder in dezelfde ronde: winkelklikken met linkerklik, Ctrl-klik, middenklik en
 
 **Waarom ze nog niet in PostHog stonden:** `knowledge_to_product_click`, `length_*` en `filtered_product_view` staan pas sinds 2026-12-05 live; `homepage_hero_cta_click` sinds 2026-12-03, toen er tot de audit van 2026-12-06 circa 32 homepageweergaven waren, waarvan 2 uit het verdachte segment. Dat de hero-knoppen niet zijn aangeklikt past bij het kleine aantal gewone bezoekers; de code werkt (test hierboven).
 
-## 6. Aanbevolen validatiequeries na de deployment
+## 6. Validatiequeries na de deployment
 
-1. **Nieuwe velden komen binnen:** `SELECT count(), countIf(JSONHas(toString(properties), 'productSlug')), countIf(JSONHas(toString(properties), 'clickType')), countIf(JSONHas(toString(properties), 'network')) FROM events WHERE event = 'retailer_click' AND timestamp > <livegang>`. Verwacht: alle drie gelijk aan het totaal.
-2. **Sub-ID met pagina in de partnerlink** (via autocapture): `SELECT count() FROM events WHERE event = '$autocapture' AND timestamp > <livegang> AND (position(elements_chain_href, '_card_chips') > 0 OR position(elements_chain_href, '-card-chips') > 0)`. En controleer in de rapporten van bol.com, TradeTracker, Awin, Daisycon en Odyssey dat de eerste klikken verschijnen.
-3. **Zoektekst weg:** `SELECT count() FROM events WHERE timestamp > <livegang> AND (position(toString(properties.$current_url), '/zoeken?') > 0 OR position(toString(properties.$referrer), '/zoeken?') > 0)`. Verwacht: 0.
-4. **Klikken per `clickType`** na een week: aandeel `aux` en `keyboard` (hoe groot was de ondertelling?).
-5. **Vier toestanden van laagste** per `placement`: tel `isStrictlyLowest` true, false met en zonder `lowestTied`, en afwezig. Afwezig hoort bij kaarten met één winkel te overheersen.
-6. **Individuele vergelijking van de twee klikregistraties:** elk automatisch geregistreerde winkelklik heeft een `retailer_click` van hetzelfde id binnen enkele seconden. Vóór de wijziging: 45 van 45 en 45 van 45 (laatste 30 dagen, 2026-12-06).
+Vul eerst de livegang in (onderdeel 0). `<livegang>` is dat tijdstip in UTC. Alle queries tellen alleen; ze lezen geen zoektermen.
+
+**Uitzonderingen die in elke query meetellen:**
+
+- Een **actiepagina** van een winkel (`linkType = 'actie'`) heeft geen `productSlug` en geen `checked`.
+- Een bezoeker met een **tabblad dat vóór de deploy openstond** draait nog de oude code tot hij de pagina herlaadt. Tel voor "moet nul zijn" vanaf **één dag na de livegang**.
+- **Zonder prijs op het scherm** (`priceShown = false`) ontbreken alle prijsvelden en `isStrictlyLowest`.
+- De automatische klikregistratie ziet de **zoekpagina niet** (`/zoeken` staat in de negeerlijst).
+
+1. **Nieuwe velden komen binnen, met de uitzonderingen:**
+
+   ```sql
+   SELECT
+     count() AS klikken,
+     countIf(toString(properties.linkType) = 'actie') AS actiepaginas,
+     countIf(JSONHas(toString(properties), 'clickType')) AS met_clicktype,
+     countIf(JSONHas(toString(properties), 'network')) AS met_network,
+     countIf(JSONHas(toString(properties), 'page')) AS met_page,
+     countIf(JSONHas(toString(properties), 'productSlug')) AS met_slug,
+     countIf(toString(properties.linkType) != 'actie' AND NOT JSONHas(toString(properties), 'productSlug')) AS slug_ontbreekt_ten_onrechte,
+     countIf(toString(properties.linkType) != 'actie' AND NOT JSONHas(toString(properties), 'checked')) AS checked_ontbreekt_ten_onrechte
+   FROM events WHERE event = 'retailer_click' AND timestamp > <livegang> + INTERVAL 1 DAY
+   ```
+
+   Verwacht: `met_clicktype`, `met_network` en `met_page` zijn gelijk aan `klikken`; `met_slug` is `klikken` min `actiepaginas`; beide `..._ten_onrechte` zijn 0.
+
+2. **Prijsvelden en de vier toestanden zijn consistent:**
+
+   ```sql
+   SELECT
+     countIf(toString(properties.priceShown) = 'true' AND NOT JSONHas(toString(properties), 'priceEur')) AS prijs_ontbreekt_ten_onrechte,
+     countIf(toString(properties.priceShown) != 'true' AND JSONHas(toString(properties), 'priceEur')) AS prijs_ten_onrechte_aanwezig,
+     countIf(toString(properties.shippingKnown) = 'false' AND JSONHas(toString(properties), 'shippingEur')) AS verzending_verzonnen,
+     countIf(toString(properties.isStrictlyLowest) = 'true' AND toString(properties.shippingKnown) != 'true') AS laagste_zonder_bekende_verzending,
+     countIf(JSONHas(toString(properties), 'lowestTied') AND toString(properties.isStrictlyLowest) != 'false') AS gedeeld_zonder_false,
+     countIf(JSONHas(toString(properties), 'isStrictlyLowest')) AS laagste_bekend,
+     countIf(toString(properties.priceShown) = 'true' AND NOT JSONHas(toString(properties), 'isStrictlyLowest')) AS laagste_onbekend
+   FROM events WHERE event = 'retailer_click' AND timestamp > <livegang> + INTERVAL 1 DAY
+   ```
+
+   Verwacht: de eerste vier tellers zijn 0. `laagste_onbekend` mag groot zijn: dat is het eerlijke antwoord bij een kaart met één winkel of onbekende verzendkosten.
+
+3. **Sub-ID met pagina in de partnerlink** (via autocapture, zonder `/zoeken`):
+
+   ```sql
+   SELECT
+     countIf(match(elements_chain_href, '(_|=)[a-z]+(_card_chips|-card-chips)')) AS met_pagina,
+     countIf(match(elements_chain_href, '(subid|ws|clickref|utm_content)=card_chips|_517408_card-chips|_517408_card_chips')) AS zonder_pagina
+   FROM events WHERE event = '$autocapture' AND timestamp > <livegang> + INTERVAL 1 DAY
+     AND (position(elements_chain_href, 'card_chips') > 0 OR position(elements_chain_href, 'card-chips') > 0)
+   ```
+
+   Verwacht: `zonder_pagina` is 0, behalve voor pagina's die onder `overig` vallen. Controleer daarnaast in de rapporten van bol.com, TradeTracker, Awin, Daisycon en Odyssey dat de eerste klikken met `<pagina>_card_chips` verschijnen.
+
+4. **Zoektekst weg uit de statistieken** (de gewone controle; de beslissende controle staat onder "Privacy na de deploy"):
+
+   ```sql
+   SELECT count() FROM events WHERE timestamp > <livegang> + INTERVAL 1 DAY
+     AND (position(toString(properties), '/zoeken?') > 0 OR position(elements_chain_href, '/zoeken?') > 0)
+   ```
+
+   Verwacht: 0.
+
+5. **Klikken per `clickType`** na een week: aandeel `aux` en `keyboard` (hoe groot was de ondertelling?).
+6. **Individuele vergelijking van de twee klikregistraties:** elk automatisch geregistreerde winkelklik heeft een `retailer_click` van hetzelfde id binnen enkele seconden. Vóór de wijziging: 45 van 45 en 45 van 45 (30 dagen tot 2026-12-06). Houd rekening met de zoekpagina: die staat niet in de automatische registratie.
 7. **Verkeersgroepen per week** met `trafficGroupsQuery`: volgt het verdachte segment nog `outside` en `technical`? Komt er een groep in `visitor` bij?
-8. **Positie na het filteren op blokken met meerdere winkels:** zie §4, 25 van de 45 klikken kwamen uit een blok met één winkel.
+8. **Positie na het filteren op blokken met meerdere winkels:** zie onderdeel 4, 25 van de 45 klikken kwamen uit een blok met één winkel.
+
+### Privacy na de deploy: een gecontroleerde proefbezoek met een verzonnen zoekterm
+
+Het bewijs dat de schoonmaak in productie werkt, is een bezoek met een eigen, verzonnen zoekterm. Geen echte zoekterm gebruiken.
+
+1. **Kies een unieke, verzonnen term**, bijvoorbeeld `jhsverificatie` plus de datum en het uur (`jhsverificatie2026120709`).
+2. **Bezoek als gewone bezoeker**, dus op een apparaat zonder `?intern=aan` en niet via een geautomatiseerde browser: open `https://jouwhockeystick.nl/zoeken?q=<term>`, scrol, en ga daarna via een link op de pagina naar een andere pagina van de site (zodat `$referrer` en `$pageleave` ook meegaan). Noteer het starttijdstip in UTC.
+3. **Wacht twee minuten** en draai:
+
+   ```sql
+   -- a) de term komt nergens voor (verwacht: 0)
+   SELECT count() FROM events WHERE timestamp > <starttijd>
+     AND (position(toString(properties), '<term>') > 0 OR position(elements_chain_href, '<term>') > 0 OR position(elements_chain, '<term>') > 0)
+
+   -- b) het bezoek is wel binnengekomen en schoon (verwacht: minstens een $pageview en een search_results, met $current_url eindigend op /zoeken)
+   SELECT event, count() AS n, countIf(toString(properties.$current_url) LIKE '%/zoeken') AS adres_zonder_query
+   FROM events WHERE timestamp > <starttijd> AND toString(properties.$pathname) = '/zoeken'
+   GROUP BY event ORDER BY n DESC
+   ```
+
+4. **Beoordeel:** (a) is 0 én (b) toont events. Is (b) leeg, dan telde het bezoek niet mee (interne vlag of automatisering): herhaal op een ander apparaat. Is (a) niet 0, dan werkt de schoonmaak niet: meld dat direct, de term is verzonnen en mag gelezen worden om te zien in welke eigenschap hij zit.
+5. **Leg het resultaat vast** (datum, tijd, uitkomst van a en b) in de tabel onder onderdeel 0.
 
 ## 6b. Metingen die na de deployment gecontroleerd moeten worden (handmatig)
 
@@ -181,4 +284,4 @@ Eerder in dezelfde ronde: winkelklikken met linkerklik, Ctrl-klik, middenklik en
 5. Krijgt een tweede tabblad in dezelfde browser hetzelfde `$session_id`?
 6. Wat betekent `cookieless_server_hash_mode: 2` in de projectinstellingen precies voor het wisselen van bezoeker-id's en sessies? De metingen (2 van 635 id's op meer dan één dag) staan vast, de verklaring niet.
 7. Welke eigen apparaten hebben `?intern=aan`?
-8. Besluit over het verwijderen of anonimiseren van de 72 events met zoektekst (zie het beslisvoorstel in de resultaten).
+8. Besluit over het verwijderen van de 72 events met zoektekst: zie `posthog-2027-search-data-deletion-proposal.md` (anonimiseren van bestaande events wordt door PostHog niet beschreven; gericht verwijderen kan via support).
