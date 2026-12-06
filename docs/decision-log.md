@@ -4300,6 +4300,7 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 - **Niet gedaan (buiten scope):** winkelvertoningen per winkel (opdracht 03), nieuwe klik-ID's, nieuwe dashboards, funnels, A/B-tests, session recordings, hernoeming van events.
 
 **Besluiten die nog openstaan voor de eigenaar:** wat er met de 72 events met zoektekst gebeurt (laten staan, verwijderen of anonimiseren); of de sub-ID met pagina voor alle netwerken goed aankomt (controle na livegang).
+
 ## 2026-12-06 — Artikel: zaalhockeyschoenen of gewone indoorschoenen (#131)
 
 **Wat:** `/kennis/zaalhockeyschoenen-of-indoorschoenen` (slug uit de brief, `publishedAt` 2026-11-05), in het thema Hockeyschoenen. Beantwoordt of je een echte zaalhockeyschoen nodig hebt: de zool (indoor, non-marking) en de pasvorm tellen, niet de naam. Legt uit wat non-marking is, hoe je het nagaat (winkel en zaal) en wat de melding "niet bevestigd dat de zool non-marking is" betekent (onze inschatting op de foto, of onbekend). De aantallen komen uit `src/catalog/shoes`. De schoenpagina's en de schoenenwijzer linken vanzelf naar het artikel (`shoeArticles.ts`).
