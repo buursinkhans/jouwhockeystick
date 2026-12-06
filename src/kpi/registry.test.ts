@@ -30,13 +30,36 @@ describe('KPI registry (opdracht 04)', () => {
     }
   });
 
-  it('keeps money out of PostHog and never mixes the three kinds', () => {
-    for (const k of KPI_REGISTRY.filter((x) => x.area === 'affiliate' && x.id !== 'AFF-04')) {
-      expect(k.source, k.id).toBe('affiliate-netwerken');
+  it('keeps money out of PostHog and keeps the kinds of money apart (review of opdracht 04)', () => {
+    for (const k of KPI_REGISTRY.filter((x) => x.area === 'affiliate' || x.area === 'financieel')) {
+      expect(k.source, k.id).not.toBe('posthog');
     }
-    const own = KPI_REGISTRY.find((k) => k.id === 'AFF-04')!;
-    expect(own.numerator).toContain('verkoopt niets');
-    expect(KPI_REGISTRY.find((k) => k.id === 'AFF-03')!.limits).toContain('niet van ons');
+    const byId = (id: string) => KPI_REGISTRY.find((k) => k.id === id)!;
+    expect(byId('FIN-01').limits).toContain('niet van ons');
+    // No own product sales is not the same as no own turnover.
+    expect(byId('FIN-02').numerator).toContain('geen eigen checkout');
+    expect(byId('FIN-02').limits).toContain('niet dat er geen eigen omzet is');
+    expect(byId('FIN-03').numerator).toContain('affiliatecommissie');
+    expect(byId('FIN-03').numerator).toContain('andere inkomsten');
+    expect(byId('FIN-05').numerator).toContain('min directe kosten');
+    expect(byId('FIN-05').limits).toContain('Wordt niet getoond');
+    expect(KPI_REGISTRY.some((k) => k.id === 'AFF-04')).toBe(false);
+  });
+
+  it('does not offer an operating result or costs as available while no source is linked', () => {
+    for (const id of ['FIN-03', 'FIN-04', 'FIN-05']) {
+      expect(KPI_REGISTRY.find((k) => k.id === id)!.availability).toBe('bron nog niet gekoppeld');
+    }
+  });
+
+  it('reads approved sales and commission as not yet separable from open ones', () => {
+    for (const id of ['AFF-01', 'AFF-02']) {
+      const k = KPI_REGISTRY.find((x) => x.id === id)!;
+      expect(k.availability, id).toBe('nieuwe data nodig');
+      expect(k.numerator, id).toContain('goedgekeurd');
+    }
+    expect(KPI_REGISTRY.find((k) => k.id === 'AFF-01')!.limits).toContain('Decathlon');
+    expect(KPI_REGISTRY.find((k) => k.id === 'AFF-05')!.limits).toContain('Nooit optellen');
   });
 
   it('keeps the shop measures from before their first day apart and says commercial intent is not a purchase', () => {
@@ -45,10 +68,13 @@ describe('KPI registry (opdracht 04)', () => {
     expect(KPI_REGISTRY.find((k) => k.id === 'CON-01')!.limits).toContain('geen aankoop');
   });
 
-  it('marks a handful of management KPIs, not everything', () => {
-    const management = KPI_REGISTRY.filter((k) => k.tier === 'management');
-    expect(management.length).toBeGreaterThan(5);
-    expect(management.length).toBeLessThan(KPI_REGISTRY.length);
+  it('has exactly the eight primary management KPIs of the owner (2026-12-06) and the rest as detail', () => {
+    const management = KPI_REGISTRY.filter((k) => k.tier === 'management').map((k) => k.id).sort();
+    expect(management).toEqual(['AFF-01', 'AFF-02', 'CON-01', 'GRO-01', 'SEO-01', 'SEO-02', 'SEO-06', 'WIN-02']);
+    expect(KPI_REGISTRY.find((k) => k.id === 'SEO-02')!.name).toBe('Google-vertoningen');
+    expect(KPI_REGISTRY.find((k) => k.id === 'SEO-06')!.name).toBe('Google-klikken');
+    expect(KPI_REGISTRY.find((k) => k.id === 'GRO-01')!.name).toBe('Relevante sessies');
+    expect(KPI_REGISTRY.find((k) => k.id === 'SEO-01')!.name).toBe('Organische sessies (zoekmachines)');
   });
 
   it('keeps targets and amounts out of this public file', () => {

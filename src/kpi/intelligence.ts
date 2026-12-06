@@ -12,16 +12,17 @@
  */
 import { AI_REFERRER_DOMAINS, AI_UTM_SOURCES } from '../analytics-report/conversion';
 import { LIVE_HOSTS, LIVE_VISITORS } from '../analytics-report/hogql';
-import { placementComponentSql } from '../analytics-report/placements';
+import { placementComponent, placementComponentSql } from '../analytics-report/placements';
 import { TRAFFIC_SEGMENT } from '../analytics-report/visitorFilter';
 
 const TZ = 'Europe/Amsterdam';
 
-/** The first full day with `retailer_impression` is the day after the go-live of opdracht 03; fill in the real date. */
-export const IMPRESSIONS_SINCE_DEFAULT = '2026-12-07';
-
-/** The first full day with the extended `product_card_click` and `catalog_filter.changed` (opdracht 04); fill in the real date. */
-export const OPDRACHT04_SINCE_DEFAULT = '2026-12-08';
+/**
+ * The first full Amsterdam day with `retailer_impression`. Opdracht 03 (#391) was merged on 2026-12-06 at
+ * 20:58 UTC; the first daily build after that (04:03 UTC on 2026-12-07) brings it live, so 2026-12-07 is a
+ * partial day and 2026-12-08 the first full one. [AANNAME: confirm with query Q10 and the go-live in the handover of opdracht 03.]
+ */
+export const IMPRESSIONS_SINCE_DEFAULT = '2026-12-08';
 
 /* ------------------------------------------------------------------ interpretation (owner, 2026-12-06) */
 
@@ -96,193 +97,336 @@ const nextDay = (date: string) => new Date(Date.parse(`${date}T00:00:00Z`) + 86_
 const between = (start: string, end: string) => `timestamp >= ${at(start)} AND timestamp < ${at(nextDay(end))}`;
 const day = (expr: string) => `toDate(toTimeZone(${expr}, '${TZ}'))`;
 const prop = (name: string) => `coalesce(toString(properties.${name}), '')`;
-const num = (name: string) => `coalesce(toFloat(properties.${name}), 0)`;
-const pv = (cond: string) => `event = '$pageview' AND ${cond}`;
+const has = (name: string) => `JSONHas(toString(properties), '${name}')`;
+const quote = (v: string) => v.replace(/'/g, "''");
 
-const STICK_PAGE = `match(${PATH}, '^/sticks/[^/]+$')`;
-const SHOE_PAGE = `match(${PATH}, '^/hockeyschoenen/[^/]+$') AND ${PATH} != '/hockeyschoenen/wijzer'`;
-const CATALOG_PAGE = `(${PATH} IN ('/sticks', '/zaalsticks', '/hockeyschoenen') OR match(${PATH}, '^/hockeyschoenen/merk/[^/]+$') OR match(${PATH}, '^/merken/[^/]+$'))`;
-const ARTICLE_PAGE = `match(${PATH}, '^/(kennis|blog)/[^/]+$')`;
-const VIEWPORT_IMPRESSION = `event = 'retailer_impression' AND ${prop('trigger')} = 'visible'`;
-const SHOP_CLICK = `event = 'retailer_click'`;
+/**
+ * A condition on one event, written once and compiled twice: to HogQL (`sql`) and to a function on an
+ * event in memory (`matches`). The second exists so the order rules of the funnels can be tested with
+ * concrete event series, without a PostHog; the two readings are written side by side and must be changed together.
+ * A property that is absent is never read as 0 or false: it makes a numeric condition false.
+ */
+export type Cond =
+  | { event: string | readonly string[] }
+  | { all: readonly Cond[] }
+  | { any: readonly Cond[] }
+  | { prop: string; in: readonly string[]; missing?: string }
+  | { prop: string; notIn: readonly string[] }
+  | { num: string; gt?: number; eq?: number }
+  | { sum: readonly string[]; gt: number }
+  | { path: { in?: readonly string[]; match?: string } }
+  | { component: readonly string[] }
+  | { contains: string; of: string };
+
+export type SessionEvent = { t: number; name: string; props?: Record<string, unknown> };
+
 const COMPONENT = placementComponentSql();
+const str = (e: SessionEvent, name: string) => (e.props?.[name] === undefined || e.props[name] === null ? '' : String(e.props[name]));
+const numOf = (e: SessionEvent, name: string): number | null => {
+  const v = e.props?.[name];
+  return typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' && !Number.isNaN(Number(v)) ? Number(v) : null;
+};
+const asList = (v: string | readonly string[]) => (typeof v === 'string' ? [v] : v);
+
+export function sql(c: Cond): string {
+  if ('event' in c) {
+    const names = asList(c.event);
+    return names.length === 1 ? `event = '${names[0]}'` : `event IN (${list(names)})`;
+  }
+  if ('all' in c) return `(${c.all.map(sql).join(' AND ')})`;
+  if ('any' in c) return `(${c.any.map(sql).join(' OR ')})`;
+  if ('in' in c) return `coalesce(toString(properties.${c.prop}), '${quote(c.missing ?? '')}') IN (${list(c.in)})`;
+  if ('notIn' in c) return `${prop(c.prop)} NOT IN (${list(c.notIn)})`;
+  if ('num' in c) return `(${has(c.num)} AND toFloat(properties.${c.num}) ${c.eq !== undefined ? `= ${c.eq}` : `> ${c.gt ?? 0}`})`;
+  if ('sum' in c) return `(${c.sum.map((n) => `coalesce(toFloat(properties.${n}), 0)`).join(' + ')}) > ${c.gt}`;
+  if ('path' in c) {
+    const parts: string[] = [];
+    if (c.path.in) parts.push(`${PATH} IN (${list(c.path.in)})`);
+    if (c.path.match) parts.push(`match(${PATH}, '${c.path.match}')`);
+    return `(${parts.join(' OR ')})`;
+  }
+  if ('component' in c) return `${COMPONENT} IN (${list(c.component)})`;
+  return `position(${prop(c.of)}, '${quote(c.contains)}') > 0`;
+}
+
+export function matches(c: Cond, e: SessionEvent): boolean {
+  if ('event' in c) return asList(c.event).includes(e.name);
+  if ('all' in c) return c.all.every((x) => matches(x, e));
+  if ('any' in c) return c.any.some((x) => matches(x, e));
+  if ('in' in c) return c.in.includes(str(e, c.prop) === '' ? (c.missing ?? '') : str(e, c.prop));
+  if ('notIn' in c) return !c.notIn.includes(str(e, c.prop));
+  if ('num' in c) {
+    const v = numOf(e, c.num);
+    return v !== null && (c.eq !== undefined ? v === c.eq : v > (c.gt ?? 0));
+  }
+  if ('sum' in c) return c.sum.reduce((total, n) => total + (numOf(e, n) ?? 0), 0) > c.gt;
+  if ('path' in c) {
+    const path = str(e, '$pathname');
+    return Boolean(c.path.in?.includes(path)) || (c.path.match !== undefined && new RegExp(c.path.match).test(path));
+  }
+  if ('component' in c) return c.component.includes(placementComponent(str(e, 'placement') || null, str(e, 'linkType') || null));
+  return str(e, c.of).includes(c.contains);
+}
+
+const eventsOf = (c: Cond): string[] => {
+  if ('event' in c) return [...asList(c.event)];
+  if ('all' in c) return c.all.flatMap(eventsOf);
+  if ('any' in c) return c.any.flatMap(eventsOf);
+  return [];
+};
+
+const pageview = (...rest: Cond[]): Cond => ({ all: [{ event: '$pageview' }, ...rest] });
+const STICK_PAGE: Cond = { path: { match: '^/sticks/[^/]+$' } };
+const SHOE_PAGE: Cond = { all: [{ path: { match: '^/hockeyschoenen/[^/]+$' } }, { prop: '$pathname', notIn: ['/hockeyschoenen/wijzer'] }] };
+const PRODUCT_PAGE: Cond = { any: [STICK_PAGE, SHOE_PAGE] };
+const CATALOG_PAGE: Cond = { path: { in: ['/sticks', '/zaalsticks', '/hockeyschoenen'], match: '^/hockeyschoenen/merk/[^/]+$|^/merken/[^/]+$' } };
+const ARTICLE_PAGE: Cond = { path: { match: '^/(kennis|blog)/[^/]+$' } };
+const VIEWPORT: Cond = { all: [{ event: 'retailer_impression' }, { prop: 'trigger', in: ['visible'] }] };
+const CLICK: Cond = { event: 'retailer_click' };
+const QUIZ = (kind: 'stick' | 'schoen'): Cond => ({ prop: 'quiz', in: [kind], missing: kind === 'stick' ? 'stick' : '' });
+
+/**
+ * `trigger: visible` is the definition of opdracht 03: at least half of the button on screen for at least
+ * 500 ms with the page in the foreground (`VISIBLE_RATIO` and `VISIBLE_MS` in src/lib/analytics/impressions.ts).
+ */
+const VIEWPORT_IMPRESSION = sql(VIEWPORT);
+const SHOP_CLICK = sql(CLICK);
 
 /* ------------------------------------------------------------------ the seven funnels */
 
-export type FunnelStep = { key: string; label: string; kind: 'required' | 'optional'; cond: string };
+export type FunnelStep = {
+  key: string;
+  label: string;
+  kind: 'required' | 'optional';
+  cond: Cond;
+  /** 'event': the step is an event of the visitor. 'association': it follows in time but is not proof of cause. */
+  evidence: 'event' | 'association';
+  /** False for a property of an earlier step (a completion with a recommendation): it describes the outcome and is never an intermediate step before a click. */
+  intermediate: boolean;
+};
 export type Funnel = {
   id: string;
   name: string;
-  /** What puts a session in the funnel (its first such event is the reference moment). */
-  entry: string;
+  /** What puts a session in the funnel; its first such event is the reference moment. */
+  entry: Cond;
+  entryIsPageview: boolean;
   steps: FunnelStep[];
-  /** A shop click that sits in the entry's own context: a click straight from a card, or inside the advice. */
-  direct: string;
-  /** Why a session is counted without a click and what is not a drop-out. */
+  /** A shop click in the entry's own context: straight from a card, inside the advice, from the article. */
+  direct: Cond;
   note: string;
 };
 
+const step = (key: string, label: string, kind: FunnelStep['kind'], cond: Cond, evidence: FunnelStep['evidence'] = 'event', intermediate = true): FunnelStep => ({ key, label, kind, cond, evidence, intermediate });
+const SEEN_BLOCK = step('winkelblok', 'Aanbodblok in beeld', 'optional', { event: 'offer_block_view' });
+const SEEN_BUTTON = step('vertoning', 'Winkelknop gezien (viewport)', 'optional', VIEWPORT);
+const wijzerSteps = (kind: 'stick' | 'schoen', placement: string, product: string): FunnelStep[] => [
+  step('start', 'Eerste vraag beantwoord (quiz_start)', 'required', { all: [{ event: 'quiz_start' }, QUIZ(kind)] }),
+  step('afgerond', 'Advies afgerond (quiz_complete)', 'required', { all: [{ event: 'quiz_complete' }, QUIZ(kind)] }),
+  step('aanbeveling', 'Afronding met minstens een aanbeveling', 'optional', { all: [{ event: 'quiz_complete' }, QUIZ(kind), { prop: 'hasRecommendation', in: ['true'] }] }, 'event', false),
+  step('productklik', product, 'optional', { all: [{ event: 'product_card_click' }, { prop: 'page', in: [`${kind === 'stick' ? 'stick' : 'schoen'}wijzer`] }] }),
+  step('winkelblok', 'Aanbodblok in beeld', 'optional', { all: [{ event: 'offer_block_view' }, { prop: 'placement', in: [placement] }] }),
+  step('vertoning', 'Winkelknop gezien (viewport)', 'optional', { all: [VIEWPORT, { prop: 'placement', in: [placement] }] }),
+];
+
 export const FUNNELS: readonly Funnel[] = [
   {
-    id: 'F1',
-    name: 'Productcatalogus naar winkelklik',
-    entry: pv(CATALOG_PAGE),
+    id: 'F1', name: 'Productcatalogus naar winkelklik', entry: pageview(CATALOG_PAGE), entryIsPageview: true,
     steps: [
-      { key: 'kaartklik', label: 'Kaartklik naar een productpagina', kind: 'optional', cond: `event IN ('product_card_click', 'brand_stick_click') AND ${prop('page')} NOT IN ('stickwijzer', 'schoenwijzer')` },
-      { key: 'productpagina', label: 'Productpagina bekeken', kind: 'optional', cond: pv(`(${STICK_PAGE} OR ${SHOE_PAGE})`) },
-      { key: 'winkelblok', label: 'Aanbodblok in beeld', kind: 'optional', cond: `event = 'offer_block_view'` },
-      { key: 'vertoning', label: 'Winkelknop gezien (viewport)', kind: 'optional', cond: VIEWPORT_IMPRESSION },
+      step('kaartklik', 'Kaartklik naar een productpagina', 'optional', { all: [{ event: ['product_card_click', 'brand_stick_click'] }, { prop: 'page', notIn: ['stickwijzer', 'schoenwijzer'] }] }),
+      step('productpagina', 'Productpagina bekeken', 'optional', pageview(PRODUCT_PAGE)),
+      SEEN_BLOCK, SEEN_BUTTON,
     ],
-    direct: `${SHOP_CLICK} AND ${COMPONENT} = 'card_chips'`,
-    note: 'Een winkelklik op de kaart zelf slaat de productpagina over; dat is geen uitval. Alleen het ontbreken van elke klik telt als "zonder winkelklik".',
+    direct: { all: [CLICK, { component: ['card_chips'] }] },
+    note: 'Een winkelklik op de kaart zelf slaat de productpagina over; dat is geen uitval.',
   },
   {
-    id: 'F2',
-    name: 'Stickwijzer naar winkelklik',
-    entry: pv(`${PATH} = '/stickwijzer'`),
-    steps: [
-      { key: 'start', label: 'Eerste vraag beantwoord (quiz_start)', kind: 'required', cond: `event = 'quiz_start' AND coalesce(toString(properties.quiz), 'stick') = 'stick'` },
-      { key: 'afgerond', label: 'Advies afgerond (quiz_complete)', kind: 'required', cond: `event = 'quiz_complete' AND coalesce(toString(properties.quiz), 'stick') = 'stick'` },
-      { key: 'aanbeveling', label: 'Met minstens een aanbeveling', kind: 'optional', cond: `event = 'quiz_complete' AND coalesce(toString(properties.quiz), 'stick') = 'stick' AND toString(properties.hasRecommendation) = 'true'` },
-      { key: 'productklik', label: 'Productpagina geopend vanuit het advies', kind: 'optional', cond: `event = 'product_card_click' AND ${prop('page')} = 'stickwijzer'` },
-      { key: 'winkelblok', label: 'Aanbodblok in beeld', kind: 'optional', cond: `event = 'offer_block_view' AND ${prop('placement')} = 'stickwijzer'` },
-      { key: 'vertoning', label: 'Winkelknop gezien (viewport)', kind: 'optional', cond: `${VIEWPORT_IMPRESSION} AND ${prop('placement')} = 'stickwijzer'` },
-    ],
-    direct: `${SHOP_CLICK} AND ${prop('placement')} = 'stickwijzer'`,
-    note: 'Een advies zonder match eindigt hier zonder klik; dat is een uitkomst, geen meetfout. Een winkelklik zonder productpagina is normaal.',
+    id: 'F2', name: 'Stickwijzer naar winkelklik', entry: pageview({ path: { in: ['/stickwijzer'] } }), entryIsPageview: true,
+    steps: wijzerSteps('stick', 'stickwijzer', 'Productpagina geopend vanuit het advies'),
+    direct: { all: [CLICK, { prop: 'placement', in: ['stickwijzer'] }] },
+    note: 'De strikte keten is: bezoek, start, afgerond, klik. Een advies zonder match eindigt zonder klik; dat is een uitkomst, geen meetfout.',
   },
   {
-    id: 'F3',
-    name: 'Schoenwijzer naar winkelklik',
-    entry: pv(`${PATH} = '/hockeyschoenen/wijzer'`),
-    steps: [
-      { key: 'start', label: 'Eerste vraag beantwoord (quiz_start)', kind: 'required', cond: `event = 'quiz_start' AND ${prop('quiz')} = 'schoen'` },
-      { key: 'afgerond', label: 'Advies afgerond (quiz_complete)', kind: 'required', cond: `event = 'quiz_complete' AND ${prop('quiz')} = 'schoen'` },
-      { key: 'aanbeveling', label: 'Met minstens een aanbeveling', kind: 'optional', cond: `event = 'quiz_complete' AND ${prop('quiz')} = 'schoen' AND toString(properties.hasRecommendation) = 'true'` },
-      { key: 'productklik', label: 'Modelpagina geopend vanuit het advies', kind: 'optional', cond: `event = 'product_card_click' AND ${prop('page')} = 'schoenwijzer'` },
-      { key: 'winkelblok', label: 'Aanbodblok in beeld', kind: 'optional', cond: `event = 'offer_block_view' AND ${prop('placement')} = 'schoenwijzer'` },
-      { key: 'vertoning', label: 'Winkelknop gezien (viewport)', kind: 'optional', cond: `${VIEWPORT_IMPRESSION} AND ${prop('placement')} = 'schoenwijzer'` },
-    ],
-    direct: `${SHOP_CLICK} AND ${prop('placement')} = 'schoenwijzer'`,
-    note: 'Een keeper krijgt twee vragen en geen modelkeuze; de vragen over pasproblemen blijven in de browser en staan niet in de meting.',
+    id: 'F3', name: 'Schoenwijzer naar winkelklik', entry: pageview({ path: { in: ['/hockeyschoenen/wijzer'] } }), entryIsPageview: true,
+    steps: wijzerSteps('schoen', 'schoenwijzer', 'Modelpagina geopend vanuit het advies'),
+    direct: { all: [CLICK, { prop: 'placement', in: ['schoenwijzer'] }] },
+    note: 'Een keeper krijgt twee vragen en geen modelkeuze. Vraag 7 (pasproblemen) blijft in de browser en staat niet in de meting.',
   },
   {
-    id: 'F4',
-    name: 'Kennisartikel naar commerciele actie',
-    entry: pv(ARTICLE_PAGE),
+    id: 'F4', name: 'Kennisartikel naar commerciele actie', entry: pageview(ARTICLE_PAGE), entryIsPageview: true,
     steps: [
-      { key: 'productklik', label: 'Link naar een product of lijst', kind: 'optional', cond: `event IN ('knowledge_to_product_click', 'length_table_click', 'length_calculator_product_click')` },
-      { key: 'productpagina', label: 'Productpagina bekeken', kind: 'optional', cond: pv(`(${STICK_PAGE} OR ${SHOE_PAGE})`) },
-      { key: 'winkelblok', label: 'Aanbodblok in beeld', kind: 'optional', cond: `event = 'offer_block_view'` },
-      { key: 'vertoning', label: 'Winkelknop gezien (viewport)', kind: 'optional', cond: VIEWPORT_IMPRESSION },
+      step('productklik', 'Link naar een product of lijst', 'optional', { event: ['knowledge_to_product_click', 'length_table_click', 'length_calculator_product_click'] }),
+      step('productpagina', 'Productpagina bekeken', 'optional', pageview(PRODUCT_PAGE)),
+      SEEN_BLOCK, SEEN_BUTTON,
     ],
-    direct: `${SHOP_CLICK} AND ${prop('page')} IN ('kennis', 'blog')`,
+    direct: { all: [CLICK, { prop: 'page', in: ['kennis', 'blog'] }] },
     note: 'Ondersteunde bijdragen (artikel eerder in de sessie, klik later) overlappen met andere funnels en zijn niet optelbaar. Landingspaginaconversie: de sessie begon op het artikel.',
   },
   {
-    id: 'F5',
-    name: 'Lengtetabel naar passend aanbod en winkelklik',
-    entry: `event IN ('length_table_click', 'length_calculator_used')`,
+    id: 'F5', name: 'Lengtehulp naar productaanbod en winkelklik', entry: { event: ['length_table_click', 'length_calculator_used'] }, entryIsPageview: false,
     steps: [
-      { key: 'passend', label: 'Lijst met minstens een passende stick getoond', kind: 'required', cond: `event = 'filtered_product_view' AND ${num('resultCount')} > 0` },
-      { key: 'winkelblok', label: 'Aanbodblok in beeld', kind: 'optional', cond: `event = 'offer_block_view'` },
-      { key: 'vertoning', label: 'Winkelknop gezien (viewport)', kind: 'optional', cond: VIEWPORT_IMPRESSION },
+      step('doorklik', 'Klik naar de sticks in die lengte (tabel of rekenhulp)', 'optional', { event: ['length_table_click', 'length_calculator_product_click'] }),
+      step('lijst_lengte', 'Daarna een lijst met lengtefilter en minstens een stick (verband in tijd, geen bewijs van oorzaak)', 'optional',
+        { all: [{ event: 'filtered_product_view' }, { contains: 'lengte', of: 'filterTypes' }, { num: 'resultCount', gt: 0 }] }, 'association'),
+      step('lijst_leeg', 'Daarna een lijst met lengtefilter zonder resultaat (verband in tijd)', 'optional',
+        { all: [{ event: 'filtered_product_view' }, { contains: 'lengte', of: 'filterTypes' }, { num: 'resultCount', eq: 0 }] }, 'association'),
+      SEEN_BLOCK, SEEN_BUTTON,
     ],
-    direct: `${SHOP_CLICK} AND ${COMPONENT} = 'card_chips'`,
-    note: 'Een lijst zonder resultaat (resultCount 0) is geen passend aanbod; tel die apart (query Q09). De lichaamslengte wordt nooit gemeten, alleen de sticklengte.',
+    direct: { all: [CLICK, { component: ['card_chips'] }] },
+    note: 'Een gefilterde lijst na de lengtehulp is een verband in tijd: de bezoeker kan die lijst elders hebben gevonden. Er is geen verplichte stap en geen lichaamslengte in de meting.',
   },
   {
-    id: 'F6',
-    name: 'Interne zoekfunctie naar commerciele actie',
-    entry: `event IN ('search', 'search_results')`,
+    id: 'F6', name: 'Interne zoekfunctie naar commerciele actie', entry: { event: ['search', 'search_results'] }, entryIsPageview: false,
     steps: [
-      { key: 'resultaat', label: 'Zoekactie met resultaat', kind: 'required', cond: `(event = 'search' AND ${num('resultsCount')} > 0) OR (event = 'search_results' AND ${num('sticks')} + ${num('shoes')} > 0)` },
-      { key: 'gekozen', label: 'Resultaat gekozen', kind: 'optional', cond: `event = 'select_search_result' OR (event = 'product_card_click' AND ${prop('page')} = 'zoeken')` },
-      { key: 'winkelblok', label: 'Aanbodblok in beeld', kind: 'optional', cond: `event = 'offer_block_view'` },
-      { key: 'vertoning', label: 'Winkelknop gezien (viewport)', kind: 'optional', cond: VIEWPORT_IMPRESSION },
+      step('resultaat', 'Zoekactie met resultaat', 'required', { any: [{ all: [{ event: 'search' }, { num: 'resultsCount', gt: 0 }] }, { all: [{ event: 'search_results' }, { sum: ['sticks', 'shoes'], gt: 0 }] }] }),
+      step('gekozen', 'Resultaat gekozen', 'optional', { any: [{ event: 'select_search_result' }, { all: [{ event: 'product_card_click' }, { prop: 'page', in: ['zoeken'] }] }] }),
+      SEEN_BLOCK, SEEN_BUTTON,
     ],
-    direct: `${SHOP_CLICK} AND toString(properties.fromSearch) = 'true'`,
-    note: 'De zoektekst wordt nooit vastgelegd, alleen de lengte en het aantal resultaten. Een zoekactie zonder resultaat (search_no_results) staat in query Q08.',
+    direct: { all: [CLICK, { prop: 'fromSearch', in: ['true'] }] },
+    note: 'De zoekactie zelf kan het resultaat dragen: de stap "resultaat" mag dezelfde gebeurtenis (of dezelfde tijdstempel) zijn als de instap. Een zoekactie zonder resultaat (search_no_results) staat in Q08.',
   },
   {
-    id: 'F7',
-    name: 'Productpagina naar winkelklik',
-    entry: pv(`(${STICK_PAGE} OR ${SHOE_PAGE})`),
+    id: 'F7', name: 'Productpagina naar winkelklik', entry: pageview(PRODUCT_PAGE), entryIsPageview: true,
     steps: [
-      { key: 'winkelblok', label: 'Aanbodblok in beeld', kind: 'optional', cond: `event = 'offer_block_view' AND ${prop('placement')} IN ('productpagina', 'compare_table', 'schoenpagina')` },
-      { key: 'vertoning', label: 'Winkelknop gezien (viewport)', kind: 'optional', cond: `${VIEWPORT_IMPRESSION} AND ${COMPONENT} IN ('compare_table', 'schoenpagina')` },
+      step('winkelblok', 'Aanbodblok in beeld', 'optional', { all: [{ event: 'offer_block_view' }, { prop: 'placement', in: ['productpagina', 'compare_table', 'schoenpagina'] }] }),
+      step('vertoning', 'Winkelknop gezien (viewport)', 'optional', { all: [VIEWPORT, { component: ['compare_table', 'schoenpagina'] }] }),
     ],
-    direct: `${SHOP_CLICK} AND ${COMPONENT} IN ('compare_table', 'schoenpagina')`,
+    direct: { all: [CLICK, { component: ['compare_table', 'schoenpagina'] }] },
     note: 'Een productpagina zonder prijs of met een enkele winkel kan geen vergelijking tonen; lees dat naast de conversie (`offerCount` op `retailer_click`).',
   },
 ];
 
 /**
- * One row of counts for a funnel: sessions that entered, per step the sessions that reached it AFTER the
- * entry in the same Amsterdam day, sessions with a shop click after the entry (all required steps reached
- * first), with a direct click, with and without any optional step. "Zonder winkelklik" is not "uitval": a
- * visitor who found what they needed has left the funnel without failing.
- * Order inside a session is read from the first entry moment: a step counts when its LAST occurrence is later.
+ * Two readings of one funnel, never mixed (opdracht 04, review):
+ *
+ * 1. REACHED after entry (`reached`): the step happened at the entry moment or later in the same session.
+ *    An activity count. It says nothing about the order of the steps among themselves.
+ * 2. STRICT CHRONOLOGICAL conversion: the entry, then every REQUIRED step in the order of the list, then a
+ *    shop click. Each step is the earliest occurrence at or after the previous one (greedy, which finds a chain
+ *    whenever one exists). Several starts or completions in one session therefore never break a chain that
+ *    exists; a completion before the start does not count as one. The click must come at or after the last required step.
+ *    An OPTIONAL step is an intermediate step (`beforeClick`) only when it lies between the entry and that first
+ *    qualifying click; an optional step after the click does not explain the click. A click without any optional
+ *    step still converts (`clickWithoutIntermediate`): that is a direct click, not a drop-out.
+ *
+ * Ties: events with the same timestamp count as in order (>=). The order of equal timestamps is not known, and
+ * a search that carries its own result, or an impression sent in the same millisecond as its click, must not break the funnel.
+ * A PostHog session lasts at most 24 hours, so "same session" is also "same day" in practice.
+ */
+export type FunnelResult = {
+  entered: boolean;
+  reached: Record<string, boolean>;
+  chainComplete: boolean;
+  converted: boolean;
+  direct: boolean;
+  clickWithoutChain: boolean;
+  beforeClick: Record<string, boolean>;
+  clickWithoutIntermediate: boolean;
+  landing: boolean;
+};
+
+export function evaluateFunnel(funnel: Funnel, session: readonly SessionEvent[]): FunnelResult {
+  const ordered = [...session].sort((a, b) => a.t - b.t);
+  const first = (cond: Cond, from: number) => ordered.find((e) => e.t >= from && matches(cond, e))?.t;
+  const entryTime = ordered.find((e) => matches(funnel.entry, e))?.t;
+  const none: FunnelResult = { entered: false, reached: {}, chainComplete: false, converted: false, direct: false, clickWithoutChain: false, beforeClick: {}, clickWithoutIntermediate: false, landing: false };
+  if (entryTime === undefined) return none;
+  const reached = Object.fromEntries(funnel.steps.map((s) => [s.key, first(s.cond, entryTime) !== undefined]));
+  let chainTime: number | undefined = entryTime;
+  for (const s of funnel.steps.filter((x) => x.kind === 'required')) {
+    chainTime = first(s.cond, chainTime);
+    if (chainTime === undefined) break;
+  }
+  const chainComplete = chainTime !== undefined;
+  const clickTime = chainComplete ? first(CLICK, chainTime!) : undefined;
+  const converted = clickTime !== undefined;
+  const optional = funnel.steps.filter((s) => s.kind === 'optional');
+  const beforeClick = Object.fromEntries(
+    optional.map((s) => [s.key, converted && ordered.some((e) => e.t >= entryTime && e.t <= clickTime! && matches(s.cond, e))]),
+  );
+  const firstPageview = ordered.find((e) => e.name === '$pageview')?.t;
+  return {
+    entered: true,
+    reached,
+    chainComplete,
+    converted,
+    direct: chainComplete && first(funnel.direct, chainTime!) !== undefined,
+    clickWithoutChain: !chainComplete && first(CLICK, entryTime) !== undefined,
+    beforeClick,
+    clickWithoutIntermediate: converted && !optional.some((s) => s.intermediate && beforeClick[s.key]),
+    landing: funnel.entryIsPageview && firstPageview === entryTime,
+  };
+}
+
+/**
+ * The funnel as one HogQL query, in levels so that no step needs the result of an aggregate inside another
+ * aggregate: (1) per session the entry moment and the list of moments per step (`groupArrayIf`), (2) one level
+ * per required step that takes the earliest moment at or after the previous one, (3) the first qualifying click, (4) the counts.
+ * Reads exactly like `evaluateFunnel`. NOT yet run against PostHog: the array functions and `groupArrayIf` are
+ * standard ClickHouse and are expected to work in HogQL, but that is unverified.
  */
 export function funnelQuery(funnel: Funnel, start: string, end: string): string {
-  const events = new Set<string>(['$pageview', 'retailer_click']);
-  for (const cond of [funnel.entry, funnel.direct, ...funnel.steps.map((s) => s.cond)]) {
-    for (const m of cond.matchAll(/event(?: IN \(([^)]*)\)| = '([^']+)')/g)) {
-      if (m[2]) events.add(m[2]);
-      if (m[1]) for (const e of m[1].matchAll(/'([^']+)'/g)) events.add(e[1]!);
-    }
-  }
-  const inner = [
+  const names = new Set<string>(['$pageview', 'retailer_click', ...eventsOf(funnel.entry), ...eventsOf(funnel.direct), ...funnel.steps.flatMap((s) => eventsOf(s.cond))]);
+  const stepKeys = funnel.steps.map((s) => s.key);
+  const base = [
     `${SID} AS sid`,
-    `minIf(timestamp, ${funnel.entry}) AS t_entry`,
-    `minIf(timestamp, event = '$pageview') AS t_first_pv`,
-    ...funnel.steps.map((s) => `maxIf(timestamp, ${s.cond}) AS t_${s.key}`),
-    ...funnel.steps.filter((s) => s.kind === 'required').map((s) => `minIf(timestamp, ${s.cond}) AS f_${s.key}`),
-    `maxIf(timestamp, ${SHOP_CLICK}) AS t_click`,
-    `maxIf(timestamp, ${funnel.direct}) AS t_direct`,
-  ].join(',\n    ');
-  const after = (t: string) => `(${t} > t_entry AND ${day(t)} = ${day('t_entry')})`;
-  const required = funnel.steps.filter((s) => s.kind === 'required');
-  const optional = funnel.steps.filter((s) => s.kind === 'optional');
-  const requiredOk = required.map((s) => after(`t_${s.key}`)).join(' AND ') || '1';
-  // The click must come after the first moment of the last required step.
-  const lastRequired = required[required.length - 1];
-  const clickOk = `${after('t_click')} AND ${requiredOk}${lastRequired ? ` AND t_click > f_${lastRequired.key}` : ''}`;
-  const anyOptional = optional.map((s) => after(`t_${s.key}`)).join(' OR ') || '0';
-  const columns = [
-    `count() AS sessies_instap`,
-    ...funnel.steps.map((s) => `countIf(${after(`t_${s.key}`)}) AS bereikt_${s.key}`),
-    `countIf(${clickOk}) AS met_winkelklik`,
-    `countIf(${clickOk} AND ${after('t_direct')}) AS met_directe_klik`,
-    `countIf(${clickOk} AND NOT (${anyOptional})) AS klik_zonder_tussenstap`,
-    `countIf(${clickOk} AND (${anyOptional})) AS klik_met_tussenstap`,
-    `countIf(NOT (${clickOk})) AS zonder_winkelklik`,
-    `countIf(t_entry = t_first_pv) AS landing_sessies`,
-    `countIf(t_entry = t_first_pv AND ${clickOk}) AS landing_met_winkelklik`,
-  ].join(',\n  ');
-  return `-- ${funnel.id} ${funnel.name}
-SELECT ${columns}
-FROM (
-  SELECT ${inner}
+    `minIf(timestamp, ${sql(funnel.entry)}) AS e`,
+    `minIf(timestamp, event = '$pageview') AS first_pv`,
+    ...funnel.steps.map((s) => `groupArrayIf(timestamp, ${sql(s.cond)}) AS a_${s.key}`),
+    `groupArrayIf(timestamp, ${SHOP_CLICK}) AS a_click`,
+    `groupArrayIf(timestamp, ${sql(funnel.direct)}) AS a_direct`,
+  ];
+  let cols = ['sid', 'e', 'first_pv', ...stepKeys.map((k) => `a_${k}`), 'a_click', 'a_direct'];
+  let query = `SELECT ${base.join(',\n    ')}
   FROM events
-  WHERE ${between(start, end)} AND ${LIVE_VISITORS} AND event IN (${list([...events])}) AND ${SID} != ''
-  GROUP BY sid HAVING countIf(${funnel.entry}) > 0
-)`;
+  WHERE ${between(start, end)} AND ${LIVE_VISITORS} AND event IN (${list([...names])}) AND ${SID} != ''
+  GROUP BY sid HAVING countIf(${sql(funnel.entry)}) > 0`;
+  const stage = (adds: [string, string][]) => {
+    query = `SELECT ${cols.join(', ')}, ${adds.map(([x, a]) => `${x} AS ${a}`).join(', ')}\n  FROM (\n${query}\n  )`;
+    cols = [...cols, ...adds.map(([, a]) => a)];
+  };
+  let prevT = 'e';
+  let prevOk = '1';
+  for (const s of funnel.steps.filter((x) => x.kind === 'required')) {
+    const found = `arrayFilter(x -> x >= ${prevT}, a_${s.key})`;
+    stage([[`arrayMin(${found})`, `t_${s.key}`], [`(${prevOk} AND length(${found}) > 0)`, `ok_${s.key}`]]);
+    prevT = `t_${s.key}`;
+    prevOk = `ok_${s.key}`;
+  }
+  stage([[prevOk, 'chain_ok'], [prevT, 'chain_t']]);
+  const clicks = 'arrayFilter(x -> x >= chain_t, a_click)';
+  stage([[`(chain_ok AND length(${clicks}) > 0)`, 'converted'], [`arrayMin(${clicks})`, 'click_t']]);
+  const optional = funnel.steps.filter((s) => s.kind === 'optional');
+  const before = (k: string) => `arrayExists(x -> x >= e AND x <= click_t, a_${k})`;
+  const anyBefore = optional.filter((s) => s.intermediate).map((s) => before(s.key)).join(' OR ') || '0';
+  const counts = [
+    'count() AS sessies_instap',
+    ...funnel.steps.map((s) => `countIf(arrayExists(x -> x >= e, a_${s.key})) AS bereikt_${s.key}`),
+    'countIf(chain_ok) AS keten_compleet',
+    'countIf(converted) AS conversie_klik',
+    'countIf(chain_ok AND arrayExists(x -> x >= chain_t, a_direct)) AS conversie_direct',
+    ...optional.map((s) => `countIf(converted AND ${before(s.key)}) AS voor_klik_${s.key}`),
+    `countIf(converted AND NOT (${anyBefore})) AS klik_zonder_tussenstap`,
+    `countIf(converted AND (${anyBefore})) AS klik_met_tussenstap`,
+    'countIf(NOT chain_ok AND arrayExists(x -> x >= e, a_click)) AS klik_zonder_keten',
+    'countIf(NOT converted) AS zonder_conversie',
+    ...(funnel.entryIsPageview ? ['countIf(e = first_pv) AS landing_sessies', 'countIf(e = first_pv AND converted) AS landing_conversie'] : []),
+  ].join(',\n  ');
+  return `-- ${funnel.id} ${funnel.name}\nSELECT ${counts}\nFROM (\n${query}\n)`;
 }
 
 /* ------------------------------------------------------------------ the other analyses */
 
 export type IntelligenceQuery = { id: string; title: string; question: string; caveat: string; build: (start: string, end: string, since?: string) => string };
 
-const sessionFilter = (start: string, end: string, events: readonly string[]) =>
-  `WHERE ${between(start, end)} AND ${LIVE_VISITORS} AND event IN (${list(events)}) AND ${SID} != ''`;
+const sessionFilter = (start: string, end: string, names: readonly string[]) =>
+  `WHERE ${between(start, end)} AND ${LIVE_VISITORS} AND event IN (${list(names)}) AND ${SID} != ''`;
 
 /** Q01: per landing page and channel, the whole commercial path of the session, first page view and original source. */
 export function landingQuery(start: string, end: string, since = IMPRESSIONS_SINCE_DEFAULT): string {
-  const events = ['$pageview', 'product_card_click', 'brand_stick_click', 'catalog_filter', 'shoe_filter', 'filtered_product_view', 'quiz_start', 'quiz_complete', 'offer_block_view', 'retailer_impression', 'retailer_click'];
+  const names = ['$pageview', 'product_card_click', 'brand_stick_click', 'catalog_filter', 'shoe_filter', 'quiz_start', 'quiz_complete', 'offer_block_view', 'retailer_impression', 'retailer_click'];
   return `-- Q01 Landingspagina, kanaal en commerciele sessieconversie
 SELECT landing, ${channelSql('src')} AS kanaal, count() AS sessies,
-  countIf(product > 0) AS met_productinteresse, countIf(filter > 0) AS met_filtergebruik, countIf(wijzer > 0) AS met_adviesstart,
+  countIf(product > 0) AS met_productinteresse, countIf(filter > 0) AS met_filterkeuze, countIf(wijzer > 0) AS met_adviesstart,
   countIf(blok > 0) AS met_winkelblok,
   countIf(d >= toDate('${since}')) AS sessies_sinds_vertoningen, countIf(d >= toDate('${since}') AND vertoning > 0) AS met_winkelvertoning,
   countIf(klik > 0) AS met_winkelklik, round(100 * countIf(klik > 0) / count(), 1) AS sessieconversie_pct
@@ -297,7 +441,7 @@ FROM (
     countIf(${VIEWPORT_IMPRESSION}) AS vertoning,
     countIf(${SHOP_CLICK}) AS klik
   FROM events
-  ${sessionFilter(start, end, events)}
+  ${sessionFilter(start, end, names)}
   GROUP BY sid HAVING countIf(event = '$pageview') > 0
 )
 GROUP BY landing, kanaal ORDER BY sessies DESC LIMIT 300`;
@@ -318,24 +462,29 @@ FROM (
 GROUP BY groep, kanaal ORDER BY sessies DESC LIMIT 200`;
 }
 
-/** Q03: product interest per list, product type and brand: the layers shown, clicked and commercially seen. */
+/**
+ * Q03: product interest per list, product type, brand and product. An unknown position is left out of the
+ * average (`avg` skips NULL), never read as 0; `positie_bekend` says on how many clicks the average rests.
+ */
 export function productInterestQuery(start: string, end: string): string {
-  return `-- Q03 Productinteresse per lijst (actief aangeklikt)
+  return `-- Q03 Productinteresse per lijst en product (actief aangeklikt)
 SELECT ${prop('page')} AS lijst, if(${prop('productType')} = '', 'onbekend (voor opdracht 04)', ${prop('productType')}) AS soort, ${prop('brand')} AS merk,
-  count() AS kaartkliks, uniq(${SID}) AS sessies, round(avg(${num('position')}), 1) AS gemiddelde_plek
+  ${prop('productSlug')} AS productslug, count() AS kaartkliks, uniq(${SID}) AS sessies,
+  countIf(${has('position')}) AS positie_bekend, round(avg(toFloat(properties.position)), 1) AS gemiddelde_plek
 FROM events
 WHERE ${between(start, end)} AND ${LIVE_VISITORS} AND event IN ('product_card_click', 'brand_stick_click')
-GROUP BY lijst, soort, merk ORDER BY kaartkliks DESC LIMIT 300`;
+GROUP BY lijst, soort, merk, productslug ORDER BY kaartkliks DESC LIMIT 500`;
 }
 
-/** Q04: product layers per session: shown (block, advice), actively clicked, commercially seen, clicked to a shop. */
+/** Q04: product layers per session: advice product shown, offer block shown, actively clicked, shop button seen, shop click. */
 export function productLayersQuery(start: string, end: string, since = IMPRESSIONS_SINCE_DEFAULT): string {
-  return `-- Q04 Productlagen per sessie: getoond, aangeklikt, commercieel gezien, winkelklik
-SELECT count() AS sessies, countIf(getoond > 0) AS adviesproduct_getoond, countIf(actief > 0) AS actief_aangeklikt,
+  return `-- Q04 Productlagen per sessie: adviesproduct getoond, aanbodblok getoond, aangeklikt, knop gezien, winkelklik
+SELECT count() AS sessies, countIf(advies > 0) AS adviesproduct_getoond, countIf(blok > 0) AS aanbodblok_getoond, countIf(actief > 0) AS actief_aangeklikt,
   countIf(d >= toDate('${since}')) AS sessies_sinds_vertoningen, countIf(d >= toDate('${since}') AND gezien > 0) AS winkelknop_gezien, countIf(klik > 0) AS met_winkelklik
 FROM (
   SELECT ${SID} AS sid, ${day('min(timestamp)')} AS d,
-    countIf(event = 'advice_product_viewed' OR event = 'offer_block_view') AS getoond,
+    countIf(event = 'advice_product_viewed') AS advies,
+    countIf(event = 'offer_block_view') AS blok,
     countIf(event IN ('product_card_click', 'brand_stick_click')) AS actief,
     countIf(${VIEWPORT_IMPRESSION}) AS gezien,
     countIf(${SHOP_CLICK}) AS klik
@@ -345,7 +494,7 @@ FROM (
 )`;
 }
 
-/** Q05: homepage as landing, visit, hero click and first next route. */
+/** Q05: homepage as landing, visit, hero click and block click. */
 export function homepageQuery(start: string, end: string): string {
   return `-- Q05 Homepage: landing, bezoek, CTA-klik en vervolgroute
 SELECT count() AS sessies_met_homepage, countIf(landing = '/') AS homepage_als_landing,
@@ -353,7 +502,6 @@ SELECT count() AS sessies_met_homepage, countIf(landing = '/') AS homepage_als_l
 FROM (
   SELECT ${SID} AS sid,
     argMinIf(${PATH}, timestamp, event = '$pageview') AS landing,
-    countIf(event = '$pageview' AND ${PATH} = '/') AS home,
     countIf(event = 'homepage_hero_cta_click') AS hero,
     countIf(event = 'home_block_click') AS blok
   FROM events
@@ -362,84 +510,135 @@ FROM (
 )`;
 }
 
-/** Q06: per advice tool (stick or schoen): visit, start, complete, with recommendation, and the double counting check. */
+/**
+ * Q06: per advice tool: events AND unique sessions, so a restart is visible. The route is only on
+ * `quiz_complete`, never on `quiz_start`: starts have no route, so a start cannot be classified by route.
+ */
 export function wijzerQuery(start: string, end: string): string {
+  const quiz = `coalesce(nullIf(${prop('quiz')}, ''), 'stick')`;
   return `-- Q06 Wijzers: canoniek quiz_start en quiz_complete (advice_* alleen ter controle)
-SELECT coalesce(nullIf(${prop('quiz')}, ''), 'stick') AS wijzer, ${prop('route')} AS route,
-  countIf(event = 'quiz_start') AS gestart, countIf(event = 'quiz_complete') AS afgerond,
-  countIf(event = 'quiz_complete' AND toString(properties.hasRecommendation) = 'true') AS met_aanbeveling,
-  countIf(event = 'advice_started') AS legacy_advice_started, countIf(event = 'advice_completed') AS legacy_advice_completed
+SELECT ${quiz} AS wijzer, if(${prop('route')} = '', 'onbekend (de route staat alleen op de afronding)', ${prop('route')}) AS route,
+  countIf(event = 'quiz_start') AS events_start, uniqIf(${SID}, event = 'quiz_start') AS sessies_gestart,
+  countIf(event = 'quiz_complete') AS events_afgerond, uniqIf(${SID}, event = 'quiz_complete') AS sessies_afgerond,
+  uniqIf(${SID}, event = 'quiz_complete' AND ${prop('hasRecommendation')} = 'true') AS sessies_met_aanbeveling,
+  countIf(event = 'advice_started') AS legacy_events_advice_started, uniqIf(${SID}, event = 'advice_started') AS legacy_sessies_advice_started,
+  countIf(event = 'advice_completed') AS legacy_events_advice_completed
 FROM events
 WHERE ${between(start, end)} AND ${LIVE_VISITORS} AND event IN ('quiz_start', 'quiz_complete', 'advice_started', 'advice_completed')
-GROUP BY wijzer, route ORDER BY gestart DESC LIMIT 100`;
+GROUP BY wijzer, route ORDER BY events_start DESC LIMIT 100`;
 }
 
-/** Q07: filters: actively chosen (changed), filled in on opening, and lists shown, with where the visit came from. */
+/**
+ * Q07: filters. A shown filtered list (`filtered_product_view`) is not proof of a chosen filter: it also appears
+ * after a link from an article, an advice or a shared address. A missing `resultCount` is unknown, never zero.
+ */
 export function filtersQuery(start: string, end: string): string {
-  return `-- Q07 Filters: gekozen, klaargezet en getoond
-SELECT event, ${prop('page')} AS pagina, ${prop('source')} AS bron, if(${prop('changed')} = '' AND event = 'catalog_filter' AND JSONHas(toString(properties), 'changed'), 'niets gewijzigd (alleen klaargezet)', if(JSONHas(toString(properties), 'changed') OR event != 'catalog_filter', 'gewijzigd of keuze', 'onbekend (voor opdracht 04)')) AS soort,
-  ${prop('filterTypes')} AS filtertypes, ${prop('changed')} AS gewijzigde_velden, count() AS events, uniq(${SID}) AS sessies, countIf(event = 'filtered_product_view' AND ${num('resultCount')} = 0) AS zonder_resultaat
+  return `-- Q07 Filters: gekozen, klaargezet en getoonde lijsten
+SELECT event, ${prop('page')} AS pagina, ${prop('source')} AS bron,
+  multiIf(event = 'catalog_filter' AND NOT ${has('changed')}, 'onbekend (voor opdracht 04)', event = 'catalog_filter' AND ${prop('changed')} = '', 'alleen klaargezette waarden', event = 'catalog_filter', 'minstens een veld gewijzigd', event = 'shoe_filter', 'keuze (klik op een filter)', 'getoonde lijst, geen bewijs van een keuze') AS betekenis,
+  ${prop('filterTypes')} AS filtertypes, ${prop('changed')} AS gewijzigde_velden, count() AS events, uniq(${SID}) AS sessies,
+  countIf(event = 'filtered_product_view' AND ${has('resultCount')} AND toFloat(properties.resultCount) = 0) AS lijst_zonder_resultaat,
+  countIf(event = 'filtered_product_view' AND NOT ${has('resultCount')}) AS resultaat_onbekend
 FROM events
 WHERE ${between(start, end)} AND ${LIVE_VISITORS} AND event IN ('catalog_filter', 'shoe_filter', 'filtered_product_view')
-GROUP BY event, pagina, bron, soort, filtertypes, gewijzigde_velden ORDER BY events DESC LIMIT 300`;
+GROUP BY event, pagina, bron, betekenis, filtertypes, gewijzigde_velden ORDER BY events DESC LIMIT 300`;
 }
 
-/** Q08: search: use, no results, chosen result types and commercial follow-up. Counts only; the text is never stored. */
+/** Q08: search: direct conversion (a click that carries `fromSearch`) apart from supported conversion (any click at or after the first search action in the session). */
 export function searchQuery(start: string, end: string): string {
-  return `-- Q08 Zoeken: gebruik, zonder resultaat en commerciele vervolgactie
-SELECT count() AS zoeksessies, countIf(zonder > 0) AS met_zoekactie_zonder_resultaat, countIf(gekozen > 0) AS met_gekozen_resultaat, countIf(klik > 0) AS met_winkelklik_na_zoeken
+  return `-- Q08 Zoeken: gebruik, zonder resultaat, directe en ondersteunde conversie
+SELECT count() AS zoeksessies, countIf(zonder > 0) AS met_zoekactie_zonder_resultaat, countIf(gekozen > 0) AS met_gekozen_resultaat,
+  countIf(direct > 0) AS directe_conversie, countIf(laatste_klik >= eerste_zoek) AS ondersteunde_conversie
 FROM (
   SELECT ${SID} AS sid,
+    minIf(timestamp, event IN ('search', 'search_results')) AS eerste_zoek,
+    maxIf(timestamp, ${SHOP_CLICK}) AS laatste_klik,
     countIf(event = 'search_no_results') AS zonder,
     countIf(event = 'select_search_result') AS gekozen,
-    countIf(${SHOP_CLICK} AND toString(properties.fromSearch) = 'true') AS klik
+    countIf(${SHOP_CLICK} AND ${prop('fromSearch')} = 'true') AS direct
   FROM events
   ${sessionFilter(start, end, ['search', 'search_results', 'search_no_results', 'select_search_result', 'retailer_click'])}
   GROUP BY sid HAVING countIf(event IN ('search', 'search_results')) > 0
 )`;
 }
 
-/** Q09: content and length advice: article links by destination, table, calculator, and lists that fitted nothing. */
+/** Q09: content and length advice: article links by destination, table, calculator, and lists without a result. Missing resultCount is unknown. */
 export function contentQuery(start: string, end: string): string {
-  return `-- Q09 Kennisartikelen en lengteadvies: productklikken en lijsten zonder passende stick
+  return `-- Q09 Kennisartikelen en lengtehulp: productklikken en lijsten zonder resultaat
 SELECT event, ${prop('sourcePage')} AS bronpagina, ${prop('destinationType')} AS bestemming, ${prop('componentType')} AS onderdeel, ${prop('productCategory')} AS categorie,
-  count() AS events, uniq(${SID}) AS sessies, countIf(event = 'filtered_product_view' AND ${num('resultCount')} = 0) AS lijst_zonder_resultaat
+  count() AS events, uniq(${SID}) AS sessies,
+  countIf(event = 'filtered_product_view' AND ${has('resultCount')} AND toFloat(properties.resultCount) = 0) AS lijst_zonder_resultaat,
+  countIf(event = 'filtered_product_view' AND NOT ${has('resultCount')}) AS resultaat_onbekend
 FROM events
 WHERE ${between(start, end)} AND ${LIVE_VISITORS} AND event IN ('knowledge_to_product_click', 'length_table_click', 'length_calculator_used', 'length_calculator_product_click', 'filtered_product_view')
 GROUP BY event, bronpagina, bestemming, onderdeel, categorie ORDER BY events DESC LIMIT 300`;
 }
 
-/** Q10: the real first day of every event and property, so no report mixes the days before a change with the days after. */
+/**
+ * What is first observed per new property or value, not only per event: an event that existed for months can
+ * gain a property today. One row per observation.
+ */
+export const OBSERVATIONS: readonly { event: string; property: string; value?: string }[] = [
+  { event: 'product_card_click', property: 'productSlug' },
+  { event: 'product_card_click', property: 'productType' },
+  { event: 'product_card_click', property: 'brand' },
+  { event: 'product_card_click', property: 'adviceRole' },
+  { event: 'product_card_click', property: 'page', value: 'sticks' },
+  { event: 'product_card_click', property: 'page', value: 'hockeyschoenen' },
+  { event: 'product_card_click', property: 'page', value: 'zoeken' },
+  { event: 'product_card_click', property: 'page', value: 'stickwijzer' },
+  { event: 'product_card_click', property: 'page', value: 'schoenwijzer' },
+  { event: 'catalog_filter', property: 'changed' },
+  { event: 'retailer_impression', property: 'trigger', value: 'visible' },
+  { event: 'retailer_impression', property: 'trigger', value: 'click' },
+  { event: 'retailer_click', property: 'presentedCount' },
+  { event: 'retailer_click', property: 'pricedCount' },
+  { event: 'retailer_click', property: 'clickType' },
+  { event: 'offer_block_view', property: 'placement', value: 'schoenwijzer' },
+  { event: 'quiz_start', property: 'quiz', value: 'schoen' },
+];
+
+/** Q10: the real first and last observation of every event, property and value above, on the live site. */
 export function dataStartQuery(): string {
-  return `-- Q10 Werkelijke ingangsdata per event (live site)
-SELECT event, toString(toDate(toTimeZone(min(timestamp), '${TZ}'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), '${TZ}'))) AS laatste_dag, count() AS events,
-  countIf(JSONHas(toString(properties), 'productSlug')) AS met_productslug, countIf(JSONHas(toString(properties), 'changed')) AS met_changed, countIf(JSONHas(toString(properties), 'trigger')) AS met_trigger
-FROM events
-WHERE properties.$host IN (${list(LIVE_HOSTS)}) AND event IN ('product_card_click', 'brand_stick_click', 'catalog_filter', 'retailer_impression', 'retailer_click', 'offer_block_view', 'quiz_start', 'quiz_complete', 'advice_started', 'advice_product_viewed', 'knowledge_to_product_click', 'length_table_click', 'length_calculator_used', 'search', 'search_results', 'filtered_product_view')
-GROUP BY event ORDER BY event`;
+  const firstLast = `toString(toDate(toTimeZone(min(timestamp), '${TZ}'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), '${TZ}'))) AS laatste_dag, count() AS events`;
+  const one = (o: (typeof OBSERVATIONS)[number]) => {
+    const test = o.value === undefined ? has(o.property) : `${has(o.property)} AND ${prop(o.property)} = '${quote(o.value)}'`;
+    return `SELECT '${o.event}' AS event, '${o.property}${o.value === undefined ? '' : `=${o.value}`}' AS waarneming, ${firstLast}
+FROM events WHERE properties.$host IN (${list(LIVE_HOSTS)}) AND event = '${o.event}' AND ${test}`;
+  };
+  return `-- Q10 Eerste waarneming per event, eigenschap en waarde (live site)
+SELECT event, '(event zelf)' AS waarneming, ${firstLast}
+FROM events WHERE properties.$host IN (${list(LIVE_HOSTS)}) AND event IN (${list([...new Set(OBSERVATIONS.map((o) => o.event))])}) GROUP BY event
+UNION ALL
+${OBSERVATIONS.map(one).join('\nUNION ALL\n')}`;
 }
 
-/** Q11: data quality: per day, page views against the commercial events that must come with them. */
-export function qualityQuery(start: string, end: string): string {
-  return `-- Q11 Datakwaliteit per dag: ontbrekende metingen
-SELECT toString(${day('timestamp')}) AS dag, countIf(event = '$pageview') AS paginaweergaven, countIf(event = 'offer_block_view') AS aanbodblokken,
-  countIf(event = 'retailer_impression') AS vertoningen, countIf(event = 'retailer_click') AS klikken, countIf(event = 'product_card_click') AS kaartkliks,
-  uniq(${SID}) AS sessies
+/**
+ * Q11: per day, page views and offer blocks as context for the shop impressions. No impressions on a day that
+ * had offer blocks is a POSSIBLE measurement deviation (a build without the measurement, a blocker, a fault in the
+ * script); it is not proof of a break. No offer blocks means no impressions were expected.
+ */
+export function qualityQuery(start: string, end: string, since = IMPRESSIONS_SINCE_DEFAULT): string {
+  return `-- Q11 Datakwaliteit per dag: mogelijke meetafwijkingen, met paginaweergaven en aanbodblokken als context
+SELECT toString(${day('timestamp')}) AS dag, countIf(event = '$pageview') AS paginaweergaven, uniqIf(${SID}, event = 'offer_block_view') AS sessies_met_aanbodblok,
+  countIf(event = 'offer_block_view') AS aanbodblokken, countIf(event = 'retailer_impression') AS vertoningen, countIf(event = 'retailer_click') AS klikken,
+  countIf(event = 'product_card_click') AS kaartkliks, uniq(${SID}) AS sessies,
+  if(${day('timestamp')} < toDate('${since}'), 'voor de ingangsdatum', if(countIf(event = 'offer_block_view') > 0 AND countIf(event = 'retailer_impression') = 0, 'mogelijke meetafwijking: aanbodblokken maar geen vertoningen', 'geen afwijking gezien')) AS beoordeling
 FROM events
 WHERE ${between(start, end)} AND ${LIVE_VISITORS}
 GROUP BY dag ORDER BY dag`;
 }
 
 export const INTELLIGENCE_QUERIES: readonly IntelligenceQuery[] = [
-  { id: 'Q01', title: 'Landingspagina en kanaal', question: "Welke landingspagina's brengen sessies met productinteresse, advies, winkelvertoning en winkelklik?", caveat: 'Eerste paginaweergave en bron van de sessie. Vertoningen tellen vanaf de ingangsdatum.', build: (s, e, since) => landingQuery(s, e, since) },
+  { id: 'Q01', title: 'Landingspagina en kanaal', question: "Welke landingspagina's brengen sessies met productinteresse, advies, winkelvertoning en winkelklik?", caveat: 'Eerste paginaweergave en bron van de sessie. Vertoningen tellen vanaf de ingangsdatum. Een UTM-bron van Google of Bing is een gemarkeerde campagnelink en geen organisch verkeer.', build: (s, e, since) => landingQuery(s, e, since) },
   { id: 'Q02', title: 'Kanalen en AI-verkeer', question: 'Hoeveel sessies komen uit Google, Bing, social, AI-referrals, AI-agents en onbekend?', caveat: 'AI-agents staan buiten het bezoekersfilter en alleen hier apart. Direct en onbekend zijn een kanaal.', build: (s, e) => channelsQuery(s, e) },
-  { id: 'Q03', title: 'Productinteresse', question: 'Welke producten, merken en lijsten krijgen actieve klikken?', caveat: 'Voor opdracht 04 bestond de kaartklik alleen op /zaalsticks; eerdere dagen zijn niet vergelijkbaar per lijst.', build: (s, e) => productInterestQuery(s, e) },
-  { id: 'Q04', title: 'Productlagen', question: 'Hoeveel sessies zagen een product, klikten erop en zagen een winkelknop?', caveat: 'Getoond is niet aangeklikt. Beschikbaar (aanbod in de catalogus) is geen event.', build: (s, e, since) => productLayersQuery(s, e, since) },
+  { id: 'Q03', title: 'Productinteresse', question: 'Welke producten, merken en lijsten krijgen actieve klikken?', caveat: 'Voor opdracht 04 bestond de kaartklik alleen op /zaalsticks. Een onbekende plek telt niet mee in het gemiddelde.', build: (s, e) => productInterestQuery(s, e) },
+  { id: 'Q04', title: 'Productlagen', question: 'Hoeveel sessies zagen een adviesproduct of aanbodblok, klikten op een product en zagen een winkelknop?', caveat: 'Getoond is niet aangeklikt. Beschikbaar (aanbod in de catalogus) is geen event.', build: (s, e, since) => productLayersQuery(s, e, since) },
   { id: 'Q05', title: 'Homepage', question: 'Hoe vaak is de homepage landing, en welke route volgt?', caveat: 'Vervolgroute alleen via CTA- en blokklikken; paginaweergaven erna staan in F1 tot F7.', build: (s, e) => homepageQuery(s, e) },
-  { id: 'Q06', title: 'Wijzers', question: 'Hoeveel advies gestart en afgerond, per wijzer en route?', caveat: 'quiz_* is canoniek; advice_* is dezelfde bezoeken en wordt nooit opgeteld.', build: (s, e) => wijzerQuery(s, e) },
-  { id: 'Q07', title: 'Filters', question: 'Welke filters kiest een bezoeker echt, en welke staan klaar?', caveat: 'Het veld changed bestaat vanaf opdracht 04; daarvoor is een klaargezette waarde niet te scheiden van een keuze.', build: (s, e) => filtersQuery(s, e) },
-  { id: 'Q08', title: 'Zoeken', question: 'Hoeveel sessies zoeken, vinden niets en gaan naar een winkel?', caveat: 'Alleen aantallen en lengte; nooit de tekst.', build: (s, e) => searchQuery(s, e) },
-  { id: 'Q09', title: 'Content en lengteadvies', question: 'Welke artikelen en welke lengtehulp leiden naar producten?', caveat: 'Ondersteunde bijdragen overlappen en zijn niet optelbaar. Nooit lichaamslengtes.', build: (s, e) => contentQuery(s, e) },
-  { id: 'Q10', title: 'Ingangsdata', question: 'Sinds wanneer bestaat elk event en elke eigenschap echt?', caveat: 'Gebruik dit voor elke periode over een wijziging heen.', build: () => dataStartQuery() },
-  { id: 'Q11', title: 'Datakwaliteit', question: 'Welke dagen missen commerciele metingen?', caveat: 'Een dag zonder vertoningen na de ingangsdatum is een meetbreuk, geen nul.', build: (s, e) => qualityQuery(s, e) },
+  { id: 'Q06', title: 'Wijzers', question: 'Hoeveel advies gestart en afgerond, per wijzer, in events en in unieke sessies?', caveat: 'quiz_* is canoniek; advice_* is dezelfde bezoeken. De route staat alleen op de afronding, niet op de start.', build: (s, e) => wijzerQuery(s, e) },
+  { id: 'Q07', title: 'Filters', question: 'Welke filters kiest een bezoeker echt, en welke staan klaar?', caveat: 'Een getoonde gefilterde lijst is geen bewijs van een keuze. Het veld changed bestaat vanaf opdracht 04. Een ontbrekend resultCount is onbekend.', build: (s, e) => filtersQuery(s, e) },
+  { id: 'Q08', title: 'Zoeken', question: 'Hoeveel sessies zoeken, vinden niets en gaan naar een winkel (direct en ondersteund)?', caveat: 'Alleen aantallen; nooit de tekst. Ondersteund telt elke klik op of na de eerste zoekactie in de sessie en overlapt met directe conversie.', build: (s, e) => searchQuery(s, e) },
+  { id: 'Q09', title: 'Content en lengtehulp', question: 'Welke artikelen en welke lengtehulp leiden naar producten?', caveat: 'Ondersteunde bijdragen overlappen en zijn niet optelbaar. Nooit lichaamslengtes. Een ontbrekend resultCount is onbekend.', build: (s, e) => contentQuery(s, e) },
+  { id: 'Q10', title: 'Eerste waarneming', question: 'Sinds wanneer bestaat elk event, elke nieuwe eigenschap en elke nieuwe waarde echt?', caveat: 'Gebruik dit voor elke periode over een wijziging heen.', build: () => dataStartQuery() },
+  { id: 'Q11', title: 'Mogelijke meetafwijkingen', question: 'Op welke dagen zijn er aanbodblokken maar geen vertoningen?', caveat: 'Een mogelijke afwijking, geen bewezen meetbreuk. Geen aanbodblokken betekent dat er geen vertoningen te verwachten waren.', build: (s, e, since) => qualityQuery(s, e, since) },
 ];

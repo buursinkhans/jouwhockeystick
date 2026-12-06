@@ -34,7 +34,7 @@ Events (`retailer_click`, `retailer_impression`, `offer_block_view`, `quiz_*`, `
 
 - **`product_card_click`** (`src/lib/analytics/cardClick.ts`, `CardClickTracking.tsx`): nu op `/sticks`, `/zaalsticks`, `/hockeyschoenen` (overzicht, merkpagina's, prijsladders), `/zoeken` en in beide adviezen. Nieuwe eigenschappen `productSlug`, `productType`, `brand` en, in een advies, `adviceRole`. Eén functie bouwt het event voor alle plekken. Oude events blijven geldig; ze hebben alleen geen slug, soort of merk.
 - **`catalog_filter.changed`** (`src/lib/analytics/changedFields.ts`): de veldnamen die de bezoeker veranderde; leeg betekent "verstuurd met de waarden waarmee het formulier openging". Alleen namen.
-- **Definities:** `src/kpi/definitions.ts` (interesse versus getoond, canonieke wijzerevents), `src/kpi/registry.ts` (23 KPI's met de velden uit de opdracht), `src/kpi/intelligence.ts` (kanaalindeling, interpretatieniveau, zeven funnels, elf analyses).
+- **Definities:** `src/kpi/definitions.ts` (interesse versus getoond, canonieke wijzerevents), `src/kpi/registry.ts` (KPI's met de velden uit de opdracht), `src/kpi/intelligence.ts` (kanaalindeling, interpretatieniveau, zeven funnels, elf analyses).
 - **Documenten:** deze resultaten, `posthog-2027-phase04-handover.md` (queries exact uit de code, door een test bewaakt), `docs/spec/marketing-studio-intelligence-center.md`, `docs/analytics.md`, decision log, docs-index.
 
 Niet gewijzigd: winkelrangschikking, advieslogica, SEO-metadata, websiteontwerp, PostHog-instellingen, deployment, `netlify.toml`.
@@ -78,3 +78,31 @@ Zie `docs/spec/marketing-studio-intelligence-center.md`: uitbreiden in plaats va
 4. Welke KPI's horen in het Overzicht? (voorstel: de `management`-regels in `registry.ts`)
 5. Simple Analytics: laten staan als controle, of een rapportagekoppeling?
 6. Akkoord dat de nieuwe kaartklik en `changed` onder de bestaande privacyzin vallen.
+
+## 14. Aanvullende review (ChatGPT, 2026-12-06) en correcties
+
+Architectuur akkoord. De volgende punten zijn verwerkt, zonder brede refactoring en zonder nieuwe tracking.
+
+**Funnels.** De definitie is herschreven en bestaat nu in twee gelijke vormen: HogQL (`funnelQuery`) en een referentie in code (`evaluateFunnel`). Gevonden fouten in de eerste versie [FEIT]: (1) een stap moest strikt ná de instap liggen, waardoor een zoekactie die zelf het resultaat droeg of een vertoning in dezelfde milliseconde als haar klik de keten brak (nu: gelijke tijdstempels tellen als in volgorde); (2) de volgorde van de verplichte stappen onderling werd niet gelezen, alleen dat elke stap na de instap voorkwam (nu: gretige keten instap, start, afgerond, klik); (3) een optionele stap ná de klik kon als tussenstap tellen; (4) de lengtehulp-funnel schreef elke latere gefilterde lijst aan het lengteadvies toe. Nu staan "bereikt na instap" (activiteit) en "strikt chronologische conversie" in aparte kolommen. Nieuwe tests met concrete eventreeksen, ook onjuiste volgordes: klik vóór afronding, afronding vóór start, meerdere starts en afrondingen, directe klik vóór de afronding, schoenquiz in de stickfunnel, rechtstreekse klik zonder tussenstap, zoekactie met resultaat op dezelfde tijdstempel in beide volgordes, ontbrekend `resultCount`.
+
+**Queries.**
+
+| Query | Correctie |
+|---|---|
+| Q01, Q02 | `utm:google` en `utm:bing` zijn gemarkeerde campagnelinks (kanaal `campaign`), geen organisch verkeer; AI-UTM (`utm:chatgpt.com`, ook in hoofdletters) is `ai_referral`. Getest. |
+| Q03 | Per `productSlug`; een onbekende positie telt niet mee in het gemiddelde (`avg` slaat NULL over) en `positie_bekend` toont op hoeveel klikken het rust. |
+| Q04 | `adviesproduct_getoond` en `aanbodblok_getoond` zijn aparte kolommen. |
+| Q06 | Events én unieke sessies. **Gevonden:** `quiz_start` heeft geen `route` (alleen de afronding heeft die); een route per start bestaat dus niet en staat nu als "onbekend". |
+| Q07 | `filtered_product_view` is een getoonde lijst en geen bewijs van een keuze; een ontbrekend `resultCount` is "onbekend" in een eigen kolom, niet nul. |
+| Q08 | Directe conversie (`fromSearch`) en ondersteunde conversie (elke klik op of na de eerste zoekactie, in tijdsvolgorde) apart. |
+| Q09, F5 | Een latere gefilterde lijst met lengtefilter is een verband in tijd (`association`), geen bewijs; ontbrekend `resultCount` is onbekend. |
+| Q10 | Eerste waarneming per event, per nieuwe eigenschap en per waarde (17 waarnemingen, onder meer `changed`, `trigger` `visible` en `click`, `productSlug`, de nieuwe `page`-waarden). |
+| Q11 | Een mogelijke meetafwijking, geen bewezen meetbreuk; paginaweergaven en aanbodblokken staan als context, en "geen aanbodblokken" betekent dat er geen vertoningen te verwachten waren. |
+
+**Ingangsdata en trigger.** `trigger: visible` komt overeen met de definitieve implementatie van opdracht 03 (`VISIBLE_RATIO = 0.5`, `VISIBLE_MS = 500`; een test leest de bron). De standaard-ingangsdatum voor vertoningen was **te vroeg** (2026-12-07): #391 is op 2026-12-06 om 20:58 UTC gemerged, de eerste dagelijkse build erna (04:03 UTC op 2026-12-07) brengt hem live, dus de eerste volle Amsterdamse dag is 2026-12-08. Gecorrigeerd; Q10 bevestigt het. [AANNAME tot Q10 is gedraaid]. Opgemerkt, niet aangepast: `COMPARISON_DEFINITION_FROM = '2026-12-07'` uit opdracht 02 rust op dezelfde aanname over de livegang en is ook geen volle dag als #389 pas op 2026-12-07 om 04:03 UTC live ging; controleer die datum bij de validatie van opdracht 02.
+
+**Financiële definities.** AFF-04 ("eigen omzet: geen") was onjuist geformuleerd en is vervangen. Geen eigen productverkopen betekent niet dat er geen eigen omzet is. Nu aparte begrippen: winkelomzet (FIN-01), eigen productverkopen (FIN-02), affiliatecommissie (AFF-02 goedgekeurd, AFF-05 open of voorlopig), eigen omzet (FIN-03), directe kosten (FIN-04) en operationeel resultaat (FIN-05, alleen als betrouwbaar). Gevonden [FEIT]: de bestaande verkooprapporten tellen open plus goedgekeurde verkopen samen, dus "goedgekeurd" alleen is nog niet te leveren (AFF-01 en AFF-02: nieuwe data nodig; Decathlon geeft geen status). FIN-03 tot FIN-05 hebben geen gekoppelde bron.
+
+**Marketing Studio.** Acht primaire management-KPI's vastgelegd en bewaakt door een test (Google-vertoningen en -klikken, relevante sessies, organische sessies, winkelklikken, commerciële sessieconversie, goedgekeurde verkopen en commissies); de rest is verdieping. De spec plaatst alles in bestaande tabbladen (geen nieuwe), houdt vertrouwelijke strategische acties volledig privé en gebruikt GitHub-issues alleen voor geschikte technische taken.
+
+**Wat niet is gedaan en wat niet is geclaimd.** Er is **geen live HogQL-validatie** uitgevoerd. De order-regels zijn getest op de referentie-implementatie in code; of `groupArrayIf`, `arrayFilter` met een lambda, `UNION ALL` en `JSONHas` precies zo werken in HogQL is niet bevestigd. Tests: 3088 groen, typecheck schoon.

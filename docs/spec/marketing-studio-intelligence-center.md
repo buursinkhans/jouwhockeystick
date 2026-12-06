@@ -33,17 +33,34 @@ De eigenaar wil één plek voor de cijfers en de strategie, die hij elke twee we
 | AI Management Review | niets | opslag, schema, weergave (opdracht 06) |
 | Data Quality | verkeersgroepen, meldingen per bron | bronactualiteit, meetbreuken (Q10, Q11), mislukte updates op één plek |
 
-## 4. Gewenste informatie-indeling [AANBEVELING]
+## 4. Gewenste informatie-indeling [AANBEVELING, aangescherpt na de review van 2026-12-06]
 
-Geen zeven nieuwe tabbladen. Het bestaande KPI-tabblad krijgt dit als **secties onder het Overzicht, met verdieping op aanvraag** (een rij openklappen):
+De bestaande Studio wordt **gericht uitgebreid**, zonder parallelle interface en zonder nieuwe tabbladen. Elke inhoudelijke sectie krijgt een plek in een tabblad dat er al is:
 
-1. **Overzicht (standaard geopend):** maximaal tien managementKPI's (tier `management` in het register) met trend tegen de vorige periode, aantallen naast percentages, de top 3 acties en de datum van het nieuwste cijfer.
-2. **SEO & GEO:** kanalen (Google, Bing, overig, social, AI-referral, AI-agent, onbekend), landingspagina's met conversie, zoekposities en CTR, seizoensmarkering veld en zaal.
-3. **Klant & product:** funnels F1 tot F7 met verplichte en optionele stappen, productinteresse, filters, content.
-4. **Commercieel:** vertoningen, klikken, CTR per winkel en positie, verkopen en commissie; winkelomzet, commissie en eigen omzet apart.
-5. **Datakwaliteit:** vers van elke bron, verkeerskwaliteit, meetbreuken, mislukte runs.
-6. **AI-review:** de laatste review en de geschiedenis (opdracht 06).
-7. Social en Marketing blijven zoals ze zijn.
+| Inhoud | Bestaand tabblad |
+|---|---|
+| Management Overview: de acht primaire KPI's, trends, top 3 acties | KPI, onderdeel Overzicht |
+| SEO & GEO: Search Console, Bing, kanalen, landingspagina's met conversie, AI-referrals | SEO |
+| Klant & product: funnels F1 tot F7, productinteresse, filters, content, zoeken | Conversie |
+| Commercieel: winkelvertoningen, klikken, positie, verkopen, commissie | KPI (Omzet) en Verkoop |
+| Social & Marketing | bestaande onderdelen, niets nieuws |
+| AI Management Review: laatste review en geschiedenis | één sectie onder KPI, Overzicht (opdracht 06) |
+| Datakwaliteit: bronactualiteit, verkeerskwaliteit, mogelijke meetafwijkingen, mislukte runs | één sectie onderaan KPI, Overzicht |
+
+**De acht primaire management-KPI's** (definitief, eigenaar 2026-12-06; `tier: management` in `src/kpi/registry.ts`, door een test bewaakt):
+
+1. Google-vertoningen (SEO-02)
+2. Google-klikken (SEO-06)
+3. Relevante sessies (GRO-01)
+4. Organische sessies (SEO-01)
+5. Winkelklikken (WIN-02)
+6. Commerciële sessieconversie (CON-01)
+7. Goedgekeurde affiliateverkopen (AFF-01)
+8. Goedgekeurde affiliatecommissies (AFF-02)
+
+Alle andere KPI's staan achter verdieping op aanvraag (een rij openklappen). Kanttekening [FEIT]: AFF-01 en AFF-02 zijn nog niet als "goedgekeurd" te leveren, want de huidige verkooprapporten tellen open en goedgekeurde verkopen samen en Decathlon geeft geen status per verkoop. Tot de status per transactie wordt bewaard (opdracht 05) toont het Overzicht dit als "nog niet beschikbaar" en niet als de stand open plus goedgekeurd.
+
+Financiële begrippen staan apart en worden nooit opgeteld of verward: winkelomzet (FIN-01), eigen productverkopen (FIN-02: geen, geen eigen checkout), affiliatecommissie (AFF-02, AFF-05), eigen omzet (FIN-03: de commissie plus andere inkomsten, door de eigenaar aan te leveren), directe kosten (FIN-04) en operationeel resultaat (FIN-05). Geen eigen productverkopen betekent niet dat er geen eigen omzet is. FIN-03 tot FIN-05 hebben nog geen gekoppelde bron en worden niet getoond zolang ze niet betrouwbaar beschikbaar zijn; een ontbrekend deel is geen nul.
 
 Ontwerpregels: rustig, veel witruimte, één accentkleur, trendlijnen, geen realtime-ticker. Kleine aantallen blijven zichtbaar met hun niveau. Een ontbrekend cijfer toont "geen gegevens", nooit 0. Elk getal toont de leeftijd van zijn bron.
 
@@ -101,11 +118,17 @@ Eenvoudigste route: de eigenaar vraagt ChatGPT de analyse als JSON te geven en p
 - **Geen dubbele acties:** een actie-id is `A-<reviewId>-<n>`; een nieuwe actie met dezelfde `kpiId` en een bijna gelijke titel als een open actie wordt als dubbel gemarkeerd, niet toegevoegd.
 - **Feit, aanname, hypothese, aanbeveling** zijn aparte lijsten, zodat de weergave ze nooit door elkaar toont.
 
-## 8. Strategische actieagenda [AANBEVELING]
+## 8. Strategische actieagenda [AANBEVELING, aangescherpt na de review]
 
 Maximaal drie primaire acties per review, elk met: id, aanleiding en bronreview, verwacht effect, inspanning en kosten, prioriteit, **status** (`voorstel` van de AI, `goedgekeurd` door de eigenaar, `bezig`, `klaar`, `afgewezen`, `geevalueerd`), meetbaar resultaat (KPI-id en richting) en evaluatiedatum. Alleen de eigenaar zet een voorstel op `goedgekeurd`; **niets wordt automatisch uitgevoerd.**
 
-Hergebruik, geen tweede projectsysteem: een goedgekeurde actie wordt een GitHub-issue **zonder cijfers of strategie** (zoals de SEO-aanbevelingen, label bijvoorbeeld `management-actie`), de status volgt de labels, en de studio toont de lijst met de evaluatiedatum. De volledige onderbouwing en cijfers blijven privé in de review.
+**Waar een actie staat:**
+
+- **Strategische en vertrouwelijke acties** (prijsstrategie, partnerafspraken, commissies, financiële keuzes, positionering) blijven **volledig privé**, in de studiedatabase. Ze komen niet als GitHub-issue, ook niet zonder cijfers, omdat de repository openbaar is en alleen al de titel strategie kan verraden.
+- **GitHub-issues alleen voor geschikte technische taken** die openbaar mogen zijn (bijvoorbeeld "meet X op pagina Y", "corrigeer een rapportdefinitie"), zonder cijfers, strategie of namen van afspraken. Dezelfde werkwijze als de SEO-aanbevelingen.
+- De studio toont beide in één lijst met de evaluatiedatum; bij een technische taak verwijst de privé-actie naar het issue.
+
+Geen tweede projectsysteem.
 
 ## 9. Rechtstreekse ChatGPT-overdracht: wat is geverifieerd
 
@@ -125,15 +148,17 @@ Voorkeursvolgorde:
 
 ## 10. Voorstel fase 05 en 06 [AANBEVELING]
 
-**Opdracht 05 (interface):** (1) het register `src/kpi/registry.ts` als bron voor de definities in de studio (nu staan ze ook in `social/studio/kpi.js`: één kiezen, niet twee onderhouden); (2) secties onder KPI-Overzicht zoals in onderdeel 4; (3) funnels F1 tot F7 en Q01 tot Q11 in `daily-metrics.ts` toevoegen als optioneel, versleuteld deel (zoals `conversie` en `seo`), zwaar deel wekelijks; (4) maandsnapshots privé; (5) onderdeel Datakwaliteit. Geen nieuwe dienst, geen database buiten de studio.
+**Opdracht 05 (interface):** (1) het register `src/kpi/registry.ts` als bron voor de definities in de studio (nu staan ze ook in `social/studio/kpi.js`: één kiezen, niet twee onderhouden); (2) secties onder KPI-Overzicht zoals in onderdeel 4; (3) de acht primaire KPI's als vaste kop van het Overzicht, en funnels F1 tot F7 en Q01 tot Q11 in `daily-metrics.ts` toevoegen als optioneel, versleuteld deel (zoals `conversie` en `seo`), zwaar deel wekelijks; (4) maandsnapshots privé; (5) onderdeel Datakwaliteit. Geen nieuwe dienst, geen database buiten de studio.
 
 **Opdracht 06 (reviews en acties):** (1) JSON-schema met Zod-validatie en tests, importpaneel met voorbeeld en duidelijke foutmeldingen; (2) opslag in de studiodatabase, collecties `reviews` en `acties`; (3) weergave met actualiteit apart van de reviewdatum; (4) actieagenda en GitHub-issues zonder cijfers; (5) herinnering bij de evaluatiedatum; (6) pas daarna kijken of optie B zin heeft.
 
-## 11. Besluiten voor de eigenaar
+## 11. Besluiten van de eigenaar en wat nog openstaat
 
-1. Akkoord dat de Marketingstudio het ene managementcentrum wordt, uitgebreid in plaats van vervangen.
-2. Akkoord met opslag van reviews en maandsnapshots in de privé studiedatabase (of versleuteld op `social-state`), nooit leesbaar in de repository.
-3. Akkoord met optie A (plakken) als eerste stap.
-4. Welk ChatGPT-abonnement heeft de eigenaar? Alleen relevant als optie B overwogen wordt.
-5. Welke tien KPI's horen in het Overzicht (voorstel: de `management`-regels in het register)?
-6. Moet Simple Analytics een rapportagekoppeling krijgen, of blijft het alleen een controle op PostHog? [AANBEVELING: laten staan, geen extra bron zonder aanleiding]
+Besloten (review 2026-12-06): architectuur akkoord; de Studio wordt gericht uitgebreid, zonder parallelle interface of overbodige tabbladen; de acht primaire KPI's hierboven; vertrouwelijke strategische acties blijven privé en GitHub-issues alleen voor geschikte technische taken; JSON-import blijft de voorkeur voor ChatGPT-reviews.
+
+Nog open:
+
+1. Welk ChatGPT-abonnement heeft de eigenaar? Alleen relevant als optie B overwogen wordt.
+2. Wat zijn de "andere inkomsten" en de directe kosten, en waar levert de eigenaar die aan (FIN-03 tot FIN-05), zonder dat ze in de repository komen?
+3. Akkoord dat de status per transactie van de netwerken wordt bewaard, zodat AFF-01 en AFF-02 "goedgekeurd" kunnen tonen (opdracht 05)?
+4. Simple Analytics: laten staan als controle op PostHog, of een rapportagekoppeling? [AANBEVELING: laten staan]

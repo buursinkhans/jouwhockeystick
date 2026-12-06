@@ -54,47 +54,56 @@ Niet gewijzigd: merkpagina's onder `/merken` houden `brand_stick_click` (dezelfd
 
 ## 2. Canonieke KPI's
 
-De bron van waarheid is `src/kpi/registry.ts` (één id, naam, bron, teller, noemer, filter, periode, ingangsdatum, definitieversie, frequentie, beperkingen, management of detail, beschikbaarheid). Een test bewaakt dat de events bestaan. Samengevat:
+De bron van waarheid is `src/kpi/registry.ts` (één id, naam, bron, teller, noemer, filter, periode, ingangsdatum, definitieversie, frequentie, beperkingen, management of detail, beschikbaarheid). Een test bewaakt dat de events bestaan en dat **precies acht** KPI's primair (management) zijn, volgens de keuze van de eigenaar (2026-12-06). De rest is detail, via verdieping.
 
-| Id | KPI | Bron | Niveau | Beschikbaar |
-|---|---|---|---|---|
-| GRO-01 | Relevante sessies | PostHog | management | ja |
-| SEO-01 | Organische sessies (zoekmachines) | PostHog | management | ja |
-| SEO-02 | Search Console: vertoningen, klikken, CTR, positie | Search Console | management | ja |
-| SEO-03 | Bing: vertoningen en klikken | Bing | detail | ja |
-| SEO-04 | AI-referralsessies | PostHog | management | ja |
-| SEO-05 | AI-agent- en onbekend verkeer | PostHog | detail | ja |
-| PRD-01 | Sessies met actieve productinteresse | PostHog | detail | nieuwe data nodig |
-| ADV-01 | Wijzer gestart en afgerond | PostHog | management | ja |
-| ADV-02 | Adviessessies met winkelklik | PostHog | management | ja |
-| ADV-03 | Adviesproduct aangeklikt | PostHog | detail | nieuwe data nodig |
-| CNT-01 | Content naar product | PostHog | management | ja |
-| SRC-01 | Interne zoekfunctie | PostHog | detail | ja |
-| WIN-01 | Winkelvertoningen (viewport) | PostHog | management | nieuwe data nodig |
-| WIN-02 | Winkelklikken | PostHog | management | ja |
-| WIN-03 | Klikken per 100 viewportvertoningen | PostHog | management | nieuwe data nodig |
-| CON-01 | Commerciële sessieconversie | PostHog | management | ja |
-| AFF-01 | Affiliateverkopen (aantal) | netwerken | management | ja |
-| AFF-02 | Affiliatecommissie | netwerken | management | ja |
-| AFF-03 | Winkelomzet (orderwaarde) | netwerken | detail | ja |
-| AFF-04 | Eigen omzet (geen: de site verkoopt niets) | n.v.t. | detail | ja |
-| SOC-01 | Social media | Metricool | detail | ja |
-| DQ-01 | Verkeerskwaliteit | PostHog | management | ja |
-| DQ-02 | Meetbreuken en ontbrekende metingen | PostHog | management | ja |
+**Primaire management-KPI's**
 
-Regels: PostHog meet commerciële intentie, geen aankoop. Winkelomzet (orderwaarde bij de winkel), affiliatecommissie (ons inkomen) en eigen omzet (geen) zijn drie verschillende zaken. Een ontbrekend cijfer is geen nul. Interpretatiegrenzen voor winkelprestaties (besluit eigenaar 2026-12-06): indicatief onder 100 vertoningen of 10 klikken, beter onderbouwd vanaf 500 vertoningen en 30 klikken; geen significantietoets (`interpretationLevel` in `src/kpi/intelligence.ts`).
+| Id | KPI | Bron | Beschikbaar |
+|---|---|---|---|
+| SEO-02 | Google-vertoningen | Search Console | ja |
+| SEO-06 | Google-klikken | Search Console | ja |
+| GRO-01 | Relevante sessies | PostHog | ja |
+| SEO-01 | Organische sessies (zoekmachines) | PostHog | ja |
+| WIN-02 | Winkelklikken | PostHog | ja |
+| CON-01 | Commerciële sessieconversie | PostHog | ja |
+| AFF-01 | Goedgekeurde affiliateverkopen | netwerken | **nieuwe data nodig** (de rapporten tellen nu open plus goedgekeurd samen; alleen goedgekeurd vraagt de status per transactie; Decathlon geeft geen status: onbekend, niet nul) |
+| AFF-02 | Goedgekeurde affiliatecommissies | netwerken | **nieuwe data nodig** (idem) |
+
+**Detail (verdieping):** SEO-03 Bing, SEO-04 AI-referralsessies, SEO-05 AI-agent- en onbekend verkeer, SEO-07 Google CTR en positie, PRD-01 productinteresse, ADV-01 tot ADV-03 (wijzers), CNT-01 content, SRC-01 zoeken, WIN-01 vertoningen, WIN-03 klikken per 100 viewportvertoningen, AFF-05 open en voorlopige verkopen en commissie, SOC-01 social, DQ-01 verkeerskwaliteit, DQ-02 mogelijke meetafwijkingen.
+
+**Geld wordt in vijf aparte stukken gehouden, nooit door elkaar:**
+
+| Id | Wat | Opmerking |
+|---|---|---|
+| FIN-01 | Winkelomzet (orderwaarde bij de winkel) | Niet van ons |
+| FIN-02 | Eigen productverkopen | Geen: de site heeft geen eigen checkout. **Dat betekent niet dat er geen eigen omzet is** |
+| AFF-02 / AFF-05 | Affiliatecommissie: goedgekeurd, en open of voorlopig | Ons inkomen via de netwerken |
+| FIN-03 | Eigen omzet: de goedgekeurde commissie plus andere inkomsten, als die er zijn | Andere inkomsten staan nergens in de repository: de eigenaar levert ze aan. **Bron nog niet gekoppeld** |
+| FIN-04 | Directe kosten | Alleen door de eigenaar aan te leveren, nooit in de repository. **Bron nog niet gekoppeld** |
+| FIN-05 | Operationeel resultaat (FIN-03 min FIN-04) | Wordt niet getoond zolang een deel ontbreekt of onvolledig is. **Bron nog niet gekoppeld** |
+
+Regels: PostHog meet commerciële intentie, geen aankoop. Een ontbrekend cijfer is geen nul. Interpretatiegrenzen voor winkelprestaties (besluit eigenaar 2026-12-06): indicatief onder 100 vertoningen of 10 klikken, beter onderbouwd vanaf 500 vertoningen en 30 klikken; geen significantietoets (`interpretationLevel` in `src/kpi/intelligence.ts`).
 
 ## 3. Funnels en chronologische stappen
 
-Zeven funnels (F1 tot F7), elk gedefinieerd in `FUNNELS` (`src/kpi/intelligence.ts`) en gegenereerd door `funnelQuery`. Gemeenschappelijke regels:
+Zeven funnels (F1 tot F7), elk gedefinieerd in `FUNNELS` (`src/kpi/intelligence.ts`). Dezelfde definitie bestaat twee keer: als HogQL (`funnelQuery`) en als referentie in code (`evaluateFunnel`), met dezelfde regels, zodat de volgorde-regels met **synthetische eventreeksen** zijn getest (`intelligence.test.ts`: goede en onjuiste volgordes, meerdere starts en afrondingen, rechtstreekse klikken, gelijke tijdstempels). Dat bewijst de regels, niet de werking van de HogQL in PostHog (zie onderdeel 4).
 
-- **Eenheid:** de sessie. **Instap:** de eerste keer dat de instapvoorwaarde optreedt. Een stap telt als zijn laatste optreden later is dan de instap én op dezelfde Amsterdamse dag valt. Cookieloos meten koppelt niets over dagen.
-- **Verplicht:** zonder deze stap telt de klik niet als funnelvoltooiing (de wijzers: start en afgerond; lengtehulp: passend aanbod; zoeken: resultaat). De klik moet na het eerste moment van de laatste verplichte stap komen.
-- **Optioneel:** een tussenstap die voorkomt maar niet hoeft (kaartklik, productpagina, aanbodblok, vertoning). Een winkelklik zonder tussenstap (bijvoorbeeld rechtstreeks vanaf een productkaart) telt als voltooid en staat apart in `klik_zonder_tussenstap`. Dat is **geen uitval**.
-- **Zonder winkelklik** is niet hetzelfde als uitval: de bezoeker kan gevonden hebben wat nodig was.
-- **Direct, ondersteund en landing:** `met_directe_klik` is een klik in de eigen context (kaartknop, binnen het advies, vanuit het artikel). `met_winkelklik` is elke klik daarna (ondersteund). Beide overlappen met andere funnels en zijn niet optelbaar. `landing_*` telt sessies die op die pagina begonnen.
+**Twee lezingen, nooit door elkaar:**
+
+1. **Bereikt na instap** (`bereikt_<stap>`): de stap vond plaats op of na het instapmoment, in dezelfde sessie. Een activiteitentelling. Zegt niets over de volgorde van de stappen onderling of ten opzichte van de klik.
+2. **Strikt chronologische conversie** (`keten_compleet`, `conversie_klik`, `conversie_direct`): de instap, daarna elke **verplichte** stap in de volgorde van de lijst, daarna een winkelklik. Elke stap is het vroegste optreden op of na de vorige (gretig, dat vindt een keten zodra er één bestaat). Meerdere starts of afrondingen in één sessie breken dus geen bestaande keten; een afronding vóór de start telt niet. De klik moet op of na de laatste verplichte stap liggen.
+
+**Tussenstappen** (`voor_klik_<stap>`): een optionele stap telt alleen als tussenstap als hij tussen de instap en de eerste kwalificerende klik ligt. Een optionele stap ná de klik verklaart de klik niet. Een winkelklik zonder enige tussenstap converteert wel (`klik_zonder_tussenstap`): dat is een directe klik, geen uitval. `klik_zonder_keten`: een klik na de instap zonder dat de verplichte keten compleet is (bijvoorbeeld een klik vóór de afronding): een signaal om te controleren, geen conversie.
+
+**Overige regels**
+
+- **Eenheid:** de sessie. **Instap:** het eerste optreden van de instapvoorwaarde. Een PostHog-sessie duurt hooguit 24 uur, dus "dezelfde sessie" is in de praktijk ook "dezelfde dag". Cookieloos meten koppelt niets over dagen.
+- **Gelijke tijdstempels** tellen als in volgorde (`>=`): de volgorde binnen één milliseconde is niet bekend, en een zoekactie die zelf het resultaat draagt, of een vertoning die in dezelfde milliseconde als haar klik is verstuurd, mag de keten niet breken.
+- **Verplicht** per funnel: F2 en F3 start en afgerond; F6 zoekactie met resultaat; de andere geen. **Optioneel**: kaartklik, productpagina, aanbodblok, vertoning.
+- **Direct, ondersteund en landing:** `conversie_direct` is een klik in de eigen context (kaartknop, binnen het advies, vanuit het artikel, na de zoekactie) op of na de laatste verplichte stap. `conversie_klik` is elke klik daarna (ondersteund). Beide overlappen met andere funnels en zijn niet optelbaar. `landing_*` telt sessies die op de instappagina begonnen (alleen bij een paginaweergave als instap).
+- **F5 (lengtehulp):** een gefilterde lijst met lengtefilter ná de lengtehulp is een **verband in tijd, geen bewijs van oorzaak** (de bezoeker kan de lijst elders hebben gevonden). Die stappen staan als `association` in de definitie en zijn optioneel; de doorklik zelf (`length_table_click`, `length_calculator_product_click`) is wel een eigen event. Een ontbrekend `resultCount` is onbekend: het telt noch als resultaat noch als lege lijst.
 - **Dezelfde filter** (live site en groep `visitor`) op teller en noemer, in één WHERE.
-- Chronologie is gelezen vanaf de **eerste** instap [AANNAME: een tweede instap in dezelfde sessie wordt niet apart gevolgd].
+- Chronologie wordt gelezen vanaf de **eerste** instap [AANNAME: een tweede instap in dezelfde sessie wordt niet apart gevolgd].
 
 | Id | Funnel | Instap | Verplicht |
 |---|---|---|---|
@@ -102,134 +111,178 @@ Zeven funnels (F1 tot F7), elk gedefinieerd in `FUNNELS` (`src/kpi/intelligence.
 | F2 | Stickwijzer naar winkelklik | paginaweergave `/stickwijzer` | start, afgerond |
 | F3 | Schoenwijzer naar winkelklik | paginaweergave `/hockeyschoenen/wijzer` | start, afgerond |
 | F4 | Kennisartikel naar commerciële actie | paginaweergave op een kennisartikel of blog | geen |
-| F5 | Lengtetabel naar passend aanbod en winkelklik | `length_table_click` of `length_calculator_used` | lijst met resultaat |
+| F5 | Lengtehulp naar productaanbod en winkelklik | `length_table_click` of `length_calculator_used` | geen |
 | F6 | Interne zoekfunctie naar commerciële actie | `search` of `search_results` | zoekactie met resultaat |
 | F7 | Productpagina naar winkelklik | paginaweergave op een stick- of schoenpagina | geen |
 
 ## 4. Verkeersfilters en historische beperkingen
 
 - De vijf groepen blijven (`development`, `ai_agent`, `technical`, `outside`, `visitor`). `visitor` is een **rapportagefilter**, geen bewijs van menselijke bezoekers. Noem gefilterde sessies niet "bewezen mensen".
-- Kanalen (`trafficChannel`, `channelSql`): `google`, `bing`, `other_search`, `social`, `ai_referral`, `ai_agent`, `campaign`, `own_site`, `other_site`, `direct_unknown`. Het kanaal komt van de **eerste paginaweergave** van de sessie (utm_source, anders de verwijzer). **AI-referral** = een bezoeker die van een assistent doorklikte; **AI-agent** = de groep `ai_agent` (browsernaam Claude; de enige die in onze data is gezien), buiten het bezoekersfilter; **onbekend** = geen verwijzer en dus ook geen bewijs voor of tegen een bot.
+- Kanalen (`trafficChannel`, `channelSql`): `google`, `bing`, `other_search`, `social`, `ai_referral`, `ai_agent`, `campaign`, `own_site`, `other_site`, `direct_unknown`. Het kanaal komt van de **eerste paginaweergave** van de sessie (utm_source, anders de verwijzer). Een UTM-bron van Google of Bing (`utm:google`, `utm:bing`) is een gemarkeerde campagnelink en telt als `campaign`, niet als organisch verkeer; organisch is alleen een verwijzer van een zoekmachine zonder UTM. **AI-referral** = een bezoeker die van een assistent doorklikte; **AI-agent** = de groep `ai_agent` (browsernaam Claude; de enige die in onze data is gezien), buiten het bezoekersfilter; **onbekend** = geen verwijzer en dus ook geen bewijs voor of tegen een bot.
 - **Combineren met Search Console en Bing:** alleen op geaggregeerd URL- en periodeniveau (pagina en week of maand), nooit per sessie. Search Console loopt ongeveer drie dagen achter. Houd rekening met het veld- en zaalseizoen: een daling in zoekklikken in een seizoenwissel is geen bewijs van een probleem; vergelijk met dezelfde periode van de vorige maand en kijk naar zoekvraag (vertoningen), positie en CTR apart. [AANBEVELING]
-- **Historie:** de reeks begint op 2026-10-06. Het bezoekersfilter veranderde op 2026-11-27 en 2026-12-06. Klikken van vóór de livegang van opdracht 03 hebben geen vertoning; meng ze niet. `product_card_click` per lijst en `catalog_filter.changed` bestaan pas vanaf de ingangsdatum van opdracht 04 (Q10). Alle queries nemen de ingangsdatum als parameter (`since`).
+- **Historie:** de reeks begint op 2026-10-06. Het bezoekersfilter veranderde op 2026-11-27 en 2026-12-06. Klikken van vóór de livegang van opdracht 03 hebben geen vertoning; meng ze niet. `product_card_click` per lijst en `catalog_filter.changed` bestaan pas vanaf de ingangsdatum van opdracht 04 (Q10). Alle queries met vertoningen nemen de ingangsdatum als parameter (`since`); de standaard is **2026-12-08**, de eerste volle Amsterdamse dag na de eerste dagelijkse build na de merge van #391 (gemerged 2026-12-06 20:58 UTC, build van 2026-12-07 04:03 UTC). [AANNAME: bevestig met Q10 en de livegang in de handover van opdracht 03.] `trigger: visible` is de definitie van opdracht 03: minstens de helft van de knop minstens 500 ms in beeld met de pagina op de voorgrond (`VISIBLE_RATIO` en `VISIBLE_MS` in `src/lib/analytics/impressions.ts`; een test bewaakt dat).
 - **Geen** meerdaagse attributie, retentie of claims over unieke personen.
-- **Niet uitgevoerd:** de queries zijn gebouwd en getest op structuur (filter, volgorde, geen vrije tekst), maar in deze sessie **niet tegen PostHog uitgevoerd** (geen leessleutel beschikbaar). Draai elke query eerst met een korte periode en controleer het resultaat tegen een bekend aantal voordat je er een conclusie op baseert. [FEIT]
+- **Niet live gevalideerd:** de queries zijn gebouwd en getest op opbouw (filter, volgorde-regels via synthetische eventreeksen in een referentie-implementatie, geen vrije tekst), maar **niet tegen PostHog uitgevoerd** (geen leessleutel beschikbaar). Vooral `groupArrayIf` en `arrayFilter` met een lambda in de funnels, `UNION ALL` in Q10 en `JSONHas` zijn nog niet in HogQL bevestigd. Draai elke query eerst met een korte periode en leg het resultaat naast een bekend aantal voordat je er een conclusie op baseert. [FEIT]
 
 ## 5. Herbruikbare HogQL-queries
 
-De tekst hieronder is exact wat `src/kpi/intelligence.ts` bouwt voor de periode 2026-12-01 tot en met 2026-12-31 en ingangsdatum 2026-12-07 (een test bewaakt dat doc en code gelijk blijven). Pas de datums aan. Hergebruik daarnaast de bestaande queries van eerdere fasen: `trafficGroupsQuery` (verkeersgroepen), de dertien queries van opdracht 03 (winkelvertoningen en conversie per winkel, positie en prijs), `landingQuery`, `clicksQuery` en `pagesQuery` in `src/kpi/data.ts`, en de zoek-, merk- en reeksonderdelen in `src/analytics-report/siteSections.ts`.
+De tekst hieronder is exact wat `src/kpi/intelligence.ts` bouwt voor de periode 2026-12-01 tot en met 2026-12-31 en ingangsdatum 2026-12-08 (een test bewaakt dat doc en code gelijk blijven). Pas de datums aan. Hergebruik daarnaast de bestaande queries van eerdere fasen: `trafficGroupsQuery` (verkeersgroepen), de dertien queries van opdracht 03 (winkelvertoningen en conversie per winkel, positie en prijs), `landingQuery`, `clicksQuery` en `pagesQuery` in `src/kpi/data.ts`, en de zoek-, merk- en reeksonderdelen in `src/analytics-report/siteSections.ts`.
 
 ### F1 Productcatalogus naar winkelklik
 
-Let op: Een winkelklik op de kaart zelf slaat de productpagina over; dat is geen uitval. Alleen het ontbreken van elke klik telt als "zonder winkelklik".
+Let op: Een winkelklik op de kaart zelf slaat de productpagina over; dat is geen uitval.
 
 ```sql
 -- F1 Productcatalogus naar winkelklik
 SELECT count() AS sessies_instap,
-  countIf((t_kaartklik > t_entry AND toDate(toTimeZone(t_kaartklik, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_kaartklik,
-  countIf((t_productpagina > t_entry AND toDate(toTimeZone(t_productpagina, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_productpagina,
-  countIf((t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_winkelblok,
-  countIf((t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_vertoning,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND 1) AS met_winkelklik,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND 1 AND (t_direct > t_entry AND toDate(toTimeZone(t_direct, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS met_directe_klik,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND 1 AND NOT ((t_kaartklik > t_entry AND toDate(toTimeZone(t_kaartklik, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_productpagina > t_entry AND toDate(toTimeZone(t_productpagina, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))))) AS klik_zonder_tussenstap,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND 1 AND ((t_kaartklik > t_entry AND toDate(toTimeZone(t_kaartklik, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_productpagina > t_entry AND toDate(toTimeZone(t_productpagina, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))))) AS klik_met_tussenstap,
-  countIf(NOT ((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND 1)) AS zonder_winkelklik,
-  countIf(t_entry = t_first_pv) AS landing_sessies,
-  countIf(t_entry = t_first_pv AND (t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND 1) AS landing_met_winkelklik
+  countIf(arrayExists(x -> x >= e, a_kaartklik)) AS bereikt_kaartklik,
+  countIf(arrayExists(x -> x >= e, a_productpagina)) AS bereikt_productpagina,
+  countIf(arrayExists(x -> x >= e, a_winkelblok)) AS bereikt_winkelblok,
+  countIf(arrayExists(x -> x >= e, a_vertoning)) AS bereikt_vertoning,
+  countIf(chain_ok) AS keten_compleet,
+  countIf(converted) AS conversie_klik,
+  countIf(chain_ok AND arrayExists(x -> x >= chain_t, a_direct)) AS conversie_direct,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_kaartklik)) AS voor_klik_kaartklik,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_productpagina)) AS voor_klik_productpagina,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_winkelblok)) AS voor_klik_winkelblok,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_vertoning)) AS voor_klik_vertoning,
+  countIf(converted AND NOT (arrayExists(x -> x >= e AND x <= click_t, a_kaartklik) OR arrayExists(x -> x >= e AND x <= click_t, a_productpagina) OR arrayExists(x -> x >= e AND x <= click_t, a_winkelblok) OR arrayExists(x -> x >= e AND x <= click_t, a_vertoning))) AS klik_zonder_tussenstap,
+  countIf(converted AND (arrayExists(x -> x >= e AND x <= click_t, a_kaartklik) OR arrayExists(x -> x >= e AND x <= click_t, a_productpagina) OR arrayExists(x -> x >= e AND x <= click_t, a_winkelblok) OR arrayExists(x -> x >= e AND x <= click_t, a_vertoning))) AS klik_met_tussenstap,
+  countIf(NOT chain_ok AND arrayExists(x -> x >= e, a_click)) AS klik_zonder_keten,
+  countIf(NOT converted) AS zonder_conversie,
+  countIf(e = first_pv) AS landing_sessies,
+  countIf(e = first_pv AND converted) AS landing_conversie
 FROM (
-  SELECT toString(properties.$session_id) AS sid,
-    minIf(timestamp, event = '$pageview' AND (coalesce(toString(properties.$pathname), '') IN ('/sticks', '/zaalsticks', '/hockeyschoenen') OR match(coalesce(toString(properties.$pathname), ''), '^/hockeyschoenen/merk/[^/]+$') OR match(coalesce(toString(properties.$pathname), ''), '^/merken/[^/]+$'))) AS t_entry,
-    minIf(timestamp, event = '$pageview') AS t_first_pv,
-    maxIf(timestamp, event IN ('product_card_click', 'brand_stick_click') AND coalesce(toString(properties.page), '') NOT IN ('stickwijzer', 'schoenwijzer')) AS t_kaartklik,
-    maxIf(timestamp, event = '$pageview' AND (match(coalesce(toString(properties.$pathname), ''), '^/sticks/[^/]+$') OR match(coalesce(toString(properties.$pathname), ''), '^/hockeyschoenen/[^/]+$') AND coalesce(toString(properties.$pathname), '') != '/hockeyschoenen/wijzer')) AS t_productpagina,
-    maxIf(timestamp, event = 'offer_block_view') AS t_winkelblok,
-    maxIf(timestamp, event = 'retailer_impression' AND coalesce(toString(properties.trigger), '') = 'visible') AS t_vertoning,
-    maxIf(timestamp, event = 'retailer_click') AS t_click,
-    maxIf(timestamp, event = 'retailer_click' AND multiIf(toString(properties.placement) = 'productpagina', 'compare_table', toString(properties.placement) IN ('catalogus', 'zaalkeuze', 'vergelijk', 'artikel', 'schoenencatalogus'), 'card_chips', toString(properties.placement) = 'blackfriday' AND toString(properties.linkType) = 'actie', 'actie_link', toString(properties.placement) = 'blackfriday', 'card_chips', coalesce(toString(properties.placement), '')) = 'card_chips') AS t_direct
+SELECT sid, e, first_pv, a_kaartklik, a_productpagina, a_winkelblok, a_vertoning, a_click, a_direct, chain_ok, chain_t, (chain_ok AND length(arrayFilter(x -> x >= chain_t, a_click)) > 0) AS converted, arrayMin(arrayFilter(x -> x >= chain_t, a_click)) AS click_t
+  FROM (
+SELECT sid, e, first_pv, a_kaartklik, a_productpagina, a_winkelblok, a_vertoning, a_click, a_direct, 1 AS chain_ok, e AS chain_t
+  FROM (
+SELECT toString(properties.$session_id) AS sid,
+    minIf(timestamp, (event = '$pageview' AND (coalesce(toString(properties.$pathname), '') IN ('/sticks', '/zaalsticks', '/hockeyschoenen') OR match(coalesce(toString(properties.$pathname), ''), '^/hockeyschoenen/merk/[^/]+$|^/merken/[^/]+$')))) AS e,
+    minIf(timestamp, event = '$pageview') AS first_pv,
+    groupArrayIf(timestamp, (event IN ('product_card_click', 'brand_stick_click') AND coalesce(toString(properties.page), '') NOT IN ('stickwijzer', 'schoenwijzer'))) AS a_kaartklik,
+    groupArrayIf(timestamp, (event = '$pageview' AND ((match(coalesce(toString(properties.$pathname), ''), '^/sticks/[^/]+$')) OR ((match(coalesce(toString(properties.$pathname), ''), '^/hockeyschoenen/[^/]+$')) AND coalesce(toString(properties.$pathname), '') NOT IN ('/hockeyschoenen/wijzer'))))) AS a_productpagina,
+    groupArrayIf(timestamp, event = 'offer_block_view') AS a_winkelblok,
+    groupArrayIf(timestamp, (event = 'retailer_impression' AND coalesce(toString(properties.trigger), '') IN ('visible'))) AS a_vertoning,
+    groupArrayIf(timestamp, event = 'retailer_click') AS a_click,
+    groupArrayIf(timestamp, (event = 'retailer_click' AND multiIf(toString(properties.placement) = 'productpagina', 'compare_table', toString(properties.placement) IN ('catalogus', 'zaalkeuze', 'vergelijk', 'artikel', 'schoenencatalogus'), 'card_chips', toString(properties.placement) = 'blackfriday' AND toString(properties.linkType) = 'actie', 'actie_link', toString(properties.placement) = 'blackfriday', 'card_chips', coalesce(toString(properties.placement), '')) IN ('card_chips'))) AS a_direct
   FROM events
   WHERE timestamp >= toDateTime('2026-12-01 00:00:00', 'Europe/Amsterdam') AND timestamp < toDateTime('2027-01-01 00:00:00', 'Europe/Amsterdam') AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND NOT (match(coalesce(toString(properties.$browser), ''), '(?i)claude')) AND NOT (coalesce(toString(properties.$timezone), '') IN ('', 'UTC', 'Etc/UTC', 'Etc/Unknown') OR (coalesce(toFloat(properties.$screen_width), 0) = 800 AND coalesce(toFloat(properties.$screen_height), 0) = 600) OR (coalesce(toFloat(properties.$screen_width), 0) > 0 AND coalesce(toFloat(properties.$viewport_width), 0) > 1.5 * coalesce(toFloat(properties.$screen_width), 0)) OR match(coalesce(toString(properties.$browser), ''), '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview')) AND (coalesce(toString(properties.$timezone), '') LIKE 'Europe/%' OR coalesce(toString(properties.$timezone), '') IN ('Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', 'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik')) AND event IN ('$pageview', 'retailer_click', 'product_card_click', 'brand_stick_click', 'offer_block_view', 'retailer_impression') AND toString(properties.$session_id) != ''
-  GROUP BY sid HAVING countIf(event = '$pageview' AND (coalesce(toString(properties.$pathname), '') IN ('/sticks', '/zaalsticks', '/hockeyschoenen') OR match(coalesce(toString(properties.$pathname), ''), '^/hockeyschoenen/merk/[^/]+$') OR match(coalesce(toString(properties.$pathname), ''), '^/merken/[^/]+$'))) > 0
+  GROUP BY sid HAVING countIf((event = '$pageview' AND (coalesce(toString(properties.$pathname), '') IN ('/sticks', '/zaalsticks', '/hockeyschoenen') OR match(coalesce(toString(properties.$pathname), ''), '^/hockeyschoenen/merk/[^/]+$|^/merken/[^/]+$')))) > 0
+  )
+  )
 )
 ```
 
 ### F2 Stickwijzer naar winkelklik
 
-Let op: Een advies zonder match eindigt hier zonder klik; dat is een uitkomst, geen meetfout. Een winkelklik zonder productpagina is normaal.
+Let op: De strikte keten is: bezoek, start, afgerond, klik. Een advies zonder match eindigt zonder klik; dat is een uitkomst, geen meetfout.
 
 ```sql
 -- F2 Stickwijzer naar winkelklik
 SELECT count() AS sessies_instap,
-  countIf((t_start > t_entry AND toDate(toTimeZone(t_start, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_start,
-  countIf((t_afgerond > t_entry AND toDate(toTimeZone(t_afgerond, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_afgerond,
-  countIf((t_aanbeveling > t_entry AND toDate(toTimeZone(t_aanbeveling, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_aanbeveling,
-  countIf((t_productklik > t_entry AND toDate(toTimeZone(t_productklik, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_productklik,
-  countIf((t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_winkelblok,
-  countIf((t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_vertoning,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_start > t_entry AND toDate(toTimeZone(t_start, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_afgerond > t_entry AND toDate(toTimeZone(t_afgerond, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_afgerond) AS met_winkelklik,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_start > t_entry AND toDate(toTimeZone(t_start, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_afgerond > t_entry AND toDate(toTimeZone(t_afgerond, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_afgerond AND (t_direct > t_entry AND toDate(toTimeZone(t_direct, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS met_directe_klik,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_start > t_entry AND toDate(toTimeZone(t_start, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_afgerond > t_entry AND toDate(toTimeZone(t_afgerond, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_afgerond AND NOT ((t_aanbeveling > t_entry AND toDate(toTimeZone(t_aanbeveling, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_productklik > t_entry AND toDate(toTimeZone(t_productklik, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))))) AS klik_zonder_tussenstap,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_start > t_entry AND toDate(toTimeZone(t_start, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_afgerond > t_entry AND toDate(toTimeZone(t_afgerond, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_afgerond AND ((t_aanbeveling > t_entry AND toDate(toTimeZone(t_aanbeveling, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_productklik > t_entry AND toDate(toTimeZone(t_productklik, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))))) AS klik_met_tussenstap,
-  countIf(NOT ((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_start > t_entry AND toDate(toTimeZone(t_start, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_afgerond > t_entry AND toDate(toTimeZone(t_afgerond, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_afgerond)) AS zonder_winkelklik,
-  countIf(t_entry = t_first_pv) AS landing_sessies,
-  countIf(t_entry = t_first_pv AND (t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_start > t_entry AND toDate(toTimeZone(t_start, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_afgerond > t_entry AND toDate(toTimeZone(t_afgerond, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_afgerond) AS landing_met_winkelklik
+  countIf(arrayExists(x -> x >= e, a_start)) AS bereikt_start,
+  countIf(arrayExists(x -> x >= e, a_afgerond)) AS bereikt_afgerond,
+  countIf(arrayExists(x -> x >= e, a_aanbeveling)) AS bereikt_aanbeveling,
+  countIf(arrayExists(x -> x >= e, a_productklik)) AS bereikt_productklik,
+  countIf(arrayExists(x -> x >= e, a_winkelblok)) AS bereikt_winkelblok,
+  countIf(arrayExists(x -> x >= e, a_vertoning)) AS bereikt_vertoning,
+  countIf(chain_ok) AS keten_compleet,
+  countIf(converted) AS conversie_klik,
+  countIf(chain_ok AND arrayExists(x -> x >= chain_t, a_direct)) AS conversie_direct,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_aanbeveling)) AS voor_klik_aanbeveling,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_productklik)) AS voor_klik_productklik,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_winkelblok)) AS voor_klik_winkelblok,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_vertoning)) AS voor_klik_vertoning,
+  countIf(converted AND NOT (arrayExists(x -> x >= e AND x <= click_t, a_productklik) OR arrayExists(x -> x >= e AND x <= click_t, a_winkelblok) OR arrayExists(x -> x >= e AND x <= click_t, a_vertoning))) AS klik_zonder_tussenstap,
+  countIf(converted AND (arrayExists(x -> x >= e AND x <= click_t, a_productklik) OR arrayExists(x -> x >= e AND x <= click_t, a_winkelblok) OR arrayExists(x -> x >= e AND x <= click_t, a_vertoning))) AS klik_met_tussenstap,
+  countIf(NOT chain_ok AND arrayExists(x -> x >= e, a_click)) AS klik_zonder_keten,
+  countIf(NOT converted) AS zonder_conversie,
+  countIf(e = first_pv) AS landing_sessies,
+  countIf(e = first_pv AND converted) AS landing_conversie
 FROM (
-  SELECT toString(properties.$session_id) AS sid,
-    minIf(timestamp, event = '$pageview' AND coalesce(toString(properties.$pathname), '') = '/stickwijzer') AS t_entry,
-    minIf(timestamp, event = '$pageview') AS t_first_pv,
-    maxIf(timestamp, event = 'quiz_start' AND coalesce(toString(properties.quiz), 'stick') = 'stick') AS t_start,
-    maxIf(timestamp, event = 'quiz_complete' AND coalesce(toString(properties.quiz), 'stick') = 'stick') AS t_afgerond,
-    maxIf(timestamp, event = 'quiz_complete' AND coalesce(toString(properties.quiz), 'stick') = 'stick' AND toString(properties.hasRecommendation) = 'true') AS t_aanbeveling,
-    maxIf(timestamp, event = 'product_card_click' AND coalesce(toString(properties.page), '') = 'stickwijzer') AS t_productklik,
-    maxIf(timestamp, event = 'offer_block_view' AND coalesce(toString(properties.placement), '') = 'stickwijzer') AS t_winkelblok,
-    maxIf(timestamp, event = 'retailer_impression' AND coalesce(toString(properties.trigger), '') = 'visible' AND coalesce(toString(properties.placement), '') = 'stickwijzer') AS t_vertoning,
-    minIf(timestamp, event = 'quiz_start' AND coalesce(toString(properties.quiz), 'stick') = 'stick') AS f_start,
-    minIf(timestamp, event = 'quiz_complete' AND coalesce(toString(properties.quiz), 'stick') = 'stick') AS f_afgerond,
-    maxIf(timestamp, event = 'retailer_click') AS t_click,
-    maxIf(timestamp, event = 'retailer_click' AND coalesce(toString(properties.placement), '') = 'stickwijzer') AS t_direct
+SELECT sid, e, first_pv, a_start, a_afgerond, a_aanbeveling, a_productklik, a_winkelblok, a_vertoning, a_click, a_direct, t_start, ok_start, t_afgerond, ok_afgerond, chain_ok, chain_t, (chain_ok AND length(arrayFilter(x -> x >= chain_t, a_click)) > 0) AS converted, arrayMin(arrayFilter(x -> x >= chain_t, a_click)) AS click_t
+  FROM (
+SELECT sid, e, first_pv, a_start, a_afgerond, a_aanbeveling, a_productklik, a_winkelblok, a_vertoning, a_click, a_direct, t_start, ok_start, t_afgerond, ok_afgerond, ok_afgerond AS chain_ok, t_afgerond AS chain_t
+  FROM (
+SELECT sid, e, first_pv, a_start, a_afgerond, a_aanbeveling, a_productklik, a_winkelblok, a_vertoning, a_click, a_direct, t_start, ok_start, arrayMin(arrayFilter(x -> x >= t_start, a_afgerond)) AS t_afgerond, (ok_start AND length(arrayFilter(x -> x >= t_start, a_afgerond)) > 0) AS ok_afgerond
+  FROM (
+SELECT sid, e, first_pv, a_start, a_afgerond, a_aanbeveling, a_productklik, a_winkelblok, a_vertoning, a_click, a_direct, arrayMin(arrayFilter(x -> x >= e, a_start)) AS t_start, (1 AND length(arrayFilter(x -> x >= e, a_start)) > 0) AS ok_start
+  FROM (
+SELECT toString(properties.$session_id) AS sid,
+    minIf(timestamp, (event = '$pageview' AND (coalesce(toString(properties.$pathname), '') IN ('/stickwijzer')))) AS e,
+    minIf(timestamp, event = '$pageview') AS first_pv,
+    groupArrayIf(timestamp, (event = 'quiz_start' AND coalesce(toString(properties.quiz), 'stick') IN ('stick'))) AS a_start,
+    groupArrayIf(timestamp, (event = 'quiz_complete' AND coalesce(toString(properties.quiz), 'stick') IN ('stick'))) AS a_afgerond,
+    groupArrayIf(timestamp, (event = 'quiz_complete' AND coalesce(toString(properties.quiz), 'stick') IN ('stick') AND coalesce(toString(properties.hasRecommendation), '') IN ('true'))) AS a_aanbeveling,
+    groupArrayIf(timestamp, (event = 'product_card_click' AND coalesce(toString(properties.page), '') IN ('stickwijzer'))) AS a_productklik,
+    groupArrayIf(timestamp, (event = 'offer_block_view' AND coalesce(toString(properties.placement), '') IN ('stickwijzer'))) AS a_winkelblok,
+    groupArrayIf(timestamp, ((event = 'retailer_impression' AND coalesce(toString(properties.trigger), '') IN ('visible')) AND coalesce(toString(properties.placement), '') IN ('stickwijzer'))) AS a_vertoning,
+    groupArrayIf(timestamp, event = 'retailer_click') AS a_click,
+    groupArrayIf(timestamp, (event = 'retailer_click' AND coalesce(toString(properties.placement), '') IN ('stickwijzer'))) AS a_direct
   FROM events
   WHERE timestamp >= toDateTime('2026-12-01 00:00:00', 'Europe/Amsterdam') AND timestamp < toDateTime('2027-01-01 00:00:00', 'Europe/Amsterdam') AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND NOT (match(coalesce(toString(properties.$browser), ''), '(?i)claude')) AND NOT (coalesce(toString(properties.$timezone), '') IN ('', 'UTC', 'Etc/UTC', 'Etc/Unknown') OR (coalesce(toFloat(properties.$screen_width), 0) = 800 AND coalesce(toFloat(properties.$screen_height), 0) = 600) OR (coalesce(toFloat(properties.$screen_width), 0) > 0 AND coalesce(toFloat(properties.$viewport_width), 0) > 1.5 * coalesce(toFloat(properties.$screen_width), 0)) OR match(coalesce(toString(properties.$browser), ''), '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview')) AND (coalesce(toString(properties.$timezone), '') LIKE 'Europe/%' OR coalesce(toString(properties.$timezone), '') IN ('Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', 'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik')) AND event IN ('$pageview', 'retailer_click', 'quiz_start', 'quiz_complete', 'product_card_click', 'offer_block_view', 'retailer_impression') AND toString(properties.$session_id) != ''
-  GROUP BY sid HAVING countIf(event = '$pageview' AND coalesce(toString(properties.$pathname), '') = '/stickwijzer') > 0
+  GROUP BY sid HAVING countIf((event = '$pageview' AND (coalesce(toString(properties.$pathname), '') IN ('/stickwijzer')))) > 0
+  )
+  )
+  )
+  )
 )
 ```
 
 ### F3 Schoenwijzer naar winkelklik
 
-Let op: Een keeper krijgt twee vragen en geen modelkeuze; de vragen over pasproblemen blijven in de browser en staan niet in de meting.
+Let op: Een keeper krijgt twee vragen en geen modelkeuze. Vraag 7 (pasproblemen) blijft in de browser en staat niet in de meting.
 
 ```sql
 -- F3 Schoenwijzer naar winkelklik
 SELECT count() AS sessies_instap,
-  countIf((t_start > t_entry AND toDate(toTimeZone(t_start, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_start,
-  countIf((t_afgerond > t_entry AND toDate(toTimeZone(t_afgerond, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_afgerond,
-  countIf((t_aanbeveling > t_entry AND toDate(toTimeZone(t_aanbeveling, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_aanbeveling,
-  countIf((t_productklik > t_entry AND toDate(toTimeZone(t_productklik, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_productklik,
-  countIf((t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_winkelblok,
-  countIf((t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_vertoning,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_start > t_entry AND toDate(toTimeZone(t_start, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_afgerond > t_entry AND toDate(toTimeZone(t_afgerond, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_afgerond) AS met_winkelklik,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_start > t_entry AND toDate(toTimeZone(t_start, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_afgerond > t_entry AND toDate(toTimeZone(t_afgerond, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_afgerond AND (t_direct > t_entry AND toDate(toTimeZone(t_direct, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS met_directe_klik,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_start > t_entry AND toDate(toTimeZone(t_start, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_afgerond > t_entry AND toDate(toTimeZone(t_afgerond, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_afgerond AND NOT ((t_aanbeveling > t_entry AND toDate(toTimeZone(t_aanbeveling, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_productklik > t_entry AND toDate(toTimeZone(t_productklik, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))))) AS klik_zonder_tussenstap,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_start > t_entry AND toDate(toTimeZone(t_start, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_afgerond > t_entry AND toDate(toTimeZone(t_afgerond, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_afgerond AND ((t_aanbeveling > t_entry AND toDate(toTimeZone(t_aanbeveling, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_productklik > t_entry AND toDate(toTimeZone(t_productklik, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))))) AS klik_met_tussenstap,
-  countIf(NOT ((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_start > t_entry AND toDate(toTimeZone(t_start, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_afgerond > t_entry AND toDate(toTimeZone(t_afgerond, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_afgerond)) AS zonder_winkelklik,
-  countIf(t_entry = t_first_pv) AS landing_sessies,
-  countIf(t_entry = t_first_pv AND (t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_start > t_entry AND toDate(toTimeZone(t_start, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_afgerond > t_entry AND toDate(toTimeZone(t_afgerond, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_afgerond) AS landing_met_winkelklik
+  countIf(arrayExists(x -> x >= e, a_start)) AS bereikt_start,
+  countIf(arrayExists(x -> x >= e, a_afgerond)) AS bereikt_afgerond,
+  countIf(arrayExists(x -> x >= e, a_aanbeveling)) AS bereikt_aanbeveling,
+  countIf(arrayExists(x -> x >= e, a_productklik)) AS bereikt_productklik,
+  countIf(arrayExists(x -> x >= e, a_winkelblok)) AS bereikt_winkelblok,
+  countIf(arrayExists(x -> x >= e, a_vertoning)) AS bereikt_vertoning,
+  countIf(chain_ok) AS keten_compleet,
+  countIf(converted) AS conversie_klik,
+  countIf(chain_ok AND arrayExists(x -> x >= chain_t, a_direct)) AS conversie_direct,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_aanbeveling)) AS voor_klik_aanbeveling,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_productklik)) AS voor_klik_productklik,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_winkelblok)) AS voor_klik_winkelblok,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_vertoning)) AS voor_klik_vertoning,
+  countIf(converted AND NOT (arrayExists(x -> x >= e AND x <= click_t, a_productklik) OR arrayExists(x -> x >= e AND x <= click_t, a_winkelblok) OR arrayExists(x -> x >= e AND x <= click_t, a_vertoning))) AS klik_zonder_tussenstap,
+  countIf(converted AND (arrayExists(x -> x >= e AND x <= click_t, a_productklik) OR arrayExists(x -> x >= e AND x <= click_t, a_winkelblok) OR arrayExists(x -> x >= e AND x <= click_t, a_vertoning))) AS klik_met_tussenstap,
+  countIf(NOT chain_ok AND arrayExists(x -> x >= e, a_click)) AS klik_zonder_keten,
+  countIf(NOT converted) AS zonder_conversie,
+  countIf(e = first_pv) AS landing_sessies,
+  countIf(e = first_pv AND converted) AS landing_conversie
 FROM (
-  SELECT toString(properties.$session_id) AS sid,
-    minIf(timestamp, event = '$pageview' AND coalesce(toString(properties.$pathname), '') = '/hockeyschoenen/wijzer') AS t_entry,
-    minIf(timestamp, event = '$pageview') AS t_first_pv,
-    maxIf(timestamp, event = 'quiz_start' AND coalesce(toString(properties.quiz), '') = 'schoen') AS t_start,
-    maxIf(timestamp, event = 'quiz_complete' AND coalesce(toString(properties.quiz), '') = 'schoen') AS t_afgerond,
-    maxIf(timestamp, event = 'quiz_complete' AND coalesce(toString(properties.quiz), '') = 'schoen' AND toString(properties.hasRecommendation) = 'true') AS t_aanbeveling,
-    maxIf(timestamp, event = 'product_card_click' AND coalesce(toString(properties.page), '') = 'schoenwijzer') AS t_productklik,
-    maxIf(timestamp, event = 'offer_block_view' AND coalesce(toString(properties.placement), '') = 'schoenwijzer') AS t_winkelblok,
-    maxIf(timestamp, event = 'retailer_impression' AND coalesce(toString(properties.trigger), '') = 'visible' AND coalesce(toString(properties.placement), '') = 'schoenwijzer') AS t_vertoning,
-    minIf(timestamp, event = 'quiz_start' AND coalesce(toString(properties.quiz), '') = 'schoen') AS f_start,
-    minIf(timestamp, event = 'quiz_complete' AND coalesce(toString(properties.quiz), '') = 'schoen') AS f_afgerond,
-    maxIf(timestamp, event = 'retailer_click') AS t_click,
-    maxIf(timestamp, event = 'retailer_click' AND coalesce(toString(properties.placement), '') = 'schoenwijzer') AS t_direct
+SELECT sid, e, first_pv, a_start, a_afgerond, a_aanbeveling, a_productklik, a_winkelblok, a_vertoning, a_click, a_direct, t_start, ok_start, t_afgerond, ok_afgerond, chain_ok, chain_t, (chain_ok AND length(arrayFilter(x -> x >= chain_t, a_click)) > 0) AS converted, arrayMin(arrayFilter(x -> x >= chain_t, a_click)) AS click_t
+  FROM (
+SELECT sid, e, first_pv, a_start, a_afgerond, a_aanbeveling, a_productklik, a_winkelblok, a_vertoning, a_click, a_direct, t_start, ok_start, t_afgerond, ok_afgerond, ok_afgerond AS chain_ok, t_afgerond AS chain_t
+  FROM (
+SELECT sid, e, first_pv, a_start, a_afgerond, a_aanbeveling, a_productklik, a_winkelblok, a_vertoning, a_click, a_direct, t_start, ok_start, arrayMin(arrayFilter(x -> x >= t_start, a_afgerond)) AS t_afgerond, (ok_start AND length(arrayFilter(x -> x >= t_start, a_afgerond)) > 0) AS ok_afgerond
+  FROM (
+SELECT sid, e, first_pv, a_start, a_afgerond, a_aanbeveling, a_productklik, a_winkelblok, a_vertoning, a_click, a_direct, arrayMin(arrayFilter(x -> x >= e, a_start)) AS t_start, (1 AND length(arrayFilter(x -> x >= e, a_start)) > 0) AS ok_start
+  FROM (
+SELECT toString(properties.$session_id) AS sid,
+    minIf(timestamp, (event = '$pageview' AND (coalesce(toString(properties.$pathname), '') IN ('/hockeyschoenen/wijzer')))) AS e,
+    minIf(timestamp, event = '$pageview') AS first_pv,
+    groupArrayIf(timestamp, (event = 'quiz_start' AND coalesce(toString(properties.quiz), '') IN ('schoen'))) AS a_start,
+    groupArrayIf(timestamp, (event = 'quiz_complete' AND coalesce(toString(properties.quiz), '') IN ('schoen'))) AS a_afgerond,
+    groupArrayIf(timestamp, (event = 'quiz_complete' AND coalesce(toString(properties.quiz), '') IN ('schoen') AND coalesce(toString(properties.hasRecommendation), '') IN ('true'))) AS a_aanbeveling,
+    groupArrayIf(timestamp, (event = 'product_card_click' AND coalesce(toString(properties.page), '') IN ('schoenwijzer'))) AS a_productklik,
+    groupArrayIf(timestamp, (event = 'offer_block_view' AND coalesce(toString(properties.placement), '') IN ('schoenwijzer'))) AS a_winkelblok,
+    groupArrayIf(timestamp, ((event = 'retailer_impression' AND coalesce(toString(properties.trigger), '') IN ('visible')) AND coalesce(toString(properties.placement), '') IN ('schoenwijzer'))) AS a_vertoning,
+    groupArrayIf(timestamp, event = 'retailer_click') AS a_click,
+    groupArrayIf(timestamp, (event = 'retailer_click' AND coalesce(toString(properties.placement), '') IN ('schoenwijzer'))) AS a_direct
   FROM events
   WHERE timestamp >= toDateTime('2026-12-01 00:00:00', 'Europe/Amsterdam') AND timestamp < toDateTime('2027-01-01 00:00:00', 'Europe/Amsterdam') AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND NOT (match(coalesce(toString(properties.$browser), ''), '(?i)claude')) AND NOT (coalesce(toString(properties.$timezone), '') IN ('', 'UTC', 'Etc/UTC', 'Etc/Unknown') OR (coalesce(toFloat(properties.$screen_width), 0) = 800 AND coalesce(toFloat(properties.$screen_height), 0) = 600) OR (coalesce(toFloat(properties.$screen_width), 0) > 0 AND coalesce(toFloat(properties.$viewport_width), 0) > 1.5 * coalesce(toFloat(properties.$screen_width), 0)) OR match(coalesce(toString(properties.$browser), ''), '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview')) AND (coalesce(toString(properties.$timezone), '') LIKE 'Europe/%' OR coalesce(toString(properties.$timezone), '') IN ('Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', 'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik')) AND event IN ('$pageview', 'retailer_click', 'quiz_start', 'quiz_complete', 'product_card_click', 'offer_block_view', 'retailer_impression') AND toString(properties.$session_id) != ''
-  GROUP BY sid HAVING countIf(event = '$pageview' AND coalesce(toString(properties.$pathname), '') = '/hockeyschoenen/wijzer') > 0
+  GROUP BY sid HAVING countIf((event = '$pageview' AND (coalesce(toString(properties.$pathname), '') IN ('/hockeyschoenen/wijzer')))) > 0
+  )
+  )
+  )
+  )
 )
 ```
 
@@ -240,98 +293,135 @@ Let op: Ondersteunde bijdragen (artikel eerder in de sessie, klik later) overlap
 ```sql
 -- F4 Kennisartikel naar commerciele actie
 SELECT count() AS sessies_instap,
-  countIf((t_productklik > t_entry AND toDate(toTimeZone(t_productklik, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_productklik,
-  countIf((t_productpagina > t_entry AND toDate(toTimeZone(t_productpagina, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_productpagina,
-  countIf((t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_winkelblok,
-  countIf((t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_vertoning,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND 1) AS met_winkelklik,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND 1 AND (t_direct > t_entry AND toDate(toTimeZone(t_direct, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS met_directe_klik,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND 1 AND NOT ((t_productklik > t_entry AND toDate(toTimeZone(t_productklik, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_productpagina > t_entry AND toDate(toTimeZone(t_productpagina, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))))) AS klik_zonder_tussenstap,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND 1 AND ((t_productklik > t_entry AND toDate(toTimeZone(t_productklik, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_productpagina > t_entry AND toDate(toTimeZone(t_productpagina, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))))) AS klik_met_tussenstap,
-  countIf(NOT ((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND 1)) AS zonder_winkelklik,
-  countIf(t_entry = t_first_pv) AS landing_sessies,
-  countIf(t_entry = t_first_pv AND (t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND 1) AS landing_met_winkelklik
+  countIf(arrayExists(x -> x >= e, a_productklik)) AS bereikt_productklik,
+  countIf(arrayExists(x -> x >= e, a_productpagina)) AS bereikt_productpagina,
+  countIf(arrayExists(x -> x >= e, a_winkelblok)) AS bereikt_winkelblok,
+  countIf(arrayExists(x -> x >= e, a_vertoning)) AS bereikt_vertoning,
+  countIf(chain_ok) AS keten_compleet,
+  countIf(converted) AS conversie_klik,
+  countIf(chain_ok AND arrayExists(x -> x >= chain_t, a_direct)) AS conversie_direct,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_productklik)) AS voor_klik_productklik,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_productpagina)) AS voor_klik_productpagina,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_winkelblok)) AS voor_klik_winkelblok,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_vertoning)) AS voor_klik_vertoning,
+  countIf(converted AND NOT (arrayExists(x -> x >= e AND x <= click_t, a_productklik) OR arrayExists(x -> x >= e AND x <= click_t, a_productpagina) OR arrayExists(x -> x >= e AND x <= click_t, a_winkelblok) OR arrayExists(x -> x >= e AND x <= click_t, a_vertoning))) AS klik_zonder_tussenstap,
+  countIf(converted AND (arrayExists(x -> x >= e AND x <= click_t, a_productklik) OR arrayExists(x -> x >= e AND x <= click_t, a_productpagina) OR arrayExists(x -> x >= e AND x <= click_t, a_winkelblok) OR arrayExists(x -> x >= e AND x <= click_t, a_vertoning))) AS klik_met_tussenstap,
+  countIf(NOT chain_ok AND arrayExists(x -> x >= e, a_click)) AS klik_zonder_keten,
+  countIf(NOT converted) AS zonder_conversie,
+  countIf(e = first_pv) AS landing_sessies,
+  countIf(e = first_pv AND converted) AS landing_conversie
 FROM (
-  SELECT toString(properties.$session_id) AS sid,
-    minIf(timestamp, event = '$pageview' AND match(coalesce(toString(properties.$pathname), ''), '^/(kennis|blog)/[^/]+$')) AS t_entry,
-    minIf(timestamp, event = '$pageview') AS t_first_pv,
-    maxIf(timestamp, event IN ('knowledge_to_product_click', 'length_table_click', 'length_calculator_product_click')) AS t_productklik,
-    maxIf(timestamp, event = '$pageview' AND (match(coalesce(toString(properties.$pathname), ''), '^/sticks/[^/]+$') OR match(coalesce(toString(properties.$pathname), ''), '^/hockeyschoenen/[^/]+$') AND coalesce(toString(properties.$pathname), '') != '/hockeyschoenen/wijzer')) AS t_productpagina,
-    maxIf(timestamp, event = 'offer_block_view') AS t_winkelblok,
-    maxIf(timestamp, event = 'retailer_impression' AND coalesce(toString(properties.trigger), '') = 'visible') AS t_vertoning,
-    maxIf(timestamp, event = 'retailer_click') AS t_click,
-    maxIf(timestamp, event = 'retailer_click' AND coalesce(toString(properties.page), '') IN ('kennis', 'blog')) AS t_direct
+SELECT sid, e, first_pv, a_productklik, a_productpagina, a_winkelblok, a_vertoning, a_click, a_direct, chain_ok, chain_t, (chain_ok AND length(arrayFilter(x -> x >= chain_t, a_click)) > 0) AS converted, arrayMin(arrayFilter(x -> x >= chain_t, a_click)) AS click_t
+  FROM (
+SELECT sid, e, first_pv, a_productklik, a_productpagina, a_winkelblok, a_vertoning, a_click, a_direct, 1 AS chain_ok, e AS chain_t
+  FROM (
+SELECT toString(properties.$session_id) AS sid,
+    minIf(timestamp, (event = '$pageview' AND (match(coalesce(toString(properties.$pathname), ''), '^/(kennis|blog)/[^/]+$')))) AS e,
+    minIf(timestamp, event = '$pageview') AS first_pv,
+    groupArrayIf(timestamp, event IN ('knowledge_to_product_click', 'length_table_click', 'length_calculator_product_click')) AS a_productklik,
+    groupArrayIf(timestamp, (event = '$pageview' AND ((match(coalesce(toString(properties.$pathname), ''), '^/sticks/[^/]+$')) OR ((match(coalesce(toString(properties.$pathname), ''), '^/hockeyschoenen/[^/]+$')) AND coalesce(toString(properties.$pathname), '') NOT IN ('/hockeyschoenen/wijzer'))))) AS a_productpagina,
+    groupArrayIf(timestamp, event = 'offer_block_view') AS a_winkelblok,
+    groupArrayIf(timestamp, (event = 'retailer_impression' AND coalesce(toString(properties.trigger), '') IN ('visible'))) AS a_vertoning,
+    groupArrayIf(timestamp, event = 'retailer_click') AS a_click,
+    groupArrayIf(timestamp, (event = 'retailer_click' AND coalesce(toString(properties.page), '') IN ('kennis', 'blog'))) AS a_direct
   FROM events
   WHERE timestamp >= toDateTime('2026-12-01 00:00:00', 'Europe/Amsterdam') AND timestamp < toDateTime('2027-01-01 00:00:00', 'Europe/Amsterdam') AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND NOT (match(coalesce(toString(properties.$browser), ''), '(?i)claude')) AND NOT (coalesce(toString(properties.$timezone), '') IN ('', 'UTC', 'Etc/UTC', 'Etc/Unknown') OR (coalesce(toFloat(properties.$screen_width), 0) = 800 AND coalesce(toFloat(properties.$screen_height), 0) = 600) OR (coalesce(toFloat(properties.$screen_width), 0) > 0 AND coalesce(toFloat(properties.$viewport_width), 0) > 1.5 * coalesce(toFloat(properties.$screen_width), 0)) OR match(coalesce(toString(properties.$browser), ''), '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview')) AND (coalesce(toString(properties.$timezone), '') LIKE 'Europe/%' OR coalesce(toString(properties.$timezone), '') IN ('Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', 'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik')) AND event IN ('$pageview', 'retailer_click', 'knowledge_to_product_click', 'length_table_click', 'length_calculator_product_click', 'offer_block_view', 'retailer_impression') AND toString(properties.$session_id) != ''
-  GROUP BY sid HAVING countIf(event = '$pageview' AND match(coalesce(toString(properties.$pathname), ''), '^/(kennis|blog)/[^/]+$')) > 0
+  GROUP BY sid HAVING countIf((event = '$pageview' AND (match(coalesce(toString(properties.$pathname), ''), '^/(kennis|blog)/[^/]+$')))) > 0
+  )
+  )
 )
 ```
 
-### F5 Lengtetabel naar passend aanbod en winkelklik
+### F5 Lengtehulp naar productaanbod en winkelklik
 
-Let op: Een lijst zonder resultaat (resultCount 0) is geen passend aanbod; tel die apart (query Q09). De lichaamslengte wordt nooit gemeten, alleen de sticklengte.
+Let op: Een gefilterde lijst na de lengtehulp is een verband in tijd: de bezoeker kan die lijst elders hebben gevonden. Er is geen verplichte stap en geen lichaamslengte in de meting.
 
 ```sql
--- F5 Lengtetabel naar passend aanbod en winkelklik
+-- F5 Lengtehulp naar productaanbod en winkelklik
 SELECT count() AS sessies_instap,
-  countIf((t_passend > t_entry AND toDate(toTimeZone(t_passend, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_passend,
-  countIf((t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_winkelblok,
-  countIf((t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_vertoning,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_passend > t_entry AND toDate(toTimeZone(t_passend, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_passend) AS met_winkelklik,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_passend > t_entry AND toDate(toTimeZone(t_passend, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_passend AND (t_direct > t_entry AND toDate(toTimeZone(t_direct, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS met_directe_klik,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_passend > t_entry AND toDate(toTimeZone(t_passend, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_passend AND NOT ((t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))))) AS klik_zonder_tussenstap,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_passend > t_entry AND toDate(toTimeZone(t_passend, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_passend AND ((t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))))) AS klik_met_tussenstap,
-  countIf(NOT ((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_passend > t_entry AND toDate(toTimeZone(t_passend, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_passend)) AS zonder_winkelklik,
-  countIf(t_entry = t_first_pv) AS landing_sessies,
-  countIf(t_entry = t_first_pv AND (t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_passend > t_entry AND toDate(toTimeZone(t_passend, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_passend) AS landing_met_winkelklik
+  countIf(arrayExists(x -> x >= e, a_doorklik)) AS bereikt_doorklik,
+  countIf(arrayExists(x -> x >= e, a_lijst_lengte)) AS bereikt_lijst_lengte,
+  countIf(arrayExists(x -> x >= e, a_lijst_leeg)) AS bereikt_lijst_leeg,
+  countIf(arrayExists(x -> x >= e, a_winkelblok)) AS bereikt_winkelblok,
+  countIf(arrayExists(x -> x >= e, a_vertoning)) AS bereikt_vertoning,
+  countIf(chain_ok) AS keten_compleet,
+  countIf(converted) AS conversie_klik,
+  countIf(chain_ok AND arrayExists(x -> x >= chain_t, a_direct)) AS conversie_direct,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_doorklik)) AS voor_klik_doorklik,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_lijst_lengte)) AS voor_klik_lijst_lengte,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_lijst_leeg)) AS voor_klik_lijst_leeg,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_winkelblok)) AS voor_klik_winkelblok,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_vertoning)) AS voor_klik_vertoning,
+  countIf(converted AND NOT (arrayExists(x -> x >= e AND x <= click_t, a_doorklik) OR arrayExists(x -> x >= e AND x <= click_t, a_lijst_lengte) OR arrayExists(x -> x >= e AND x <= click_t, a_lijst_leeg) OR arrayExists(x -> x >= e AND x <= click_t, a_winkelblok) OR arrayExists(x -> x >= e AND x <= click_t, a_vertoning))) AS klik_zonder_tussenstap,
+  countIf(converted AND (arrayExists(x -> x >= e AND x <= click_t, a_doorklik) OR arrayExists(x -> x >= e AND x <= click_t, a_lijst_lengte) OR arrayExists(x -> x >= e AND x <= click_t, a_lijst_leeg) OR arrayExists(x -> x >= e AND x <= click_t, a_winkelblok) OR arrayExists(x -> x >= e AND x <= click_t, a_vertoning))) AS klik_met_tussenstap,
+  countIf(NOT chain_ok AND arrayExists(x -> x >= e, a_click)) AS klik_zonder_keten,
+  countIf(NOT converted) AS zonder_conversie
 FROM (
-  SELECT toString(properties.$session_id) AS sid,
-    minIf(timestamp, event IN ('length_table_click', 'length_calculator_used')) AS t_entry,
-    minIf(timestamp, event = '$pageview') AS t_first_pv,
-    maxIf(timestamp, event = 'filtered_product_view' AND coalesce(toFloat(properties.resultCount), 0) > 0) AS t_passend,
-    maxIf(timestamp, event = 'offer_block_view') AS t_winkelblok,
-    maxIf(timestamp, event = 'retailer_impression' AND coalesce(toString(properties.trigger), '') = 'visible') AS t_vertoning,
-    minIf(timestamp, event = 'filtered_product_view' AND coalesce(toFloat(properties.resultCount), 0) > 0) AS f_passend,
-    maxIf(timestamp, event = 'retailer_click') AS t_click,
-    maxIf(timestamp, event = 'retailer_click' AND multiIf(toString(properties.placement) = 'productpagina', 'compare_table', toString(properties.placement) IN ('catalogus', 'zaalkeuze', 'vergelijk', 'artikel', 'schoenencatalogus'), 'card_chips', toString(properties.placement) = 'blackfriday' AND toString(properties.linkType) = 'actie', 'actie_link', toString(properties.placement) = 'blackfriday', 'card_chips', coalesce(toString(properties.placement), '')) = 'card_chips') AS t_direct
+SELECT sid, e, first_pv, a_doorklik, a_lijst_lengte, a_lijst_leeg, a_winkelblok, a_vertoning, a_click, a_direct, chain_ok, chain_t, (chain_ok AND length(arrayFilter(x -> x >= chain_t, a_click)) > 0) AS converted, arrayMin(arrayFilter(x -> x >= chain_t, a_click)) AS click_t
+  FROM (
+SELECT sid, e, first_pv, a_doorklik, a_lijst_lengte, a_lijst_leeg, a_winkelblok, a_vertoning, a_click, a_direct, 1 AS chain_ok, e AS chain_t
+  FROM (
+SELECT toString(properties.$session_id) AS sid,
+    minIf(timestamp, event IN ('length_table_click', 'length_calculator_used')) AS e,
+    minIf(timestamp, event = '$pageview') AS first_pv,
+    groupArrayIf(timestamp, event IN ('length_table_click', 'length_calculator_product_click')) AS a_doorklik,
+    groupArrayIf(timestamp, (event = 'filtered_product_view' AND position(coalesce(toString(properties.filterTypes), ''), 'lengte') > 0 AND (JSONHas(toString(properties), 'resultCount') AND toFloat(properties.resultCount) > 0))) AS a_lijst_lengte,
+    groupArrayIf(timestamp, (event = 'filtered_product_view' AND position(coalesce(toString(properties.filterTypes), ''), 'lengte') > 0 AND (JSONHas(toString(properties), 'resultCount') AND toFloat(properties.resultCount) = 0))) AS a_lijst_leeg,
+    groupArrayIf(timestamp, event = 'offer_block_view') AS a_winkelblok,
+    groupArrayIf(timestamp, (event = 'retailer_impression' AND coalesce(toString(properties.trigger), '') IN ('visible'))) AS a_vertoning,
+    groupArrayIf(timestamp, event = 'retailer_click') AS a_click,
+    groupArrayIf(timestamp, (event = 'retailer_click' AND multiIf(toString(properties.placement) = 'productpagina', 'compare_table', toString(properties.placement) IN ('catalogus', 'zaalkeuze', 'vergelijk', 'artikel', 'schoenencatalogus'), 'card_chips', toString(properties.placement) = 'blackfriday' AND toString(properties.linkType) = 'actie', 'actie_link', toString(properties.placement) = 'blackfriday', 'card_chips', coalesce(toString(properties.placement), '')) IN ('card_chips'))) AS a_direct
   FROM events
-  WHERE timestamp >= toDateTime('2026-12-01 00:00:00', 'Europe/Amsterdam') AND timestamp < toDateTime('2027-01-01 00:00:00', 'Europe/Amsterdam') AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND NOT (match(coalesce(toString(properties.$browser), ''), '(?i)claude')) AND NOT (coalesce(toString(properties.$timezone), '') IN ('', 'UTC', 'Etc/UTC', 'Etc/Unknown') OR (coalesce(toFloat(properties.$screen_width), 0) = 800 AND coalesce(toFloat(properties.$screen_height), 0) = 600) OR (coalesce(toFloat(properties.$screen_width), 0) > 0 AND coalesce(toFloat(properties.$viewport_width), 0) > 1.5 * coalesce(toFloat(properties.$screen_width), 0)) OR match(coalesce(toString(properties.$browser), ''), '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview')) AND (coalesce(toString(properties.$timezone), '') LIKE 'Europe/%' OR coalesce(toString(properties.$timezone), '') IN ('Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', 'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik')) AND event IN ('$pageview', 'retailer_click', 'length_table_click', 'length_calculator_used', 'filtered_product_view', 'offer_block_view', 'retailer_impression') AND toString(properties.$session_id) != ''
+  WHERE timestamp >= toDateTime('2026-12-01 00:00:00', 'Europe/Amsterdam') AND timestamp < toDateTime('2027-01-01 00:00:00', 'Europe/Amsterdam') AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND NOT (match(coalesce(toString(properties.$browser), ''), '(?i)claude')) AND NOT (coalesce(toString(properties.$timezone), '') IN ('', 'UTC', 'Etc/UTC', 'Etc/Unknown') OR (coalesce(toFloat(properties.$screen_width), 0) = 800 AND coalesce(toFloat(properties.$screen_height), 0) = 600) OR (coalesce(toFloat(properties.$screen_width), 0) > 0 AND coalesce(toFloat(properties.$viewport_width), 0) > 1.5 * coalesce(toFloat(properties.$screen_width), 0)) OR match(coalesce(toString(properties.$browser), ''), '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview')) AND (coalesce(toString(properties.$timezone), '') LIKE 'Europe/%' OR coalesce(toString(properties.$timezone), '') IN ('Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', 'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik')) AND event IN ('$pageview', 'retailer_click', 'length_table_click', 'length_calculator_used', 'length_calculator_product_click', 'filtered_product_view', 'offer_block_view', 'retailer_impression') AND toString(properties.$session_id) != ''
   GROUP BY sid HAVING countIf(event IN ('length_table_click', 'length_calculator_used')) > 0
+  )
+  )
 )
 ```
 
 ### F6 Interne zoekfunctie naar commerciele actie
 
-Let op: De zoektekst wordt nooit vastgelegd, alleen de lengte en het aantal resultaten. Een zoekactie zonder resultaat (search_no_results) staat in query Q08.
+Let op: De zoekactie zelf kan het resultaat dragen: de stap "resultaat" mag dezelfde gebeurtenis (of dezelfde tijdstempel) zijn als de instap. Een zoekactie zonder resultaat (search_no_results) staat in Q08.
 
 ```sql
 -- F6 Interne zoekfunctie naar commerciele actie
 SELECT count() AS sessies_instap,
-  countIf((t_resultaat > t_entry AND toDate(toTimeZone(t_resultaat, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_resultaat,
-  countIf((t_gekozen > t_entry AND toDate(toTimeZone(t_gekozen, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_gekozen,
-  countIf((t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_winkelblok,
-  countIf((t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_vertoning,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_resultaat > t_entry AND toDate(toTimeZone(t_resultaat, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_resultaat) AS met_winkelklik,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_resultaat > t_entry AND toDate(toTimeZone(t_resultaat, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_resultaat AND (t_direct > t_entry AND toDate(toTimeZone(t_direct, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS met_directe_klik,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_resultaat > t_entry AND toDate(toTimeZone(t_resultaat, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_resultaat AND NOT ((t_gekozen > t_entry AND toDate(toTimeZone(t_gekozen, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))))) AS klik_zonder_tussenstap,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_resultaat > t_entry AND toDate(toTimeZone(t_resultaat, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_resultaat AND ((t_gekozen > t_entry AND toDate(toTimeZone(t_gekozen, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))))) AS klik_met_tussenstap,
-  countIf(NOT ((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_resultaat > t_entry AND toDate(toTimeZone(t_resultaat, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_resultaat)) AS zonder_winkelklik,
-  countIf(t_entry = t_first_pv) AS landing_sessies,
-  countIf(t_entry = t_first_pv AND (t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND (t_resultaat > t_entry AND toDate(toTimeZone(t_resultaat, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND t_click > f_resultaat) AS landing_met_winkelklik
+  countIf(arrayExists(x -> x >= e, a_resultaat)) AS bereikt_resultaat,
+  countIf(arrayExists(x -> x >= e, a_gekozen)) AS bereikt_gekozen,
+  countIf(arrayExists(x -> x >= e, a_winkelblok)) AS bereikt_winkelblok,
+  countIf(arrayExists(x -> x >= e, a_vertoning)) AS bereikt_vertoning,
+  countIf(chain_ok) AS keten_compleet,
+  countIf(converted) AS conversie_klik,
+  countIf(chain_ok AND arrayExists(x -> x >= chain_t, a_direct)) AS conversie_direct,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_gekozen)) AS voor_klik_gekozen,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_winkelblok)) AS voor_klik_winkelblok,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_vertoning)) AS voor_klik_vertoning,
+  countIf(converted AND NOT (arrayExists(x -> x >= e AND x <= click_t, a_gekozen) OR arrayExists(x -> x >= e AND x <= click_t, a_winkelblok) OR arrayExists(x -> x >= e AND x <= click_t, a_vertoning))) AS klik_zonder_tussenstap,
+  countIf(converted AND (arrayExists(x -> x >= e AND x <= click_t, a_gekozen) OR arrayExists(x -> x >= e AND x <= click_t, a_winkelblok) OR arrayExists(x -> x >= e AND x <= click_t, a_vertoning))) AS klik_met_tussenstap,
+  countIf(NOT chain_ok AND arrayExists(x -> x >= e, a_click)) AS klik_zonder_keten,
+  countIf(NOT converted) AS zonder_conversie
 FROM (
-  SELECT toString(properties.$session_id) AS sid,
-    minIf(timestamp, event IN ('search', 'search_results')) AS t_entry,
-    minIf(timestamp, event = '$pageview') AS t_first_pv,
-    maxIf(timestamp, (event = 'search' AND coalesce(toFloat(properties.resultsCount), 0) > 0) OR (event = 'search_results' AND coalesce(toFloat(properties.sticks), 0) + coalesce(toFloat(properties.shoes), 0) > 0)) AS t_resultaat,
-    maxIf(timestamp, event = 'select_search_result' OR (event = 'product_card_click' AND coalesce(toString(properties.page), '') = 'zoeken')) AS t_gekozen,
-    maxIf(timestamp, event = 'offer_block_view') AS t_winkelblok,
-    maxIf(timestamp, event = 'retailer_impression' AND coalesce(toString(properties.trigger), '') = 'visible') AS t_vertoning,
-    minIf(timestamp, (event = 'search' AND coalesce(toFloat(properties.resultsCount), 0) > 0) OR (event = 'search_results' AND coalesce(toFloat(properties.sticks), 0) + coalesce(toFloat(properties.shoes), 0) > 0)) AS f_resultaat,
-    maxIf(timestamp, event = 'retailer_click') AS t_click,
-    maxIf(timestamp, event = 'retailer_click' AND toString(properties.fromSearch) = 'true') AS t_direct
+SELECT sid, e, first_pv, a_resultaat, a_gekozen, a_winkelblok, a_vertoning, a_click, a_direct, t_resultaat, ok_resultaat, chain_ok, chain_t, (chain_ok AND length(arrayFilter(x -> x >= chain_t, a_click)) > 0) AS converted, arrayMin(arrayFilter(x -> x >= chain_t, a_click)) AS click_t
+  FROM (
+SELECT sid, e, first_pv, a_resultaat, a_gekozen, a_winkelblok, a_vertoning, a_click, a_direct, t_resultaat, ok_resultaat, ok_resultaat AS chain_ok, t_resultaat AS chain_t
+  FROM (
+SELECT sid, e, first_pv, a_resultaat, a_gekozen, a_winkelblok, a_vertoning, a_click, a_direct, arrayMin(arrayFilter(x -> x >= e, a_resultaat)) AS t_resultaat, (1 AND length(arrayFilter(x -> x >= e, a_resultaat)) > 0) AS ok_resultaat
+  FROM (
+SELECT toString(properties.$session_id) AS sid,
+    minIf(timestamp, event IN ('search', 'search_results')) AS e,
+    minIf(timestamp, event = '$pageview') AS first_pv,
+    groupArrayIf(timestamp, ((event = 'search' AND (JSONHas(toString(properties), 'resultsCount') AND toFloat(properties.resultsCount) > 0)) OR (event = 'search_results' AND (coalesce(toFloat(properties.sticks), 0) + coalesce(toFloat(properties.shoes), 0)) > 0))) AS a_resultaat,
+    groupArrayIf(timestamp, (event = 'select_search_result' OR (event = 'product_card_click' AND coalesce(toString(properties.page), '') IN ('zoeken')))) AS a_gekozen,
+    groupArrayIf(timestamp, event = 'offer_block_view') AS a_winkelblok,
+    groupArrayIf(timestamp, (event = 'retailer_impression' AND coalesce(toString(properties.trigger), '') IN ('visible'))) AS a_vertoning,
+    groupArrayIf(timestamp, event = 'retailer_click') AS a_click,
+    groupArrayIf(timestamp, (event = 'retailer_click' AND coalesce(toString(properties.fromSearch), '') IN ('true'))) AS a_direct
   FROM events
   WHERE timestamp >= toDateTime('2026-12-01 00:00:00', 'Europe/Amsterdam') AND timestamp < toDateTime('2027-01-01 00:00:00', 'Europe/Amsterdam') AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND NOT (match(coalesce(toString(properties.$browser), ''), '(?i)claude')) AND NOT (coalesce(toString(properties.$timezone), '') IN ('', 'UTC', 'Etc/UTC', 'Etc/Unknown') OR (coalesce(toFloat(properties.$screen_width), 0) = 800 AND coalesce(toFloat(properties.$screen_height), 0) = 600) OR (coalesce(toFloat(properties.$screen_width), 0) > 0 AND coalesce(toFloat(properties.$viewport_width), 0) > 1.5 * coalesce(toFloat(properties.$screen_width), 0)) OR match(coalesce(toString(properties.$browser), ''), '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview')) AND (coalesce(toString(properties.$timezone), '') LIKE 'Europe/%' OR coalesce(toString(properties.$timezone), '') IN ('Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', 'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik')) AND event IN ('$pageview', 'retailer_click', 'search', 'search_results', 'select_search_result', 'product_card_click', 'offer_block_view', 'retailer_impression') AND toString(properties.$session_id) != ''
   GROUP BY sid HAVING countIf(event IN ('search', 'search_results')) > 0
+  )
+  )
+  )
 )
 ```
 
@@ -342,26 +432,36 @@ Let op: Een productpagina zonder prijs of met een enkele winkel kan geen vergeli
 ```sql
 -- F7 Productpagina naar winkelklik
 SELECT count() AS sessies_instap,
-  countIf((t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_winkelblok,
-  countIf((t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS bereikt_vertoning,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND 1) AS met_winkelklik,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND 1 AND (t_direct > t_entry AND toDate(toTimeZone(t_direct, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam')))) AS met_directe_klik,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND 1 AND NOT ((t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))))) AS klik_zonder_tussenstap,
-  countIf((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND 1 AND ((t_winkelblok > t_entry AND toDate(toTimeZone(t_winkelblok, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) OR (t_vertoning > t_entry AND toDate(toTimeZone(t_vertoning, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))))) AS klik_met_tussenstap,
-  countIf(NOT ((t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND 1)) AS zonder_winkelklik,
-  countIf(t_entry = t_first_pv) AS landing_sessies,
-  countIf(t_entry = t_first_pv AND (t_click > t_entry AND toDate(toTimeZone(t_click, 'Europe/Amsterdam')) = toDate(toTimeZone(t_entry, 'Europe/Amsterdam'))) AND 1) AS landing_met_winkelklik
+  countIf(arrayExists(x -> x >= e, a_winkelblok)) AS bereikt_winkelblok,
+  countIf(arrayExists(x -> x >= e, a_vertoning)) AS bereikt_vertoning,
+  countIf(chain_ok) AS keten_compleet,
+  countIf(converted) AS conversie_klik,
+  countIf(chain_ok AND arrayExists(x -> x >= chain_t, a_direct)) AS conversie_direct,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_winkelblok)) AS voor_klik_winkelblok,
+  countIf(converted AND arrayExists(x -> x >= e AND x <= click_t, a_vertoning)) AS voor_klik_vertoning,
+  countIf(converted AND NOT (arrayExists(x -> x >= e AND x <= click_t, a_winkelblok) OR arrayExists(x -> x >= e AND x <= click_t, a_vertoning))) AS klik_zonder_tussenstap,
+  countIf(converted AND (arrayExists(x -> x >= e AND x <= click_t, a_winkelblok) OR arrayExists(x -> x >= e AND x <= click_t, a_vertoning))) AS klik_met_tussenstap,
+  countIf(NOT chain_ok AND arrayExists(x -> x >= e, a_click)) AS klik_zonder_keten,
+  countIf(NOT converted) AS zonder_conversie,
+  countIf(e = first_pv) AS landing_sessies,
+  countIf(e = first_pv AND converted) AS landing_conversie
 FROM (
-  SELECT toString(properties.$session_id) AS sid,
-    minIf(timestamp, event = '$pageview' AND (match(coalesce(toString(properties.$pathname), ''), '^/sticks/[^/]+$') OR match(coalesce(toString(properties.$pathname), ''), '^/hockeyschoenen/[^/]+$') AND coalesce(toString(properties.$pathname), '') != '/hockeyschoenen/wijzer')) AS t_entry,
-    minIf(timestamp, event = '$pageview') AS t_first_pv,
-    maxIf(timestamp, event = 'offer_block_view' AND coalesce(toString(properties.placement), '') IN ('productpagina', 'compare_table', 'schoenpagina')) AS t_winkelblok,
-    maxIf(timestamp, event = 'retailer_impression' AND coalesce(toString(properties.trigger), '') = 'visible' AND multiIf(toString(properties.placement) = 'productpagina', 'compare_table', toString(properties.placement) IN ('catalogus', 'zaalkeuze', 'vergelijk', 'artikel', 'schoenencatalogus'), 'card_chips', toString(properties.placement) = 'blackfriday' AND toString(properties.linkType) = 'actie', 'actie_link', toString(properties.placement) = 'blackfriday', 'card_chips', coalesce(toString(properties.placement), '')) IN ('compare_table', 'schoenpagina')) AS t_vertoning,
-    maxIf(timestamp, event = 'retailer_click') AS t_click,
-    maxIf(timestamp, event = 'retailer_click' AND multiIf(toString(properties.placement) = 'productpagina', 'compare_table', toString(properties.placement) IN ('catalogus', 'zaalkeuze', 'vergelijk', 'artikel', 'schoenencatalogus'), 'card_chips', toString(properties.placement) = 'blackfriday' AND toString(properties.linkType) = 'actie', 'actie_link', toString(properties.placement) = 'blackfriday', 'card_chips', coalesce(toString(properties.placement), '')) IN ('compare_table', 'schoenpagina')) AS t_direct
+SELECT sid, e, first_pv, a_winkelblok, a_vertoning, a_click, a_direct, chain_ok, chain_t, (chain_ok AND length(arrayFilter(x -> x >= chain_t, a_click)) > 0) AS converted, arrayMin(arrayFilter(x -> x >= chain_t, a_click)) AS click_t
+  FROM (
+SELECT sid, e, first_pv, a_winkelblok, a_vertoning, a_click, a_direct, 1 AS chain_ok, e AS chain_t
+  FROM (
+SELECT toString(properties.$session_id) AS sid,
+    minIf(timestamp, (event = '$pageview' AND ((match(coalesce(toString(properties.$pathname), ''), '^/sticks/[^/]+$')) OR ((match(coalesce(toString(properties.$pathname), ''), '^/hockeyschoenen/[^/]+$')) AND coalesce(toString(properties.$pathname), '') NOT IN ('/hockeyschoenen/wijzer'))))) AS e,
+    minIf(timestamp, event = '$pageview') AS first_pv,
+    groupArrayIf(timestamp, (event = 'offer_block_view' AND coalesce(toString(properties.placement), '') IN ('productpagina', 'compare_table', 'schoenpagina'))) AS a_winkelblok,
+    groupArrayIf(timestamp, ((event = 'retailer_impression' AND coalesce(toString(properties.trigger), '') IN ('visible')) AND multiIf(toString(properties.placement) = 'productpagina', 'compare_table', toString(properties.placement) IN ('catalogus', 'zaalkeuze', 'vergelijk', 'artikel', 'schoenencatalogus'), 'card_chips', toString(properties.placement) = 'blackfriday' AND toString(properties.linkType) = 'actie', 'actie_link', toString(properties.placement) = 'blackfriday', 'card_chips', coalesce(toString(properties.placement), '')) IN ('compare_table', 'schoenpagina'))) AS a_vertoning,
+    groupArrayIf(timestamp, event = 'retailer_click') AS a_click,
+    groupArrayIf(timestamp, (event = 'retailer_click' AND multiIf(toString(properties.placement) = 'productpagina', 'compare_table', toString(properties.placement) IN ('catalogus', 'zaalkeuze', 'vergelijk', 'artikel', 'schoenencatalogus'), 'card_chips', toString(properties.placement) = 'blackfriday' AND toString(properties.linkType) = 'actie', 'actie_link', toString(properties.placement) = 'blackfriday', 'card_chips', coalesce(toString(properties.placement), '')) IN ('compare_table', 'schoenpagina'))) AS a_direct
   FROM events
   WHERE timestamp >= toDateTime('2026-12-01 00:00:00', 'Europe/Amsterdam') AND timestamp < toDateTime('2027-01-01 00:00:00', 'Europe/Amsterdam') AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND NOT (match(coalesce(toString(properties.$browser), ''), '(?i)claude')) AND NOT (coalesce(toString(properties.$timezone), '') IN ('', 'UTC', 'Etc/UTC', 'Etc/Unknown') OR (coalesce(toFloat(properties.$screen_width), 0) = 800 AND coalesce(toFloat(properties.$screen_height), 0) = 600) OR (coalesce(toFloat(properties.$screen_width), 0) > 0 AND coalesce(toFloat(properties.$viewport_width), 0) > 1.5 * coalesce(toFloat(properties.$screen_width), 0)) OR match(coalesce(toString(properties.$browser), ''), '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview')) AND (coalesce(toString(properties.$timezone), '') LIKE 'Europe/%' OR coalesce(toString(properties.$timezone), '') IN ('Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', 'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik')) AND event IN ('$pageview', 'retailer_click', 'offer_block_view', 'retailer_impression') AND toString(properties.$session_id) != ''
-  GROUP BY sid HAVING countIf(event = '$pageview' AND (match(coalesce(toString(properties.$pathname), ''), '^/sticks/[^/]+$') OR match(coalesce(toString(properties.$pathname), ''), '^/hockeyschoenen/[^/]+$') AND coalesce(toString(properties.$pathname), '') != '/hockeyschoenen/wijzer')) > 0
+  GROUP BY sid HAVING countIf((event = '$pageview' AND ((match(coalesce(toString(properties.$pathname), ''), '^/sticks/[^/]+$')) OR ((match(coalesce(toString(properties.$pathname), ''), '^/hockeyschoenen/[^/]+$')) AND coalesce(toString(properties.$pathname), '') NOT IN ('/hockeyschoenen/wijzer'))))) > 0
+  )
+  )
 )
 ```
 
@@ -369,14 +469,14 @@ FROM (
 
 Vraag: Welke landingspagina's brengen sessies met productinteresse, advies, winkelvertoning en winkelklik?
 
-Let op: Eerste paginaweergave en bron van de sessie. Vertoningen tellen vanaf de ingangsdatum.
+Let op: Eerste paginaweergave en bron van de sessie. Vertoningen tellen vanaf de ingangsdatum. Een UTM-bron van Google of Bing is een gemarkeerde campagnelink en geen organisch verkeer.
 
 ```sql
 -- Q01 Landingspagina, kanaal en commerciele sessieconversie
 SELECT landing, multiIf(lower(src) IN ('', '$direct'), 'direct_unknown', lower(src) IN ('utm:chatgpt.com', 'chatgpt.com', 'chat.openai.com', 'perplexity.ai', 'www.perplexity.ai', 'copilot.microsoft.com', 'gemini.google.com', 'claude.ai'), 'ai_referral', startsWith(lower(src), 'utm:'), if(match(substring(lower(src), 5), 'tiktok|instagram|youtube|facebook|^ig$|^fb$|^yt$'), 'social', 'campaign'), position(lower(src), 'jouwhockeystick') > 0, 'own_site', match(lower(src), '(^|[.])google[.]'), 'google', match(lower(src), '(^|[.])bing[.]'), 'bing', match(lower(src), '(^|[.])(duckduckgo|ecosia|yahoo)[.]'), 'other_search', match(lower(src), '(^|[.])(instagram|facebook|tiktok|youtube|linkedin|pinterest|twitter|whatsapp)[.]|(^|[.])(t[.]co|x[.]com)$'), 'social', 'other_site') AS kanaal, count() AS sessies,
-  countIf(product > 0) AS met_productinteresse, countIf(filter > 0) AS met_filtergebruik, countIf(wijzer > 0) AS met_adviesstart,
+  countIf(product > 0) AS met_productinteresse, countIf(filter > 0) AS met_filterkeuze, countIf(wijzer > 0) AS met_adviesstart,
   countIf(blok > 0) AS met_winkelblok,
-  countIf(d >= toDate('2026-12-07')) AS sessies_sinds_vertoningen, countIf(d >= toDate('2026-12-07') AND vertoning > 0) AS met_winkelvertoning,
+  countIf(d >= toDate('2026-12-08')) AS sessies_sinds_vertoningen, countIf(d >= toDate('2026-12-08') AND vertoning > 0) AS met_winkelvertoning,
   countIf(klik > 0) AS met_winkelklik, round(100 * countIf(klik > 0) / count(), 1) AS sessieconversie_pct
 FROM (
   SELECT toString(properties.$session_id) AS sid, toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam')) AS d,
@@ -386,10 +486,10 @@ FROM (
     countIf(event IN ('catalog_filter', 'shoe_filter')) AS filter,
     countIf(event = 'quiz_start') AS wijzer,
     countIf(event = 'offer_block_view') AS blok,
-    countIf(event = 'retailer_impression' AND coalesce(toString(properties.trigger), '') = 'visible') AS vertoning,
+    countIf((event = 'retailer_impression' AND coalesce(toString(properties.trigger), '') IN ('visible'))) AS vertoning,
     countIf(event = 'retailer_click') AS klik
   FROM events
-  WHERE timestamp >= toDateTime('2026-12-01 00:00:00', 'Europe/Amsterdam') AND timestamp < toDateTime('2027-01-01 00:00:00', 'Europe/Amsterdam') AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND NOT (match(coalesce(toString(properties.$browser), ''), '(?i)claude')) AND NOT (coalesce(toString(properties.$timezone), '') IN ('', 'UTC', 'Etc/UTC', 'Etc/Unknown') OR (coalesce(toFloat(properties.$screen_width), 0) = 800 AND coalesce(toFloat(properties.$screen_height), 0) = 600) OR (coalesce(toFloat(properties.$screen_width), 0) > 0 AND coalesce(toFloat(properties.$viewport_width), 0) > 1.5 * coalesce(toFloat(properties.$screen_width), 0)) OR match(coalesce(toString(properties.$browser), ''), '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview')) AND (coalesce(toString(properties.$timezone), '') LIKE 'Europe/%' OR coalesce(toString(properties.$timezone), '') IN ('Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', 'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik')) AND event IN ('$pageview', 'product_card_click', 'brand_stick_click', 'catalog_filter', 'shoe_filter', 'filtered_product_view', 'quiz_start', 'quiz_complete', 'offer_block_view', 'retailer_impression', 'retailer_click') AND toString(properties.$session_id) != ''
+  WHERE timestamp >= toDateTime('2026-12-01 00:00:00', 'Europe/Amsterdam') AND timestamp < toDateTime('2027-01-01 00:00:00', 'Europe/Amsterdam') AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND NOT (match(coalesce(toString(properties.$browser), ''), '(?i)claude')) AND NOT (coalesce(toString(properties.$timezone), '') IN ('', 'UTC', 'Etc/UTC', 'Etc/Unknown') OR (coalesce(toFloat(properties.$screen_width), 0) = 800 AND coalesce(toFloat(properties.$screen_height), 0) = 600) OR (coalesce(toFloat(properties.$screen_width), 0) > 0 AND coalesce(toFloat(properties.$viewport_width), 0) > 1.5 * coalesce(toFloat(properties.$screen_width), 0)) OR match(coalesce(toString(properties.$browser), ''), '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview')) AND (coalesce(toString(properties.$timezone), '') LIKE 'Europe/%' OR coalesce(toString(properties.$timezone), '') IN ('Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', 'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik')) AND event IN ('$pageview', 'product_card_click', 'brand_stick_click', 'catalog_filter', 'shoe_filter', 'quiz_start', 'quiz_complete', 'offer_block_view', 'retailer_impression', 'retailer_click') AND toString(properties.$session_id) != ''
   GROUP BY sid HAVING countIf(event = '$pageview') > 0
 )
 GROUP BY landing, kanaal ORDER BY sessies DESC LIMIT 300
@@ -419,32 +519,34 @@ GROUP BY groep, kanaal ORDER BY sessies DESC LIMIT 200
 
 Vraag: Welke producten, merken en lijsten krijgen actieve klikken?
 
-Let op: Voor opdracht 04 bestond de kaartklik alleen op /zaalsticks; eerdere dagen zijn niet vergelijkbaar per lijst.
+Let op: Voor opdracht 04 bestond de kaartklik alleen op /zaalsticks. Een onbekende plek telt niet mee in het gemiddelde.
 
 ```sql
--- Q03 Productinteresse per lijst (actief aangeklikt)
+-- Q03 Productinteresse per lijst en product (actief aangeklikt)
 SELECT coalesce(toString(properties.page), '') AS lijst, if(coalesce(toString(properties.productType), '') = '', 'onbekend (voor opdracht 04)', coalesce(toString(properties.productType), '')) AS soort, coalesce(toString(properties.brand), '') AS merk,
-  count() AS kaartkliks, uniq(toString(properties.$session_id)) AS sessies, round(avg(coalesce(toFloat(properties.position), 0)), 1) AS gemiddelde_plek
+  coalesce(toString(properties.productSlug), '') AS productslug, count() AS kaartkliks, uniq(toString(properties.$session_id)) AS sessies,
+  countIf(JSONHas(toString(properties), 'position')) AS positie_bekend, round(avg(toFloat(properties.position)), 1) AS gemiddelde_plek
 FROM events
 WHERE timestamp >= toDateTime('2026-12-01 00:00:00', 'Europe/Amsterdam') AND timestamp < toDateTime('2027-01-01 00:00:00', 'Europe/Amsterdam') AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND NOT (match(coalesce(toString(properties.$browser), ''), '(?i)claude')) AND NOT (coalesce(toString(properties.$timezone), '') IN ('', 'UTC', 'Etc/UTC', 'Etc/Unknown') OR (coalesce(toFloat(properties.$screen_width), 0) = 800 AND coalesce(toFloat(properties.$screen_height), 0) = 600) OR (coalesce(toFloat(properties.$screen_width), 0) > 0 AND coalesce(toFloat(properties.$viewport_width), 0) > 1.5 * coalesce(toFloat(properties.$screen_width), 0)) OR match(coalesce(toString(properties.$browser), ''), '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview')) AND (coalesce(toString(properties.$timezone), '') LIKE 'Europe/%' OR coalesce(toString(properties.$timezone), '') IN ('Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', 'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik')) AND event IN ('product_card_click', 'brand_stick_click')
-GROUP BY lijst, soort, merk ORDER BY kaartkliks DESC LIMIT 300
+GROUP BY lijst, soort, merk, productslug ORDER BY kaartkliks DESC LIMIT 500
 ```
 
 ### Q04 Productlagen
 
-Vraag: Hoeveel sessies zagen een product, klikten erop en zagen een winkelknop?
+Vraag: Hoeveel sessies zagen een adviesproduct of aanbodblok, klikten op een product en zagen een winkelknop?
 
 Let op: Getoond is niet aangeklikt. Beschikbaar (aanbod in de catalogus) is geen event.
 
 ```sql
--- Q04 Productlagen per sessie: getoond, aangeklikt, commercieel gezien, winkelklik
-SELECT count() AS sessies, countIf(getoond > 0) AS adviesproduct_getoond, countIf(actief > 0) AS actief_aangeklikt,
-  countIf(d >= toDate('2026-12-07')) AS sessies_sinds_vertoningen, countIf(d >= toDate('2026-12-07') AND gezien > 0) AS winkelknop_gezien, countIf(klik > 0) AS met_winkelklik
+-- Q04 Productlagen per sessie: adviesproduct getoond, aanbodblok getoond, aangeklikt, knop gezien, winkelklik
+SELECT count() AS sessies, countIf(advies > 0) AS adviesproduct_getoond, countIf(blok > 0) AS aanbodblok_getoond, countIf(actief > 0) AS actief_aangeklikt,
+  countIf(d >= toDate('2026-12-08')) AS sessies_sinds_vertoningen, countIf(d >= toDate('2026-12-08') AND gezien > 0) AS winkelknop_gezien, countIf(klik > 0) AS met_winkelklik
 FROM (
   SELECT toString(properties.$session_id) AS sid, toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam')) AS d,
-    countIf(event = 'advice_product_viewed' OR event = 'offer_block_view') AS getoond,
+    countIf(event = 'advice_product_viewed') AS advies,
+    countIf(event = 'offer_block_view') AS blok,
     countIf(event IN ('product_card_click', 'brand_stick_click')) AS actief,
-    countIf(event = 'retailer_impression' AND coalesce(toString(properties.trigger), '') = 'visible') AS gezien,
+    countIf((event = 'retailer_impression' AND coalesce(toString(properties.trigger), '') IN ('visible'))) AS gezien,
     countIf(event = 'retailer_click') AS klik
   FROM events
   WHERE timestamp >= toDateTime('2026-12-01 00:00:00', 'Europe/Amsterdam') AND timestamp < toDateTime('2027-01-01 00:00:00', 'Europe/Amsterdam') AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND NOT (match(coalesce(toString(properties.$browser), ''), '(?i)claude')) AND NOT (coalesce(toString(properties.$timezone), '') IN ('', 'UTC', 'Etc/UTC', 'Etc/Unknown') OR (coalesce(toFloat(properties.$screen_width), 0) = 800 AND coalesce(toFloat(properties.$screen_height), 0) = 600) OR (coalesce(toFloat(properties.$screen_width), 0) > 0 AND coalesce(toFloat(properties.$viewport_width), 0) > 1.5 * coalesce(toFloat(properties.$screen_width), 0)) OR match(coalesce(toString(properties.$browser), ''), '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview')) AND (coalesce(toString(properties.$timezone), '') LIKE 'Europe/%' OR coalesce(toString(properties.$timezone), '') IN ('Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', 'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik')) AND event IN ('$pageview', 'advice_product_viewed', 'offer_block_view', 'product_card_click', 'brand_stick_click', 'retailer_impression', 'retailer_click') AND toString(properties.$session_id) != ''
@@ -465,7 +567,6 @@ SELECT count() AS sessies_met_homepage, countIf(landing = '/') AS homepage_als_l
 FROM (
   SELECT toString(properties.$session_id) AS sid,
     argMinIf(coalesce(toString(properties.$pathname), ''), timestamp, event = '$pageview') AS landing,
-    countIf(event = '$pageview' AND coalesce(toString(properties.$pathname), '') = '/') AS home,
     countIf(event = 'homepage_hero_cta_click') AS hero,
     countIf(event = 'home_block_click') AS blok
   FROM events
@@ -476,97 +577,156 @@ FROM (
 
 ### Q06 Wijzers
 
-Vraag: Hoeveel advies gestart en afgerond, per wijzer en route?
+Vraag: Hoeveel advies gestart en afgerond, per wijzer, in events en in unieke sessies?
 
-Let op: quiz_* is canoniek; advice_* is dezelfde bezoeken en wordt nooit opgeteld.
+Let op: quiz_* is canoniek; advice_* is dezelfde bezoeken. De route staat alleen op de afronding, niet op de start.
 
 ```sql
 -- Q06 Wijzers: canoniek quiz_start en quiz_complete (advice_* alleen ter controle)
-SELECT coalesce(nullIf(coalesce(toString(properties.quiz), ''), ''), 'stick') AS wijzer, coalesce(toString(properties.route), '') AS route,
-  countIf(event = 'quiz_start') AS gestart, countIf(event = 'quiz_complete') AS afgerond,
-  countIf(event = 'quiz_complete' AND toString(properties.hasRecommendation) = 'true') AS met_aanbeveling,
-  countIf(event = 'advice_started') AS legacy_advice_started, countIf(event = 'advice_completed') AS legacy_advice_completed
+SELECT coalesce(nullIf(coalesce(toString(properties.quiz), ''), ''), 'stick') AS wijzer, if(coalesce(toString(properties.route), '') = '', 'onbekend (de route staat alleen op de afronding)', coalesce(toString(properties.route), '')) AS route,
+  countIf(event = 'quiz_start') AS events_start, uniqIf(toString(properties.$session_id), event = 'quiz_start') AS sessies_gestart,
+  countIf(event = 'quiz_complete') AS events_afgerond, uniqIf(toString(properties.$session_id), event = 'quiz_complete') AS sessies_afgerond,
+  uniqIf(toString(properties.$session_id), event = 'quiz_complete' AND coalesce(toString(properties.hasRecommendation), '') = 'true') AS sessies_met_aanbeveling,
+  countIf(event = 'advice_started') AS legacy_events_advice_started, uniqIf(toString(properties.$session_id), event = 'advice_started') AS legacy_sessies_advice_started,
+  countIf(event = 'advice_completed') AS legacy_events_advice_completed
 FROM events
 WHERE timestamp >= toDateTime('2026-12-01 00:00:00', 'Europe/Amsterdam') AND timestamp < toDateTime('2027-01-01 00:00:00', 'Europe/Amsterdam') AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND NOT (match(coalesce(toString(properties.$browser), ''), '(?i)claude')) AND NOT (coalesce(toString(properties.$timezone), '') IN ('', 'UTC', 'Etc/UTC', 'Etc/Unknown') OR (coalesce(toFloat(properties.$screen_width), 0) = 800 AND coalesce(toFloat(properties.$screen_height), 0) = 600) OR (coalesce(toFloat(properties.$screen_width), 0) > 0 AND coalesce(toFloat(properties.$viewport_width), 0) > 1.5 * coalesce(toFloat(properties.$screen_width), 0)) OR match(coalesce(toString(properties.$browser), ''), '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview')) AND (coalesce(toString(properties.$timezone), '') LIKE 'Europe/%' OR coalesce(toString(properties.$timezone), '') IN ('Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', 'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik')) AND event IN ('quiz_start', 'quiz_complete', 'advice_started', 'advice_completed')
-GROUP BY wijzer, route ORDER BY gestart DESC LIMIT 100
+GROUP BY wijzer, route ORDER BY events_start DESC LIMIT 100
 ```
 
 ### Q07 Filters
 
 Vraag: Welke filters kiest een bezoeker echt, en welke staan klaar?
 
-Let op: Het veld changed bestaat vanaf opdracht 04; daarvoor is een klaargezette waarde niet te scheiden van een keuze.
+Let op: Een getoonde gefilterde lijst is geen bewijs van een keuze. Het veld changed bestaat vanaf opdracht 04. Een ontbrekend resultCount is onbekend.
 
 ```sql
--- Q07 Filters: gekozen, klaargezet en getoond
-SELECT event, coalesce(toString(properties.page), '') AS pagina, coalesce(toString(properties.source), '') AS bron, if(coalesce(toString(properties.changed), '') = '' AND event = 'catalog_filter' AND JSONHas(toString(properties), 'changed'), 'niets gewijzigd (alleen klaargezet)', if(JSONHas(toString(properties), 'changed') OR event != 'catalog_filter', 'gewijzigd of keuze', 'onbekend (voor opdracht 04)')) AS soort,
-  coalesce(toString(properties.filterTypes), '') AS filtertypes, coalesce(toString(properties.changed), '') AS gewijzigde_velden, count() AS events, uniq(toString(properties.$session_id)) AS sessies, countIf(event = 'filtered_product_view' AND coalesce(toFloat(properties.resultCount), 0) = 0) AS zonder_resultaat
+-- Q07 Filters: gekozen, klaargezet en getoonde lijsten
+SELECT event, coalesce(toString(properties.page), '') AS pagina, coalesce(toString(properties.source), '') AS bron,
+  multiIf(event = 'catalog_filter' AND NOT JSONHas(toString(properties), 'changed'), 'onbekend (voor opdracht 04)', event = 'catalog_filter' AND coalesce(toString(properties.changed), '') = '', 'alleen klaargezette waarden', event = 'catalog_filter', 'minstens een veld gewijzigd', event = 'shoe_filter', 'keuze (klik op een filter)', 'getoonde lijst, geen bewijs van een keuze') AS betekenis,
+  coalesce(toString(properties.filterTypes), '') AS filtertypes, coalesce(toString(properties.changed), '') AS gewijzigde_velden, count() AS events, uniq(toString(properties.$session_id)) AS sessies,
+  countIf(event = 'filtered_product_view' AND JSONHas(toString(properties), 'resultCount') AND toFloat(properties.resultCount) = 0) AS lijst_zonder_resultaat,
+  countIf(event = 'filtered_product_view' AND NOT JSONHas(toString(properties), 'resultCount')) AS resultaat_onbekend
 FROM events
 WHERE timestamp >= toDateTime('2026-12-01 00:00:00', 'Europe/Amsterdam') AND timestamp < toDateTime('2027-01-01 00:00:00', 'Europe/Amsterdam') AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND NOT (match(coalesce(toString(properties.$browser), ''), '(?i)claude')) AND NOT (coalesce(toString(properties.$timezone), '') IN ('', 'UTC', 'Etc/UTC', 'Etc/Unknown') OR (coalesce(toFloat(properties.$screen_width), 0) = 800 AND coalesce(toFloat(properties.$screen_height), 0) = 600) OR (coalesce(toFloat(properties.$screen_width), 0) > 0 AND coalesce(toFloat(properties.$viewport_width), 0) > 1.5 * coalesce(toFloat(properties.$screen_width), 0)) OR match(coalesce(toString(properties.$browser), ''), '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview')) AND (coalesce(toString(properties.$timezone), '') LIKE 'Europe/%' OR coalesce(toString(properties.$timezone), '') IN ('Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', 'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik')) AND event IN ('catalog_filter', 'shoe_filter', 'filtered_product_view')
-GROUP BY event, pagina, bron, soort, filtertypes, gewijzigde_velden ORDER BY events DESC LIMIT 300
+GROUP BY event, pagina, bron, betekenis, filtertypes, gewijzigde_velden ORDER BY events DESC LIMIT 300
 ```
 
 ### Q08 Zoeken
 
-Vraag: Hoeveel sessies zoeken, vinden niets en gaan naar een winkel?
+Vraag: Hoeveel sessies zoeken, vinden niets en gaan naar een winkel (direct en ondersteund)?
 
-Let op: Alleen aantallen en lengte; nooit de tekst.
+Let op: Alleen aantallen; nooit de tekst. Ondersteund telt elke klik op of na de eerste zoekactie in de sessie en overlapt met directe conversie.
 
 ```sql
--- Q08 Zoeken: gebruik, zonder resultaat en commerciele vervolgactie
-SELECT count() AS zoeksessies, countIf(zonder > 0) AS met_zoekactie_zonder_resultaat, countIf(gekozen > 0) AS met_gekozen_resultaat, countIf(klik > 0) AS met_winkelklik_na_zoeken
+-- Q08 Zoeken: gebruik, zonder resultaat, directe en ondersteunde conversie
+SELECT count() AS zoeksessies, countIf(zonder > 0) AS met_zoekactie_zonder_resultaat, countIf(gekozen > 0) AS met_gekozen_resultaat,
+  countIf(direct > 0) AS directe_conversie, countIf(laatste_klik >= eerste_zoek) AS ondersteunde_conversie
 FROM (
   SELECT toString(properties.$session_id) AS sid,
+    minIf(timestamp, event IN ('search', 'search_results')) AS eerste_zoek,
+    maxIf(timestamp, event = 'retailer_click') AS laatste_klik,
     countIf(event = 'search_no_results') AS zonder,
     countIf(event = 'select_search_result') AS gekozen,
-    countIf(event = 'retailer_click' AND toString(properties.fromSearch) = 'true') AS klik
+    countIf(event = 'retailer_click' AND coalesce(toString(properties.fromSearch), '') = 'true') AS direct
   FROM events
   WHERE timestamp >= toDateTime('2026-12-01 00:00:00', 'Europe/Amsterdam') AND timestamp < toDateTime('2027-01-01 00:00:00', 'Europe/Amsterdam') AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND NOT (match(coalesce(toString(properties.$browser), ''), '(?i)claude')) AND NOT (coalesce(toString(properties.$timezone), '') IN ('', 'UTC', 'Etc/UTC', 'Etc/Unknown') OR (coalesce(toFloat(properties.$screen_width), 0) = 800 AND coalesce(toFloat(properties.$screen_height), 0) = 600) OR (coalesce(toFloat(properties.$screen_width), 0) > 0 AND coalesce(toFloat(properties.$viewport_width), 0) > 1.5 * coalesce(toFloat(properties.$screen_width), 0)) OR match(coalesce(toString(properties.$browser), ''), '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview')) AND (coalesce(toString(properties.$timezone), '') LIKE 'Europe/%' OR coalesce(toString(properties.$timezone), '') IN ('Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', 'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik')) AND event IN ('search', 'search_results', 'search_no_results', 'select_search_result', 'retailer_click') AND toString(properties.$session_id) != ''
   GROUP BY sid HAVING countIf(event IN ('search', 'search_results')) > 0
 )
 ```
 
-### Q09 Content en lengteadvies
+### Q09 Content en lengtehulp
 
 Vraag: Welke artikelen en welke lengtehulp leiden naar producten?
 
-Let op: Ondersteunde bijdragen overlappen en zijn niet optelbaar. Nooit lichaamslengtes.
+Let op: Ondersteunde bijdragen overlappen en zijn niet optelbaar. Nooit lichaamslengtes. Een ontbrekend resultCount is onbekend.
 
 ```sql
--- Q09 Kennisartikelen en lengteadvies: productklikken en lijsten zonder passende stick
+-- Q09 Kennisartikelen en lengtehulp: productklikken en lijsten zonder resultaat
 SELECT event, coalesce(toString(properties.sourcePage), '') AS bronpagina, coalesce(toString(properties.destinationType), '') AS bestemming, coalesce(toString(properties.componentType), '') AS onderdeel, coalesce(toString(properties.productCategory), '') AS categorie,
-  count() AS events, uniq(toString(properties.$session_id)) AS sessies, countIf(event = 'filtered_product_view' AND coalesce(toFloat(properties.resultCount), 0) = 0) AS lijst_zonder_resultaat
+  count() AS events, uniq(toString(properties.$session_id)) AS sessies,
+  countIf(event = 'filtered_product_view' AND JSONHas(toString(properties), 'resultCount') AND toFloat(properties.resultCount) = 0) AS lijst_zonder_resultaat,
+  countIf(event = 'filtered_product_view' AND NOT JSONHas(toString(properties), 'resultCount')) AS resultaat_onbekend
 FROM events
 WHERE timestamp >= toDateTime('2026-12-01 00:00:00', 'Europe/Amsterdam') AND timestamp < toDateTime('2027-01-01 00:00:00', 'Europe/Amsterdam') AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND NOT (match(coalesce(toString(properties.$browser), ''), '(?i)claude')) AND NOT (coalesce(toString(properties.$timezone), '') IN ('', 'UTC', 'Etc/UTC', 'Etc/Unknown') OR (coalesce(toFloat(properties.$screen_width), 0) = 800 AND coalesce(toFloat(properties.$screen_height), 0) = 600) OR (coalesce(toFloat(properties.$screen_width), 0) > 0 AND coalesce(toFloat(properties.$viewport_width), 0) > 1.5 * coalesce(toFloat(properties.$screen_width), 0)) OR match(coalesce(toString(properties.$browser), ''), '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview')) AND (coalesce(toString(properties.$timezone), '') LIKE 'Europe/%' OR coalesce(toString(properties.$timezone), '') IN ('Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', 'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik')) AND event IN ('knowledge_to_product_click', 'length_table_click', 'length_calculator_used', 'length_calculator_product_click', 'filtered_product_view')
 GROUP BY event, bronpagina, bestemming, onderdeel, categorie ORDER BY events DESC LIMIT 300
 ```
 
-### Q10 Ingangsdata
+### Q10 Eerste waarneming
 
-Vraag: Sinds wanneer bestaat elk event en elke eigenschap echt?
+Vraag: Sinds wanneer bestaat elk event, elke nieuwe eigenschap en elke nieuwe waarde echt?
 
 Let op: Gebruik dit voor elke periode over een wijziging heen.
 
 ```sql
--- Q10 Werkelijke ingangsdata per event (live site)
-SELECT event, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events,
-  countIf(JSONHas(toString(properties), 'productSlug')) AS met_productslug, countIf(JSONHas(toString(properties), 'changed')) AS met_changed, countIf(JSONHas(toString(properties), 'trigger')) AS met_trigger
-FROM events
-WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event IN ('product_card_click', 'brand_stick_click', 'catalog_filter', 'retailer_impression', 'retailer_click', 'offer_block_view', 'quiz_start', 'quiz_complete', 'advice_started', 'advice_product_viewed', 'knowledge_to_product_click', 'length_table_click', 'length_calculator_used', 'search', 'search_results', 'filtered_product_view')
-GROUP BY event ORDER BY event
+-- Q10 Eerste waarneming per event, eigenschap en waarde (live site)
+SELECT event, '(event zelf)' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
+FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event IN ('product_card_click', 'catalog_filter', 'retailer_impression', 'retailer_click', 'offer_block_view', 'quiz_start') GROUP BY event
+UNION ALL
+SELECT 'product_card_click' AS event, 'productSlug' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
+FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'product_card_click' AND JSONHas(toString(properties), 'productSlug')
+UNION ALL
+SELECT 'product_card_click' AS event, 'productType' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
+FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'product_card_click' AND JSONHas(toString(properties), 'productType')
+UNION ALL
+SELECT 'product_card_click' AS event, 'brand' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
+FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'product_card_click' AND JSONHas(toString(properties), 'brand')
+UNION ALL
+SELECT 'product_card_click' AS event, 'adviceRole' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
+FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'product_card_click' AND JSONHas(toString(properties), 'adviceRole')
+UNION ALL
+SELECT 'product_card_click' AS event, 'page=sticks' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
+FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'sticks'
+UNION ALL
+SELECT 'product_card_click' AS event, 'page=hockeyschoenen' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
+FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'hockeyschoenen'
+UNION ALL
+SELECT 'product_card_click' AS event, 'page=zoeken' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
+FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'zoeken'
+UNION ALL
+SELECT 'product_card_click' AS event, 'page=stickwijzer' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
+FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'stickwijzer'
+UNION ALL
+SELECT 'product_card_click' AS event, 'page=schoenwijzer' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
+FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'schoenwijzer'
+UNION ALL
+SELECT 'catalog_filter' AS event, 'changed' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
+FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'catalog_filter' AND JSONHas(toString(properties), 'changed')
+UNION ALL
+SELECT 'retailer_impression' AS event, 'trigger=visible' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
+FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'retailer_impression' AND JSONHas(toString(properties), 'trigger') AND coalesce(toString(properties.trigger), '') = 'visible'
+UNION ALL
+SELECT 'retailer_impression' AS event, 'trigger=click' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
+FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'retailer_impression' AND JSONHas(toString(properties), 'trigger') AND coalesce(toString(properties.trigger), '') = 'click'
+UNION ALL
+SELECT 'retailer_click' AS event, 'presentedCount' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
+FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'retailer_click' AND JSONHas(toString(properties), 'presentedCount')
+UNION ALL
+SELECT 'retailer_click' AS event, 'pricedCount' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
+FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'retailer_click' AND JSONHas(toString(properties), 'pricedCount')
+UNION ALL
+SELECT 'retailer_click' AS event, 'clickType' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
+FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'retailer_click' AND JSONHas(toString(properties), 'clickType')
+UNION ALL
+SELECT 'offer_block_view' AS event, 'placement=schoenwijzer' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
+FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'offer_block_view' AND JSONHas(toString(properties), 'placement') AND coalesce(toString(properties.placement), '') = 'schoenwijzer'
+UNION ALL
+SELECT 'quiz_start' AS event, 'quiz=schoen' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
+FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'quiz_start' AND JSONHas(toString(properties), 'quiz') AND coalesce(toString(properties.quiz), '') = 'schoen'
 ```
 
-### Q11 Datakwaliteit
+### Q11 Mogelijke meetafwijkingen
 
-Vraag: Welke dagen missen commerciele metingen?
+Vraag: Op welke dagen zijn er aanbodblokken maar geen vertoningen?
 
-Let op: Een dag zonder vertoningen na de ingangsdatum is een meetbreuk, geen nul.
+Let op: Een mogelijke afwijking, geen bewezen meetbreuk. Geen aanbodblokken betekent dat er geen vertoningen te verwachten waren.
 
 ```sql
--- Q11 Datakwaliteit per dag: ontbrekende metingen
-SELECT toString(toDate(toTimeZone(timestamp, 'Europe/Amsterdam'))) AS dag, countIf(event = '$pageview') AS paginaweergaven, countIf(event = 'offer_block_view') AS aanbodblokken,
-  countIf(event = 'retailer_impression') AS vertoningen, countIf(event = 'retailer_click') AS klikken, countIf(event = 'product_card_click') AS kaartkliks,
-  uniq(toString(properties.$session_id)) AS sessies
+-- Q11 Datakwaliteit per dag: mogelijke meetafwijkingen, met paginaweergaven en aanbodblokken als context
+SELECT toString(toDate(toTimeZone(timestamp, 'Europe/Amsterdam'))) AS dag, countIf(event = '$pageview') AS paginaweergaven, uniqIf(toString(properties.$session_id), event = 'offer_block_view') AS sessies_met_aanbodblok,
+  countIf(event = 'offer_block_view') AS aanbodblokken, countIf(event = 'retailer_impression') AS vertoningen, countIf(event = 'retailer_click') AS klikken,
+  countIf(event = 'product_card_click') AS kaartkliks, uniq(toString(properties.$session_id)) AS sessies,
+  if(toDate(toTimeZone(timestamp, 'Europe/Amsterdam')) < toDate('2026-12-08'), 'voor de ingangsdatum', if(countIf(event = 'offer_block_view') > 0 AND countIf(event = 'retailer_impression') = 0, 'mogelijke meetafwijking: aanbodblokken maar geen vertoningen', 'geen afwijking gezien')) AS beoordeling
 FROM events
 WHERE timestamp >= toDateTime('2026-12-01 00:00:00', 'Europe/Amsterdam') AND timestamp < toDateTime('2027-01-01 00:00:00', 'Europe/Amsterdam') AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND NOT (match(coalesce(toString(properties.$browser), ''), '(?i)claude')) AND NOT (coalesce(toString(properties.$timezone), '') IN ('', 'UTC', 'Etc/UTC', 'Etc/Unknown') OR (coalesce(toFloat(properties.$screen_width), 0) = 800 AND coalesce(toFloat(properties.$screen_height), 0) = 600) OR (coalesce(toFloat(properties.$screen_width), 0) > 0 AND coalesce(toFloat(properties.$viewport_width), 0) > 1.5 * coalesce(toFloat(properties.$screen_width), 0)) OR match(coalesce(toString(properties.$browser), ''), '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview')) AND (coalesce(toString(properties.$timezone), '') LIKE 'Europe/%' OR coalesce(toString(properties.$timezone), '') IN ('Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', 'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik'))
 GROUP BY dag ORDER BY dag
@@ -576,10 +736,12 @@ GROUP BY dag ORDER BY dag
 
 | Meting | Status |
 |---|---|
-| Kanalen, landingspagina en sessieconversie (Q01, Q02), wijzers (Q06), zoeken (Q08), content (Q09), funnels F2, F3, F4, F6, F7 | **Direct bruikbaar** op bestaande data. Kleine aantallen: lees als richting. |
-| Productinteresse op `/sticks`, schoenen, zoekresultaten en adviezen (Q03, F1) | **Nieuwe data nodig:** vanaf de ingangsdatum van opdracht 04. Voor `/zaalsticks` en merkpagina's bestaat een reeks. |
+| Kanalen, landingspagina en sessieconversie (Q01, Q02), wijzers (Q06, events en unieke sessies), zoeken (Q08, direct en ondersteund), content (Q09), funnels F2, F3, F4, F6, F7 | **Direct bruikbaar** op bestaande data. Kleine aantallen: lees als richting. |
+| Productinteresse op `/sticks`, schoenen, zoekresultaten en adviezen (Q03, F1) | **Nieuwe data nodig:** vanaf de ingangsdatum van opdracht 04 (eerste waarneming per eigenschap: Q10). Voor `/zaalsticks` en merkpagina's bestaat een reeks. |
 | Gewijzigde versus klaargezette filters (Q07, kolom `soort`) | **Nieuwe data nodig:** `changed` vanaf de ingangsdatum. Filters uit kennisartikelen of adviezen zijn niet los te herkennen: een lijst via een link heeft geen `catalog_filter`. Het gevolg is dat `filtered_product_view` zonder voorafgaand `catalog_filter` binnen dezelfde sessie "via een link" is (artikel, advies of een gedeelde URL). [AANNAME] |
 | Winkelvertoningen, klikken per 100 vertoningen, vertoningen per landingspagina (Q01, Q04, F1 tot F7 kolom `vertoning`) | **Nieuwe data nodig:** vanaf de ingangsdatum van opdracht 03. |
-| Affiliateverkopen en commissie | **Direct bruikbaar** uit de netwerken, niet uit PostHog; alleen via het (versleutelde) verkooprapport. |
+| Affiliateverkopen en commissie, open plus goedgekeurd samen | **Direct bruikbaar** uit de netwerken, niet uit PostHog; alleen via het (versleutelde) verkooprapport. |
+| Alleen goedgekeurde verkopen en commissie (AFF-01, AFF-02) | **Nieuwe data nodig:** de status per transactie bewaren. Decathlon geeft geen status. |
+| Eigen omzet naast commissie, directe kosten, operationeel resultaat (FIN-03 tot FIN-05) | **Bron nog niet gekoppeld:** de eigenaar levert dit aan, nooit in de repository. |
 | Verkoop per kaartklik of pagina | **Niet te meten:** de netwerken kennen alleen het sub-ID (de plek), niet de pagina. |
 | Wie klikt en later koopt | **Niet te meten:** cookieloos, geen koppeling tussen dagen of tussen PostHog en een netwerk. |
