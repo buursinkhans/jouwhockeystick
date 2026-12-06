@@ -4282,3 +4282,9 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Bewust niet:** geen wijziging aan `marketing/sites/jouwhockeystick.json`, aan `docs/orchestrator.md` of aan `src/seo/`. Termen uit een referentie-export staan niet als thema in de agenda; daarom is de schoenenvraag apart geëxporteerd.
 
 **Gecontroleerd:** `src/seo`-tests (205 geslaagd). De typecheck meldt alleen ontbrekende afbeeldingen die niets met deze wijziging te maken hebben.
+
+## 2026-12-06 — Artikel: zaalhockeyschoenen of gewone indoorschoenen (#131)
+
+**Wat:** `/kennis/zaalhockeyschoenen-of-indoorschoenen` (slug uit de brief, `publishedAt` 2026-11-05), in het thema Hockeyschoenen. Beantwoordt of je een echte zaalhockeyschoen nodig hebt: de zool (indoor, non-marking) en de pasvorm tellen, niet de naam. Legt uit wat non-marking is, hoe je het nagaat (winkel en zaal) en wat de melding "niet bevestigd dat de zool non-marking is" betekent (onze inschatting op de foto, of onbekend). De aantallen komen uit `src/catalog/shoes`. De schoenpagina's en de schoenenwijzer linken vanzelf naar het artikel (`shoeArticles.ts`).
+
+**Bewust niet:** geen "beste schoen", prijzen, maten, voorraad of modelclaims in vaste tekst; geen millimeterregel; geen zaalregels van bonden of zalen (alleen "kan per zaal verschillen"); geen advies bij pijn of blessure; geen herhaling van het stickartikel `veldstick-zaalhockey`, waar het artikel naar linkt.
