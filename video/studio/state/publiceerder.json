@@ -1159,7 +1159,6 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261216-maat-niet-op-leeftijd-youtube-cover.png"
         }
       },
-      "fout": null,
       "kanalen": {
         "reels": {
           "id": 456504784,
@@ -1185,7 +1184,8 @@
           "moment": "2026-12-16T17:00:00",
           "op": "2026-12-06T15:32:01Z"
         }
-      }
+      },
+      "fout": "Dubbel in Metricool: per kanaal staat nog een tweede post van deze video, niet in de stand. Verwijder die handmatig in Metricool."
     },
     "videos/20261218-zaal-10-cm": {
       "render": {
@@ -1233,13 +1233,13 @@
       }
     }
   },
-  "laatsteRun": "2026-12-06T15:32:36Z",
+  "laatsteRun": "2026-12-06T15:33:29Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 24,
     "grens": 100
   },
-  "wijziging": "2f82d6d6-a9bc-4f99-946d-67c58130169d",
+  "wijziging": "97761be5-f7a2-4897-96d8-d2281384cd5a",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
