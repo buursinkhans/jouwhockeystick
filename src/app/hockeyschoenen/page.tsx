@@ -11,6 +11,7 @@ import { TrackedBlock } from '@/components/catalog/TrackedBlock';
 import { FitCheck } from '@/components/shoes/FitCheck';
 import { ShoeArticleLinks } from '@/components/shoes/ShoeArticleLinks';
 import { shoeArticleLink, shoeArticleLinks } from '@/content/shoeArticles';
+import { CardClickTracking } from '@/components/catalog/CardClickTracking';
 import { ShoeCard } from '@/components/shoes/ShoeCard';
 import { PageBody, PageHeader } from '@/components/ui/PageHeader';
 import { CampaignNote } from '@/components/campaign/CampaignNote';
@@ -89,7 +90,7 @@ export default async function HockeyschoenenPage({
           {chosen ? (
             // With a choice made: the shoes that fit, nine per segment, the rest one click away.
             <div className="mt-10">
-              <ShoeResults ladders={buildLadders(lines, filters, deps)} budget={budget} cap={budget ? undefined : 9} moreHref={(segment) => `${SHOES_PATH}${filterQuery({ ...filters, budget: segment })}`} />
+              <ShoeResults ladders={buildLadders(lines, filters, deps)} budget={budget} filtered cap={budget ? undefined : 9} moreHref={(segment) => `${SHOES_PATH}${filterQuery({ ...filters, budget: segment })}`} />
             </div>
           ) : (
             <section aria-labelledby="merken-kop" className="mt-10">
@@ -109,13 +110,15 @@ export default async function HockeyschoenenPage({
             {checked.length === 0 ? (
               <p className="mt-4 text-inkt/80">{HOCKEYSCHOENEN.checked.none}</p>
             ) : (
-              <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {checked.map((shoe) => (
-                  <li key={shoe.slug}>
-                    <ShoeCard shoe={shoe} />
-                  </li>
-                ))}
-              </ul>
+              <CardClickTracking page="hockeyschoenen" filtered={false}>
+                <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {checked.map((shoe) => (
+                    <li key={shoe.slug} data-slug={shoe.slug} data-checked="true" data-brand={shoe.brand} data-type="schoen">
+                      <ShoeCard shoe={shoe} />
+                    </li>
+                  ))}
+                </ul>
+              </CardClickTracking>
             )}
           </section>
         </TrackedBlock>

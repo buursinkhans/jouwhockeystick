@@ -6,8 +6,33 @@
  * page or from an article; they are not a measure of their own.
  */
 
-/** Looking at a product, before any shop or comparison is involved. */
-export const PRODUCT_INTEREST_EVENTS = ['product_card_click', 'brand_stick_click', 'advice_product_viewed'] as const;
+/**
+ * Active interest in a product: the visitor clicked through to its page, before any shop or comparison is
+ * involved. `product_card_click` is the one event for it on every list (/sticks, /zaalsticks, /hockeyschoenen,
+ * /zoeken) and in the advices (page 'stickwijzer' and 'schoenwijzer'); `brand_stick_click` is the same click on a
+ * brand page under /merken. Until opdracht 04 (2026-12-06) the list also held `advice_product_viewed`, which
+ * fires for every product an advice shows, clicked or not: that is a product shown, not interest, and it moved
+ * to ADVICE_PRODUCT_SHOWN_EVENT. `product_card_click` had only /zaalsticks before that date, so a count of
+ * product interest over a period that spans it is not comparable per page (docs/audits/posthog-2027-phase04-handover.md).
+ */
+export const PRODUCT_INTEREST_EVENTS = ['product_card_click', 'brand_stick_click'] as const;
+
+/**
+ * A product an advice showed: one event per advised stick, sent when the advice appears (stick advice only; the
+ * schoenwijzer has none). Not interest. Counting it as interest would turn every finished advice into several
+ * "interested" sessions.
+ */
+export const ADVICE_PRODUCT_SHOWN_EVENT = 'advice_product_viewed';
+
+/**
+ * The two advice tools and their one canonical pair of events: `quiz_start` and `quiz_complete`, with
+ * `quiz` = 'stick' or 'schoen' (absent on a stickwijzer event from before 2026-11-01: that is 'stick').
+ * The stickwijzer also sends the older `advice_started` and `advice_completed` for the same moments (they feed
+ * Simple Analytics and the first KPI series). They are the same visits counted twice: never add them to
+ * `quiz_*`. The schoenwijzer has only `quiz_*`.
+ */
+export const WIJZER_CANONICAL_EVENTS = { start: 'quiz_start', complete: 'quiz_complete' } as const;
+export const WIJZER_LEGACY_DUPLICATE_EVENTS = ['advice_started', 'advice_completed'] as const;
 
 /** Using a filter. It says what the visitor wants, not that anything was compared. */
 export const FILTER_USE_EVENTS = ['catalog_filter', 'shoe_filter', 'filtered_product_view'] as const;

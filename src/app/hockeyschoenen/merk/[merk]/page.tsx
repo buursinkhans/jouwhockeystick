@@ -96,7 +96,7 @@ export default async function ShoeBrandPage({ params, searchParams }: Params) {
         />
 
         <div className="mt-10">
-          <ShoeResults ladders={ladders} budget={budget} />
+          <ShoeResults ladders={ladders} budget={budget} filtered={Object.keys(filters).length > 0} />
         </div>
 
         <p className="mt-10 max-w-3xl text-inkt/80">{SHOE_BRAND_TEXT.explanation}</p>

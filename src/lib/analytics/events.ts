@@ -179,6 +179,13 @@ export type AnalyticsEvent =
       budget?: string;
       bow?: string;
       brand?: string;
+      /**
+       * Added in opdracht 04 (2026-12-06), on `source: 'form'` only: the names of the fields the visitor changed
+       * on the form, comma separated, empty when none ("Toon sticks" on the values the form opened with, such as the
+       * preselected length and budget). The other fields were filled in already, not chosen. Names only, no values.
+       * A merkknop click is always a choice. Absent on events from before this date: unknown, not "none".
+       */
+      changed?: string;
     }
   | {
       /**
@@ -229,14 +236,26 @@ export type AnalyticsEvent =
     }
   | {
       /**
-       * A click on a stick card that opens its page (2026-11-09). Position in
-       * the list as shown (1 = top); `filtered` = on a filtered list.
+       * A click on a card or an advised product that opens its own page: the one event for "active product
+       * interest" (2026-11-09 on /zaalsticks; extended in opdracht 04, 2026-12-06). `page` is the list the card
+       * sits in: 'zaalsticks', 'sticks', 'hockeyschoenen' (the overview, the brand pages and the price
+       * ladders), 'zoeken' (the results on /zoeken, sticks and shoes in their own list) or, for an advised
+       * product, 'stickwijzer' or 'schoenwijzer'. Position in the list as shown (1 = top; in an advice its
+       * place in the advice). `filtered` = on a filtered list. A product that was only shown (a card in view, an
+       * advised product) is not interest: that is `advice_product_viewed` or nothing, never this event.
+       * Brand pages under /merken keep `brand_stick_click`, so a click is never counted twice. Opdracht 04
+       * added `productSlug`, `productType`, `brand` and `adviceRole`; older clicks have none of them.
        */
       name: 'product_card_click';
-      page: 'zaalsticks';
+      page: 'zaalsticks' | 'sticks' | 'hockeyschoenen' | 'zoeken' | 'stickwijzer' | 'schoenwijzer';
       position: number;
       checked: boolean;
       filtered: boolean;
+      productSlug?: string;
+      productType?: 'stick' | 'schoen';
+      brand?: string;
+      /** Only in an advice: the role of the advised product ('best_match' and so on, the same keys as on retailer_click). */
+      adviceRole?: string;
     }
   | {
       /** "Vergelijk deze stick" ticked or unticked on a card (2026-11-09); count = sticks selected after it. */

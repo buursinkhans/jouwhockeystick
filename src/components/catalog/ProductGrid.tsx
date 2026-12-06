@@ -21,7 +21,7 @@ export function ProductGrid({
   return (
     <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {products.map((product) => (
-        <li key={product.slug} className="h-full" data-slug={product.slug} data-checked={!product.feedImport}>
+        <li key={product.slug} className="h-full" data-slug={product.slug} data-checked={!product.feedImport} data-brand={product.brand} data-type="stick">
           <ProductCard product={product} placement={placement} showLengths={showLengths} />
         </li>
       ))}
