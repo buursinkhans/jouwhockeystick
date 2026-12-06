@@ -66,6 +66,23 @@ Te klein of zonder vast patroon (niet gelezen): hockeystick junior, welke maat h
 
 Te klein of zonder vast patroon (niet gelezen): brabo hockeystick, grays hockeystick, jdh hockeystick, nike hockeystick, osaka hockeystick, princess hockeystick.
 
+### schoenen
+
+| Term | Piekmaanden | Betrouwbaarheid |
+|---|---|---|
+| hockeyschoenen | maart; augustus tot en met september | goed |
+| hockeyschoenen adidas | maart; juni; augustus tot en met september | richting |
+| hockeyschoenen asics | maart; augustus tot en met september | richting |
+| hockeyschoenen kind | maart; mei; augustus tot en met september | richting |
+| zaalschoenen hockey | november tot en met december | richting |
+
+- **Golf van maart.** Voorbereiden ongeveer 4 jan t/m 1 feb, zodat het klaar staat voor maart.
+- **Golf van mei tot en met juni.** Voorbereiden ongeveer 6 mrt t/m 3 apr, zodat het klaar staat voor mei.
+- **Golf van augustus tot en met september.** Voorbereiden ongeveer 6 jun t/m 4 jul, zodat het klaar staat voor augustus.
+- **Golf van november tot en met december.** Voorbereiden ongeveer 6 sep t/m 4 okt, zodat het klaar staat voor november.
+
+Te klein of zonder vast patroon (niet gelezen): hockeyschoenen nike.
+
 ### zaal
 
 | Term | Piekmaanden | Betrouwbaarheid |
