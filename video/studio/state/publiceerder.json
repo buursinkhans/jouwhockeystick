@@ -1131,8 +1131,10 @@
     "videos/20261216-maat-niet-op-leeftijd": {
       "render": {
         "gestart": "2026-12-06T15:25:55Z",
-        "klaar": "2026-12-06T15:29:10Z"
+        "klaar": "2026-12-06T15:40:42Z"
       },
+      "kanalen": {},
+      "fout": null,
       "media": {
         "reel": {
           "name": "20261216-maat-niet-op-leeftijd-reel.mp4",
@@ -1158,45 +1160,18 @@
           "name": "20261216-maat-niet-op-leeftijd-youtube-cover.png",
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261216-maat-niet-op-leeftijd-youtube-cover.png"
         }
-      },
-      "kanalen": {
-        "reels": {
-          "id": 456504784,
-          "uuid": "-3418604595255623032",
-          "moment": "2026-12-16T19:30:00",
-          "op": "2026-12-06T15:32:01Z"
-        },
-        "shorts": {
-          "id": 456505129,
-          "uuid": "2131838009291262480",
-          "moment": "2026-12-16T19:30:00",
-          "op": "2026-12-06T15:32:01Z"
-        },
-        "tiktok": {
-          "id": 456505618,
-          "uuid": "-6425399561884252874",
-          "moment": "2026-12-16T19:30:00",
-          "op": "2026-12-06T15:32:01Z"
-        },
-        "youtube": {
-          "id": 456505892,
-          "uuid": "-6311357475147788923",
-          "moment": "2026-12-16T17:00:00",
-          "op": "2026-12-06T15:32:01Z"
-        }
-      },
-      "fout": "Dubbel in Metricool: per kanaal staat nog een tweede post van deze video, niet in de stand. Verwijder die handmatig in Metricool."
+      }
     },
     "videos/20261218-zaal-10-cm": {
       "render": {
-        "gestart": "2026-12-06T15:27:04Z"
+        "gestart": "2026-12-06T15:40:42Z"
       },
       "fout": null
     },
     "posts/20261217-kerstcadeau-veld-of-zaal": {
       "render": {
-        "gestart": "2026-12-06T15:27:06Z",
-        "klaar": "2026-12-06T15:30:05Z"
+        "gestart": "2026-12-06T15:27:05Z",
+        "klaar": "2026-12-06T15:40:42Z"
       },
       "fout": null,
       "media": {
@@ -1222,14 +1197,6 @@
             "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261217-kerstcadeau-veld-of-zaal-5.png"
           }
         ]
-      },
-      "kanalen": {
-        "insta": {
-          "id": 456505571,
-          "uuid": "-6539700780487983057",
-          "moment": "2026-12-17T19:30:00",
-          "op": "2026-12-06T15:32:00Z"
-        }
       }
     }
   },
@@ -1239,7 +1206,7 @@
     "gebruikt": 24,
     "grens": 100
   },
-  "wijziging": "97761be5-f7a2-4897-96d8-d2281384cd5a",
+  "wijziging": "821d2bb8-2c45-4e17-9ffe-8ae164061928",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
