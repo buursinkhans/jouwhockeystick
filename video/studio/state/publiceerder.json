@@ -1072,7 +1072,7 @@
     "videos/20261209-sticks-vergelijken": {
       "render": {
         "gestart": "2026-12-06T15:25:50Z",
-        "klaar": "2026-12-06T15:27:10Z"
+        "klaar": "2026-12-06T15:29:10Z"
       },
       "media": {
         "reel": {
@@ -1100,37 +1100,39 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-youtube-cover.png"
         }
       },
-      "kanalen": {
-        "reels": {
-          "id": 456501808,
-          "uuid": "-1869074572778386434",
-          "moment": "2026-12-09T19:30:00",
-          "op": "2026-12-06T15:27:00Z"
-        },
-        "shorts": {
-          "id": 456501829,
-          "uuid": "7955046136173576487",
-          "moment": "2026-12-09T19:30:00",
-          "op": "2026-12-06T15:27:00Z"
-        },
-        "tiktok": {
-          "id": 456501843,
-          "uuid": "-3954247823385081641",
-          "moment": "2026-12-09T19:30:00",
-          "op": "2026-12-06T15:27:00Z"
-        },
-        "youtube": {
-          "id": 456501883,
-          "uuid": "-6529041513304538047",
-          "moment": "2026-12-09T17:00:00",
-          "op": "2026-12-06T15:27:00Z"
-        }
-      },
+      "kanalen": {},
       "fout": null
     },
     "videos/20261216-maat-niet-op-leeftijd": {
       "render": {
-        "gestart": "2026-12-06T15:27:03Z"
+        "gestart": "2026-12-06T15:25:55Z",
+        "klaar": "2026-12-06T15:29:10Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261216-maat-niet-op-leeftijd-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261216-maat-niet-op-leeftijd-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261216-maat-niet-op-leeftijd-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261216-maat-niet-op-leeftijd-reel-cover.png"
+        },
+        "short": {
+          "name": "20261216-maat-niet-op-leeftijd-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261216-maat-niet-op-leeftijd-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261216-maat-niet-op-leeftijd-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261216-maat-niet-op-leeftijd-short-cover.png"
+        },
+        "uitleg": {
+          "name": "20261216-maat-niet-op-leeftijd-youtube.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261216-maat-niet-op-leeftijd-youtube.mp4"
+        },
+        "uitlegCover": {
+          "name": "20261216-maat-niet-op-leeftijd-youtube-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261216-maat-niet-op-leeftijd-youtube-cover.png"
+        }
       },
       "kanalen": {},
       "fout": null
@@ -1154,7 +1156,7 @@
     "gebruikt": 18,
     "grens": 100
   },
-  "wijziging": "ebecbe6f-f1d3-4bd0-bd28-68b655271f34",
+  "wijziging": "6d8edb95-133d-4431-9b65-98d7975573d9",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
