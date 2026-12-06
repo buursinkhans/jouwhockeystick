@@ -1072,8 +1072,9 @@
     "videos/20261209-sticks-vergelijken": {
       "render": {
         "gestart": "2026-12-06T15:24:34Z",
-        "klaar": "2026-12-06T15:25:40Z"
+        "klaar": "2026-12-06T15:25:49Z"
       },
+      "fout": null,
       "media": {
         "reel": {
           "name": "20261209-sticks-vergelijken-reel.mp4",
@@ -1099,8 +1100,7 @@
           "name": "20261209-sticks-vergelijken-youtube-cover.png",
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-youtube-cover.png"
         }
-      },
-      "fout": null
+      }
     }
   },
   "laatsteRun": "2026-12-06T15:25:30.162Z",
@@ -1109,7 +1109,7 @@
     "gebruikt": 14,
     "grens": 100
   },
-  "wijziging": "5418478a-d065-4626-9355-1510c0d1a126",
+  "wijziging": "3ce94daa-2d61-4e31-902d-111529b63aa0",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
