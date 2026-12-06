@@ -851,7 +851,7 @@
     },
     "posts/20261208-geschiedenis-bow-regels": {
       "render": {
-        "klaar": "2026-12-04T03:08:44Z"
+        "klaar": "2026-12-06T04:09:05Z"
       },
       "media": {
         "slides": [
@@ -877,14 +877,7 @@
           }
         ]
       },
-      "fout": null,
-      "kanalen": {
-        "insta": {
-          "id": 443549594,
-          "uuid": "-2361942060607586168",
-          "moment": "2026-12-08T19:30:00"
-        }
-      }
+      "fout": null
     },
     "posts/20261215-geschiedenis-kunstgras-1976": {
       "render": {
@@ -1031,7 +1024,7 @@
     },
     "videos/20261211-junior-zaalsticks-midbow": {
       "render": {
-        "klaar": "2026-12-04T03:08:44Z"
+        "klaar": "2026-12-06T04:09:05Z"
       },
       "media": {
         "reel": {
@@ -1051,24 +1044,7 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261211-junior-zaalsticks-midbow-short-cover.png"
         }
       },
-      "fout": null,
-      "kanalen": {
-        "reels": {
-          "id": 445839463,
-          "uuid": "2602120435505187192",
-          "moment": "2026-12-11T19:30:00"
-        },
-        "shorts": {
-          "id": 445839778,
-          "uuid": "7450942903091478909",
-          "moment": "2026-12-11T19:30:00"
-        },
-        "tiktok": {
-          "id": 445840044,
-          "uuid": "7097412680585003473",
-          "moment": "2026-12-11T19:30:00"
-        }
-      }
+      "fout": null
     }
   },
   "laatsteRun": "2026-12-06T03:08:19Z",
@@ -1077,7 +1053,7 @@
     "gebruikt": 14,
     "grens": 100
   },
-  "wijziging": "run-20261206-0407",
+  "wijziging": "f91eb598-b2d2-4a0e-b608-fad74264729b",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
