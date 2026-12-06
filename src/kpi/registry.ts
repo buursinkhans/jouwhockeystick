@@ -54,7 +54,7 @@ export const KPI_REGISTRY: readonly KpiDefinition[] = [
   { id: 'WIN-01', name: 'Winkelvertoningen (viewport)', area: 'winkel', source: 'posthog', numerator: 'retailer_impression met trigger visible', denominator: NONE, calculation: 'Aantal, per winkel, plek en positie', trafficFilter: VISITOR, period: BIWEEKLY, since: 'Eerste volle dag na de livegang van opdracht 03', definitionVersion: 'v1', updates: 'dagelijks', limits: 'Niet mengen met klikken van voor de ingangsdatum. Drempel 50% en 500 ms is voorgesteld.', tier: 'detail', availability: 'nieuwe data nodig', events: ['retailer_impression'] },
   { id: 'WIN-02', name: 'Winkelklikken', area: 'winkel', source: 'posthog', numerator: 'retailer_click', denominator: NONE, calculation: 'Aantal, per winkel, plek en positie', trafficFilter: VISITOR, period: BIWEEKLY, since: '2026-10-06 (middenklik vanaf de eerste volle dag na de livegang van opdracht 02, zie Q10)', definitionVersion: 'v2', updates: 'dagelijks', limits: 'Ondergrens: blokkers en het contextmenu worden niet gemeten. Geen bewezen aankoop.', tier: 'management', availability: 'beschikbaar', events: ['retailer_click'] },
   { id: 'WIN-03', name: 'Klikken per 100 viewportvertoningen', area: 'winkel', source: 'posthog', numerator: 'Klikken bij viewportvertoningen (zelfde sessie, winkel, product, plek, positie, bedrag)', denominator: 'Viewportvertoningen', calculation: '100 x teller / noemer, met niveau indicatief, voorlopig of beter onderbouwd', trafficFilter: VISITOR, period: BIWEEKLY, since: 'Eerste volle dag na de livegang van opdracht 03', definitionVersion: 'v1', updates: 'wekelijks', limits: 'Geen percentage unieke bezoekers. Indicatief onder 100 vertoningen of 10 klikken; beter onderbouwd vanaf 500 en 30. Geen significantietoets.', tier: 'detail', availability: 'nieuwe data nodig', events: ['retailer_impression', 'retailer_click'] },
-  { id: 'CON-01', name: 'Commerciele sessieconversie', area: 'conversie', source: 'posthog', numerator: 'Relevante sessies met minstens een winkelklik', denominator: 'Relevante sessies (GRO-01)', calculation: 'Aandeel; per landingspagina, kanaal en funnel (Q01, F1 tot F7)', trafficFilter: VISITOR, period: BIWEEKLY, since: '2026-10-06', definitionVersion: 'v1', updates: 'dagelijks', limits: 'Commerciele intentie, geen aankoop. Geen unieke personen en geen meerdaagse attributie.', tier: 'management', availability: 'beschikbaar', events: ['$pageview', 'retailer_click'] },
+  { id: 'CON-01', name: 'Commerciële sessieconversie', area: 'conversie', source: 'posthog', numerator: 'Relevante sessies met minstens een winkelklik', denominator: 'Relevante sessies (GRO-01)', calculation: 'Aandeel; per landingspagina, kanaal en funnel (Q01, F1 tot F7)', trafficFilter: VISITOR, period: BIWEEKLY, since: '2026-10-06', definitionVersion: 'v1', updates: 'dagelijks', limits: 'Commerciele intentie, geen aankoop. Geen unieke personen en geen meerdaagse attributie.', tier: 'management', availability: 'beschikbaar', events: ['$pageview', 'retailer_click'] },
   { id: 'SEO-02', name: 'Google-vertoningen', area: 'seo-geo', source: 'search-console', numerator: 'Vertoningen in Google (Search Console)', denominator: NONE, calculation: 'Zoals Search Console het geeft, per periode en per pagina', trafficFilter: 'Niet van toepassing (Google-gegevens)', period: BIWEEKLY, since: '2026-10-06', definitionVersion: 'v1', updates: 'wekelijks', limits: 'Loopt ongeveer drie dagen achter. Alleen combineren met PostHog op geaggregeerd URL- en periodeniveau, nooit per persoon.', tier: 'management', availability: 'beschikbaar', events: [] },
   { id: 'SEO-06', name: 'Google-klikken', area: 'seo-geo', source: 'search-console', numerator: 'Klikken vanuit Google (Search Console)', denominator: NONE, calculation: 'Zoals Search Console het geeft, per periode en per pagina', trafficFilter: 'Niet van toepassing (Google-gegevens)', period: BIWEEKLY, since: '2026-10-06', definitionVersion: 'v1', updates: 'wekelijks', limits: 'Klikken in Google zijn geen sessies op de site: lees ze naast SEO-01. Loopt ongeveer drie dagen achter.', tier: 'management', availability: 'beschikbaar', events: [] },
   { id: 'SEO-07', name: 'Google: CTR en gemiddelde positie', area: 'seo-geo', source: 'search-console', numerator: 'Klikken (CTR); gemiddelde positie zoals Search Console die geeft', denominator: 'Vertoningen (CTR)', calculation: 'Zoals Search Console het geeft, per pagina en zoekopdracht', trafficFilter: 'Niet van toepassing (Google-gegevens)', period: BIWEEKLY, since: '2026-10-06', definitionVersion: 'v1', updates: 'wekelijks', limits: 'Seizoen (veld en zaal) werkt door in vertoningen: vergelijk met dezelfde periode van een jaar eerder zodra die er is, en lees positie en CTR apart.', tier: 'detail', availability: 'beschikbaar', events: [] },
@@ -69,4 +69,71 @@ export const KPI_REGISTRY: readonly KpiDefinition[] = [
   { id: 'SOC-01', name: 'Social media (Metricool)', area: 'social', source: 'metricool', numerator: 'Bereik en betrokkenheid zoals Metricool ze geeft', denominator: NONE, calculation: 'Overgenomen, niet herberekend', trafficFilter: 'Niet van toepassing', period: BIWEEKLY, since: '2026-10-06', definitionVersion: 'v1', updates: 'wekelijks', limits: 'Geen tweede Metricool bouwen; koppeling met sessies alleen via utm_source in PostHog (kanaal social).', tier: 'detail', availability: 'beschikbaar', events: [] },
   { id: 'DQ-01', name: 'Verkeerskwaliteit', area: 'datakwaliteit', source: 'posthog', numerator: 'Sessies buiten de groep visitor (technical, outside, ai_agent)', denominator: 'Alle sessies op de live site', calculation: 'Aandeel per groep (bestaande trafficGroupsQuery)', trafficFilter: 'Live site, alle groepen apart getoond', period: BIWEEKLY, since: '2026-12-06', definitionVersion: 'v1', updates: 'dagelijks', limits: 'Een sterke aanwijzing, geen bewijs.', tier: 'detail', availability: 'beschikbaar', events: ['$pageview'] },
   { id: 'DQ-02', name: 'Mogelijke meetafwijkingen', area: 'datakwaliteit', source: 'posthog', numerator: 'Dagen na de ingangsdatum met aanbodblokken maar zonder winkelvertoningen', denominator: 'Dagen na de ingangsdatum', calculation: 'Q10 en Q11', trafficFilter: VISITOR, period: BIWEEKLY, since: '2026-12-06', definitionVersion: 'v1', updates: 'dagelijks', limits: 'Een mogelijke afwijking, geen bewezen meetbreuk; een ontbrekende meting is geen nul. Paginaweergaven en aanbodblokken staan als context erbij.', tier: 'detail', availability: 'beschikbaar', events: ['$pageview', 'retailer_impression'] },
+];
+
+/**
+ * Where a number may be shown as a management figure (opdracht 05, the validation gate).
+ * - `bestaand`: the source runs in production and in the studio since before the gate (KPI Performance,
+ *   decision log 2026-11-27); shown normally.
+ * - `niet_gevalideerd`: never run against the real source, or content not checked: no number is shown.
+ * - `uitgevoerd`: ran, content not yet checked by a person: the number is shown, marked, without colour or target.
+ * - `gevalideerd`: independently checked (date in `sinds`): shown normally; small samples stay "indicatief".
+ * A state only changes in a reviewed commit with the date and who checked it.
+ */
+export type ValidationState = 'bestaand' | 'niet_gevalideerd' | 'uitgevoerd' | 'gevalideerd';
+export type Validation = { state: ValidationState; sinds: string | null; opmerking: string };
+
+const bestaand = (opmerking: string): Validation => ({ state: 'bestaand', sinds: '2026-11-27', opmerking });
+const nog = (opmerking: string): Validation => ({ state: 'niet_gevalideerd', sinds: null, opmerking });
+
+export const KPI_VALIDATION: Record<string, Validation> = {
+  'GRO-01': bestaand('Dagquery uit src/kpi/data.ts, in gebruik sinds KPI Performance.'),
+  'SEO-02': bestaand('Search Console per dag, in gebruik sinds KPI Performance.'),
+  'SEO-06': bestaand('Search Console per dag, in gebruik sinds KPI Performance.'),
+  'SEO-01': nog('Nieuwe query (organicQuery); nog niet in PostHog uitgevoerd.'),
+  'WIN-02': bestaand('Winkelklikken uit de dagquery; middenklik sinds opdracht 02 nog zonder eigen reeks.'),
+  'CON-01': bestaand('Bezoeken met klik gedeeld door bezoeken, uit de dagquery.'),
+  'AFF-01': nog('Transactieregister nog niet tegen de echte netwerken gelezen.'),
+  'AFF-02': nog('Transactieregister nog niet tegen de echte netwerken gelezen.'),
+};
+
+/** The same gate per analysis query of src/kpi/intelligence.ts (F, Q) and src/kpi/shopQueries.ts (C). All start as not validated. */
+export const QUERY_VALIDATION: Record<string, Validation> = Object.fromEntries([
+  ...['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'Q01', 'Q02', 'Q03', 'Q04', 'Q05', 'Q06', 'Q07', 'Q08', 'Q09', 'Q10', 'Q11'].map((id) => [id, nog('Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.')]),
+  // The shop analyses of opdracht 03: syntax checked then, on data without impressions (zero rows); no figure seen yet.
+  ...['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07', 'C08', 'C09'].map((id) => [id, nog('In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd.')]),
+]);
+
+/** The studio's own KPI keys (kpi.js) for the register ids that have one. The studio keeps its calculations, not its definitions. */
+export const STUDIO_KEYS: Record<string, string> = {
+  'SEO-02': 'vertoningen',
+  'SEO-06': 'googleKlikken',
+  'SEO-07': 'googleCtr',
+  'GRO-01': 'bezoeken',
+  'WIN-02': 'partnerKlikken',
+  'CON-01': 'partnerCtr',
+};
+
+/** The primary management KPIs in the order of the overview, with the group they sit in. */
+export const OVERVIEW_ROWS: readonly { id: string; groep: 'Groei & vindbaarheid' | 'Commercie & rendement'; studioKey: string | null }[] = [
+  { id: 'SEO-02', groep: 'Groei & vindbaarheid', studioKey: 'vertoningen' },
+  { id: 'SEO-06', groep: 'Groei & vindbaarheid', studioKey: 'googleKlikken' },
+  { id: 'GRO-01', groep: 'Groei & vindbaarheid', studioKey: 'bezoeken' },
+  { id: 'SEO-01', groep: 'Groei & vindbaarheid', studioKey: null },
+  { id: 'WIN-02', groep: 'Commercie & rendement', studioKey: 'partnerKlikken' },
+  { id: 'CON-01', groep: 'Commercie & rendement', studioKey: 'partnerCtr' },
+  { id: 'AFF-01', groep: 'Commercie & rendement', studioKey: null },
+  { id: 'AFF-02', groep: 'Commercie & rendement', studioKey: null },
+];
+
+/**
+ * Livegang, first observed event and first full measuring day per change, to be filled in after the real go-live
+ * (query Q10 and version.txt). Until then they are null and the studio says "nog niet vastgesteld": a planned
+ * deployment date is never a proven go-live. Only a reviewed commit fills these in, together with
+ * COMPARISON_DEFINITION_FROM (src/kpi/definitions.ts) when the real first full day differs from that date.
+ */
+export const MEASUREMENT_MOMENTS: readonly { fase: string; onderdeel: string; livegang: string | null; eersteEvent: string | null; eersteVolleDag: string | null }[] = [
+  { fase: '02', onderdeel: 'Herkomst en winkelklik (#389)', livegang: null, eersteEvent: null, eersteVolleDag: null },
+  { fase: '03', onderdeel: 'Winkelvertoningen (#391)', livegang: null, eersteEvent: null, eersteVolleDag: null },
+  { fase: '04', onderdeel: 'Kaartklik, filterkeuze en definities (#393)', livegang: null, eersteEvent: null, eersteVolleDag: null },
 ];

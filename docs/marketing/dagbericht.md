@@ -89,3 +89,11 @@ Managementoverzicht met de onderdelen Overzicht, Traffic, Engagement, Conversie 
 - Drempels aanpassen: `ANOMALY` en `RISER` in `src/marketing/dailyMetrics.ts`, met tests.
 - De workflow deelt de branch `social-state` met de Publiceerder (zelfde `concurrency`-groep); Netlify bouwt niet voor `video/`.
 - Secrets: dezelfde als het Conversie-rapport, het Search Console-rapport en het Bing-rapport. Er komt niets nieuws bij.
+
+## Management Overview, affiliatestatussen en weekanalyses (sinds 2026-12-07)
+
+Het onderdeel Overzicht van het tabblad KPI begint met acht rijen (zie `docs/audits/posthog-2027-phase05-handover.md`). Nieuwe delen in dezelfde versleutelde bestanden, zonder iets nieuws voor de geplande taak:
+
+- **`dagcijfers.json`, deel `kpi.organisch`:** organische sessies per dag, eigen query en eigen foutafhandeling. Deel `inzicht`: de wekelijkse analyses uit `inzicht.json` (workflow *Wekelijkse analyses*, maandag 05:17 UTC), op dezelfde manier ingevoegd als het SEO-rapport.
+- **`verkoop.json`, onderdelen `affiliate` en `snapshots`:** het transactieregister (één keer per dag aan de netwerken gevraagd, in de ochtendrun) met de samenvattingen per periode en maand, en de maandsnapshots. De workflow haalt eerst het vorige verkoopbestand op (`VORIG_VERKOOP`), zodat een transactie nooit twee keer telt. `AFFILIATE_LOOKBACK_DAYS` stelt het aantal dagen terugkijken in (30 tot 730, standaard 120).
+- Alles leesbare metadata blijft zonder cijfers; de opschoonworkflow weigert een leesbare `seo.json` of `inzicht.json`.

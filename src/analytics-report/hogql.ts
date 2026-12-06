@@ -49,3 +49,15 @@ export async function hogql(config: PosthogConfig, query: string, name: string):
   const body = (await response.json()) as { results?: unknown[][] };
   return body.results ?? [];
 }
+
+/** Like `hogql`, but with the column names of the answer, for a table the studio draws from the analysis queries. */
+export async function hogqlTable(config: PosthogConfig, query: string, name: string): Promise<{ kolommen: string[]; rijen: unknown[][] }> {
+  const response = await fetch(`${POSTHOG_UI_HOST}/api/projects/${config.projectId}/query/`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${config.key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query: { kind: 'HogQLQuery', query }, name }),
+  });
+  if (!response.ok) throw new Error(`PostHog-query mislukt (HTTP ${response.status})`);
+  const body = (await response.json()) as { results?: unknown[][]; columns?: unknown[] };
+  return { kolommen: (body.columns ?? []).map(String), rijen: body.results ?? [] };
+}

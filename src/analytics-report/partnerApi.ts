@@ -42,6 +42,20 @@ export async function bolRaw(token: string, period: Period): Promise<unknown> {
   return response.json();
 }
 
+/**
+ * The bol.com order report (Affiliate Reporting API v2, `order-report`): one row per order item with a status,
+ * `statusFinal`, `approvedForPayment` and `commission` (bol's own documentation, read 2026-12-06). Same token and
+ * the same date parameters as the promotion report. NOT yet run against the real API.
+ */
+export async function bolOrdersRaw(token: string, period: Period): Promise<unknown> {
+  const url = new URL('https://api.bol.com/marketing/affiliate/reports/v2/order-report');
+  url.searchParams.set('startDate', period.from);
+  url.searchParams.set('endDate', period.to);
+  const response = await fetch(url, { headers: { Accept: 'application/json', Authorization: `Bearer ${token}` } });
+  if (!response.ok) throw new Error(`bol orderrapport gaf HTTP ${response.status}`);
+  return response.json();
+}
+
 // --- TradeTracker affiliate web service (SOAP, session cookie) -----------
 
 const TT_ENDPOINT = 'https://ws.tradetracker.com/soap/affiliate';

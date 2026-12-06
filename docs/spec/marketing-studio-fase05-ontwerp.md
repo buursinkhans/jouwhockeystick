@@ -1,6 +1,16 @@
 # Opdracht 05: ontwerp Marketing Studio Intelligence Center
 
-**Status: ontwerp, wacht op goedkeuring van de eigenaar. Er is niets gebouwd.** Datum 2026-12-06. Branch `feature/marketing-studio-intelligence-center`, gebaseerd op de branch van PR #393 (fase 05 bouwt op het KPI-register en de queries daarvan).
+**Status (2026-12-07): goedgekeurd door de eigenaar en gebouwd in PR voor opdracht 05. Zie `docs/audits/posthog-2027-phase05-results.md` en `-handover.md`.** De tekst hieronder is het ontwerp zoals het ter goedkeuring lag; de afwijkingen bij de bouw staan in het volgende blok.
+
+**Afwijkingen bij de bouw (feiten uit de documentatie van de netwerken en uit de code):**
+
+- **bol.com levert wél een status per bestelregel.** De Affiliate Reporting API v2 heeft een orderrapport (`order-report`) met `status` (voorbeelden Open, Geaccepteerd, Geweigerd), `statusFinal`, `approvedForPayment` en `commission`. Onderdeel 5.1 hieronder zegt "geen status"; dat was onjuist. Het register leest dit orderrapport; het is nog niet tegen de echte API gedraaid. Verwachte dekking: 6 van 7 winkels.
+- **Odyssey (Decathlon)** geeft in `per-content` totalen met `accepted_commission`, `pending_commission` en `rejected_commission`, maar geen transacties; de eenheid is niet beschreven. Decathlon blijft onbekend tot een echt antwoord is gezien.
+- De statustabel staat in KPI › Omzet, niet in het tabblad Verkoop, en de paginatabel in KPI › Traffic, niet in het tabblad SEO (één plek per cijfer, geen dubbel scherm). De tabbladen Verkoop en SEO zijn ongewijzigd.
+- De organische sessies zijn een aparte query in een eigen deel (`kpi.organisch`); AI-referrals per platform zitten in analyse Q02 (kolom `ai_platform`).
+- Het register wordt één keer per dag aan de netwerken gevraagd (ochtendrun); de twee middagruns hergebruiken het register en rekenen alleen de samenvattingen opnieuw uit.
+- Zes SEO-kanscategorieën met uitgeschreven criteria (`src/seo/pageOpportunities.ts`) vervangen de vier kanslabels van onderdeel 3.3.
+ Datum 2026-12-06. Branch `feature/marketing-studio-intelligence-center`, gebaseerd op de branch van PR #393 (fase 05 bouwt op het KPI-register en de queries daarvan).
 
 Labels: **[FEIT]** aangetoond in code, data of GitHub; **[AANNAME]** niet aangetoond; **[HYPOTHESE]** te toetsen; **[AANBEVELING]** voorstel; **[BESLUIT NODIG]** de eigenaar kiest.
 

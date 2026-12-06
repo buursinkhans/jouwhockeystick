@@ -8,6 +8,7 @@
 (() => {
   'use strict';
   const K = window.JhsKpi;
+  const O = window.JhsOverview;
   const statusEl = document.getElementById('kp-status');
   const bar = document.getElementById('kp-bar');
   const body = document.getElementById('kp-body');
@@ -138,7 +139,7 @@
       if (date >= p.start && date <= p.end) { technisch += row.technisch; buiten += row.buitenEuropa; }
     }
     const rows = [
-      ['PostHog', m.range.sessies.last ? 't/m ' + day(m.range.sessies.last) : 'ontbreekt', 'bezoeken, Partner-CTR, engagement'],
+      ['PostHog', m.range.sessies.last ? 't/m ' + day(m.range.sessies.last) : 'ontbreekt', 'sessies, sessieconversie, engagement'],
       ['Google Search Console', m.range.google.last ? 't/m ' + day(m.range.google.last) : 'ontbreekt', 'klikken, vertoningen, CTR'],
       ['Partnerrapporten', m.salesRead ? 'gelezen ' + new Date(m.salesRead).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' }) : 'niet geopend', 'verkopen, omzet'],
     ];
@@ -191,6 +192,138 @@
     return '<div class="td-card kp-wide"><h3>Per partner en maand</h3><span class="sub">Voorlopig: goedgekeurd en nog te beoordelen samen, afgewezen orders niet.</span><table class="td-table"><thead><tr><th>Maand</th><th>Partner</th><th class="n">Kliks</th><th class="n">Orders</th><th class="n">Orderwaarde</th><th class="n">Commissie</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
   }
 
+  /* ---- Management Overview (opdracht 05) ---- */
+  const openRows = {};
+  const BRON = { posthog: 'PostHog', 'search-console': 'Google Search Console', bing: 'Bing', 'affiliate-netwerken': 'Affiliatenetwerken', metricool: 'Metricool', 'simple-analytics': 'Simple Analytics' };
+  const fmt = (r, v) => {
+    if (v === null || v === undefined) return '–';
+    return r.eenheid === 'eur' ? eur.format(v) : r.eenheid === 'pct' ? nf1.format(v) + '%' : nf.format(v);
+  };
+  const changeText = (r) => {
+    if (!r.verschil) return r.waarde === null ? '' : 'geen vergelijking';
+    if (r.verschil.soort === 'nieuw') return 'nieuw';
+    const sign = r.verschil.waarde > 0 ? '+' : '';
+    return r.verschil.soort === 'punt' ? sign + nf1.format(r.verschil.waarde) + ' punt' : sign + r.verschil.waarde + '%';
+  };
+  function spark(points) {
+    const real = points.filter((x) => x !== null);
+    if (real.length < 2) return '<svg class="ov-spark" aria-hidden="true"></svg>';
+    const min = Math.min(...real);
+    const max = Math.max(...real);
+    const x = (i) => (i / (points.length - 1)) * 86 + 1;
+    const y = (v) => (max === min ? 12 : 22 - ((v - min) / (max - min)) * 20);
+    const segments = [];
+    let cur = [];
+    points.forEach((v, i) => { if (v === null) { if (cur.length) segments.push(cur); cur = []; } else cur.push(x(i).toFixed(1) + ',' + y(v).toFixed(1)); });
+    if (cur.length) segments.push(cur);
+    return '<svg class="ov-spark" viewBox="0 0 88 24" aria-hidden="true">' + segments.map((s) => '<polyline points="' + s.join(' ') + '"/>').join('') + '</svg>';
+  }
+  function overviewRow(r) {
+    const hidden = r.waarde === null;
+    const value = hidden ? '<span class="ov-val na">' + esc(r.poort || r.reden || 'Geen gegevens') + '</span>' : '<span class="ov-val">' + esc(fmt(r, r.waarde)) + (r.noemer !== null && r.teller !== null ? '<span class="sub">' + esc(nf.format(r.teller) + ' van ' + nf.format(r.noemer)) + '</span>' : '') + '</span>';
+    const source = r.definitie ? (BRON[r.definitie.bron] || r.definitie.bron) : '';
+    const sub = [source, r.peildatum ? 'stand ' + day(r.peildatum) : ''].filter(Boolean).join(' · ');
+    const cover = r.dekking ? '<span class="pill">' + r.dekking.winkelsMet + ' van ' + r.dekking.winkelsTotaal + ' winkels met status</span>' : '';
+    const labels = r.labels.map((l) => '<span class="pill">' + esc(l) + '</span>').join('') + cover;
+    const d = r.definitie;
+    const detail = '<div class="ov-detail">' +
+      (r.reden ? '<span>' + esc(r.reden) + '</span>' : '') +
+      (r.vorige !== null ? '<span><b>Vorige periode:</b> ' + esc(fmt(r, r.vorige)) + '</span>' : '') +
+      (d ? '<span><b>Teller:</b> ' + esc(d.teller) + '</span><span><b>Noemer:</b> ' + esc(d.noemer) + '</span><span><b>Beperkingen:</b> ' + esc(d.beperkingen) + '</span><span><b>Definitie:</b> ' + esc(d.versie) + ' · ' + esc(r.id) + ' · bijgewerkt ' + esc(d.frequentie) + '</span>' : '') +
+      (r.opmerking ? '<span><b>Validatie:</b> ' + esc(r.opmerking) + '</span>' : '') +
+      (r.dekking && r.dekking.zonder.length ? '<span><b>Zonder status:</b> ' + esc(r.dekking.zonder.join(', ')) + '</span>' : '') +
+      '</div>';
+    return '<details class="ov-item" data-row="' + esc(r.id) + '"' + (openRows[r.id] ? ' open' : '') + '><summary><span class="ov-name"><b>' + esc(r.naam) + '</b><span class="sub">' + esc(sub) + '</span></span>' + value + '<span class="ov-delta">' + esc(changeText(r)) + '</span>' + spark(r.trend) + '<span class="ov-labels">' + labels + '</span></summary>' + detail + '</details>';
+  }
+  function overviewBlock(c, v) {
+    const today = K.addDays(yesterday(), 1);
+    const o = O.overview(c, v, periodKind, today);
+    return '<div class="ov">' + o.groepen.map((g) => '<h3>' + esc(g.naam) + '</h3>' + g.rijen.map(overviewRow).join('')).join('') + '</div>' +
+      '<div class="ov-reserve"><div class="td-card"><h3>Managementreview</h3><span class="sub">Hier komt de laatste ChatGPT-review, met de datum van de review los van de datum van de cijfers. Beschikbaar in fase 06.</span></div>' +
+      '<div class="td-card"><h3>Top 3 acties</h3><span class="sub">Hier komen de drie prioritaire verbeteracties met opvolging en resultaat. Vertrouwelijke acties blijven privé. Beschikbaar in fase 06.</span></div></div>';
+  }
+  function qualityBlock(c, v) {
+    const q = O.quality(c, v, K.addDays(yesterday(), 1));
+    const mm = (q.meetmomenten || []).map((x) => '<tr><td class="q">Fase ' + esc(x.fase) + ': ' + esc(x.onderdeel) + '</td><td>' + esc(x.livegang || 'nog niet vastgesteld') + '</td><td>' + esc(x.eersteEvent || 'nog niet vastgesteld') + '</td><td>' + esc(x.eersteVolleDag || 'nog niet vastgesteld') + '</td></tr>').join('');
+    const verkeer = q.verkeer ? nf.format(q.verkeer.relevant) + ' relevante sessies; buiten het filter: ' + nf.format(q.verkeer.technisch) + ' technisch, ' + nf.format(q.verkeer.buitenEuropa) + ' buiten Europa (' + nf1.format(q.verkeer.aandeelUitgesloten * 100) + '%). Gefilterde sessies zijn geen bewezen menselijke bezoekers.' : 'Geen verkeerscijfers.';
+    const val = (o) => nf.format(o.gevalideerd) + ' gevalideerd, ' + nf.format(o.bestaand) + ' bestaand, ' + nf.format(o.uitgevoerd) + ' uitgevoerd, ' + nf.format(o.niet_gevalideerd) + ' niet gevalideerd';
+    return '<details class="td-card kp-wide"><summary><b>Datakwaliteit</b> · ' + esc(q.bronnen.filter((b) => b.status === 'mislukt' || b.status === 'verouderd').length ? 'aandacht nodig' : 'geen meldingen') + '</summary>' +
+      '<table class="td-table"><thead><tr><th>Bron</th><th>Stand</th><th>Toelichting</th></tr></thead><tbody>' + q.bronnen.map((b) => '<tr><td class="q">' + esc(b.bron) + '</td><td>' + esc(b.status) + '</td><td>' + esc(b.detail) + '</td></tr>').join('') + '</tbody></table>' +
+      '<span class="sub">' + esc(verkeer) + '</span>' +
+      '<span class="sub">KPI\'s: ' + esc(val(q.validatie.kpis)) + '. Queries: ' + esc(val(q.validatie.queries)) + '. Een dag zonder winkelklikken of vertoningen is niet automatisch een meetfout; een gemeten nul, geen gegevens, nog niet opgehaald, niet gevalideerd en onvoldoende waarnemingen worden apart genoemd.</span>' +
+      '<table class="td-table"><thead><tr><th>Wijziging</th><th>Livegang</th><th>Eerste waargenomen event</th><th>Eerste volledige meetdag</th></tr></thead><tbody>' + mm + '</tbody></table>' +
+      '<span class="sub">' + esc(q.volume) + '</span></details>';
+  }
+  function affiliateCard(v) {
+    if (!v) return '<div class="td-card kp-wide"><h3>Affiliate: transacties en commissie per status</h3><span class="sub">Open de verkoopcijfers op het tabblad <a href="#verkoop">Verkoop</a>.</span></div>';
+    const p = O.affiliatePeriods(v, periodKind);
+    if (!p) return '<div class="td-card kp-wide"><h3>Affiliate: transacties en commissie per status</h3><span class="sub">Nog geen transactieregister voor deze periode.</span></div>';
+    const g = O.gate('AFF-01');
+    const row = (label, t) => '<tr><td class="q">' + esc(label) + '</td><td class="n">' + nf.format(t.aantal) + '</td><td class="n">' + (t.commissie === null ? '–' : eur.format(t.commissie)) + '</td><td class="n">' + (t.commissieOnbekend ? nf.format(t.commissieOnbekend) + ' zonder bedrag' : '') + '</td></tr>';
+    const n = p.now;
+    const dk = p.dekking;
+    return '<div class="td-card kp-wide"><h3>Affiliate: transacties en commissie per status</h3>' +
+      '<span class="sub">Stand van ' + esc((v.affiliate.gemaakt || '').slice(0, 10)) + ', transacties geregistreerd van ' + esc(day(p.van)) + ' t/m ' + esc(day(p.tot)) + '. Goedgekeurd is niet hetzelfde als uitbetaald. ' + (g.state === 'gevalideerd' || g.state === 'bestaand' ? '' : esc(O.GATE_TEXT[g.state] === 'Nog niet gevalideerd: geen cijfer getoond.' ? 'Nog niet gecontroleerd tegen de netwerken.' : O.GATE_TEXT[g.state])) + '</span>' +
+      '<table class="td-table"><thead><tr><th>Status</th><th class="n">Transacties</th><th class="n">Commissie</th><th class="n"></th></tr></thead><tbody>' +
+      row('Geregistreerd', n.geregistreerd) + row('In afwachting', n.in_afwachting) + row('Goedgekeurd', n.goedgekeurd) + row('Afgekeurd', n.afgekeurd) + row('Onbekende status', n.onbekend) + row('Uitbetaald (alleen waar het netwerk het meldt)', n.uitbetaald) +
+      '</tbody></table>' +
+      '<span class="sub">Dekking: ' + dk.winkels.met.length + ' van ' + dk.winkels.totaal + ' winkels met status per transactie' + (dk.winkels.zonder.length ? ' (zonder: ' + esc(dk.winkels.zonder.join(', ')) + ')' : '') + '; ' + (dk.transacties.aandeel === null ? 'geen transacties' : nf1.format(dk.transacties.aandeel * 100) + '% van de transacties met bekende status') + '. ' + (dk.volledig ? '' : 'Gedeeltelijke netwerkdekking: dit is niet het volledige resultaat. ') + 'Winkelomzet, affiliatecommissie en eigen omzet zijn drie verschillende zaken: de affiliatecommissie is onze eigen omzet; eigen productverkopen zijn er niet.</span></div>';
+  }
+
+  /* ---- the weekly analyses (opdracht 05): tables from the sealed part `inzicht`, behind the validation gate ---- */
+  const QUERY_TABS = {
+    traffic: ['Q02'],
+    engagement: ['Q05', 'Q06', 'F2', 'F3', 'Q03', 'Q04', 'Q07', 'Q08', 'Q09'],
+    conversie: ['F1', 'F4', 'F5', 'F6', 'F7'],
+    omzet: ['C02', 'C01', 'C03', 'C04', 'C05', 'C06', 'C09', 'C08', 'C07'],
+  };
+  const heading = (name) => String(name).replace(/_/g, ' ');
+  const cellText = (v) => (v === null || v === undefined ? '–' : typeof v === 'number' ? (Number.isInteger(v) ? nf.format(v) : nf1.format(v)) : esc(v));
+  function insightPanel(c, id) {
+    const R = window.JhsRegistry;
+    const reg = R && R.queries && R.queries[id];
+    if (!reg) return '';
+    const state = reg.validatie ? reg.validatie.state : 'niet_gevalideerd';
+    const part = c && c.inzicht;
+    const head = '<h3>' + esc(reg.titel) + '</h3><span class="sub">' + esc(reg.let_op) + '</span>';
+    const wrap = (inner) => '<div class="td-card kp-wide">' + head + inner + '</div>';
+    if (!part) return wrap('<span class="sub">Nog niet opgehaald: de wekelijkse analyse heeft nog niet gedraaid.</span>');
+    if (!part.ok) return wrap('<span class="sub">Mislukt: ' + esc(part.reden) + '</span>');
+    const q = part.value.queries[id];
+    if (!q) return wrap('<span class="sub">Niet in de laatste wekelijkse run.</span>');
+    if (!q.ok) return wrap('<span class="sub">Mislukt in de laatste run: ' + esc(q.reden) + '</span>');
+    if (state === 'niet_gevalideerd') return wrap('<span class="sub">Nog niet gevalideerd: geen cijfers getoond. ' + esc(reg.validatie && reg.validatie.opmerking || '') + '</span>');
+    const rows = q.tabel.rijen.slice(0, 15);
+    const mark = state === 'uitgevoerd' ? ' · nog niet gecontroleerd' : '';
+    return wrap('<span class="sub">' + esc(day(q.periode.start)) + ' t/m ' + esc(day(q.periode.end)) + ' · gemaakt ' + esc(day((part.value.gemaakt || '').slice(0, 10))) + mark + '</span>' +
+      '<table class="td-table"><thead><tr>' + q.tabel.kolommen.map((k) => '<th>' + esc(heading(k)) + '</th>').join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + r.map((v) => '<td>' + cellText(v) + '</td>').join('') + '</tr>').join('') + '</tbody></table>' +
+      (q.tabel.rijen.length > rows.length ? '<span class="sub">Eerste ' + rows.length + ' van ' + q.tabel.rijen.length + ' rijen.</span>' : ''));
+  }
+  const panels = (c, tab) => (QUERY_TABS[tab] || []).map((id) => insightPanel(c, id)).join('');
+
+  /* Growth chances per landing page: Google figures and, once Q01 may be shown, the organic figures, joined on path only. */
+  function pagesCard(c) {
+    const part = c && c.inzicht;
+    const head = '<h3>Groeikansen per landingspagina</h3><span class="sub">Google-klikken zijn geen sessies in PostHog. Samengevoegd op pagina en periode, nooit op personen. Een AI-referral bewijst geen vermelding in een AI-antwoord; AI-agentverkeer is geen reguliere commerciële sessie.</span>';
+    if (!part) return '<div class="td-card kp-wide">' + head + '<span class="sub">Nog niet opgehaald: de wekelijkse analyse heeft nog niet gedraaid.</span></div>';
+    if (!part.ok) return '<div class="td-card kp-wide">' + head + '<span class="sub">Mislukt: ' + esc(part.reden) + '</span></div>';
+    const p = part.value.paginas;
+    if (!p.ok) return '<div class="td-card kp-wide">' + head + '<span class="sub">Mislukt: ' + esc(p.reden || '') + '</span></div>';
+    const q01 = window.JhsRegistry && window.JhsRegistry.queries.Q01 && window.JhsRegistry.queries.Q01.validatie.state;
+    const organic = q01 && q01 !== 'niet_gevalideerd';
+    const rows = p.rijen.slice(0, 25).map((r) => {
+      const g = r.google;
+      const o = r.organisch;
+      return '<tr><td class="q">' + esc(r.pagina) + '</td>' +
+        '<td class="n">' + (g ? nf.format(g.vertoningen) : '–') + '</td><td class="n">' + (g ? nf.format(g.klikken) : '–') + '</td><td class="n">' + (g && g.ctr !== null ? nf1.format(g.ctr * 100) + '%' : '–') + '</td><td class="n">' + (g ? nf1.format(g.positie) : '–') + '</td>' +
+        (organic ? '<td class="n">' + (o ? nf.format(o.sessies) : '–') + '</td><td class="n">' + (o ? nf.format(o.productInteresse) : '–') + '</td><td class="n">' + (o && o.winkelVertoning !== null ? nf.format(o.winkelVertoning) : '–') + '</td><td class="n">' + (o ? nf.format(o.winkelklik) : '–') + '</td><td class="n">' + (o && o.conversie !== null ? nf1.format(o.conversie * 100) + '%' : '–') + '</td>' : '') +
+        '<td>' + (r.categorieen.length ? r.categorieen.map((x) => '<span class="pill">' + esc(x) + '</span>').join(' ') : '<span class="sub">' + esc(r.oordeel === 'onvoldoende data' ? 'Onvoldoende data' : 'Geen categorie') + '</span>') + (r.noten.length ? '<span class="sub">' + esc(r.noten.join(' ')) + '</span>' : '') + '</td></tr>';
+    }).join('');
+    const crit = p.criteria ? '<details><summary>Criteria van de categorieën en drempels</summary><div class="ov-detail">' + Object.entries(p.criteria).map(([k, v]) => '<span><b>' + esc(k) + ':</b> ' + esc(v) + '</span>').join('') + '<span>De drempels zijn startwaarden en worden na één maand beoordeeld. Seizoensmaanden (aanname): ' + esc(JSON.stringify(p.drempels && p.drempels.seizoensmaanden || {})) + '.</span></div></details>' : '';
+    return '<div class="td-card kp-wide">' + head + '<span class="sub">' + esc(day(part.value.periode.start)) + ' t/m ' + esc(day(part.value.periode.end)) + ' (Google loopt ongeveer drie dagen achter) · gemaakt ' + esc(day((part.value.gemaakt || '').slice(0, 10))) + (organic ? '' : ' · organische kolommen volgen zodra analyse Q01 is gevalideerd') + '</span>' +
+      '<table class="td-table"><thead><tr><th>Pagina</th><th class="n">Vertoningen</th><th class="n">Klikken</th><th class="n">CTR</th><th class="n">Positie</th>' + (organic ? '<th class="n">Org. sessies</th><th class="n">Interesse</th><th class="n">Winkelvertoning</th><th class="n">Winkelklik</th><th class="n">Conversie</th>' : '') + '<th>Kans</th></tr></thead><tbody>' + rows + '</tbody></table>' + crit + '</div>';
+  }
+
   function render() {
     const f = window.jhsCijfers;
     if (!f) { statusEl.textContent = 'Cijfers laden…'; return; }
@@ -212,6 +345,7 @@
     const b = m.breakdown;
     const span = b ? 'Laatste 28 dagen, ' + day(b.periode.start) + ' t/m ' + day(b.periode.end) : '';
     if (tab === 'overzicht') {
+      if (O) { h += overviewBlock(f.c, window.jhsVerkoop); h += qualityBlock(f.c, window.jhsVerkoop); h += '<h3 class="kp-sub">Voortgang tegen targets' + (/^d\d+$/.test(periodKind) ? ' (deze maand)' : '') + '</h3>'; }
       const cards = K.PRIMARY.map((k) => card(m, p, k));
       h += '<div class="td-kpis kp-cards">' + cards.map((c) => c.html).join('') + '</div>';
       h += chart(m);
@@ -219,11 +353,14 @@
       h += definitions(K.PRIMARY);
     } else {
       h += kpiTable(m, p, ROWS[tab], TABS[tab]);
+      if (tab === 'traffic') h += pagesCard(f.c);
+      h += panels(f.c, tab);
       if (tab === 'traffic') {
         h += '<div class="td-grid">' + groupCard('Herkomst', span, b && b.bronnen) + groupCard('Apparaat', span, b && b.apparaten) + groupCard('Eerste pagina', span, b && b.paginagroepen) + '</div>';
       } else if (tab === 'conversie') {
         h += '<div class="td-grid">' + groupCard('Klikken per winkel', span, b && b.winkels, (k) => SHOPS[k] || k) + groupCard('Klikken per plek', span, b && b.plaatsingen, (k) => PLACES[k] || k) + groupCard('Pagina\'s met een partnerklik', span, b && b.paginas) + '</div>';
       } else if (tab === 'omzet') {
+        h += affiliateCard(window.jhsVerkoop);
         h += partnerCard(m, p);
       }
       h += definitions(ROWS[tab]);
@@ -284,6 +421,10 @@
     if (b.dataset.period) periodKind = b.dataset.period;
     render();
   });
+  body.addEventListener('toggle', (ev) => {
+    const el = ev.target;
+    if (el && el.dataset && el.dataset.row) { if (el.open) openRows[el.dataset.row] = true; else delete openRows[el.dataset.row]; }
+  }, true);
   body.addEventListener('click', (ev) => {
     const b = ev.target.closest('button[data-chart]');
     if (!b) return;

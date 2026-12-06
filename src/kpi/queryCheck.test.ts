@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest';
+import { FUNNELS, INTELLIGENCE_QUERIES } from './intelligence';
+import { SHOP_QUERIES } from './shopQueries';
+import { allQueries, formatLine, runChecks } from './queryCheck';
+
+describe('the manual query check', () => {
+  const all = allQueries('2027-01-01', '2027-01-03', '2026-12-08');
+
+  it('covers every funnel and every analysis', () => {
+    expect(all.map((q) => q.id).sort()).toEqual([...FUNNELS.map((f) => f.id), ...INTELLIGENCE_QUERIES.map((q) => q.id), ...SHOP_QUERIES.map((q) => q.id)].sort());
+  });
+
+  it('logs only the outcome and the row count, never a value', async () => {
+    const secret = 987654321;
+    const lines = await runChecks(all, async () => [[secret, 'verzonnen'], [secret + 1, 'verzonnen']]);
+    const log = lines.map(formatLine).join('\n');
+    expect(log).not.toContain(String(secret));
+    expect(log).not.toContain('verzonnen');
+    expect(log).toContain('F1: uitgevoerd, 2 rijen');
+  });
+
+  it('turns a failure into a line, shortens it and removes addresses, and goes on with the next query', async () => {
+    const lines = await runChecks(all, async (query) => {
+      if (query.includes('-- Q03')) throw new Error(`PostHog-query mislukt (HTTP 400): ${'x'.repeat(500)} https://eu.posthog.com/api/projects/1/query/?token=SECRET`);
+      return [];
+    });
+    const q3 = lines.find((l) => l.id === 'Q03')!;
+    expect(q3.ok).toBe(false);
+    expect(q3.fout.length).toBeLessThanOrEqual(200);
+    expect(formatLine(q3)).not.toContain('https://');
+    expect(lines.find((l) => l.id === 'Q04')!.ok).toBe(true);
+    expect(lines).toHaveLength(all.length);
+  });
+
+  it('can run a chosen set only', async () => {
+    const lines = await runChecks(all, async () => [], ['F2', 'Q08']);
+    expect(lines.map((l) => l.id)).toEqual(['F2', 'Q08']);
+  });
+
+  it('never runs more than one query at a time', async () => {
+    let active = 0;
+    let max = 0;
+    await runChecks(all, async () => { active++; max = Math.max(max, active); await new Promise((r) => setTimeout(r, 1)); active--; return []; });
+    expect(max).toBe(1);
+  });
+});

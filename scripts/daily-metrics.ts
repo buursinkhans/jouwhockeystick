@@ -21,6 +21,8 @@ import {
   BREAKDOWN_DAYS,
   clicksQuery,
   daysQuery,
+  organicQuery,
+  parseOrganic,
   excludedQuery,
   KPI_MAX_DAYS,
   KPI_START,
@@ -30,6 +32,7 @@ import {
   parseDays,
   type Kpi,
 } from '../src/kpi/data';
+import { Inzicht } from '../src/kpi/insight';
 import {
   compareAll,
   Dagcijfers,
@@ -304,6 +307,24 @@ function seo(key: string): Dagcijfers['seo'] {
   }
 }
 
+/**
+ * The weekly analyses (scripts/weekly-insight.ts): opened here and sealed again inside the daily figures, so the
+ * routine Dagbericht copies the same unchanged file. No file (before the first weekly run) means no part. A failure
+ * here never fails the daily run: the studio shows the reason.
+ */
+function inzicht(key: string): Dagcijfers['inzicht'] {
+  const path = process.env.INZICHT_BESTAND;
+  if (!path || !existsSync(path)) return undefined;
+  try {
+    const file = JSON.parse(readFileSync(path, 'utf8')) as { versleuteld?: Sealed };
+    if (!file.versleuteld) return { ok: false, reden: 'Wekelijkse analyses: het bestand heeft geen versleuteld deel.' };
+    const parsed = Inzicht.safeParse(unseal(file.versleuteld, key));
+    return parsed.success ? { ok: true, value: parsed.data } : { ok: false, reden: 'Wekelijkse analyses: het bestand heeft een onverwachte vorm.' };
+  } catch {
+    return { ok: false, reden: 'Wekelijkse analyses: het bestand kon niet worden geopend (andere sleutel of beschadigd).' };
+  }
+}
+
 /** KPI Performance: the whole series is read again every run, so no history is stored (src/kpi/data.ts). */
 async function kpiSessions(tot: string): Promise<Kpi['sessies']> {
   try {
@@ -327,6 +348,22 @@ async function kpiSessions(tot: string): Promise<Kpi['sessies']> {
     };
   } catch (e) {
     return { ok: false, reden: `PostHog (KPI): ${why(e)}` };
+  }
+}
+
+/**
+ * Organic sessions per day (SEO-01), in its own try/catch: a failing or invalid new query must never take the
+ * established session series down. Nothing else reads it until the KPI is validated (src/kpi/registry.ts).
+ */
+async function kpiOrganic(tot: string): Promise<NonNullable<Kpi['organisch']>> {
+  try {
+    const config = readPosthogConfig();
+    const oldest = shift(tot, -(KPI_MAX_DAYS - 1));
+    const first = oldest > KPI_START ? oldest : KPI_START;
+    const rows = await hogql(config, organicQuery(first, tot), 'dagcijfers-organisch');
+    return { ok: true, value: { dagen: parseOrganic(rows, dateRange(first, tot)) } };
+  } catch (e) {
+    return { ok: false, reden: `PostHog (organisch): ${why(e)}` };
   }
 }
 
@@ -376,6 +413,7 @@ async function main() {
     tot: shift(today, -1),
     sessies: await kpiSessions(shift(today, -1)),
     google: await kpiGoogle(today),
+    organisch: await kpiOrganic(shift(today, -1)),
   };
   const passphrase = process.env.VERKOOP_SLEUTEL;
   if (!passphrase) {
@@ -385,6 +423,8 @@ async function main() {
   }
   const seoPart = seo(passphrase);
   if (seoPart) out.seo = seoPart;
+  const inzichtPart = inzicht(passphrase);
+  if (inzichtPart) out.inzicht = inzichtPart;
   Dagcijfers.parse(out);
   const file = { ...dagcijfersMeta(out, shift(today, -1)), versleuteld: seal(out, passphrase) };
   writeFileSync(process.argv[2] ?? 'dagcijfers.json', `${JSON.stringify(file)}\n`);
@@ -393,7 +433,7 @@ async function main() {
     const p = out[k];
     if (p && !p.ok) process.stderr.write(`${p.reden}\n`);
   }
-  const kpiFailed = [out.kpi.sessies, out.kpi.google].flatMap((p) => (p.ok ? [] : [p.reden]));
+  const kpiFailed = [out.kpi.sessies, out.kpi.google, out.kpi.organisch].flatMap((p) => (p ? [p] : [])).flatMap((p) => (p.ok ? [] : [p.reden]));
   for (const reden of kpiFailed) process.stderr.write(`${reden}\n`);
   // Exit code 2: written, but one or more sources failed (the workflow still saves the file).
   if (failed.length || kpiFailed.length) process.exitCode = 2;

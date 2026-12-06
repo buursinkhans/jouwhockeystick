@@ -1,6 +1,6 @@
 # Marketing Studio Intelligence Center: ontwerp
 
-Ontwerp (opdracht 04 van het programma PostHog Optimization & Commercial Intelligence 2027, 2026-12-06). **Niets hiervan is gebouwd.** De interface komt in opdracht 05, de AI-reviewimport en de actieagenda in opdracht 06. Labels: **[FEIT]** aangetoond, **[AANNAME]** niet aangetoond, **[HYPOTHESE]** te toetsen, **[AANBEVELING]** voorstel. Definities van de metingen: `docs/audits/posthog-2027-phase04-handover.md` en `src/kpi/registry.ts`.
+Ontwerp (opdracht 04 van het programma PostHog Optimization & Commercial Intelligence 2027, 2026-12-06). **Stand 2026-12-07: de Management Overview, het centrale register, de maandsnapshots, het transactieregister en de wekelijkse analyses zijn in opdracht 05 gebouwd. Het reviewformaat (onderdeel 7) en de actieagenda (onderdeel 8) zijn bewust nog niet gebouwd en komen in opdracht 06.** De getallen en feiten in onderdeel 2 en 9 zijn op 2026-12-06 aangevuld: bol.com heeft een orderrapport met status per bestelregel, en Odyssey geeft alleen totalen. De AI-reviewimport en de actieagenda komen in opdracht 06. Labels: **[FEIT]** aangetoond, **[AANNAME]** niet aangetoond, **[HYPOTHESE]** te toetsen, **[AANBEVELING]** voorstel. Definities van de metingen: `docs/audits/posthog-2027-phase04-handover.md` en `src/kpi/registry.ts`.
 
 ## 1. In gewone taal
 

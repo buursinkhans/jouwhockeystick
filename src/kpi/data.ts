@@ -16,6 +16,7 @@ import { sourceLabel } from '../analytics-report/conversion';
 import { LIVE_HOSTS, LIVE_VISITORS } from '../analytics-report/hogql';
 import { VISITOR_SEGMENT } from '../analytics-report/visitorFilter';
 import { placementComponentSql } from '../analytics-report/placements';
+import { channelSql, SOURCE as FIRST_SOURCE } from './intelligence';
 import { COMPARISON_ACTION_EVENTS, COMPARISON_DEFINITION_FROM, LEGACY_COMPARE_EVENTS } from './definitions';
 
 const TZ = 'Europe/Amsterdam';
@@ -84,6 +85,10 @@ export const KpiSessions = z.object({
 });
 export type KpiSessions = z.infer<typeof KpiSessions>;
 
+/** Date, sessions whose first page view came from a search engine (Google, Bing or another). KPI SEO-01. */
+export const KpiOrganicDay = z.tuple([z.string(), n]);
+export type KpiOrganicDay = z.infer<typeof KpiOrganicDay>;
+
 /** Date, clicks, impressions. */
 export const KpiSearchDay = z.tuple([z.string(), n, n]);
 export type KpiSearchDay = z.infer<typeof KpiSearchDay>;
@@ -97,6 +102,11 @@ export const Kpi = z.object({
   tot: z.string(),
   sessies: part(KpiSessions),
   google: part(z.object({ dagen: z.array(KpiSearchDay) })),
+  /**
+   * Organic sessions per day (opdracht 05, SEO-01). Optional and apart from `sessies`, so a failing new query never
+   * takes the established series down, and older files simply have no such part: missing, not zero.
+   */
+  organisch: part(z.object({ dagen: z.array(KpiOrganicDay) })).optional(),
 });
 export type Kpi = z.infer<typeof Kpi>;
 
@@ -254,4 +264,28 @@ export function parseBreakdown(
     plaatsingen: sumClicks(1),
     paginas: pages.map((r) => ({ key: String(r[0] ?? ''), sessies: int(r[1]), metKlik: int(r[2]) })),
   };
+}
+
+/**
+ * Organic sessions per day: sessions of the visitor group whose FIRST page view came from a search engine
+ * (channel google, bing or other_search, src/kpi/intelligence.ts). A UTM-tagged Google or Bing link is a campaign,
+ * not organic. One row per day that has any session; a day without one is filled with a real zero by the caller.
+ * NOT yet run against PostHog: SEO-01 stays "niet gevalideerd" (src/kpi/registry.ts) until it is.
+ */
+export function organicQuery(start: string, end: string): string {
+  return `SELECT toString(d), countIf(channel IN ('google', 'bing', 'other_search'))
+FROM (
+  SELECT ${SID} AS sid, ${day('min(timestamp)')} AS d,
+    ${channelSql(`argMinIf(${FIRST_SOURCE}, timestamp, event = '$pageview')`)} AS channel
+  FROM events
+  WHERE ${between(start, end)} AND ${LIVE_VISITORS} AND event = '$pageview' AND ${SID} != ''
+  GROUP BY sid
+)
+GROUP BY d ORDER BY d LIMIT ${KPI_MAX_DAYS + 10}`;
+}
+
+/** One row per day for every date of the range; days without a row are a real zero (the query succeeded). */
+export function parseOrganic(rows: unknown[][], dates: readonly string[]): KpiOrganicDay[] {
+  const counts = new Map(rows.map((r) => [String(r[0]), int(r[1])]));
+  return dates.map((date): KpiOrganicDay => [date, counts.get(date) ?? 0]);
 }
