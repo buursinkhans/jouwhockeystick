@@ -1102,31 +1102,28 @@
       },
       "kanalen": {
         "reels": {
-          "id": 456501808,
-          "uuid": "-1869074572778386434",
+          "id": 456501887,
+          "uuid": "-3696885104191321475",
           "moment": "2026-12-09T19:30:00",
-          "op": "2026-12-06T15:27:00Z"
+          "op": "2026-12-06T15:27:34Z"
         },
         "shorts": {
           "id": 456501829,
           "uuid": "7955046136173576487",
-          "moment": "2026-12-09T19:30:00",
-          "op": "2026-12-06T15:27:00Z"
+          "moment": "2026-12-09T19:30:00"
         },
         "tiktok": {
           "id": 456501843,
           "uuid": "-3954247823385081641",
-          "moment": "2026-12-09T19:30:00",
-          "op": "2026-12-06T15:27:00Z"
+          "moment": "2026-12-09T19:30:00"
         },
         "youtube": {
           "id": 456501883,
           "uuid": "-6529041513304538047",
-          "moment": "2026-12-09T17:00:00",
-          "op": "2026-12-06T15:27:00Z"
+          "moment": "2026-12-09T17:00:00"
         }
       },
-      "fout": "Twee Metricool-posts voor de reel (id 456501808 en 456501887); verwijder 456501887 in Metricool."
+      "fout": "Er staan twee Metricool-reels van deze video (id 456501808 en 456501887). Verwijder de dubbele in Metricool."
     },
     "videos/20261216-maat-niet-op-leeftijd": {
       "render": {
@@ -1154,7 +1151,7 @@
     "gebruikt": 14,
     "grens": 100
   },
-  "wijziging": "1ceaffb5-186d-483a-8099-0f6fd8ab288a",
+  "wijziging": "e05cf41f-4923-411b-8794-a79590758c74",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
