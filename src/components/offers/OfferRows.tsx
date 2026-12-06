@@ -153,7 +153,7 @@ export function OfferRows({
                 productName={productName}
                 placement={placement}
                 productUrl={offer.productUrl}
-                offer={{ position: index + 1, offerCount: sorted.length, priceShown: fresh }}
+                offer={{ position: index + 1, offerCount: sorted.length, presentedCount: shown.length, pricedCount: comparable.length, priceShown: fresh }}
                 product={item}
                 // What this row shows: the same freshness and comparison set as the rows themselves.
                 price={clickPriceFor(offer, comparable, fresh)}

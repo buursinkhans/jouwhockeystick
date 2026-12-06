@@ -1,7 +1,9 @@
 'use client';
 
 import Link from 'next/link';
+import { OfferBlockView } from '@/components/offers/OfferBlockView';
 import { OfferRows } from '@/components/offers/OfferRows';
+import { isPriceFresh } from '@/catalog/offers/sort';
 import { NonMarkingWarning } from '@/components/shoes/NonMarkingWarning';
 import { ShoeArticleLinks } from '@/components/shoes/ShoeArticleLinks';
 import type { ShoeArticleLink } from '@/content/shoeArticles';
@@ -94,17 +96,24 @@ function Item({ item, extraChecks, certaintyOf }: { item: ShoeAdviceItem; extraC
 
       {item.offers.length > 0 && (
         <div className="mt-4 border-t border-rand pt-3">
-          <OfferRows
-            brand={item.shoe.brand}
-            productName={`${item.shoe.brand} ${item.shoe.model}`}
-            item={{ productSlug: item.shoe.slug, productType: 'schoen', checked: item.shoe.feedImport === undefined }}
+          {/* The block counts as seen once, like on the shoe page (opdracht 03): offer_block_view had no sender here. */}
+          <OfferBlockView
             placement="schoenwijzer"
-            offers={item.offers}
-            nowIso={new Date().toISOString()}
-            visible={2}
-            more={{ kind: 'link', href: `/hockeyschoenen/${item.shoe.slug}` }}
-            detail="full"
-          />
+            offerCount={item.offers.length}
+            pricedCount={item.offers.filter((o) => isPriceFresh(o, new Date())).length}
+          >
+            <OfferRows
+              brand={item.shoe.brand}
+              productName={`${item.shoe.brand} ${item.shoe.model}`}
+              item={{ productSlug: item.shoe.slug, productType: 'schoen', checked: item.shoe.feedImport === undefined }}
+              placement="schoenwijzer"
+              offers={item.offers}
+              nowIso={new Date().toISOString()}
+              visible={2}
+              more={{ kind: 'link', href: `/hockeyschoenen/${item.shoe.slug}` }}
+              detail="full"
+            />
+          </OfferBlockView>
           <p className="mt-1 text-xs text-inkt/70">
             <Link href={PARTNER_LINK_URL} className="underline hover:text-veld">
               {PARTNER_LINK_LABEL}
