@@ -1100,33 +1100,8 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-youtube-cover.png"
         }
       },
-      "fout": null,
-      "kanalen": {
-        "reels": {
-          "id": 456501808,
-          "uuid": "-1869074572778386434",
-          "moment": "2026-12-09T19:30:00",
-          "op": "2026-12-06T15:29:58Z"
-        },
-        "shorts": {
-          "id": 456501829,
-          "uuid": "7955046136173576487",
-          "moment": "2026-12-09T19:30:00",
-          "op": "2026-12-06T15:29:58Z"
-        },
-        "tiktok": {
-          "id": 456501843,
-          "uuid": "-3954247823385081641",
-          "moment": "2026-12-09T19:30:00",
-          "op": "2026-12-06T15:29:58Z"
-        },
-        "youtube": {
-          "id": 456501883,
-          "uuid": "-6529041513304538047",
-          "moment": "2026-12-09T17:00:00",
-          "op": "2026-12-06T15:29:58Z"
-        }
-      }
+      "kanalen": {},
+      "fout": "Metricool heeft naast de ingeplande reel een extra concept van dezelfde reel; verwijder dat concept handmatig in Metricool."
     },
     "videos/20261216-maat-niet-op-leeftijd": {
       "render": {
@@ -1162,28 +1137,28 @@
       "fout": null,
       "kanalen": {
         "reels": {
-          "id": 456505434,
-          "uuid": "5142458847342641654",
+          "id": 456504784,
+          "uuid": "-3418604595255623032",
           "moment": "2026-12-16T19:30:00",
-          "op": "2026-12-06T15:32:00Z"
+          "op": "2026-12-06T15:32:01Z"
         },
         "shorts": {
-          "id": 456505460,
-          "uuid": "-2653174237932730592",
+          "id": 456505129,
+          "uuid": "2131838009291262480",
           "moment": "2026-12-16T19:30:00",
-          "op": "2026-12-06T15:32:00Z"
+          "op": "2026-12-06T15:32:01Z"
         },
         "tiktok": {
-          "id": 456505487,
-          "uuid": "-2010318294882105255",
+          "id": 456505618,
+          "uuid": "-6425399561884252874",
           "moment": "2026-12-16T19:30:00",
-          "op": "2026-12-06T15:32:00Z"
+          "op": "2026-12-06T15:32:01Z"
         },
         "youtube": {
-          "id": 456505530,
-          "uuid": "4079085379490825931",
+          "id": 456505892,
+          "uuid": "-6311357475147788923",
           "moment": "2026-12-16T17:00:00",
-          "op": "2026-12-06T15:32:00Z"
+          "op": "2026-12-06T15:32:01Z"
         }
       }
     },
@@ -1233,13 +1208,13 @@
       }
     }
   },
-  "laatsteRun": "2026-12-06T15:32:00Z",
+  "laatsteRun": "2026-12-06T15:32:01Z",
   "tegoed": {
     "maand": "2026-12",
-    "gebruikt": 27,
+    "gebruikt": 24,
     "grens": 100
   },
-  "wijziging": "5c9e4f2c-a994-4009-ba81-13725f07432e",
+  "wijziging": "38d16f13-8c46-4e15-b1a1-54b8b53ab569",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
