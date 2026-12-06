@@ -4261,6 +4261,28 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Wat:** de artikelkolom gaat van 768 naar 896 pixels. Op een breed scherm is de lopende tekst iets groter, en tabellen en de rekenhulp steken aan beide kanten uit tot ongeveer 975 pixels. Tabellen hebben meer witruimte, grotere letters en om en om een lichte achtergrond. In de lengtetabel staan maat, centimeters en links compacter. Op de telefoon verandert alleen de lichte achtergrond per rij. Geen wijziging in tekst, titels of structured data. Geldt voor alle kennisartikelen en blogs en gaat mee met de PR hierboven.
 
+## 2026-12-06 — Seizoensagenda: nieuwe referentie-export met zaal- en schoentermen
+
+**Wat:** twee Google Trends-exports van 2026-12-06 (Nederland, web, alle categorieën, 5 jaar). De eerste is geïmporteerd als referentie: `hockeystick`, `zaalhockeystick`, `zaalstick`, `hockeyschoenen` en `hockeyschoen`. Bestand: `data/trends/referentie-2026-12-06.json`. De seizoensagenda is opnieuw gemaakt met `npm run trends:agenda`, zonder handwerk.
+
+**Gevolg voor de agenda:** de agenda neemt de nieuwste referentie als anker. De nieuwe export is anders bemonsterd dan die van 2026-11-25 (andere periode, andere schaal), dus het jaarpatroon van `hockeystick` verschuift licht: augustus stijgt met 67 punten (was 59), maart met 42 (was 37), september is geen aparte golf meer (was +15) en februari komt als nieuwe, grensgeval-golf binnen (+16, drempel 15). Die februari-golf is een rondingsverschil van één punt en geen nieuw seizoen; lees hem niet als aanleiding om content te verschuiven.
+
+**Wat de termen laten zien (jaargemiddelde per maand uit 2022 tot en met 2025, index tegenover het eigen gemiddelde):**
+- `zaalhockeystick` en `zaalstick`: nul van februari tot en met augustus, stijgen vanaf oktober en pieken in november (ongeveer 6 tot 8 keer het gemiddelde), december nog ruim 2,5 keer. Gelijkenis tussen jaren 0,98. Bevestigt het besluit van 2026-11-25: zaalcontent begin oktober live.
+- `hockeyschoenen`: pieken in augustus (ongeveer 2,3 keer het gemiddelde) en september (1,7 keer), met een tweede, kleinere golf in maart (1,3 keer). Weinig vraag in december en januari. Gelijkenis 0,96, betrouwbaarheid goed. De schoenenvraag volgt dus het veldseizoen, niet de zaal- en cadeaupiek van november (`hockeystick` is dan het hoogst, `hockeyschoenen` ligt op het gemiddelde).
+- `hockeyschoen` (enkelvoud) volgt hetzelfde patroon, klein (tot 12), alleen als richting.
+- Groei: `hockeyschoenen` ongeveer +20 procent in 2025 tegenover 2022 (474 tegen 395, som van de maandindexen over het kalenderjaar); `hockeystick` ongeveer +14 procent (689 tegen 604).
+
+**Schoenen als eigen thema:** tweede export van 2026-12-06 zonder `hockeystick` (`data/trends/schoenen-2026-12-06.json`, thema `schoenen`), zodat de agenda er een eigen thema en voorbereidingsvenster voor geeft. `hockeyschoenen grays` is overal 0 en is weggelaten.
+- `hockeyschoenen` (goed, gelijkenis 0,96) piekt in maart en in augustus tot en met september. Voorbereiden: 4 jan t/m 1 feb (maart) en 6 jun t/m 4 jul (augustus).
+- `hockeyschoenen adidas` en `hockeyschoenen asics` (richting) volgen dat patroon; adidas heeft ook een kleine juni-golf. `hockeyschoenen kind` (richting, gelijkenis 0,65) piekt in maart, mei, augustus en september. `hockeyschoenen nike` is te klein om te lezen.
+- `zaalschoenen hockey` (richting, klein, hooguit 9) piekt in november en december: de schoenvraag voor zaal volgt de zaalstickpiek, maar is veel kleiner. Voorbereiden: 6 sep t/m 4 okt.
+- Groei 2025 tegenover 2022 (som van de maandindexen): `hockeyschoenen` ongeveer +20 procent, `hockeyschoenen asics` ongeveer +43 procent, `hockeyschoenen adidas` ongeveer +7 procent. De termen met `kind` en `zaalschoenen` zijn te klein voor een groeicijfer.
+
+**Bewust niet:** geen wijziging aan `marketing/sites/jouwhockeystick.json`, aan `docs/orchestrator.md` of aan `src/seo/`. Termen uit een referentie-export staan niet als thema in de agenda; daarom is de schoenenvraag apart geëxporteerd.
+
+**Gecontroleerd:** `src/seo`-tests (205 geslaagd). De typecheck meldt alleen ontbrekende afbeeldingen die niets met deze wijziging te maken hebben.
+
 ## 2026-12-06 — Artikel: zaalhockeyschoenen of gewone indoorschoenen (#131)
 
 **Wat:** `/kennis/zaalhockeyschoenen-of-indoorschoenen` (slug uit de brief, `publishedAt` 2026-11-05), in het thema Hockeyschoenen. Beantwoordt of je een echte zaalhockeyschoen nodig hebt: de zool (indoor, non-marking) en de pasvorm tellen, niet de naam. Legt uit wat non-marking is, hoe je het nagaat (winkel en zaal) en wat de melding "niet bevestigd dat de zool non-marking is" betekent (onze inschatting op de foto, of onbekend). De aantallen komen uit `src/catalog/shoes`. De schoenpagina's en de schoenenwijzer linken vanzelf naar het artikel (`shoeArticles.ts`).
