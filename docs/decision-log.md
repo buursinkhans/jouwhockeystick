@@ -4307,3 +4307,16 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Wat:** `/kennis/zaalhockeyschoenen-of-indoorschoenen` (slug uit de brief, `publishedAt` 2026-11-05), in het thema Hockeyschoenen. Beantwoordt of je een echte zaalhockeyschoen nodig hebt: de zool (indoor, non-marking) en de pasvorm tellen, niet de naam. Legt uit wat non-marking is, hoe je het nagaat (winkel en zaal) en wat de melding "niet bevestigd dat de zool non-marking is" betekent (onze inschatting op de foto, of onbekend). De aantallen komen uit `src/catalog/shoes`. De schoenpagina's en de schoenenwijzer linken vanzelf naar het artikel (`shoeArticles.ts`).
 
 **Bewust niet:** geen "beste schoen", prijzen, maten, voorraad of modelclaims in vaste tekst; geen millimeterregel; geen zaalregels van bonden of zalen (alleen "kan per zaal verschillen"); geen advies bij pijn of blessure; geen herhaling van het stickartikel `veldstick-zaalhockey`, waar het artikel naar linkt.
+
+## 2026-12-06 — Productie bouwt één keer per dag: uitgangspunt voor agents en voor het meten
+
+**Besluit eigenaar (2026-12-06):** Netlify bouwt productie bewust één keer per dag om de kosten te beperken. Een deploy die na een merge niet meteen live staat is geen storing. Dit geldt als uitgangspunt en wordt zonder uitdrukkelijke toestemming van de eigenaar niet gewijzigd.
+
+**Hoe het werkt (al bestaand, besluit 2026-11-08):** `DAILY_BUILD_ONLY=1` laat Netlify een push naar main overslaan; de workflow *Geplande publicatie* bouwt elke ochtend om 04:03 UTC via de build hook als er iets live moet (artikel dat verschijnt, siteaanpassingen op main, verlopen prijzen).
+
+**Gevolgen:**
+- Handmatige deploys, build hooks en het pollen van `version.txt` horen niet bij het werk van een agent. Na een merge: wacht op de eerstvolgende geplande build en controleer dan.
+- Opdracht 02 (PR #389, merge 2026-12-06 18:48 UTC) staat live na de build van 2026-12-07 (verwacht rond 04:05 UTC). De werkelijke tijd wordt na die build vastgelegd in `docs/audits/posthog-2027-phase02-handover.md`, onderdeel 0.
+- **Twee soorten wijzigingen met een verschillende ingangsdatum:** de KPI-definitie en andere rapportcode draaien vanaf de merge (de rapporten lezen main); die ingangsdatum is 2026-12-07 en blijft staan. De metingen in de browser (nieuwe velden op `retailer_click`, schoongemaakte zoek-URL, middenklik) gelden pas vanaf de build. De eerste volle dag met die metingen is **2026-12-08**; 2026-12-07 is een gemengde dag (oude code tot ongeveer 06:05 Nederlandse tijd). Voor validatie telt een dag na de build.
+- Opdracht 03 (winkelvertoningen) wordt op een eigen branch gebouwd en getest en pas gemerged nadat opdracht 02 in productie is gevalideerd. Zo blijft de meetreeks per wijziging te dateren.
+- IndexNow wacht op een push 25 minuten op `version.txt` en geeft dan op. Verbeterpunt, nog niet doorgevoerd: zie het voorstel in de pull request.
