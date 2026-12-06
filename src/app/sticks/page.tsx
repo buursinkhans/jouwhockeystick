@@ -12,6 +12,7 @@ import { CatalogFilters } from '@/components/catalog/CatalogFilters';
 
 /** Bows from straight to strongly curved, as the filter lists them. */
 const BOW_ORDER = Object.keys(BOW_LABELS) as BowProfile[];
+import { CardClickTracking } from '@/components/catalog/CardClickTracking';
 import { ProductGrid } from '@/components/catalog/ProductGrid';
 import { ImportedSticks } from '@/components/catalog/ImportedSticks';
 import { getCatalogStats } from '@/catalog/stats';
@@ -122,7 +123,9 @@ export default async function SticksPage({
                   <div key={group.level} className="mt-6">
                     <h3 className="text-lg font-semibold">{group.heading}</h3>
                     <div className="mt-3">
-                      <ProductGrid products={picks} />
+                      <CardClickTracking page="sticks" filtered={false}>
+                        <ProductGrid products={picks} />
+                      </CardClickTracking>
                     </div>
                   </div>
                 ) : null;
@@ -223,14 +226,18 @@ export default async function SticksPage({
               }}
             />
           )}
-          <ProductGrid products={products} />
+          <CardClickTracking page="sticks" filtered={filtered} offset={filtered ? (pageNumber - 1) * PAGE_SIZE : 0}>
+            <ProductGrid products={products} />
+          </CardClickTracking>
         </div>
         {filtered && <PageLinks path="/sticks" anchor="alle-veldsticks" filters={filters} pageCount={pageCount} current={pageNumber} />}
-        <ImportedSticks
-          page="sticks"
-          file="aanbod-veld.json"
-          count={importedCount}
-        />
+        <CardClickTracking page="sticks" filtered={filtered} offset={products.length + (filtered ? (pageNumber - 1) * PAGE_SIZE : 0)}>
+          <ImportedSticks
+            page="sticks"
+            file="aanbod-veld.json"
+            count={importedCount}
+          />
+        </CardClickTracking>
       </PageBody>
     </>
   );

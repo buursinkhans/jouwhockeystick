@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
+  ADVICE_PRODUCT_SHOWN_EVENT,
   COMPARISON_ACTION_EVENTS,
   COMPARISON_DEFINITION_FROM,
   COMPARISON_PAGE_VISIT_EVENTS,
@@ -12,6 +13,8 @@ import {
   PRODUCT_INTEREST_EVENTS,
   SEARCH_EVENTS,
   SHOP_CLICK_EVENT,
+  WIJZER_CANONICAL_EVENTS,
+  WIJZER_LEGACY_DUPLICATE_EVENTS,
 } from './definitions';
 import { COMPARE_EVENTS, daysQuery } from './data';
 import type { AnalyticsEvent } from '@/lib/analytics/events';
@@ -34,7 +37,7 @@ describe('commercial KPI definitions (decision log 2026-12-06)', () => {
 
   it('names real events', () => {
     // A type check: every name below has to be an event the site can send.
-    const names: Name[] = [...PRODUCT_INTEREST_EVENTS, ...FILTER_USE_EVENTS, ...SEARCH_EVENTS, ...COMPARISON_ACTION_EVENTS, ...COMPARISON_PAGE_VISIT_EVENTS, SHOP_CLICK_EVENT, COMPARISON_VIEW.event];
+    const names: Name[] = [...PRODUCT_INTEREST_EVENTS, ...FILTER_USE_EVENTS, ...SEARCH_EVENTS, ...COMPARISON_ACTION_EVENTS, ...COMPARISON_PAGE_VISIT_EVENTS, SHOP_CLICK_EVENT, COMPARISON_VIEW.event, ADVICE_PRODUCT_SHOWN_EVENT, ...Object.values(WIJZER_CANONICAL_EVENTS), ...WIJZER_LEGACY_DUPLICATE_EVENTS];
     expect(new Set(names).size).toBe(names.length);
   });
 
@@ -75,5 +78,17 @@ describe('commercial KPI definitions (decision log 2026-12-06)', () => {
 
   it('defines a comparison view as an offer with at least two shops with a current price', () => {
     expect(COMPARISON_VIEW).toEqual({ event: 'offer_block_view', condition: 'pricedCount >= 2' });
+  });
+
+  it('does not count a product that was only shown as product interest (opdracht 04)', () => {
+    expect(PRODUCT_INTEREST_EVENTS as readonly string[]).not.toContain(ADVICE_PRODUCT_SHOWN_EVENT);
+    expect([...PRODUCT_INTEREST_EVENTS]).toEqual(['product_card_click', 'brand_stick_click']);
+  });
+
+  it('keeps one canonical pair of events per advice tool and never adds the legacy pair to it', () => {
+    expect(WIJZER_CANONICAL_EVENTS).toEqual({ start: 'quiz_start', complete: 'quiz_complete' });
+    for (const legacy of WIJZER_LEGACY_DUPLICATE_EVENTS) {
+      expect(Object.values(WIJZER_CANONICAL_EVENTS) as string[]).not.toContain(legacy);
+    }
   });
 });

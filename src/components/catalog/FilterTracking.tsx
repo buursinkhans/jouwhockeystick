@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { changedFields } from '@/lib/analytics/changedFields';
 import { trackEvent } from '@/lib/analytics/track';
 
 const FIELDS = ['groep', 'niveau', 'lengte', 'budget', 'bow', 'carbon', 'brand'] as const;
@@ -15,13 +16,15 @@ export function FilterTracking({ page, children }: { page: 'sticks' | 'zaalstick
   return (
     <div
       onSubmitCapture={(event) => {
-        const data = new FormData(event.target as HTMLFormElement);
+        const form = event.target as HTMLFormElement;
+        const data = new FormData(form);
         const chosen: Partial<Record<(typeof FIELDS)[number], string>> = {};
         for (const field of FIELDS) {
           const value = data.get(field);
           if (typeof value === 'string' && value) chosen[field] = value;
         }
-        trackEvent({ name: 'catalog_filter', page, source: 'form', ...chosen });
+        // `changed`: the fields the visitor changed on the form; the rest was filled in when it opened (opdracht 04).
+        trackEvent({ name: 'catalog_filter', page, source: 'form', ...chosen, changed: changedFields(form.elements as unknown as Parameters<typeof changedFields>[0], FIELDS).join(',') });
       }}
       onClickCapture={(event) => {
         const brand = (event.target as HTMLElement).closest('a')?.dataset.brand;

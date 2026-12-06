@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { searchCatalog } from '@/catalog/search';
+import { isShoeFeedImport } from '@/catalog/shoes';
+import { CardClickTracking } from '@/components/catalog/CardClickTracking';
 import { ProductGrid } from '@/components/catalog/ProductGrid';
 import { ShoeCard } from '@/components/shoes/ShoeCard';
 import { SearchForm } from '@/components/search/SearchForm';
@@ -68,7 +70,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             <h2 id="zoek-sticks" className="mb-4 text-2xl text-inkt">
               Hockeysticks
             </h2>
-            <ProductGrid products={sticks.slice(0, LIMIT)} />
+            <CardClickTracking page="zoeken" filtered={false}>
+              <ProductGrid products={sticks.slice(0, LIMIT)} />
+            </CardClickTracking>
             {sticks.length > LIMIT && (
               <p className="mt-4 text-sm text-lijngrijs">
                 De eerste {LIMIT} van {sticks.length}. Maak je zoekopdracht specifieker voor de rest.
@@ -81,13 +85,15 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             <h2 id="zoek-schoenen" className="mb-4 text-2xl text-inkt">
               Hockeyschoenen
             </h2>
-            <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {shoes.slice(0, LIMIT).map((shoe) => (
-                <li key={shoe.slug} className="h-full">
-                  <ShoeCard shoe={shoe} />
-                </li>
-              ))}
-            </ul>
+            <CardClickTracking page="zoeken" filtered={false}>
+              <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {shoes.slice(0, LIMIT).map((shoe) => (
+                  <li key={shoe.slug} className="h-full" data-slug={shoe.slug} data-checked={!isShoeFeedImport(shoe)} data-brand={shoe.brand} data-type="schoen">
+                    <ShoeCard shoe={shoe} />
+                  </li>
+                ))}
+              </ul>
+            </CardClickTracking>
           </section>
         )}
       </PageBody>

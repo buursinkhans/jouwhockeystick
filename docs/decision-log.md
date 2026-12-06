@@ -4356,3 +4356,23 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 - **Niet gewijzigd:** deployfrequentie, `netlify.toml`, `DAILY_BUILD_ONLY`, de publicatieworkflow, `scripts/indexnow.ts`, de handmatige modi `changed` en `all`. Geen betaalde tooling, geen nieuwe polling (de bestaande wachtlus draait alleen in de dagelijkse run), geen secrets.
 - **Controle na de merge:** bij de eerstvolgende geplande publicatie die bouwt, moet de run *IndexNow* groen eindigen nadat de commit live staat. Een rode run betekent dat er niets is gemeld en dat de volgende dag dezelfde pagina's opnieuw worden aangeboden.
 - **Betrokken bestanden:** `.github/workflows/indexnow.yml`, `docs/decision-log.md`.
+
+## 2026-12-06 — PostHog: klant-, SEO- en managementinzicht (opdracht 04 van de PostHog-audit)
+
+**Wat:** (1) `product_card_click` meet nu elke productkaart en elk adviesproduct dat zijn pagina opent (`/sticks`, `/zaalsticks`, `/hockeyschoenen`, `/zoeken`, stickwijzer, schoenwijzer), met `productSlug`, `productType`, `brand` en in een advies `adviceRole`; voorheen alleen `/zaalsticks`. (2) `catalog_filter` krijgt bij een formulier `changed`: de veldnamen die de bezoeker veranderde, zodat klaargezette waarden (sticklengte 36,5 en budget 100) niet als keuze tellen. (3) `advice_product_viewed` is een getoond product en geen productinteresse meer (`PRODUCT_INTEREST_EVENTS`); `quiz_*` is de canonieke meting van beide wijzers en `advice_*` nooit erbij op te tellen. (4) KPI-register (`src/kpi/registry.ts`), kanaalindeling en interpretatieniveau, zeven funnels en elf analyses (`src/kpi/intelligence.ts`), overdracht en ontwerp van het Intelligence Center (`docs/spec/marketing-studio-intelligence-center.md`).
+
+**Reden:** de opdracht vroeg om alleen aantoonbare meetgaten te dichten en één definitie per KPI. De drie gaten zijn in de code aangetoond en met een browsertest bevestigd (onaangeroerd formulier: `changed` leeg).
+
+**Belangrijke keuzes:** merkpagina's houden `brand_stick_click` (nooit dubbel); homepage, Black Friday en gerelateerde schoenen krijgen geen kaartklik (geen aantoonbaar gat). Reviews, commissies en strategie komen alleen privé terecht: de repository en de branch `social-state` zijn openbaar. Geen dashboard, geen deployment, geen wijziging aan rangschikking, advieslogica, SEO of privacyverklaring. De queries zijn niet tegen PostHog gedraaid (geen leessleutel); validatie na de eerste dagelijkse build staat in de resultaten.
+
+**Betrokken bestanden:** `src/lib/analytics/{events,cardClick,changedFields}.ts`, `src/components/catalog/{CardClickTracking,FilterTracking,ProductGrid}.tsx`, `src/components/shoes/ShoeResults.tsx`, `src/components/{stickwijzer/QuizResult,schoenenwijzer/ShoeAdviceView}.tsx`, de pagina's `sticks`, `zoeken`, `hockeyschoenen`, `src/kpi/{definitions,registry,intelligence}.ts`, `docs/audits/posthog-2027-phase04-*.md`, `docs/spec/marketing-studio-intelligence-center.md`, `docs/analytics.md`.
+
+## 2026-12-06 — Opdracht 04: aanvullende review van de analytische definities
+
+**Wat:** (1) De funnels F1 tot F7 lezen volgorde strikt (gretige keten, gelijke tijdstempels in volgorde) en scheiden "bereikt na instap" van "strikt chronologische conversie"; ze bestaan als HogQL en als testbare referentie. (2) Q01 tot Q11 gecorrigeerd (kanaal bij UTM van Google en AI, productSlug, onbekende positie, adviesproduct versus aanbodblok, route alleen bij afronding, filtered_product_view geen bewijs van een keuze, directe versus ondersteunde zoekconversie, verband in tijd bij de lengtehulp, eerste waarneming per eigenschap, mogelijke meetafwijking). (3) Standaard-ingangsdatum voor vertoningen 2026-12-08. (4) Financiële definities: winkelomzet, eigen productverkopen, affiliatecommissie, eigen omzet, directe kosten en operationeel resultaat apart; AFF-04 vervangen. (5) Acht primaire management-KPI's (eigenaar). (6) De Studio wordt gericht uitgebreid in bestaande tabbladen; vertrouwelijke strategische acties blijven privé, GitHub-issues alleen voor technische taken; JSON-import blijft de voorkeur voor ChatGPT-reviews.
+
+**Reden:** review van ChatGPT op de resultaten, handover en spec van opdracht 04. De eerste funnelversie liet een zoekactie met eigen resultaat en een gelijktijdige vertoning en klik uit de keten vallen, en las de volgorde van verplichte stappen niet.
+
+**Belangrijke keuze:** geen live HogQL-validatie geclaimd; de queries zijn niet tegen PostHog gedraaid. Geen nieuwe tracking en geen brede refactoring.
+
+**Betrokken bestanden:** `src/kpi/{intelligence,registry}.ts` en tests, `docs/audits/posthog-2027-phase04-{results,handover}.md`, `docs/spec/marketing-studio-intelligence-center.md`.

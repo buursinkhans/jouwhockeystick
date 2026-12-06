@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { AdviceProductClick } from '@/components/catalog/CardClickTracking';
 import { OfferBlockView } from '@/components/offers/OfferBlockView';
 import { OfferRows } from '@/components/offers/OfferRows';
 import { isPriceFresh } from '@/catalog/offers/sort';
@@ -191,8 +192,20 @@ export function ShoeAdviceView({
             </div>
           ) : (
             <div className="mt-4 grid gap-6 lg:grid-cols-2">
-              {part.items.map((item) => (
-                <Item key={item.shoe.slug} item={item} extraChecks={notes.checks} certaintyOf={notes.certainty} />
+              {part.items.map((item, index) => (
+                <AdviceProductClick
+                  key={item.shoe.slug}
+                  page="schoenwijzer"
+                  slug={item.shoe.slug}
+                  brand={item.shoe.brand}
+                  type="schoen"
+                  checked={item.shoe.feedImport === undefined}
+                  role={item.role}
+                  rank={index + 1}
+                  productHref={`/hockeyschoenen/${item.shoe.slug}`}
+                >
+                  <Item item={item} extraChecks={notes.checks} certaintyOf={notes.certainty} />
+                </AdviceProductClick>
               ))}
             </div>
           )}
