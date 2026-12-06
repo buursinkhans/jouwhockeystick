@@ -20,6 +20,16 @@ declare global {
  */
 const LOCAL_ONLY_FIELDS = new Set(['name', 'adviceSessionId', 'timestamp']);
 
+/**
+ * Events that go to PostHog only. A shop impression happens several times per visit and is only useful
+ * next to the clicks in PostHog; Simple Analytics would count each one as a custom event and has no
+ * place for them in its reports (decision log 2026-12-06, opdracht 03).
+ */
+const POSTHOG_ONLY_EVENTS = new Set<AnalyticsEvent['name']>(['retailer_impression']);
+
+/** Events that may be dropped when PostHog is still loading and the queue is filling up (see posthogClient.ts). */
+const OPTIONAL_EVENTS = new Set<AnalyticsEvent['name']>(['retailer_impression']);
+
 function toMetadata(event: AnalyticsEvent): EventMetadata {
   const metadata: EventMetadata = {};
   for (const [key, value] of Object.entries(event)) {
@@ -45,13 +55,15 @@ export function trackEvent(event: AnalyticsEvent): void {
 
   const metadata = toMetadata(event);
 
-  if (!window.sa_event) {
-    const queue: SaEvent = (...args) => {
-      (queue.q ??= []).push(args);
-    };
-    window.sa_event = queue;
+  if (!POSTHOG_ONLY_EVENTS.has(event.name)) {
+    if (!window.sa_event) {
+      const queue: SaEvent = (...args) => {
+        (queue.q ??= []).push(args);
+      };
+      window.sa_event = queue;
+    }
+    window.sa_event(event.name, metadata);
   }
-  window.sa_event(event.name, metadata);
 
-  capture(event.name, metadata);
+  capture(event.name, metadata, { optional: OPTIONAL_EVENTS.has(event.name) });
 }

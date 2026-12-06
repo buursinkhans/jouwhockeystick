@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import type { MouseEvent, ReactNode } from 'react';
+import { useRef, type MouseEvent, type ReactNode } from 'react';
 import {
   RETAILERS,
   RETAILER_NETWORK,
@@ -13,7 +13,8 @@ import { useAdviceClick } from '@/lib/analytics/adviceContext';
 import { useVersusReeks } from '@/lib/analytics/versusContext';
 import { useShoeSegment } from '@/lib/analytics/shoeSegmentContext';
 import { isFromSearch } from '@/lib/analytics/searchContext';
-import { clickTypeOf, type ClickPrice, type ClickProduct } from '@/lib/analytics/retailerClick';
+import { clickTypeOf, retailerContext, type ClickPrice, type ClickProduct, type ShopOffer } from '@/lib/analytics/retailerClick';
+import { useRetailerImpression } from '@/lib/analytics/useRetailerImpression';
 import { shopPageOf } from '@/lib/analytics/shopPage';
 import { trackEvent } from '@/lib/analytics/track';
 import { buttonBaseClasses, buttonVariantClasses } from './Button';
@@ -29,7 +30,7 @@ type Props = {
   className?: string;
   variant?: keyof typeof buttonVariantClasses;
   /** In "Waar te koop": the place in the sorted list, the number of shops and whether an amount was shown. */
-  offer?: { position: number; offerCount: number; priceShown: boolean };
+  offer?: ShopOffer;
   /** The product behind the link and what the visitor saw at this shop (decision log 2026-12-06). */
   product?: ClickProduct;
   price?: ClickPrice;
@@ -55,7 +56,24 @@ export function RetailerLink({
   const advice = useAdviceClick();
   const versusReeks = useVersusReeks();
   const shoeSegment = useShoeSegment();
-  const page = shopPageOf(usePathname());
+  const pathname = usePathname();
+  const page = shopPageOf(pathname);
+  const ref = useRef<HTMLAnchorElement>(null);
+  // One context for the click and for the impression, so they always say the same (opdracht 03).
+  const context = retailerContext({
+    retailer,
+    brand,
+    productName,
+    placement,
+    linkType: productUrl ? 'product' : 'search',
+    network: RETAILER_NETWORK[retailer],
+    page,
+    offer,
+    product,
+    price,
+    extra: { ...advice, ...shoeSegment, ...(isFromSearch() && { fromSearch: true as const }) },
+  });
+  const registerImpression = useRetailerImpression(ref, pathname ?? '', context);
   const url = RETAILERS[retailer].getUrl({
     productName,
     brand,
@@ -83,31 +101,14 @@ export function RetailerLink({
     if (versusReeks) {
       trackEvent({ name: 'versus_retailer_click', page: 'versus', reeks: versusReeks, retailer });
     }
-    trackEvent({
-      name: 'retailer_click',
-      retailer,
-      brand,
-      productName,
-      placement,
-      linkType: productUrl ? 'product' : 'search',
-      network: RETAILER_NETWORK[retailer],
-      ...(page && { page }),
-      clickType,
-      ...(offer && {
-        position: offer.position,
-        offerCount: offer.offerCount,
-        priceShown: offer.priceShown,
-      }),
-      ...product,
-      ...price,
-      ...advice,
-      ...shoeSegment,
-      ...(isFromSearch() && { fromSearch: true }),
-    });
+    // A click shows the button was on screen: its impression comes first when the half second is not over yet.
+    registerImpression();
+    trackEvent({ name: 'retailer_click', ...context, clickType });
   }
 
   return (
     <a
+      ref={ref}
       href={url}
       target="_blank"
       rel="noopener noreferrer sponsored"

@@ -252,7 +252,7 @@ Regels:
 - Bij een winkel met onbekende verzendkosten telt alleen de prijs (ondergrens). Zo ziet een andere winkel er nooit goedkoper uit dan hij aantoonbaar is.
 - **Drie dingen die niet door elkaar mogen:** het laagste getoonde bedrag (`isLowestShown`), de aantoonbaar laagste totaalprijs (`isStrictlyLowest`) en onbekend (het veld ontbreekt). Een winkel met onbekende verzendkosten is nooit `isStrictlyLowest: true`. Wanneer een ontbrekende prijs of ontbrekende verzendkosten de uitkomst kunnen veranderen, is de stand onbekend. Eén functie (`clickPriceFor`) beslist dit voor de rijen van "Waar te koop" en voor de productkaart.
 - Er gaat geen webadres in het event. De volledige partnerlink staat alleen in de automatische klikregistratie.
-- **Dit zegt niets over zichtbaarheid van een winkelrij.** Zie "Voorbereiding opdracht 03".
+- **Dit zegt niets over zichtbaarheid van een winkelrij.** Zie "Winkelvertoningen: `retailer_impression`".
 
 ### Hoe de link is geactiveerd
 
@@ -369,13 +369,20 @@ Rapporten tonen geen percentages met meer cijfers dan de aantallen dragen: 45 wi
 3. Houd een lijstje bij van apparaten met de vlag (naam, browser, datum). Zonder lijstje is niet te zien welk testverkeer nog meetelt.
 4. `?intern=uit` zet het terug.
 
-### Voorbereiding opdracht 03 (nog niet gebouwd)
+### Winkelvertoningen: `retailer_impression` (opdracht 03, gebouwd 2026-12-06, live na de eerste dagelijkse build na de merge)
 
-Een winkelvertoning is iets anders dan `offer_block_view`: dat event meldt dat het blok voor minstens 40% in beeld was, niet welke winkelrijen zichtbaar waren. Rijen kunnen ingeklapt zijn ("Toon nog N winkels", hoogstens 2 rijen in een advies), en een productkaart toont één winkel. De klikvelden hierboven zijn zo gekozen dat een vertoning er later op aansluit:
+Een winkelvertoning is iets anders dan `offer_block_view`: dat event meldt dat het blok voor minstens 40% in beeld was, niet welke winkelknoppen. `retailer_impression` meldt dat **één knop van één winkel** in beeld is geweest. Volledige definitie, queries en kanttekeningen: `docs/audits/posthog-2027-phase03-handover.md`; onderbouwing en volumeprognose: `posthog-2027-phase03-results.md`.
 
-- Dezelfde sleutels: `retailer`, `placement`, `page`, `productSlug`, `productType`, `checked`, `position`, `offerCount`, `priceShown`, `totalShownEur`, `shippingKnown`, `isStrictlyLowest`, `lowestTied`.
-- Een vertoning telt pas als de rij of de knop zelf in beeld is (per rij of kaartknop, niet per blok), één keer per paginaweergave en winkel.
-- Koppeling vertoning aan klik: dezelfde sessie, `productSlug`, `retailer` en `placement`. Dat is binnen één sessie of dag betrouwbaar, niet daarbuiten.
+- **Wanneer:** minstens 50% van de knop binnen het scherm, minstens 500 ms aaneengesloten, tabblad op de voorgrond. Eén gedeelde `IntersectionObserver` (`src/lib/analytics/impressions.ts`), geen scroll-listener en geen polling. Ingeklapte of niet getoonde winkels zijn geen knoppen en tellen niet; een rij telt zodra de bezoeker hem opent en hij in beeld is.
+- **Eigenschappen:** dezelfde namen, datatypes en waarden als `retailer_click` (één functie, `retailerContext`, stelt ze voor beide samen), plus `trigger`. `presentedCount` (gepresenteerde knoppen) en `pricedCount` (winkels met een actuele prijs) staan op beide events; `offerCount` blijft het aantal beschikbare winkels.
+- **Snelle klik:** een klik vóór de 500 ms geeft één vertoning met `trigger: click` vlak vóór de klik; nooit twee, en elke klik heeft er één.
+- **Ontdubbeling:** per paginaweergave één vertoning per winkel, product, plek, positie en getoond bedrag; in het geheugen van de pagina, gewist bij een nieuwe pagina. Geen opslag, geen ID.
+- **Bestemming:** alleen PostHog (`POSTHOG_ONLY_EVENTS` in `track.ts`), niet naar Simple Analytics. Intern en eigen geautomatiseerd verkeer sturen niets.
+- **Niet gemeten:** knoppen buiten beeld, bedekte knoppen worden wel als in beeld gezien, en vertoningen in de laatste halve seconde van een bezoek.
+- **Koppeling met de klik:** dezelfde sessie, winkel, `productSlug`, `placement` en `position`, binnen één dag; geen join, tel beide in één `GROUP BY`. Geen klik-ID.
+- **Verkeer:** dezelfde verkeersgroepen en hetzelfde bezoekersfilter op klik en vertoning; het filter is een rapportagefilter, geen bewijs dat elke sessie een mens is.
+$1- **Twee soorten vertoning:** `trigger: visible` (knop in beeld) en `trigger: click` (klik vóór de halve seconde). Analyseer ze apart en noem bij elke verhouding teller en noemer; deel nooit alle klikken door alleen de zichtbare vertoningen.
+- **Leesregels (besluit eigenaar 2026-12-06):** onder 100 vertoningen of onder 10 klikken is het indicatief; vanaf 100 en 10 voorlopig inzicht; vanaf 500 en 30 beter onderbouwd. Geen statistische significantie; verberg kleine aantallen niet.
 
 ### Eigen automatisering (2026-12-06)
 

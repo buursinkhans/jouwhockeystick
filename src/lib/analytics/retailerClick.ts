@@ -1,3 +1,4 @@
+import type { RetailerCommercial } from './events';
 import { lowestStanding, totalPrice, type LowestStanding, type Offer } from '@/catalog/offers/sort';
 
 /**
@@ -89,4 +90,79 @@ export function isLowestShown(comparable: readonly Offer[], offer: Offer): boole
  */
 export function clickPriceFor(offer: Offer, comparable: readonly Offer[], priceShown: boolean): ClickPrice {
   return shownPrice(offer, { priceShown, standing: lowestStanding(comparable, offer), lowestShown: isLowestShown(comparable, offer) });
+}
+
+/** Where the button sits in its block: place in the sorted list, shops available, buttons presented, shops with a current price. */
+export type ShopOffer = { position: number; offerCount: number; presentedCount?: number; pricedCount?: number; priceShown: boolean };
+
+/** Everything the shop button knows about itself; the same for its click and for its impression. */
+export type RetailerContextInput = {
+  retailer: RetailerCommercial['retailer'];
+  brand: string;
+  productName: string;
+  placement: RetailerCommercial['placement'];
+  linkType: RetailerCommercial['linkType'];
+  network: RetailerCommercial['network'];
+  page?: RetailerCommercial['page'] | null;
+  /** In "Waar te koop": the place in the sorted list, the number of shops and whether an amount was shown. */
+  offer?: ShopOffer;
+  product?: ClickProduct;
+  price?: ClickPrice;
+  /** Advice and shoe-segment context, and whether the page was reached from the search: see RetailerLink. */
+  extra?: Partial<RetailerCommercial>;
+};
+
+/**
+ * The commercial context of one shop button: the properties `retailer_click` and `retailer_impression`
+ * have in common (decision log 2026-12-06, opdracht 03). One function builds them, so an impression never
+ * carries another price or position than the click that follows it. Amounts and the standing among the
+ * shops come from `price`, which is what the button showed when it was rendered.
+ */
+export function retailerContext(input: RetailerContextInput): RetailerCommercial {
+  return {
+    retailer: input.retailer,
+    brand: input.brand,
+    productName: input.productName,
+    placement: input.placement,
+    linkType: input.linkType,
+    network: input.network,
+    ...(input.page && { page: input.page }),
+    ...(input.offer && {
+      position: input.offer.position,
+      offerCount: input.offer.offerCount,
+      ...(input.offer.presentedCount !== undefined && { presentedCount: input.offer.presentedCount }),
+      ...(input.offer.pricedCount !== undefined && { pricedCount: input.offer.pricedCount }),
+      priceShown: input.offer.priceShown,
+    }),
+    ...input.product,
+    ...input.price,
+    ...input.extra,
+  };
+}
+
+/**
+ * What makes two impressions of one shop button the same thing seen: the shop, the product, the place on
+ * the page, the position in the list and everything the button says about the price (amount, its split into
+ * price and shipping, whether the shipping is known, the standing among the shops and the number of shops
+ * with a price). When one of those changes (after a size choice, say) the visitor sees something else and it
+ * is a new impression, so the click that follows has an impression with exactly its own properties.
+ * Not part of it: `offerCount` and `presentedCount`. Opening a folded block changes the number of buttons
+ * but not what an open button shows, so it does not count its rows again. A size choice that changes nothing
+ * the visitor sees (same amount, same position, same standing) is not a new impression either.
+ */
+export function impressionKey(context: RetailerCommercial): string {
+  return [
+    context.retailer,
+    context.productSlug ?? context.productName,
+    context.placement,
+    context.position ?? '',
+    context.priceShown ?? '',
+    context.priceEur ?? '',
+    context.shippingEur ?? '',
+    context.totalShownEur ?? '',
+    context.shippingKnown ?? '',
+    context.isStrictlyLowest ?? '',
+    context.lowestTied ?? '',
+    context.pricedCount ?? '',
+  ].join('|');
 }

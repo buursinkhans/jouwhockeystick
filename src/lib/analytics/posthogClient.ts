@@ -11,6 +11,11 @@ type Capture = [name: string, properties: Record<string, string | number | boole
  * (local previews): `expectPosthog` is never called there.
  */
 const MAX_QUEUED = 50;
+/**
+ * Optional events (a shop impression) only wait while the queue is less than this full, so a burst of
+ * them in the first second can never push out a quiz_start or a click (decision log 2026-12-06).
+ */
+const MAX_QUEUED_OPTIONAL = 30;
 
 let instance: Pick<PostHog, 'capture'> | null = null;
 let expected = false;
@@ -33,9 +38,9 @@ export function posthogUnavailable(): void {
   queue.length = 0;
 }
 
-export function capture(name: string, properties: Capture[1]): void {
+export function capture(name: string, properties: Capture[1], { optional = false }: { optional?: boolean } = {}): void {
   if (instance) instance.capture(name, properties);
-  else if (expected && queue.length < MAX_QUEUED) queue.push([name, properties]);
+  else if (expected && queue.length < (optional ? MAX_QUEUED_OPTIONAL : MAX_QUEUED)) queue.push([name, properties]);
 }
 
 /** Tests only. */

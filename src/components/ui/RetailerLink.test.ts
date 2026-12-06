@@ -6,9 +6,15 @@ import type { RetailerId } from '@/lib/retailers';
 // The page the link sits on is read from the address; the tests set it here.
 let pathname: string | null = '/zaalsticks';
 vi.mock('next/navigation', () => ({ usePathname: () => pathname }));
+// `sent` holds the shop clicks only, as before; the impressions that come with them are in impression.test.ts.
 const sent: Record<string, unknown>[] = [];
-vi.mock('@/lib/analytics/track', () => ({ trackEvent: (event: Record<string, unknown>) => sent.push(event) }));
+vi.mock('@/lib/analytics/track', () => ({
+  trackEvent: (event: Record<string, unknown>) => {
+    if (event.name !== 'retailer_impression') sent.push(event);
+  },
+}));
 
+const { resetImpressions } = await import('@/lib/analytics/impressions');
 const { RetailerLink } = await import('./RetailerLink');
 const { ShopPromoLink } = await import('@/components/campaign/ShopPromoLink');
 
@@ -62,6 +68,7 @@ const click = (type: string, button: number, detail: number) => ({ nativeEvent: 
 
 beforeEach(() => {
   sent.length = 0;
+  resetImpressions();
   pathname = '/zaalsticks';
 });
 

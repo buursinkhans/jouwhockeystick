@@ -4308,6 +4308,43 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Bewust niet:** geen "beste schoen", prijzen, maten, voorraad of modelclaims in vaste tekst; geen millimeterregel; geen zaalregels van bonden of zalen (alleen "kan per zaal verschillen"); geen advies bij pijn of blessure; geen herhaling van het stickartikel `veldstick-zaalhockey`, waar het artikel naar linkt.
 
+## 2026-12-06 — Productie bouwt één keer per dag: uitgangspunt voor agents en voor het meten
+
+**Besluit eigenaar (2026-12-06):** Netlify bouwt productie bewust één keer per dag om de kosten te beperken. Een deploy die na een merge niet meteen live staat is geen storing. Dit geldt als uitgangspunt en wordt zonder uitdrukkelijke toestemming van de eigenaar niet gewijzigd.
+
+**Hoe het werkt (al bestaand, besluit 2026-11-08):** `DAILY_BUILD_ONLY=1` laat Netlify een push naar main overslaan; de workflow *Geplande publicatie* bouwt elke ochtend om 04:03 UTC via de build hook als er iets live moet (artikel dat verschijnt, siteaanpassingen op main, verlopen prijzen).
+
+**Gevolgen:**
+- Handmatige deploys, build hooks en het pollen van `version.txt` horen niet bij het werk van een agent. Na een merge: wacht op de eerstvolgende geplande build en controleer dan.
+- Opdracht 02 (PR #389, merge 2026-12-06 18:48 UTC) staat live na de build van 2026-12-07 (verwacht rond 04:05 UTC). De werkelijke tijd wordt na die build vastgelegd in `docs/audits/posthog-2027-phase02-handover.md`, onderdeel 0.
+- **Twee soorten wijzigingen met een verschillende ingangsdatum:** de KPI-definitie en andere rapportcode draaien vanaf de merge (de rapporten lezen main); die ingangsdatum is 2026-12-07 en blijft staan. De metingen in de browser (nieuwe velden op `retailer_click`, schoongemaakte zoek-URL, middenklik) gelden pas vanaf de build. De eerste volle dag met die metingen is **2026-12-08**; 2026-12-07 is een gemengde dag (oude code tot ongeveer 06:05 Nederlandse tijd). Voor validatie telt een dag na de build.
+- Opdracht 03 (winkelvertoningen) wordt op een eigen branch gebouwd en getest en pas gemerged nadat opdracht 02 in productie is gevalideerd. Zo blijft de meetreeks per wijziging te dateren.
+- IndexNow wacht op een push 25 minuten op `version.txt` en geeft dan op. Verbeterpunt, nog niet doorgevoerd: zie het voorstel in de pull request.
+
+## 2026-12-06 — PostHog: winkelvertoningen per knop (opdracht 03)
+
+**Besluit en bouw (gebouwd 2026-12-06, live na de eerste dagelijkse build na de merge; de merge volgt pas als opdracht 02 in productie is gevalideerd):** nieuw event `retailer_impression`: één winkelknop van één winkel is in beeld geweest. Overzicht: `docs/audits/posthog-2027-phase03-results.md` en `-handover.md`.
+
+- **Definitie:** minstens 50% van de knop in beeld, minstens 500 ms aaneengesloten, tabblad op de voorgrond; één gedeelde IntersectionObserver, geen scroll-listener, geen polling. Voorgestelde drempels, geen standaard; `trigger: click` laat zien of ze te streng zijn.
+- **Waar:** in `RetailerLink` en `ShopPromoLink`, de enige componenten die een winkelknop renderen. Zo zijn alle plekken gedekt zonder meting per pagina. Ingeklapte winkels zijn geen knop en tellen pas als ze open en in beeld zijn; een productkaart meldt alleen de getoonde winkel.
+- **Eigenschappen:** dezelfde als `retailer_click`, gebouwd door één functie (`retailerContext`) en met de prijsfeiten uit `clickPriceFor` (opdracht 02); plus `trigger` (`visible` of `click`). Nieuw op beide events: `presentedCount` (gepresenteerde knoppen) en `pricedCount` (winkels met een actuele prijs), want `offerCount` blijft het aantal beschikbare winkels. Geen presentatie-ID: sessie, winkel, product, plek en positie volstaan.
+- **Snelle klik:** een klik voor de 500 ms geeft één vertoning met `trigger: click` vlak vóór de klik, nooit dubbel.
+- **Ontdubbeling:** per paginaweergave één vertoning per winkel, product, plek, positie en getoond bedrag, in het geheugen van de pagina; geen opslag, cookie of ID. Een ander bedrag of een andere positie na een maatkeuze is een nieuwe vertoning.
+- **Bestemming:** alleen PostHog (`POSTHOG_ONLY_EVENTS` in `trackEvent`), niet naar Simple Analytics: geen dubbele registratie en geen extra Simple Analytics-events. In de wachtrij tijdens het laden van PostHog nemen vertoningen hoogstens 30 van de 50 plaatsen in, zodat ze `quiz_start` en klikken niet verdringen.
+- **Schoenwijzer:** `offer_block_view` (plek `schoenwijzer`) ontbrak en staat er nu. De KPI "Prijsvergelijking bekeken" telt die blokken vanaf de livegang mee.
+- **Verkeer:** dezelfde verkeersgroepen en hetzelfde bezoekersfilter op klik en vertoning; het filter is een rapportagefilter, geen bewijs dat elke sessie een mens is. Intern en eigen geautomatiseerd verkeer sturen geen vertoning.
+- **Volume en kosten:** verwacht 1 tot 10 extra events per bezoek (3 als uitgangspunt). De eerste 1.000.000 events per maand zijn gratis bij PostHog (geverifieerd 2026-12-06); bij het verwachte scenario blijft het totaal daaronder tot ongeveer 100.000 bezoeken per maand. Geen extra kosten bij de huidige omvang; geen sampling.
+- **Niet gewijzigd:** rangschikking en prijsvergelijking, SEO, deployment, PostHog-instellingen. De privacyverklaring wel, zie hieronder. Geen presentatie-ID, geen klik-ID, geen nieuwe afhankelijkheid.
+
+**Eindreview en besluiten van de eigenaar (2026-12-06):**
+- **Drempel en registratie:** 50% van de knop en 500 ms aanvaard; vertoningen via zichtbaarheid (`trigger: visible`) en via een klik (`trigger: click`) blijven apart geregistreerd en apart analyseerbaar. Elke verhouding in de queries heeft een eigen teller en noemer; nooit alle klikken gedeeld door alleen de zichtbare vertoningen.
+- **Leesregels:** onder 100 vertoningen of onder 10 klikken is het indicatief; vanaf 100 en 10 voorlopig inzicht; vanaf 500 en 30 beter onderbouwd. Geen statistische significantie; kleine aantallen worden nooit verborgen.
+- **Privacyverklaring, versie 1.11 (2026-12-06):** één zin erbij: "Om onze product- en prijsvergelijking te verbeteren, meten wij onder andere welke winkelaanbiedingen op het scherm zichtbaar zijn en welke links naar webwinkels worden aangeklikt." Geen claim van volledige anonimiteit. Opdracht van de eigenaar, dus geen overtreding van de regel "geen wijziging aan privacytekst zonder expliciete opdracht".
+- **Ontdubbelingssleutel aangescherpt:** de sleutel bevat nu ook verzendkosten, bekende verzendkosten, prijsstand (`isStrictlyLowest`, `lowestTied`) en `pricedCount`. Reden: een zichtbare wijziging van de stand (bijvoorbeeld een nieuwe "laagste totaalprijs") telde eerst niet als nieuwe vertoning. `offerCount`, `presentedCount` en een wissel van lengte of maat zonder ander bedrag staan er bewust niet in. Geen extra events.
+- **Browsertests:** complete stickwijzer- en schoenwijzerflow op de productiebuild met lokaal onderschepte analytics en geblokkeerde partnerhosts; zie `posthog-2027-phase03-results.md`, onderdeel 17. Een verborgen of ingeklapte rij was in die flows niet uitlokbaar (hoogstens twee winkels per advies; de uitklapknop wordt in de UI niet gebruikt).
+- **IndexNow:** besluit van de eigenaar dat de trigger in een aparte PR wordt aangepast, niet in #391. Voorwaarden: IndexNow pas na een geslaagde publicatie van de gewijzigde pagina's, de dagelijkse deployfrequentie blijft gelijk, geen betaalde tooling, geen onnodige polling, geen verlies van indexeringsmeldingen en geen groene run wanneer de vereiste publicatie niet plaatsvond.
+- **Merge:** pas na validatie van opdracht 02 in productie (eerstvolgende dagelijkse build, ongeveer 2026-12-07 04:05 UTC). De werkelijke livegang wordt pas daarna in de handover ingevuld.
+
 ## 2026-12-06 — IndexNow alleen na de geplande publicatie, en rood als er niet gepubliceerd is
 
 **Besluit (eigenaar, 2026-12-06):** de trigger van `indexnow.yml` wordt aangepast in een aparte PR, los van de PostHog-opdrachten. De dagelijkse deployfrequentie (decision log 2026-11-08 en 2026-12-06) blijft ongewijzigd.
