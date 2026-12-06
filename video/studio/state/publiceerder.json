@@ -1071,47 +1071,20 @@
     },
     "videos/20261209-sticks-vergelijken": {
       "render": {
-        "gestart": "2026-12-06T15:25:50Z",
-        "klaar": "2026-12-06T15:26:41Z"
-      },
-      "media": {
-        "reel": {
-          "name": "20261209-sticks-vergelijken-reel.mp4",
-          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-reel.mp4"
-        },
-        "reelCover": {
-          "name": "20261209-sticks-vergelijken-reel-cover.png",
-          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-reel-cover.png"
-        },
-        "short": {
-          "name": "20261209-sticks-vergelijken-short.mp4",
-          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-short.mp4"
-        },
-        "shortCover": {
-          "name": "20261209-sticks-vergelijken-short-cover.png",
-          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-short-cover.png"
-        },
-        "uitleg": {
-          "name": "20261209-sticks-vergelijken-youtube.mp4",
-          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-youtube.mp4"
-        },
-        "uitlegCover": {
-          "name": "20261209-sticks-vergelijken-youtube-cover.png",
-          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-youtube-cover.png"
-        }
+        "gestart": "2026-12-06T15:25:50Z"
       },
       "kanalen": {
         "reels": {
-          "bezig": "2026-12-06T15:26:41Z"
+          "bezig": "2026-12-06T15:26:47Z"
         },
         "shorts": {
-          "bezig": "2026-12-06T15:26:41Z"
+          "bezig": "2026-12-06T15:26:47Z"
         },
         "tiktok": {
-          "bezig": "2026-12-06T15:26:41Z"
+          "bezig": "2026-12-06T15:26:47Z"
         },
         "youtube": {
-          "bezig": "2026-12-06T15:26:41Z"
+          "bezig": "2026-12-06T15:26:47Z"
         }
       },
       "fout": null
@@ -1130,7 +1103,7 @@
     "gebruikt": 14,
     "grens": 100
   },
-  "wijziging": "5449c960-a105-45aa-b9d0-9b72c7755b78",
+  "wijziging": "dd4dd94d-838b-4532-bf81-fef22dbaec5a",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
