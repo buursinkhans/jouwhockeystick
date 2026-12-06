@@ -7,18 +7,19 @@
 import { writeFileSync } from 'node:fs';
 import { hogqlTable, readPosthogConfig } from '../src/analytics-report/hogql';
 import { seal } from '../src/marketing/seal';
+import { safeError } from '../src/affiliate/safeError';
 import { getToken, readServiceAccount } from '../src/seo/googleAuth';
 import { pagePath } from '../src/seo/opportunities';
 import { IMPRESSIONS_SINCE_DEFAULT, landingQuery } from '../src/kpi/intelligence';
 import { allQueries } from '../src/kpi/queryCheck';
-import { QUERY_VALIDATION } from '../src/kpi/registry';
+import { QUERY_VALIDATION, SHOWS_NUMBER } from '../src/kpi/registry';
 import { buildPages, Inzicht } from '../src/kpi/insight';
 import { CATEGORY_CRITERIA, PAGE_THRESHOLDS, SEASON_MONTHS, type GooglePage } from '../src/seo/pageOpportunities';
 
 const GSC_API = 'https://www.googleapis.com/webmasters/v3/sites';
 const GSC_SITES = ['sc-domain:jouwhockeystick.nl', 'https://jouwhockeystick.nl/'];
 const DAY = 86_400_000;
-const why = (e: unknown) => (e instanceof Error ? e.message.replace(/https?:\/\/\S+/g, '[adres]').slice(0, 160) : 'onbekende fout');
+const why = (e: unknown) => safeError(e);
 const amsterdam = (t: number) => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
 const shift = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10);
 const cell = (v: unknown): string | number | null => (v === null || v === undefined ? null : typeof v === 'number' || typeof v === 'string' ? v : String(v));
@@ -91,7 +92,8 @@ async function main() {
     const rows = buildPages({
       google, previousGoogle,
       q01: tables.get('Q01') ?? null, q01Previous: tables.get('Q01-vorige') ?? null,
-      q01Mag: QUERY_VALIDATION.Q01?.state !== 'niet_gevalideerd',
+      // Only a validated analysis may feed the categories: otherwise the page table has no organic figures.
+      q01Mag: SHOWS_NUMBER.includes(QUERY_VALIDATION.Q01?.state ?? 'niet_gevalideerd'),
       month: Number(gEnd.slice(5, 7)),
     });
     paginas = { ok: true, rijen: rows.slice(0, 300), criteria: CATEGORY_CRITERIA, drempels: { ...PAGE_THRESHOLDS, seizoensmaanden: SEASON_MONTHS } };

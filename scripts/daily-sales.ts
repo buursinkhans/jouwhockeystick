@@ -6,7 +6,7 @@
 // public). Without VERKOOP_SLEUTEL nothing is written. Each partner fails on
 // its own; errors name only the partner and the HTTP status.
 // Run with: npm run sales:daily -- verkoop.json
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import {
   awinAdvertiserRaw,
   awinTransactionsRaw,
@@ -28,13 +28,15 @@ import { awinClicks, type Period } from '../src/analytics-report/sales';
 import { monthPeriods } from '../src/kpi/months';
 import { awinMoney, bolMoney, daisyconMoney, tradeTrackerCampaignMoney, tradeTrackerMoney, type Money } from '../src/analytics-report/salesMoney';
 import { DAKA_DAISYCON, HOCKEYCITY_TRADETRACKER, JUMBO_DAISYCON, PASSASPORTS_TRADETRACKER, PLUTOSPORT_AWIN } from '../src/lib/retailers';
-import { seal, unseal, type Sealed } from '../src/marketing/seal';
+import { seal } from '../src/marketing/seal';
+import { readPrevious } from '../src/affiliate/previous';
+import { safeError } from '../src/affiliate/safeError';
 import { summaries, updateRegister, type Source } from '../src/affiliate/register';
-import { lookbackWindow, readAwin, readBol, readDaisycon, readTradeTracker, type NetworkState, type Transaction } from '../src/affiliate/transactions';
+import { lookbackWindow, readAwin, readBol, readDaisycon, readTradeTracker } from '../src/affiliate/transactions';
 
 const DAY = 86_400_000;
 const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
-const why = (e: unknown) => (e instanceof Error ? e.message : 'onbekende fout');
+const why = (e: unknown) => safeError(e);
 
 type Result = Money | { fout: string };
 type PeriodKey = 'vandaag' | 'gisteren' | 'week' | 'vorigeWeek' | 'maand';
@@ -91,18 +93,6 @@ async function perPeriod(
 /** First month with sales figures in KPI Performance; at most the last 15 months are read. */
 const FIRST_MONTH = '2026-10';
 
-/** The register from the previous run (sealed with the same key); empty when there is none or it cannot be opened. */
-function previousVerkoop(passphrase: string): { register: Transaction[]; snapshots: unknown; vanaf: string | null; netwerken: Record<string, NetworkState> | null } {
-  const file = process.env.VORIG_VERKOOP;
-  try {
-    if (!file || !existsSync(file)) return { register: [], snapshots: undefined, vanaf: null, netwerken: null };
-    const body = unseal(JSON.parse(readFileSync(file, 'utf8')) as Sealed, passphrase) as { affiliate?: { register?: Transaction[]; vanaf?: string; netwerken?: Record<string, NetworkState> }; snapshots?: unknown };
-    return { register: body.affiliate?.register ?? [], snapshots: body.snapshots, vanaf: body.affiliate?.vanaf ?? null, netwerken: body.affiliate?.netwerken ?? null };
-  } catch {
-    return { register: [], snapshots: undefined, vanaf: null, netwerken: null };
-  }
-}
-
 /** The days of look-back for the transaction register (configurable; 120 by default, opdracht 05). */
 const lookbackDays = () => {
   const n = Number(process.env.AFFILIATE_LOOKBACK_DAYS);
@@ -117,6 +107,12 @@ async function main() {
     return;
   }
   const now = new Date();
+  const previous = readPrevious(process.env.VORIG_VERKOOP, passphrase);
+  if (previous.staat === 'onleesbaar') {
+    process.stderr.write('Vorig verkoopbestand kon niet worden geopend (andere sleutel of beschadigd): niets geschreven, het vorige bestand blijft staan.\n');
+    process.exitCode = 2;
+    return;
+  }
   const months = monthPeriods(now, FIRST_MONTH);
   const ps: Record<string, Period> = { ...periods(now), ...months };
   const tt = tradeTrackerSession();
@@ -185,7 +181,6 @@ async function main() {
 
   // The transaction register (opdracht 05): one row per transaction with one set of statuses; a failing network
   // keeps its previous rows. Decathlon (Odyssey) only gives totals and stays "onbekend".
-  const previous = previousVerkoop(passphrase);
   const todayDay = iso(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
   // The Daisycon export holds both programmes and bol's token serves every window: ask once, not per shop or chunk.
   const exportCache = new Map<string, Promise<unknown>>();
@@ -209,8 +204,10 @@ async function main() {
   const refresh = process.env.AFFILIATE_REGISTER === '1' || previous.netwerken === null;
   const run = refresh
     ? await updateRegister({ previous: previous.register, today: todayDay, lookbackDays: lookbackDays(), sources })
-    : { register: previous.register, netwerken: previous.netwerken ?? { odyssey: 'totalen' as const }, fouten: [] as string[] };
-  const affiliate = { versie: 1, gemaakt: now.toISOString(), terugkijken: lookbackDays(), vanaf: previous.vanaf && previous.vanaf < lookbackWindow(todayDay, lookbackDays()).from ? previous.vanaf : lookbackWindow(todayDay, lookbackDays()).from, netwerken: run.netwerken, ...summaries(run.register, run.netwerken, todayDay, FIRST_MONTH), register: run.register };
+    : { register: previous.register, netwerken: previous.netwerken ?? { odyssey: 'totalen' as const }, geslaagd: [] as string[], fouten: [] as string[] };
+  // Each network keeps its own "last success" day: a failing network keeps its old day and is shown as not up to date.
+  const laatsteSucces = { ...previous.laatsteSucces, ...Object.fromEntries(run.geslaagd.map((n) => [n, todayDay])) };
+  const affiliate = { versie: 1, gemaakt: now.toISOString(), terugkijken: lookbackDays(), laatsteSucces, vanaf: previous.vanaf && previous.vanaf < lookbackWindow(todayDay, lookbackDays()).from ? previous.vanaf : lookbackWindow(todayDay, lookbackDays()).from, netwerken: run.netwerken, ...summaries(run.register, run.netwerken, todayDay, FIRST_MONTH), register: run.register };
 
   // Shop clicks from PostHog where the network gives none. A failure leaves them unknown.
   let clickError: string | null = null;

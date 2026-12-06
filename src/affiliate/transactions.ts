@@ -22,10 +22,15 @@
 
 export const UNIFORM_STATUSES = ['in_afwachting', 'goedgekeurd', 'afgekeurd', 'onbekend'] as const;
 export type UniformStatus = (typeof UNIFORM_STATUSES)[number];
-/** Whether the network says the commission was paid: 'onbekend' when it does not say. */
-export type PaidState = 'ja' | 'nee' | 'onbekend';
+/**
+ * Whether the commission was paid out. 'ja': the network says it was paid. 'gestart': the network says the payment
+ * process has started (bol.com: "approved for payment"): approved for payment is NOT paid. 'nee': the network says
+ * not yet. 'onbekend': it does not say. Only 'ja' counts as paid.
+ */
+export type PaidState = 'ja' | 'gestart' | 'nee' | 'onbekend';
 export type NetworkId = 'awin' | 'tradetracker' | 'daisycon' | 'bol';
 
+/** `datum` is the day WE observed this state, not the day the network approved or changed it. */
 export type StatusStep = { datum: string; status: UniformStatus; commissie: number | null };
 
 export type Transaction = {
@@ -36,6 +41,12 @@ export type Transaction = {
   winkel: string;
   /** The place on the site (the sub-ID), when the network sends it. */
   plek: string | null;
+  /**
+   * The order this transaction line belongs to: the unit of a "verkoop". One order can have several lines (bol.com: one
+   * per order item; Daisycon: one per part), each its own transaction with its own status and commission. For a
+   * network that sends one line per order it is the transaction id itself.
+   */
+  bestelling: string;
   /** The day the network registered the transaction (YYYY-MM-DD). Reports count a sale in this month. */
   geregistreerd: string;
   status: UniformStatus;
@@ -43,6 +54,12 @@ export type Transaction = {
   uitbetaald: PaidState;
   commissie: number | null;
   orderwaarde: number | null;
+  /**
+   * The day the NETWORK says the status was set (Awin `validationDate`), when it says so; otherwise null. This is not
+   * the day we saw the change: `eersteGezien`, `laatstGezien`, `laatstGewijzigd` and the dates in `historie` are OUR
+   * observation days. A report counts by `geregistreerd`; neither of these dates is the registration date.
+   */
+  statusDatum: string | null;
   eersteGezien: string;
   laatstGezien: string;
   laatstGewijzigd: string;
@@ -89,11 +106,13 @@ export function readAwin(body: unknown, ctx: { programma: string; winkel: string
     const raw = row.commissionStatus ?? row.status;
     out.push({
       sleutel: `awin:${ctx.programma}:${id}`,
+      bestelling: String(id),
       netwerk: 'awin',
       programma: ctx.programma,
       winkel: ctx.winkel,
       plek: typeof row.clickRef === 'string' ? row.clickRef : typeof refs === 'string' ? refs : null,
       geregistreerd: day,
+      statusDatum: awinStatus(raw) === 'in_afwachting' ? null : asDay(row.validationDate),
       status: awinStatus(raw),
       netwerkStatus: String(raw ?? ''),
       uitbetaald: asPaid(row.paidToPublisher),
@@ -116,6 +135,8 @@ export function readTradeTracker(xml: string, ctx: { programma: string; winkel: 
     const raw = tag(block, 'transactionStatus') ?? '';
     out.push({
       sleutel: `tradetracker:${ctx.programma}:${id}`,
+      bestelling: id,
+      statusDatum: null,
       netwerk: 'tradetracker',
       programma: ctx.programma,
       winkel: ctx.winkel,
@@ -150,6 +171,8 @@ export function readDaisycon(body: unknown, ctx: { programma: string; winkel: st
       const partId = parts.length ? (part.id ?? part.part_id ?? index) : null;
       out.push({
         sleutel: `daisycon:${ctx.programma}:${id}${partId === null ? '' : `:${partId}`}`,
+        bestelling: String(id),
+        statusDatum: null,
         netwerk: 'daisycon',
         programma: ctx.programma,
         winkel: ctx.winkel,
@@ -178,6 +201,8 @@ export function readBol(body: unknown, ctx: { programma: string; winkel: string 
     const raw = row.status;
     out.push({
       sleutel: `bol:${ctx.programma}:${order}-${item}`,
+      bestelling: String(order),
+      statusDatum: null,
       netwerk: 'bol',
       programma: ctx.programma,
       winkel: ctx.winkel,
@@ -185,8 +210,9 @@ export function readBol(body: unknown, ctx: { programma: string; winkel: string 
       geregistreerd: day,
       status: bolStatus(raw),
       netwerkStatus: String(raw ?? ''),
-      // bol says "approved for payment": the payment process has started. Paid out is not stated.
-      uitbetaald: row.approvedForPayment === true ? 'ja' : row.approvedForPayment === false ? 'nee' : 'onbekend',
+      // bol says "approved for payment": the payment process has started, and it can take days before the bank transfer.
+      // That is 'gestart', never 'ja': approved for payment is not paid out.
+      uitbetaald: row.approvedForPayment === true ? 'gestart' : row.approvedForPayment === false ? 'nee' : 'onbekend',
       commissie: asNumber(row.commission),
       orderwaarde: asNumber(row.priceInclVat) === null ? null : (asNumber(row.priceInclVat) ?? 0) * (asNumber(row.quantity) ?? 1),
     });
@@ -244,33 +270,71 @@ export function mergeRegister(previous: readonly Transaction[], incoming: readon
 
 /* ---------------------------------------------------------------- reporting */
 
-export type StatusTotals = { aantal: number; commissie: number | null; commissieOnbekend: number; orderwaarde: number | null };
-export type Summary = Record<UniformStatus, StatusTotals> & { geregistreerd: StatusTotals; uitbetaald: StatusTotals; onbekendeNetwerkStatussen: string[] };
+/**
+ * `aantal` counts transaction LINES (a bol.com order item, a Daisycon part, an Awin or TradeTracker transaction);
+ * `bestellingen` counts the distinct ORDERS behind them. A "verkoop" in a management figure is an order. An order with
+ * lines in two statuses (one item approved, one rejected) is counted once in each status, never twice in the same one.
+ */
+export type StatusTotals = { aantal: number; bestellingen: number; commissie: number | null; commissieOnbekend: number; orderwaarde: number | null };
+export type Summary = Record<UniformStatus, StatusTotals> & {
+  /** Every line (no corrections), whatever its status; the four statuses add up to it. */
+  geregistreerd: StatusTotals;
+  /** Lines the network says were paid out (`uitbetaald: 'ja'`). Approved for payment is not in here. */
+  uitbetaald: StatusTotals;
+  /** Lines for which the payment process has started (bol.com "approved for payment"); not paid out yet. */
+  betaalprocesGestart: StatusTotals;
+  /**
+   * Negative corrections: a line with a negative commission or order value (a reversal). Its amounts are in the
+   * commission of its status (the net figure) but it is not a sale: it adds no line and no order to any count above.
+   */
+  correcties: StatusTotals;
+  onbekendeNetwerkStatussen: string[];
+};
 
-const empty = (): StatusTotals => ({ aantal: 0, commissie: null, commissieOnbekend: 0, orderwaarde: null });
+const empty = (): StatusTotals => ({ aantal: 0, bestellingen: 0, commissie: null, commissieOnbekend: 0, orderwaarde: null });
 const plus = (sum: number | null, value: number | null) => (value === null ? sum : Math.round(((sum ?? 0) + value) * 100) / 100);
-function add(t: StatusTotals, row: Transaction) {
-  t.aantal += 1;
-  t.commissie = plus(t.commissie, row.commissie);
-  t.orderwaarde = plus(t.orderwaarde, row.orderwaarde);
-  if (row.commissie === null) t.commissieOnbekend += 1;
-}
+export const isCorrection = (row: Transaction) => (row.commissie !== null && row.commissie < 0) || (row.orderwaarde !== null && row.orderwaarde < 0);
 
 /**
- * Transactions and commission per status for transactions registered in `from..to` (both included), with the
- * status as it stands now. "Geregistreerd" counts every transaction; the four statuses add up to it. `uitbetaald`
- * counts only those the network says were paid (`ja`). Commission stays null when no row of a status has one.
+ * Transactions, orders and commission per status for transactions registered in `from..to` (both included), with the
+ * status as it stands now. Registration date, not the day we saw a change: a late approval changes the status of an
+ * older month, never moves the transaction to the month of the approval. Commission stays null when no row of a status
+ * has one; an unknown amount is never zero.
  */
 export function summarize(register: readonly Transaction[], from: string, to: string, filter?: (t: Transaction) => boolean): Summary {
-  const out = { in_afwachting: empty(), goedgekeurd: empty(), afgekeurd: empty(), onbekend: empty(), geregistreerd: empty(), uitbetaald: empty(), onbekendeNetwerkStatussen: [] as string[] };
+  const out = { in_afwachting: empty(), goedgekeurd: empty(), afgekeurd: empty(), onbekend: empty(), geregistreerd: empty(), uitbetaald: empty(), betaalprocesGestart: empty(), correcties: empty(), onbekendeNetwerkStatussen: [] as string[] };
+  const orders = new Map<StatusTotals, Set<string>>();
+  const orderOf = (row: Transaction) => `${row.netwerk}:${row.programma}:${row.bestelling}`;
+  const count = (t: StatusTotals, row: Transaction) => {
+    t.aantal += 1;
+    if (!orders.has(t)) orders.set(t, new Set());
+    orders.get(t)!.add(orderOf(row));
+  };
+  const amounts = (t: StatusTotals, row: Transaction) => {
+    t.commissie = plus(t.commissie, row.commissie);
+    t.orderwaarde = plus(t.orderwaarde, row.orderwaarde);
+    if (row.commissie === null) t.commissieOnbekend += 1;
+  };
   const unknown = new Set<string>();
   for (const row of register) {
     if (row.geregistreerd < from || row.geregistreerd > to || (filter && !filter(row))) continue;
-    add(out[row.status], row);
-    add(out.geregistreerd, row);
-    if (row.uitbetaald === 'ja') add(out.uitbetaald, row);
+    if (isCorrection(row)) {
+      // A reversal: its amount nets off the status it sits in, but it is not a sale.
+      amounts(out[row.status], row);
+      amounts(out.geregistreerd, row);
+      count(out.correcties, row);
+      amounts(out.correcties, row);
+      continue;
+    }
+    count(out[row.status], row);
+    amounts(out[row.status], row);
+    count(out.geregistreerd, row);
+    amounts(out.geregistreerd, row);
+    if (row.uitbetaald === 'ja') { count(out.uitbetaald, row); amounts(out.uitbetaald, row); }
+    if (row.uitbetaald === 'gestart') { count(out.betaalprocesGestart, row); amounts(out.betaalprocesGestart, row); }
     if (row.status === 'onbekend' && row.netwerkStatus) unknown.add(`${row.netwerk}: ${row.netwerkStatus}`);
   }
+  for (const [totals, set] of orders) totals.bestellingen = set.size;
   out.onbekendeNetwerkStatussen = [...unknown].sort();
   return out;
 }

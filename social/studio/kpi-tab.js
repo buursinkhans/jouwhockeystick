@@ -223,7 +223,7 @@
     const value = hidden ? '<span class="ov-val na">' + esc(r.poort || r.reden || 'Geen gegevens') + '</span>' : '<span class="ov-val">' + esc(fmt(r, r.waarde)) + (r.noemer !== null && r.teller !== null ? '<span class="sub">' + esc(nf.format(r.teller) + ' van ' + nf.format(r.noemer)) + '</span>' : '') + '</span>';
     const source = r.definitie ? (BRON[r.definitie.bron] || r.definitie.bron) : '';
     const sub = [source, r.peildatum ? 'stand ' + day(r.peildatum) : ''].filter(Boolean).join(' · ');
-    const cover = r.dekking ? '<span class="pill">' + r.dekking.winkelsMet + ' van ' + r.dekking.winkelsTotaal + ' winkels met status</span>' : '';
+    const cover = r.dekking ? '<span class="pill">' + r.dekking.winkelsMet + ' van ' + r.dekking.winkelsTotaal + ' winkels met status</span>' + ((r.actualiteit || []).length && hidden ? '<span class="pill">Niet volledig actueel</span>' : '') : '';
     const labels = r.labels.map((l) => '<span class="pill">' + esc(l) + '</span>').join('') + cover;
     const d = r.definitie;
     const detail = '<div class="ov-detail">' +
@@ -232,6 +232,7 @@
       (d ? '<span><b>Teller:</b> ' + esc(d.teller) + '</span><span><b>Noemer:</b> ' + esc(d.noemer) + '</span><span><b>Beperkingen:</b> ' + esc(d.beperkingen) + '</span><span><b>Definitie:</b> ' + esc(d.versie) + ' · ' + esc(r.id) + ' · bijgewerkt ' + esc(d.frequentie) + '</span>' : '') +
       (r.opmerking ? '<span><b>Validatie:</b> ' + esc(r.opmerking) + '</span>' : '') +
       (r.dekking && r.dekking.zonder.length ? '<span><b>Zonder status:</b> ' + esc(r.dekking.zonder.join(', ')) + '</span>' : '') +
+      ((r.actualiteit || []).length ? '<span><b>Niet volledig actueel:</b> ' + esc(r.actualiteit.map((x) => x.naam + ' (laatste succes ' + (x.laatsteSucces || 'onbekend') + ')').join('; ')) + '. De vorige betrouwbare gegevens blijven staan, maar zijn niet volledig actueel.</span>' : '') +
       '</div>';
     return '<details class="ov-item" data-row="' + esc(r.id) + '"' + (openRows[r.id] ? ' open' : '') + '><summary><span class="ov-name"><b>' + esc(r.naam) + '</b><span class="sub">' + esc(sub) + '</span></span>' + value + '<span class="ov-delta">' + esc(changeText(r)) + '</span>' + spark(r.trend) + '<span class="ov-labels">' + labels + '</span></summary>' + detail + '</details>';
   }
@@ -254,20 +255,32 @@
       '<table class="td-table"><thead><tr><th>Wijziging</th><th>Livegang</th><th>Eerste waargenomen event</th><th>Eerste volledige meetdag</th></tr></thead><tbody>' + mm + '</tbody></table>' +
       '<span class="sub">' + esc(q.volume) + '</span></details>';
   }
-  function affiliateCard(v) {
-    if (!v) return '<div class="td-card kp-wide"><h3>Affiliate: transacties en commissie per status</h3><span class="sub">Open de verkoopcijfers op het tabblad <a href="#verkoop">Verkoop</a>.</span></div>';
-    const p = O.affiliatePeriods(v, periodKind);
-    if (!p) return '<div class="td-card kp-wide"><h3>Affiliate: transacties en commissie per status</h3><span class="sub">Nog geen transactieregister voor deze periode.</span></div>';
-    const g = O.gate('AFF-01');
-    const row = (label, t) => '<tr><td class="q">' + esc(label) + '</td><td class="n">' + nf.format(t.aantal) + '</td><td class="n">' + (t.commissie === null ? '–' : eur.format(t.commissie)) + '</td><td class="n">' + (t.commissieOnbekend ? nf.format(t.commissieOnbekend) + ' zonder bedrag' : '') + '</td></tr>';
+  /* The status table of the transaction register. Used by the technical view, and by the Omzet tab only when AFF-01 may be shown. */
+  function statusTableHtml(p) {
+    const row = (label, t) => '<tr><td class="q">' + esc(label) + '</td><td class="n">' + nf.format(t.aantal) + '</td><td class="n">' + nf.format(t.bestellingen) + '</td><td class="n">' + (t.commissie === null ? '–' : eur.format(t.commissie)) + '</td><td class="n">' + (t.commissieOnbekend ? nf.format(t.commissieOnbekend) + ' zonder bedrag' : '') + '</td></tr>';
     const n = p.now;
+    return '<table class="td-table"><thead><tr><th>Status</th><th class="n">Transacties (regels)</th><th class="n">Bestellingen</th><th class="n">Commissie</th><th class="n"></th></tr></thead><tbody>' +
+      row('Geregistreerd', n.geregistreerd) + row('In afwachting', n.in_afwachting) + row('Goedgekeurd', n.goedgekeurd) + row('Afgekeurd', n.afgekeurd) + row('Onbekende status', n.onbekend) +
+      row('Uitbetaald (alleen waar het netwerk meldt dat het is betaald)', n.uitbetaald) + row('Betaalproces gestart, nog niet uitbetaald (bol.com: goedgekeurd voor uitbetaling)', n.betaalprocesGestart || { aantal: 0, bestellingen: 0, commissie: null, commissieOnbekend: 0 }) +
+      row('Negatieve correcties (geen verkoop; het bedrag zit in de status)', n.correcties || { aantal: 0, bestellingen: 0, commissie: null, commissieOnbekend: 0 }) +
+      '</tbody></table>';
+  }
+  function coverageLine(p, v) {
     const dk = p.dekking;
-    return '<div class="td-card kp-wide"><h3>Affiliate: transacties en commissie per status</h3>' +
-      '<span class="sub">Stand van ' + esc((v.affiliate.gemaakt || '').slice(0, 10)) + ', transacties geregistreerd van ' + esc(day(p.van)) + ' t/m ' + esc(day(p.tot)) + '. Goedgekeurd is niet hetzelfde als uitbetaald. ' + (g.state === 'gevalideerd' || g.state === 'bestaand' ? '' : esc(O.GATE_TEXT[g.state] === 'Nog niet gevalideerd: geen cijfer getoond.' ? 'Nog niet gecontroleerd tegen de netwerken.' : O.GATE_TEXT[g.state])) + '</span>' +
-      '<table class="td-table"><thead><tr><th>Status</th><th class="n">Transacties</th><th class="n">Commissie</th><th class="n"></th></tr></thead><tbody>' +
-      row('Geregistreerd', n.geregistreerd) + row('In afwachting', n.in_afwachting) + row('Goedgekeurd', n.goedgekeurd) + row('Afgekeurd', n.afgekeurd) + row('Onbekende status', n.onbekend) + row('Uitbetaald (alleen waar het netwerk het meldt)', n.uitbetaald) +
-      '</tbody></table>' +
-      '<span class="sub">Dekking: ' + dk.winkels.met.length + ' van ' + dk.winkels.totaal + ' winkels met status per transactie' + (dk.winkels.zonder.length ? ' (zonder: ' + esc(dk.winkels.zonder.join(', ')) + ')' : '') + '; ' + (dk.transacties.aandeel === null ? 'geen transacties' : nf1.format(dk.transacties.aandeel * 100) + '% van de transacties met bekende status') + '. ' + (dk.volledig ? '' : 'Gedeeltelijke netwerkdekking: dit is niet het volledige resultaat. ') + 'Winkelomzet, affiliatecommissie en eigen omzet zijn drie verschillende zaken: de affiliatecommissie is onze eigen omzet; eigen productverkopen zijn er niet.</span></div>';
+    const stale = O.networkFreshness(v, K.addDays(yesterday(), 1));
+    return '<span class="sub">Dekking: ' + dk.winkels.met.length + ' van ' + dk.winkels.totaal + ' winkels met status per transactie' + (dk.winkels.zonder.length ? ' (zonder: ' + esc(dk.winkels.zonder.join(', ')) + ')' : '') + '; ' + (dk.transacties.aandeel === null ? 'geen transacties' : nf1.format(dk.transacties.aandeel * 100) + '% van de transacties met bekende status') + '. ' + (dk.volledig ? '' : 'Gedeeltelijke netwerkdekking: dit is niet het volledige resultaat. ') +
+      (stale.length ? 'Niet volledig actueel: ' + esc(stale.map((x) => x.naam + ' (laatste succes ' + (x.laatsteSucces || 'onbekend') + ')').join('; ')) + '; de vorige betrouwbare gegevens blijven staan. ' : '') +
+      'Een verkoop is een bestelling; een bestelling kan uit meer regels bestaan. Winkelomzet, affiliatecommissie en eigen omzet zijn drie verschillende zaken: de affiliatecommissie is onze eigen omzet; eigen productverkopen zijn er niet.</span>';
+  }
+  function affiliateCard(v) {
+    const head = '<h3>Affiliate: transacties en commissie per status</h3>';
+    if (!v) return '<div class="td-card kp-wide">' + head + '<span class="sub">Open de verkoopcijfers op het tabblad <a href="#verkoop">Verkoop</a>.</span></div>';
+    const p = O.affiliatePeriods(v, periodKind);
+    if (!p) return '<div class="td-card kp-wide">' + head + '<span class="sub">Nog geen transactieregister voor deze periode.</span></div>';
+    const g = O.gate('AFF-01');
+    const stand = '<span class="sub">Stand van ' + esc((v.affiliate.gemaakt || '').slice(0, 10)) + ', transacties geregistreerd van ' + esc(day(p.van)) + ' t/m ' + esc(day(p.tot)) + '. Goedgekeurd is niet hetzelfde als uitbetaald.</span>';
+    if (!g.toont) return '<div class="td-card kp-wide">' + head + stand + '<span class="sub">' + esc(O.GATE_TEXT[g.state]) + ' De aantallen en bedragen staan alleen in de technische validatie onderaan het Overzicht.</span>' + coverageLine(p, v) + '</div>';
+    return '<div class="td-card kp-wide">' + head + stand + statusTableHtml(p) + coverageLine(p, v) + '</div>';
   }
 
   /* ---- the weekly analyses (opdracht 05): tables from the sealed part `inzicht`, behind the validation gate ---- */
@@ -279,11 +292,18 @@
   };
   const heading = (name) => String(name).replace(/_/g, ' ');
   const cellText = (v) => (v === null || v === undefined ? '–' : typeof v === 'number' ? (Number.isInteger(v) ? nf.format(v) : nf1.format(v)) : esc(v));
+  const queryState = (id) => { const R = window.JhsRegistry; const reg = R && R.queries && R.queries[id]; return reg && reg.validatie ? reg.validatie.state : 'niet_gevalideerd'; };
+  function queryTable(q, part, limit) {
+    const rows = q.tabel.rijen.slice(0, limit);
+    return '<table class="td-table"><thead><tr>' + q.tabel.kolommen.map((k) => '<th>' + esc(heading(k)) + '</th>').join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + r.map((v) => '<td>' + cellText(v) + '</td>').join('') + '</tr>').join('') + '</tbody></table>' +
+      (q.tabel.rijen.length > rows.length ? '<span class="sub">Eerste ' + rows.length + ' van ' + q.tabel.rijen.length + ' rijen.</span>' : '');
+  }
+  /* A management table: only for a validated analysis. Anything else shows why it is empty and nothing numeric. */
   function insightPanel(c, id) {
     const R = window.JhsRegistry;
     const reg = R && R.queries && R.queries[id];
     if (!reg) return '';
-    const state = reg.validatie ? reg.validatie.state : 'niet_gevalideerd';
+    const state = queryState(id);
     const part = c && c.inzicht;
     const head = '<h3>' + esc(reg.titel) + '</h3><span class="sub">' + esc(reg.let_op) + '</span>';
     const wrap = (inner) => '<div class="td-card kp-wide">' + head + inner + '</div>';
@@ -292,12 +312,8 @@
     const q = part.value.queries[id];
     if (!q) return wrap('<span class="sub">Niet in de laatste wekelijkse run.</span>');
     if (!q.ok) return wrap('<span class="sub">Mislukt in de laatste run: ' + esc(q.reden) + '</span>');
-    if (state === 'niet_gevalideerd') return wrap('<span class="sub">Nog niet gevalideerd: geen cijfers getoond. ' + esc(reg.validatie && reg.validatie.opmerking || '') + '</span>');
-    const rows = q.tabel.rijen.slice(0, 15);
-    const mark = state === 'uitgevoerd' ? ' · nog niet gecontroleerd' : '';
-    return wrap('<span class="sub">' + esc(day(q.periode.start)) + ' t/m ' + esc(day(q.periode.end)) + ' · gemaakt ' + esc(day((part.value.gemaakt || '').slice(0, 10))) + mark + '</span>' +
-      '<table class="td-table"><thead><tr>' + q.tabel.kolommen.map((k) => '<th>' + esc(heading(k)) + '</th>').join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + r.map((v) => '<td>' + cellText(v) + '</td>').join('') + '</tr>').join('') + '</tbody></table>' +
-      (q.tabel.rijen.length > rows.length ? '<span class="sub">Eerste ' + rows.length + ' van ' + q.tabel.rijen.length + ' rijen.</span>' : ''));
+    if (!O.SHOWS[state]) return wrap('<span class="sub">' + esc(O.GATE_TEXT[state]) + ' ' + esc(reg.validatie && reg.validatie.opmerking || '') + ' Het resultaat staat in de technische validatie onderaan het Overzicht.</span>');
+    return wrap('<span class="sub">' + esc(day(q.periode.start)) + ' t/m ' + esc(day(q.periode.end)) + ' · gemaakt ' + esc(day((part.value.gemaakt || '').slice(0, 10))) + '</span>' + queryTable(q, part, 15));
   }
   const panels = (c, tab) => (QUERY_TABS[tab] || []).map((id) => insightPanel(c, id)).join('');
 
@@ -305,23 +321,62 @@
   function pagesCard(c) {
     const part = c && c.inzicht;
     const head = '<h3>Groeikansen per landingspagina</h3><span class="sub">Google-klikken zijn geen sessies in PostHog. Samengevoegd op pagina en periode, nooit op personen. Een AI-referral bewijst geen vermelding in een AI-antwoord; AI-agentverkeer is geen reguliere commerciële sessie.</span>';
-    if (!part) return '<div class="td-card kp-wide">' + head + '<span class="sub">Nog niet opgehaald: de wekelijkse analyse heeft nog niet gedraaid.</span></div>';
-    if (!part.ok) return '<div class="td-card kp-wide">' + head + '<span class="sub">Mislukt: ' + esc(part.reden) + '</span></div>';
+    const box = (inner) => '<div class="td-card kp-wide">' + head + inner + '</div>';
+    if (!part) return box('<span class="sub">Nog niet opgehaald: de wekelijkse analyse heeft nog niet gedraaid.</span>');
+    if (!part.ok) return box('<span class="sub">Mislukt: ' + esc(part.reden) + '</span>');
     const p = part.value.paginas;
-    if (!p.ok) return '<div class="td-card kp-wide">' + head + '<span class="sub">Mislukt: ' + esc(p.reden || '') + '</span></div>';
-    const q01 = window.JhsRegistry && window.JhsRegistry.queries.Q01 && window.JhsRegistry.queries.Q01.validatie.state;
-    const organic = q01 && q01 !== 'niet_gevalideerd';
+    if (!p.ok) return box('<span class="sub">Mislukt: ' + esc(p.reden || '') + '</span>');
+    const gp = queryState('GP');
+    if (!O.SHOWS[gp]) return box('<span class="sub">' + esc(O.GATE_TEXT[gp]) + ' Ook de kanslabels staan er nog niet. Het resultaat staat in de technische validatie onderaan het Overzicht.</span>');
+    const organic = !!O.SHOWS[queryState('Q01')];
+    return box(pagesTable(part, p, organic, true));
+  }
+  /* The page table, for the management view (only when validated) and for the technical view. */
+  function pagesTable(part, p, organic, withCriteria) {
     const rows = p.rijen.slice(0, 25).map((r) => {
       const g = r.google;
-      const o = r.organisch;
+      const o = organic ? r.organisch : null;
       return '<tr><td class="q">' + esc(r.pagina) + '</td>' +
         '<td class="n">' + (g ? nf.format(g.vertoningen) : '–') + '</td><td class="n">' + (g ? nf.format(g.klikken) : '–') + '</td><td class="n">' + (g && g.ctr !== null ? nf1.format(g.ctr * 100) + '%' : '–') + '</td><td class="n">' + (g ? nf1.format(g.positie) : '–') + '</td>' +
         (organic ? '<td class="n">' + (o ? nf.format(o.sessies) : '–') + '</td><td class="n">' + (o ? nf.format(o.productInteresse) : '–') + '</td><td class="n">' + (o && o.winkelVertoning !== null ? nf.format(o.winkelVertoning) : '–') + '</td><td class="n">' + (o ? nf.format(o.winkelklik) : '–') + '</td><td class="n">' + (o && o.conversie !== null ? nf1.format(o.conversie * 100) + '%' : '–') + '</td>' : '') +
         '<td>' + (r.categorieen.length ? r.categorieen.map((x) => '<span class="pill">' + esc(x) + '</span>').join(' ') : '<span class="sub">' + esc(r.oordeel === 'onvoldoende data' ? 'Onvoldoende data' : 'Geen categorie') + '</span>') + (r.noten.length ? '<span class="sub">' + esc(r.noten.join(' ')) + '</span>' : '') + '</td></tr>';
     }).join('');
-    const crit = p.criteria ? '<details><summary>Criteria van de categorieën en drempels</summary><div class="ov-detail">' + Object.entries(p.criteria).map(([k, v]) => '<span><b>' + esc(k) + ':</b> ' + esc(v) + '</span>').join('') + '<span>De drempels zijn startwaarden en worden na één maand beoordeeld. Seizoensmaanden (aanname): ' + esc(JSON.stringify(p.drempels && p.drempels.seizoensmaanden || {})) + '.</span></div></details>' : '';
-    return '<div class="td-card kp-wide">' + head + '<span class="sub">' + esc(day(part.value.periode.start)) + ' t/m ' + esc(day(part.value.periode.end)) + ' (Google loopt ongeveer drie dagen achter) · gemaakt ' + esc(day((part.value.gemaakt || '').slice(0, 10))) + (organic ? '' : ' · organische kolommen volgen zodra analyse Q01 is gevalideerd') + '</span>' +
-      '<table class="td-table"><thead><tr><th>Pagina</th><th class="n">Vertoningen</th><th class="n">Klikken</th><th class="n">CTR</th><th class="n">Positie</th>' + (organic ? '<th class="n">Org. sessies</th><th class="n">Interesse</th><th class="n">Winkelvertoning</th><th class="n">Winkelklik</th><th class="n">Conversie</th>' : '') + '<th>Kans</th></tr></thead><tbody>' + rows + '</tbody></table>' + crit + '</div>';
+    const crit = withCriteria && p.criteria ? '<details><summary>Criteria van de categorieën en drempels</summary><div class="ov-detail">' + Object.entries(p.criteria).map(([k, v]) => '<span><b>' + esc(k) + ':</b> ' + esc(v) + '</span>').join('') + '<span>De drempels zijn startwaarden en worden na één maand beoordeeld. Seizoensmaanden (aanname): ' + esc(JSON.stringify(p.drempels && p.drempels.seizoensmaanden || {})) + '.</span></div></details>' : '';
+    return '<span class="sub">' + esc(day(part.value.periode.start)) + ' t/m ' + esc(day(part.value.periode.end)) + ' (Google loopt ongeveer drie dagen achter) · gemaakt ' + esc(day((part.value.gemaakt || '').slice(0, 10))) + (organic ? '' : ' · organische kolommen volgen zodra analyse Q01 is gevalideerd') + '</span>' +
+      '<table class="td-table"><thead><tr><th>Pagina</th><th class="n">Vertoningen</th><th class="n">Klikken</th><th class="n">CTR</th><th class="n">Positie</th>' + (organic ? '<th class="n">Org. sessies</th><th class="n">Interesse</th><th class="n">Winkelvertoning</th><th class="n">Winkelklik</th><th class="n">Conversie</th>' : '') + '<th>Kans</th></tr></thead><tbody>' + rows + '</tbody></table>' + crit;
+  }
+
+  /*
+   * The technical validation view (final review of 2026-12-07): everything that was calculated but may not be shown as a
+   * management figure, clearly apart, for comparing with the source. These numbers are not management figures and appear
+   * nowhere else in the studio.
+   */
+  function technicalBlock(c, v) {
+    const today = K.addDays(yesterday(), 1);
+    const R = window.JhsRegistry;
+    const rows = O.technical(c, v, periodKind, today);
+    const kpiRows = rows.map((r) => '<tr><td class="q">' + esc(r.naam) + '<span class="sub">' + esc(r.id) + '</span></td><td>' + esc(r.state === 'uitgevoerd' ? 'uitgevoerd, niet gecontroleerd' : 'niet gevalideerd') + '</td><td class="n">' + (r.technisch.waarde === null ? '–' : (r.id === 'AFF-02' ? eur.format(r.technisch.waarde) : nf.format(r.technisch.waarde))) + '</td><td class="n">' + (r.technisch.teller !== null && r.technisch.noemer !== null ? esc(nf.format(r.technisch.teller) + ' van ' + nf.format(r.technisch.noemer)) : '') + '</td><td class="n">' + (r.technisch.vorige === null ? '–' : (r.id === 'AFF-02' ? eur.format(r.technisch.vorige) : nf.format(r.technisch.vorige))) + '</td><td>' + esc(r.peildatum ? day(r.peildatum) : '–') + '</td><td>' + esc(r.technisch.compleet ? '' : 'onvolledige periode') + '</td></tr>').join('');
+    const part = c && c.inzicht;
+    let tables = '';
+    if (part && part.ok && R && R.queries) {
+      for (const [id, reg] of Object.entries(R.queries)) {
+        const state = queryState(id);
+        const q = part.value.queries[id];
+        if (O.SHOWS[state] || !q || !q.ok || id === 'GP') continue;
+        tables += '<details><summary>' + esc(id + ' ' + reg.titel) + ' · ' + esc(state === 'uitgevoerd' ? 'uitgevoerd, niet gecontroleerd' : 'niet gevalideerd') + '</summary>' + queryTable(q, part, 8) + '</details>';
+      }
+      const p = part.value.paginas;
+      if (p && p.ok && !O.SHOWS[queryState('GP')]) tables += '<details><summary>GP Groeikansen per landingspagina · niet gevalideerd</summary>' + pagesTable(part, p, !!O.SHOWS[queryState('Q01')], false) + '</details>';
+    }
+    let affiliate = '';
+    if (v && !O.gate('AFF-01').toont) {
+      const p = O.affiliatePeriods(v, periodKind);
+      if (p) affiliate = '<details><summary>Affiliate: transacties en commissie per status · niet gevalideerd</summary>' + statusTableHtml(p) + coverageLine(p, v) + '</details>';
+    }
+    return '<details class="td-card kp-wide kp-tech"><summary><b>Technische validatie</b> · geen managementcijfers</summary>' +
+      '<span class="sub">Alleen om te controleren of een bron werkt en klopt: leg een getal naast het portaal of PostHog. Deze getallen zijn geen managementcijfers en staan nergens anders in de Studio. Een status verandert alleen in een gecontroleerde commit (docs/audits/posthog-2027-phase05-handover.md).</span>' +
+      (kpiRows ? '<table class="td-table"><thead><tr><th>KPI</th><th>Status</th><th class="n">Waarde</th><th class="n">Teller en noemer</th><th class="n">Vorige periode</th><th>Peildatum</th><th></th></tr></thead><tbody>' + kpiRows + '</tbody></table>' : '<span class="sub">Alle KPI\'s van het Overzicht zijn gevalideerd.</span>') +
+      affiliate + tables + '</details>';
   }
 
   function render() {
@@ -345,7 +400,7 @@
     const b = m.breakdown;
     const span = b ? 'Laatste 28 dagen, ' + day(b.periode.start) + ' t/m ' + day(b.periode.end) : '';
     if (tab === 'overzicht') {
-      if (O) { h += overviewBlock(f.c, window.jhsVerkoop); h += qualityBlock(f.c, window.jhsVerkoop); h += '<h3 class="kp-sub">Voortgang tegen targets' + (/^d\d+$/.test(periodKind) ? ' (deze maand)' : '') + '</h3>'; }
+      if (O) { h += overviewBlock(f.c, window.jhsVerkoop); h += qualityBlock(f.c, window.jhsVerkoop); h += technicalBlock(f.c, window.jhsVerkoop); h += '<h3 class="kp-sub">Voortgang tegen targets' + (/^d\d+$/.test(periodKind) ? ' (deze maand)' : '') + '</h3>'; }
       const cards = K.PRIMARY.map((k) => card(m, p, k));
       h += '<div class="td-kpis kp-cards">' + cards.map((c) => c.html).join('') + '</div>';
       h += chart(m);

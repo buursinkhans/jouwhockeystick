@@ -33,6 +33,7 @@ import {
   type Kpi,
 } from '../src/kpi/data';
 import { Inzicht } from '../src/kpi/insight';
+import { safeError } from '../src/affiliate/safeError';
 import {
   compareAll,
   Dagcijfers,
@@ -363,7 +364,7 @@ async function kpiOrganic(tot: string): Promise<NonNullable<Kpi['organisch']>> {
     const rows = await hogql(config, organicQuery(first, tot), 'dagcijfers-organisch');
     return { ok: true, value: { dagen: parseOrganic(rows, dateRange(first, tot)) } };
   } catch (e) {
-    return { ok: false, reden: `PostHog (organisch): ${why(e)}` };
+    return { ok: false, reden: `PostHog (organisch): ${safeError(e)}` };
   }
 }
 

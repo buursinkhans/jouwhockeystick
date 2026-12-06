@@ -3,7 +3,7 @@ import { monthsUpTo, summaries, updateRegister, type Source } from './register';
 import type { Incoming } from './transactions';
 
 const row = (id: string, day: string, status: Incoming['status'], commissie: number | null, network: Incoming['netwerk'] = 'awin'): Incoming => ({
-  sleutel: `${network}:p:${id}`, netwerk: network, programma: 'p', winkel: 'w', plek: null, geregistreerd: day, status, netwerkStatus: status, uitbetaald: 'onbekend', commissie, orderwaarde: null,
+  sleutel: `${network}:p:${id}`, bestelling: id, statusDatum: null, netwerk: network, programma: 'p', winkel: 'w', plek: null, geregistreerd: day, status, netwerkStatus: status, uitbetaald: 'onbekend', commissie, orderwaarde: null,
 });
 
 describe('one register run', () => {

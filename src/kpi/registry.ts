@@ -54,7 +54,7 @@ export const KPI_REGISTRY: readonly KpiDefinition[] = [
   { id: 'WIN-01', name: 'Winkelvertoningen (viewport)', area: 'winkel', source: 'posthog', numerator: 'retailer_impression met trigger visible', denominator: NONE, calculation: 'Aantal, per winkel, plek en positie', trafficFilter: VISITOR, period: BIWEEKLY, since: 'Eerste volle dag na de livegang van opdracht 03', definitionVersion: 'v1', updates: 'dagelijks', limits: 'Niet mengen met klikken van voor de ingangsdatum. Drempel 50% en 500 ms is voorgesteld.', tier: 'detail', availability: 'nieuwe data nodig', events: ['retailer_impression'] },
   { id: 'WIN-02', name: 'Winkelklikken', area: 'winkel', source: 'posthog', numerator: 'retailer_click', denominator: NONE, calculation: 'Aantal, per winkel, plek en positie', trafficFilter: VISITOR, period: BIWEEKLY, since: '2026-10-06 (middenklik vanaf de eerste volle dag na de livegang van opdracht 02, zie Q10)', definitionVersion: 'v2', updates: 'dagelijks', limits: 'Ondergrens: blokkers en het contextmenu worden niet gemeten. Geen bewezen aankoop.', tier: 'management', availability: 'beschikbaar', events: ['retailer_click'] },
   { id: 'WIN-03', name: 'Klikken per 100 viewportvertoningen', area: 'winkel', source: 'posthog', numerator: 'Klikken bij viewportvertoningen (zelfde sessie, winkel, product, plek, positie, bedrag)', denominator: 'Viewportvertoningen', calculation: '100 x teller / noemer, met niveau indicatief, voorlopig of beter onderbouwd', trafficFilter: VISITOR, period: BIWEEKLY, since: 'Eerste volle dag na de livegang van opdracht 03', definitionVersion: 'v1', updates: 'wekelijks', limits: 'Geen percentage unieke bezoekers. Indicatief onder 100 vertoningen of 10 klikken; beter onderbouwd vanaf 500 en 30. Geen significantietoets.', tier: 'detail', availability: 'nieuwe data nodig', events: ['retailer_impression', 'retailer_click'] },
-  { id: 'CON-01', name: 'Commerciële sessieconversie', area: 'conversie', source: 'posthog', numerator: 'Relevante sessies met minstens een winkelklik', denominator: 'Relevante sessies (GRO-01)', calculation: 'Aandeel; per landingspagina, kanaal en funnel (Q01, F1 tot F7)', trafficFilter: VISITOR, period: BIWEEKLY, since: '2026-10-06', definitionVersion: 'v1', updates: 'dagelijks', limits: 'Commerciele intentie, geen aankoop. Geen unieke personen en geen meerdaagse attributie.', tier: 'management', availability: 'beschikbaar', events: ['$pageview', 'retailer_click'] },
+  { id: 'CON-01', name: 'Commerciële sessieconversie', area: 'conversie', source: 'posthog', numerator: 'Relevante sessies met minstens een winkelklik', denominator: 'Relevante sessies (GRO-01)', calculation: 'Aandeel; per landingspagina, kanaal en funnel (Q01, F1 tot F7)', trafficFilter: VISITOR, period: BIWEEKLY, since: '2026-10-06', definitionVersion: 'v2 (filter van 2026-12-06)', updates: 'dagelijks', limits: 'Commerciele intentie, geen aankoop. Geen unieke personen en geen meerdaagse attributie.', tier: 'management', availability: 'beschikbaar', events: ['$pageview', 'retailer_click'] },
   { id: 'SEO-02', name: 'Google-vertoningen', area: 'seo-geo', source: 'search-console', numerator: 'Vertoningen in Google (Search Console)', denominator: NONE, calculation: 'Zoals Search Console het geeft, per periode en per pagina', trafficFilter: 'Niet van toepassing (Google-gegevens)', period: BIWEEKLY, since: '2026-10-06', definitionVersion: 'v1', updates: 'wekelijks', limits: 'Loopt ongeveer drie dagen achter. Alleen combineren met PostHog op geaggregeerd URL- en periodeniveau, nooit per persoon.', tier: 'management', availability: 'beschikbaar', events: [] },
   { id: 'SEO-06', name: 'Google-klikken', area: 'seo-geo', source: 'search-console', numerator: 'Klikken vanuit Google (Search Console)', denominator: NONE, calculation: 'Zoals Search Console het geeft, per periode en per pagina', trafficFilter: 'Niet van toepassing (Google-gegevens)', period: BIWEEKLY, since: '2026-10-06', definitionVersion: 'v1', updates: 'wekelijks', limits: 'Klikken in Google zijn geen sessies op de site: lees ze naast SEO-01. Loopt ongeveer drie dagen achter.', tier: 'management', availability: 'beschikbaar', events: [] },
   { id: 'SEO-07', name: 'Google: CTR en gemiddelde positie', area: 'seo-geo', source: 'search-console', numerator: 'Klikken (CTR); gemiddelde positie zoals Search Console die geeft', denominator: 'Vertoningen (CTR)', calculation: 'Zoals Search Console het geeft, per pagina en zoekopdracht', trafficFilter: 'Niet van toepassing (Google-gegevens)', period: BIWEEKLY, since: '2026-10-06', definitionVersion: 'v1', updates: 'wekelijks', limits: 'Seizoen (veld en zaal) werkt door in vertoningen: vergelijk met dezelfde periode van een jaar eerder zodra die er is, en lees positie en CTR apart.', tier: 'detail', availability: 'beschikbaar', events: [] },
@@ -72,34 +72,56 @@ export const KPI_REGISTRY: readonly KpiDefinition[] = [
 ];
 
 /**
- * Where a number may be shown as a management figure (opdracht 05, the validation gate).
- * - `bestaand`: the source runs in production and in the studio since before the gate (KPI Performance,
- *   decision log 2026-11-27); shown normally.
- * - `niet_gevalideerd`: never run against the real source, or content not checked: no number is shown.
- * - `uitgevoerd`: ran, content not yet checked by a person: the number is shown, marked, without colour or target.
- * - `gevalideerd`: independently checked (date in `sinds`): shown normally; small samples stay "indicatief".
- * A state only changes in a reviewed commit with the date and who checked it.
+ * Where a number may be shown as a management figure (opdracht 05, the validation gate; final review of 2026-12-07).
+ * - `niet_gevalideerd`: never run against the real source, or the definition changed since it was checked: no number.
+ * - `uitgevoerd`: ran, but nobody has checked the content: NO number either. The technical result is only available in
+ *   the clearly separated technical validation view of the studio, which is no management view.
+ * - `gevalideerd`: a person has put a control figure next to a known number: normal view; small samples stay "indicatief".
+ * - `bestaand`: a source that has been in use in the studio for weeks and was accepted by the owner (KPI Performance,
+ *   2026-11-27): normal view. It is only valid for the definition version it was accepted for (`voorVersie`).
+ * A state only changes in a reviewed commit with the date and who checked it. A change of the definition version of a KPI
+ * (src/kpi/registry.ts `definitionVersion`) demotes `gevalideerd` and `bestaand` to `niet_gevalideerd` by itself
+ * (`effectiveValidation`): a KPI whose definition changed is never regarded as validated automatically.
  */
 export type ValidationState = 'bestaand' | 'niet_gevalideerd' | 'uitgevoerd' | 'gevalideerd';
-export type Validation = { state: ValidationState; sinds: string | null; opmerking: string };
+export type Validation = { state: ValidationState; sinds: string | null; opmerking: string; /** The definition version this state was given for. */ voorVersie: string | null };
 
-const bestaand = (opmerking: string): Validation => ({ state: 'bestaand', sinds: '2026-11-27', opmerking });
-const nog = (opmerking: string): Validation => ({ state: 'niet_gevalideerd', sinds: null, opmerking });
+const bestaand = (voorVersie: string, opmerking: string): Validation => ({ state: 'bestaand', sinds: '2026-11-27', opmerking, voorVersie });
+const nog = (opmerking: string): Validation => ({ state: 'niet_gevalideerd', sinds: null, opmerking, voorVersie: null });
+
+/** The states a number may be shown for. */
+export const SHOWS_NUMBER: readonly ValidationState[] = ['bestaand', 'gevalideerd'];
 
 export const KPI_VALIDATION: Record<string, Validation> = {
-  'GRO-01': bestaand('Dagquery uit src/kpi/data.ts, in gebruik sinds KPI Performance.'),
-  'SEO-02': bestaand('Search Console per dag, in gebruik sinds KPI Performance.'),
-  'SEO-06': bestaand('Search Console per dag, in gebruik sinds KPI Performance.'),
+  // The three PostHog KPIs below were accepted in KPI Performance under the OLD definitions (v2 of the visitor filter and
+  // clicks before the middle click). Their definitions changed on 2026-12-06 (visitor filter, middle click, opdracht 02), so
+  // they are NOT validated for the current version until a person has checked them (docs/audits/posthog-2027-phase05-handover.md).
+  'GRO-01': bestaand('v2', 'Dagquery uit src/kpi/data.ts. Geaccepteerd onder de definitie van 2026-11-27; het verkeersfilter veranderde op 2026-12-06.'),
+  'SEO-02': bestaand('v1', 'Search Console per dag, in gebruik sinds KPI Performance; definitie ongewijzigd.'),
+  'SEO-06': bestaand('v1', 'Search Console per dag, in gebruik sinds KPI Performance; definitie ongewijzigd.'),
   'SEO-01': nog('Nieuwe query (organicQuery); nog niet in PostHog uitgevoerd.'),
-  'WIN-02': bestaand('Winkelklikken uit de dagquery; middenklik sinds opdracht 02 nog zonder eigen reeks.'),
-  'CON-01': bestaand('Bezoeken met klik gedeeld door bezoeken, uit de dagquery.'),
+  'WIN-02': bestaand('v1', 'Winkelklikken uit de dagquery. Geaccepteerd voor de middenklik (opdracht 02) en het nieuwe verkeersfilter; die zijn nog niet gecontroleerd.'),
+  'CON-01': bestaand('v1', 'Bezoeken met klik gedeeld door bezoeken, uit de dagquery. Geaccepteerd onder het oude verkeersfilter; het nieuwe is nog niet gecontroleerd.'),
   'AFF-01': nog('Transactieregister nog niet tegen de echte netwerken gelezen.'),
   'AFF-02': nog('Transactieregister nog niet tegen de echte netwerken gelezen.'),
 };
 
-/** The same gate per analysis query of src/kpi/intelligence.ts (F, Q) and src/kpi/shopQueries.ts (C). All start as not validated. */
+/** The state that counts today: a state given for another definition version than the current one is `niet_gevalideerd`. */
+export function effectiveValidation(id: string, validation: Record<string, Validation> = KPI_VALIDATION): Validation | null {
+  const v = validation[id];
+  if (!v) return null;
+  const def = KPI_REGISTRY.find((k) => k.id === id);
+  if ((v.state === 'bestaand' || v.state === 'gevalideerd') && def && v.voorVersie !== def.definitionVersion) {
+    return { state: 'niet_gevalideerd', sinds: null, voorVersie: null, opmerking: `Definitie gewijzigd sinds de controle (gecontroleerd voor ${v.voorVersie ?? 'onbekende versie'}, nu ${def.definitionVersion}): opnieuw controleren. ${v.opmerking}` };
+  }
+  return v;
+}
+
+/** The same gate per analysis query of src/kpi/intelligence.ts (F, Q), src/kpi/shopQueries.ts (C) and the page analysis (GP). All start as not validated. */
 export const QUERY_VALIDATION: Record<string, Validation> = Object.fromEntries([
   ...['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'Q01', 'Q02', 'Q03', 'Q04', 'Q05', 'Q06', 'Q07', 'Q08', 'Q09', 'Q10', 'Q11'].map((id) => [id, nog('Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.')]),
+  // The growth chances per landing page (Search Console per page and the categories of src/seo/pageOpportunities.ts): new in opdracht 05.
+  ['GP', nog('Nieuwe analyse (Search Console per pagina met zes categorieën); nog nooit gedraaid en gecontroleerd.')],
   // The shop analyses of opdracht 03: syntax checked then, on data without impressions (zero rows); no figure seen yet.
   ...['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07', 'C08', 'C09'].map((id) => [id, nog('In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd.')]),
 ]);

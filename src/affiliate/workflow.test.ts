@@ -72,4 +72,13 @@ describe('the studio reads the figures sealed and never fetches or stores them',
       expect(read(file), file).not.toMatch(/fetch\(|XMLHttpRequest|localStorage|sessionStorage|crypto\.subtle|VERKOOP_SLEUTEL|apiKey|token/i);
     }
   });
+
+  it('lets every new script print errors only through safeError, never the raw message of a network or of PostHog', () => {
+    for (const file of ['scripts/weekly-insight.ts', 'scripts/monthly-snapshot.ts', 'scripts/daily-sales.ts', 'src/affiliate/register.ts', 'src/kpi/queryCheck.ts']) {
+      expect(read(file), file).toContain('safeError');
+    }
+    for (const file of ['scripts/weekly-insight.ts', 'scripts/monthly-snapshot.ts', 'scripts/query-check.ts']) {
+      expect(read(file), file).not.toMatch(/stderr\.write\([^)]*\.message(?!\.)/);
+    }
+  });
 });

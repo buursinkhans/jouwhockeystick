@@ -212,8 +212,8 @@
   const missing = (reden) => ({ waarde: null, teller: null, noemer: null, tot: null, compleet: false, onvolledig: false, orders: null, reden });
   const ratio = (teller, noemer, factor) => (noemer > 0 ? (teller / noemer) * factor : null);
 
-  /* The value of a KPI over start..end, from the totals. Missing is null, never zero. */
-  function value(m, key, start, end) {
+  /* The value of a KPI over start..end, from the totals. Missing is null, never zero. UNGATED: only the technical validation view reads this. */
+  function valueRaw(m, key, start, end) {
     const d = DEFS[key];
     if (!d || d.source === 'geen') return missing('Nog niet gemeten.');
     const out = (teller, noemer, data, extra) => ({
@@ -286,6 +286,24 @@
       case 'commissiePerVerkoop': return result(s.commissie, s.orders);
       default: return missing('Onbekende KPI.');
     }
+  }
+
+  /*
+   * The validation gate (opdracht 05, final review): a KPI that is in the central register and not validated has no
+   * management value: no number in the cards, the trend, the targets, the growth chart or the tables. `uitgevoerd` (ran, content
+   * not checked) is blocked like `niet_gevalideerd`. Without the register (an older publication) nothing is blocked, as before.
+   */
+  const BLOCKED = { niet_gevalideerd: 'Nog niet gevalideerd: geen cijfer getoond.', uitgevoerd: 'Uitgevoerd, inhoudelijk nog niet gecontroleerd: geen cijfer getoond.' };
+  function gateOf(key) {
+    const d = DEFS[key];
+    if (!REGISTRY || !d || !d.registerId) return 'bestaand';
+    const r = REGISTRY.kpis[d.registerId];
+    return r && r.validatie ? r.validatie.state : 'niet_gevalideerd';
+  }
+  function value(m, key, start, end) {
+    const state = gateOf(key);
+    if (BLOCKED[state]) return { ...missing(BLOCKED[state]), poort: state };
+    return valueRaw(m, key, start, end);
   }
 
   /* ---- targets ---- */
@@ -420,7 +438,7 @@
 
   window.JhsKpi = {
     DEFS, PRIMARY, TARGETABLE, PARTNERS, PERIODS, DAY_COLUMNS, NO_CONCLUSION, MIN_ORDERS, MIN_DENOMINATOR,
-    period, previous, monthsIn, addDays, model, value, evaluate, trend14, analysis, series,
+    period, previous, monthsIn, addDays, model, value, valueRaw, gateOf, BLOCKED, evaluate, trend14, analysis, series,
     latestTargets, newVersion, targetField, targetToDate, status,
   };
 })();

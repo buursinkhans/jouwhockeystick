@@ -8,7 +8,7 @@ Labels: **[FEIT]** aangetoond in code, test of documentatie; **[AANNAME]** niet 
 
 De Studio heeft nu op het tabblad KPI een overzichtspagina met de acht hoofdcijfers in twee groepen. Elke rij toont waarde, verschil met de vorige periode, een trendlijntje, hoe oud het cijfer is en een kwaliteitslabel; klik erop voor de definitie. Een cijfer uit een query die nog niemand heeft gecontroleerd, staat er niet als getal maar als "Nog niet gevalideerd". Daarnaast houdt de Studio per affiliatetransactie bij wat de status is (in afwachting, goedgekeurd, afgekeurd, onbekend), zonder dezelfde verkoop twee keer te tellen, en legt hij elke maand een privé momentopname vast. De zwaardere analyses (funnels, klant- en winkelanalyses, groeikansen per pagina) draaien één keer per week.
 
-**Wat u nog moet weten:** niets hiervan is nog tegen de echte netwerken of PostHog gedraaid. Productie draait nog op de oude build, dus de nieuwe events bestaan nog niet. De acht rijen tonen daarom vandaag: vijf echte cijfers (Google-vertoningen, Google-klikken, relevante sessies, winkelklikken en commerciële sessieconversie) en drie rijen met "Nog niet gevalideerd" (organische sessies, goedgekeurde verkopen, goedgekeurde commissie). Dat is de bedoeling van de validatiepoort, geen fout.
+**Wat u nog moet weten (na de eindreview van 2026-12-07):** niets hiervan is nog tegen de echte netwerken of PostHog gedraaid. Productie draait nog op de oude build. Een getal is pas een managementcijfer als een persoon het heeft gecontroleerd; `uitgevoerd` is dus **niet** genoeg. De acht rijen tonen daarom vandaag maar twee getallen: Google-vertoningen en Google-klikken (ongewijzigde bron, in gebruik sinds 27 november). De zes andere rijen zeggen "Nog niet gevalideerd": drie omdat hun definitie op 2026-12-06 veranderde (relevante sessies, winkelklikken, commerciële sessieconversie: nieuw verkeersfilter en middenklik), drie omdat ze nieuw zijn (organische sessies, goedgekeurde verkopen en commissie). Wat de bron wel berekende staat apart in de uitklapsectie "Technische validatie", zodat u het naast PostHog of het netwerkportaal kunt leggen. Dat is de bedoeling van de validatiepoort, geen fout.
 
 ## 2. Status van de afhankelijkheden [FEIT, gecontroleerd 2026-12-06 23:15 UTC]
 
@@ -29,7 +29,7 @@ De Marketingstudio (privé artifact, database, tabbladen, `kpi.js`, `kpi-tab.js`
 | Onderdeel | Bestanden | Wat het doet |
 |---|---|---|
 | Eén register | `src/kpi/registry.ts` (uitgebreid), `studioRegistry.ts`, `social/studio/kpi-registry.js` (gegenereerd), `scripts/build-studio-registry.ts` | Definities, validatiestatus en meetmomenten voor de Studio uit één bron; een test faalt als het studiobestand afwijkt van het register of als `kpi.js` een andere naam draagt |
-| Validatiepoort | `KPI_VALIDATION`, `QUERY_VALIDATION`, `kpi-overview.js` | Geen getal bij "niet gevalideerd"; "uitgevoerd" met label; "bestaand" en "gevalideerd" normaal |
+| Validatiepoort | `KPI_VALIDATION`, `QUERY_VALIDATION`, `effectiveValidation`, `kpi.js`, `kpi-overview.js`, `kpi-tab.js` | Alleen `bestaand` en `gevalideerd` tonen een getal; `niet_gevalideerd` en `uitgevoerd` niet, ook niet in verdieping, trend, targets, SEO-kanslabels of financiële tabellen; het berekende staat alleen in de afgescheiden technische validatieweergave; een gewijzigde definitie ontvalideert zichzelf |
 | Management Overview | `social/studio/kpi-overview.js`, `kpi-tab.js`, CSS in `index.html` | Acht rijen in twee groepen, perioden 14/30/90 dagen, maand, kwartaal, jaar; trend, verschil, bron en peildatum, kwaliteitslabels, verdieping, plekken voor fase 06 |
 | Organische sessies | `organicQuery` in `src/kpi/data.ts`, `daily-metrics.ts` | Nieuwe query in een eigen deel `organisch`, in een eigen try/catch: een fout raakt de bestaande reeks niet |
 | Transactieregister | `src/affiliate/transactions.ts`, `register.ts`, `scripts/daily-sales.ts`, `partnerApi.ts` (`bolOrdersRaw`) | Eén rij per transactie, sleutel `netwerk:programma:id`, vier statussen, uitbetaald apart, historie, dekking; 120 dagen terugkijken, instelbaar |
@@ -43,16 +43,16 @@ De Marketingstudio (privé artifact, database, tabbladen, `kpi.js`, `kpi-tab.js`
 
 ## 5. Beschikbare KPI's en analyses
 
-Alle acht hoofd-KPI's staan in het overzicht. Stand vandaag (registerstatus):
+Alle acht hoofd-KPI's staan in het overzicht. Stand vandaag (effectieve registerstatus, na de eindreview):
 
 | KPI | Bron | Status | Wat de Studio toont |
 |---|---|---|---|
-| Google-vertoningen, Google-klikken | Search Console | bestaand | getal |
-| Relevante sessies, winkelklikken, commerciële sessieconversie | PostHog (dagquery) | bestaand | getal |
-| Organische sessies | PostHog (nieuwe query) | niet gevalideerd | "Nog niet gevalideerd", geen getal |
-| Goedgekeurde affiliateverkopen en commissies | netwerken (nieuw register) | niet gevalideerd | geen getal; wel de dekking en de status per transactie in KPI › Omzet, gemarkeerd |
+| Google-vertoningen, Google-klikken | Search Console | bestaand (definitie ongewijzigd) | getal |
+| Relevante sessies, winkelklikken, commerciële sessieconversie | PostHog (dagquery) | **niet gevalideerd**: gecontroleerd onder de oude definitie, het verkeersfilter en de middenklik veranderden op 2026-12-06 | geen getal; het berekende getal in de technische validatie |
+| Organische sessies | PostHog (nieuwe query) | niet gevalideerd | geen getal |
+| Goedgekeurde affiliateverkopen en commissies | netwerken (nieuw register) | niet gevalideerd | geen getal; wel de dekking; de tabel in de technische validatie |
 
-Analyses (weekrun): funnels F1 tot F7 en analyses Q01 tot Q11 (fase 04), winkelanalyses C01 tot C09 (fase 03), groeikansen per pagina. **Alle 27 queries staan op "niet gevalideerd"**: tabellen blijven verborgen tot een persoon een controlegetal heeft vergeleken.
+Analyses (weekrun): funnels F1 tot F7, analyses Q01 tot Q11 (fase 04), winkelanalyses C01 tot C09 (fase 03) en de paginakansen (GP), **28 in totaal, alle niet gevalideerd**: de tabellen blijven in het beheer verborgen en staan alleen in de technische validatie.
 
 ## 6. Welke queries zijn onafhankelijk gevalideerd
 
@@ -76,7 +76,7 @@ Verwachte dekking zodra alle netwerken hun status leveren: **6 van 7 winkels** (
 
 ## 8. Testresultaten
 
-- **Typecheck:** schoon. **Lint:** 0 fouten, 3 bestaande waarschuwingen. **Build:** groen. **Tests:** 3185 groen in 205 bestanden (fase 04: 3088); 97 nieuw.
+- **Typecheck:** schoon. **Lint:** 0 fouten, 3 bestaande waarschuwingen. **Build:** groen. **Tests:** 3185 groen in 205 bestanden (fase 04: 3088); zie onderdeel 15.
 - **Nieuwe tests:** statusvertaling per netwerk, geen dubbeltelling bij herhaald lezen, late goedkeuring, afwijzing na goedkeuring, financiële correctie, onbekende status, netwerk dat uitvalt (vorige rijen blijven), dekking, terugkijkvenster en vensters per aanvraag; snapshots (alleen na maandafsluiting, nooit twee keer, origineel en actueel, correctie, kwartaal uit tellers en noemers, geen cijfer vóór het register bestond); overzicht (perioden, vergelijking van gelijke stukken, bron-eigen laatste dag, ontbrekend versus nul, verouderd, indicatief, validatiepoort in alle vier standen, dekking, onbekende status); studio en register gelijk (een test faalt bij afwijking); querycontrole logt geen waarde; SEO-categorieën en drempels; de workflows (volgorde, eenmaal per dag naar de netwerken, geen tracing, geen waarde in het log); de opschoonworkflow weigert leesbare `seo.json` en `inzicht.json`; de nieuwe Studio-bestanden hebben geen netwerkaanroep, opslag of sleutel.
 - **Browsertest van de Studio** (echte Chrome, synthetische cijfers): desktop 1280 en telefoon 390 breed zonder horizontale overloop; de acht rijen met de juiste waarden en labels; de poort toont "Nog niet gevalideerd" en daarna het getal met label na het omzetten van de status; Traffic met kanalen, AI-platform en paginatabel; Conversie en Omzet met funnels en winkelanalyses; een mislukte analyse staat als mislukt. Bestaande Studio-functionaliteit (targets, kaarten, groeigrafiek, analyse, partnerkaart) is ongewijzigd en de bestaande test blijft groen.
 - **Niet kunnen uitvoeren:** (a) alle queries en netwerkaanroepen tegen de echte bronnen; (b) de Studio in de echte claude.ai-omgeving (de browsertest draaide lokaal met een nagebootste pagina; "claude is not defined" in die omgeving is verwacht); (c) de prestaties onder echte data: de browsertest gebruikte een reeks van ongeveer 107 dagen en bleef direct; de maximale reeks van 430 dagen is niet gemeten.
@@ -111,3 +111,74 @@ Staat uitgewerkt in de overdracht (onderdeel 3 en 4). In het kort: na de build v
 ## 12. Overdracht naar fase 06
 
 De Studio heeft twee gereserveerde vakken (managementreview, top 3 acties) op het Overzicht; de bronnen van de review zijn de snapshots, het register en de KPI-ids. Het JSON-schema en de opslagvoorstellen staan in `docs/spec/marketing-studio-intelligence-center.md`. Er is niets van de importfunctie gebouwd.
+
+## 13. Eindreview (2026-12-07): bevindingen en correcties
+
+Gerichte eindcontrole op deze branch, op verzoek van de eigenaar, zonder nieuwe architectuur of functionaliteit.
+
+**1. Validatiepoort**
+
+| Bevinding | Correctie |
+|---|---|
+| `uitgevoerd` toonde nog een getal met waarschuwing [FEIT, afwijking van de afspraak] | Nu geen getal: alleen `bestaand` en `gevalideerd` tonen een waarde. `uitgevoerd` en `niet_gevalideerd` tonen niets in de rij, het verschil, de trend of de verdieping |
+| De poort zat alleen in het Overzicht; de kaarten, targets en de groeigrafiek van de Studio rekenden met dezelfde ongepoorte functie [FEIT] | De poort zit nu in `K.value()` zelf (`kpi.js`): kaarten, trend, targets, grafiek en tabellen volgen automatisch. De ongepoorte `valueRaw` bestaat alleen voor de technische weergave |
+| Tabellen van weekanalyses, de statustabel in Omzet en de paginatabel met kanslabels toonden getallen bij `uitgevoerd` of `niet_gevalideerd` [FEIT] | Alleen nog bij `gevalideerd`/`bestaand`. De paginakansen (GP) hebben een eigen poort; de weekrun gebruikt Q01 alleen als die gevalideerd is |
+| Technisch uitgevoerde resultaten hadden geen eigen plek | Nieuwe uitklapsectie "Technische validatie · geen managementcijfers" in het Overzicht, met de berekende waarden, de statustabel en de analysetabellen, expliciet niet als managementcijfer |
+| Gevalideerd met een kleine steekproef: alleen ratio's hadden het label | Nu ook goedgekeurde verkopen onder 10 bestellingen: "Indicatief (weinig waarnemingen)" |
+| **Bestaande KPI's met gewijzigde definitie gelden als gevalideerd** [FEIT: `bestaand` gold voor elke versie] | Elke status heeft nu `voorVersie`. Een status voor een andere definitieversie dan de huidige wordt automatisch `niet_gevalideerd` (`effectiveValidation`). Gevolg: relevante sessies (v3, filter van 2026-12-06), winkelklikken (v2, middenklik) en commerciële sessieconversie (v2, filter) zijn niet gevalideerd tot een persoon ze controleert. Search Console is ongewijzigd en blijft zichtbaar |
+
+Bewust niet gepoort: de oude kaarten "Verkopen" en "Affiliate-omzet" en de tabel "Per partner en maand" in Omzet. Dat zijn de bestaande verkoopcijfers uit de netwerkrapporten (open plus goedgekeurd, expliciet "voorlopig"), geaccepteerd sinds 2026-11-12 en geen van de acht hoofd-KPI's. Ze beweren niets over goedgekeurd. Beslissen of ze op termijn verdwijnen is aan u.
+
+**2. Affiliate Financial Intelligence**
+
+| Vraag | Bevinding en correctie |
+|---|---|
+| Kan bol.com meerdere bestelregels per bestelling geven? | Ja (`orderItemId` binnen `orderId`). De sleutel `bol:programma:orderId-orderItemId` houdt regels uit elkaar en voorkomt dubbeltelling; getest met een bestelling van drie regels, twee keer gelezen |
+| Verkopen, bestellingen, regels en transacties | Voorheen gelijkgesteld. **Nu gescheiden:** `aantal` is het aantal transactieregels, `bestellingen` het aantal unieke bestellingen. Een verkoop is een bestelling; AFF-01 en de snapshots tellen bestellingen. Een bestelling met regels in twee statussen telt één keer in elke status |
+| Daisycon-deelcommissies | Elk deel is een eigen regel met eigen status en commissie, onder één bestelling; een deel zonder id krijgt zijn positie; een deel zonder commissie is onbekend, niet nul |
+| **Goedgekeurd voor uitbetaling is uitbetaald?** | **Ja, dat was een fout [FEIT]:** bol's `approvedForPayment` werd `uitbetaald: 'ja'`. Nu `gestart` (betaalproces gestart); alleen `ja` telt als uitbetaald. De Studio toont beide apart |
+| Annuleringen en negatieve correcties | Annulering = statuswijziging naar afgekeurd (getest). Een regel met negatieve commissie of orderwaarde is een **correctie**: het bedrag verrekent in de status, maar de regel telt niet als verkoop. Apart totaal "correcties" |
+| Gedeeltelijke dekking en uitval van een netwerk | Dekking was al zichtbaar. Nieuw: per netwerk een `laatsteSucces`-dag; een netwerk dat faalde of meer dan twee dagen geleden slaagde geeft "Niet volledig actueel" met de naam en de dag, in de rij, de verdieping en de datakwaliteit. De vorige betrouwbare gegevens blijven staan, maar worden nergens als volledig actueel gepresenteerd |
+
+**3. Historische snapshots**
+
+| Vraag | Bevinding en correctie |
+|---|---|
+| Kan de oorspronkelijke maandafsluiting ongemerkt worden overschreven? | **Ja, via een omweg [FEIT]:** was het vorige versleutelde bestand onleesbaar (andere sleutel, beschadigd), dan begon de run leeg en verving het de hele geschiedenis. Nu stopt de run zonder iets te schrijven (`readPrevious` onderscheidt geen bestand van een onleesbaar bestand; de controle staat vóór alle netwerkaanroepen). Daarnaast heeft het origineel een zegel (hash); een afwijkend origineel wordt niet aangeraakt en als "afwijkend" gemeld |
+| Dubbele snapshots bij herhaalde runs | Nee (uniek op KPI, maand en definitieversie); getest met herhaalde runs |
+| Late correcties | Wijzigen alleen de actuele stand; het verschil en de correcties staan erbij |
+| Ontbrekend als nul | Nee. Een maand zonder volledige bron krijgt geen snapshot; een volledig register zonder goedgekeurde transacties is een gemeten nul (alleen dan) |
+| Goedkeuringsdatum versus transactiedatum | Een verkoop hoort in de maand van de **registratie**. De observatiedagen (`eersteGezien`, `laatstGewijzigd`, de data in de historie) zijn onze eigen waarnemingsdagen. De eigen goedkeuringsdatum van het netwerk staat apart in `statusDatum` (alleen Awin `validationDate`, [AANNAME]), en wordt niet voor rapportage gebruikt. Getest: een goedkeuring in januari van een verkoop uit november blijft in november |
+
+**4. Privacy en beveiliging**
+
+- **Gevonden [FEIT]:** een SOAP-fout van TradeTracker en de foutdetails van Google en PostHog konden tekst van de andere kant in het openbare log zetten, en meerdere scripts printden het volledige foutbericht.
+- **Gecorrigeerd:** één functie (`safeError`) bewaart alleen onze eigen tekst tot en met de HTTP-status, verwijdert adressen en tokenachtige tekst en alles wat na de status volgt. Alle nieuwe scripts en het register gebruiken die functie; een test controleert dat, ook voor mislukte netwerkaanroepen met een antwoord vol bedragen en een e-mailadres.
+- Gecontroleerd en in orde: alle nieuwe workflows bewaren alleen versleutelde bestanden (controle vóór het opslaan), er is geen shelltracering, geen artifact-upload, geen `console.log` en geen waarde in een logregel; de opschoonworkflow controleert nu ook `seo.json` en `inzicht.json`.
+- Niet te controleren zonder echte run: wat de netwerken in een antwoord sturen dat nooit in een fout terechtkomt.
+
+**5. Productie en beheer**
+
+- Productie: nog steeds `65cfdd05` (2026-12-05 13:12 UTC); de eerstvolgende geplande build is 2026-12-07 04:03 UTC. De drie fasen gaan samen live. De meetmomenten blijven daarom **leeg** in de Studio ("nog niet vastgesteld"); er is geen ingangsdatum aangenomen. `COMPARISON_DEFINITION_FROM` is niet gewijzigd.
+- Het privé artifact is alleen-lezen onderzocht (niet gepubliceerd): versie `1796423949-18b7`; 8 bestanden (`index.html`, `kpi.js`, `kpi-tab.js`, `slideart.js`, `videoart.js`, drie mp3-bestanden); capabilities: database met 14 regels (`commands`, `posts`, `videos`, `plan`, `markt`, `state`, `community`, `accounts`, `feedback`, `dagbericht`, `ideeen`, `verkoop`, `reacties`, `targets`), twee MCP-servers (Claude Code Remote met `fire_trigger`, Metricool met `getScheduledPosts` en `getAnalyticsDataByMetrics`), `sample` en `user`. De tool-beschrijving zegt dat bij een nieuwe publicatie zonder `capabilities` de bestaande blijven staan en dat bestanden die u weglaat bewaard blijven; de database is een apart onderdeel van het artifact. Dat is de documentatie, niet iets wat ik heb uitgeprobeerd [AANNAME tot de eerste publicatie]. De sleutel staat niet in het artifact maar in uw privé deel van de database, en de geplande cloudtaak is een aparte taak: geen van beide wordt bij publicatie aangeraakt.
+- Het gepubliceerde `index.html` is gelijk aan de repository (op de wikkel van het platform na). De gepubliceerde `kpi.js` en `kpi-tab.js` zijn **ouder dan main**: ze kennen Jumbo Sports en Decathlon en de nieuwe omschrijving van "Gebruik productvergelijker" nog niet. Publiceren brengt ze dus ook op main-niveau.
+- PR #395 heeft geen mergeconflict met main (`MERGEABLE`, `CLEAN`, gecontroleerd 2026-12-07).
+
+## 14. Resterende onzekerheden
+
+1. Niets is tegen de echte netwerken of PostHog gedraaid; veldnamen van Awin (`paidToPublisher`, `validationDate`), TradeTracker en Daisycon en het bol-orderrapport zijn [AANNAME] tot de eerste run.
+2. Late correcties van een netwerk ná de terugkijkperiode (standaard 120 dagen) zijn niet geverifieerd.
+3. Decathlon: de eenheid van `accepted_commission` en `pending_commission` is onbekend.
+4. Of de publicatie van de Studio alles bewaart, volgt uit de documentatie van de tool, niet uit een uitgevoerde publicatie.
+5. De beheerdrempels (SEO-kansen, 120 dagen, 2 dagen verouderd voor een netwerk, 10 bestellingen indicatief) zijn startwaarden.
+6. Met de nieuwe poort tonen op de dag van de livegang slechts twee van de acht rijen een getal. Dat is correct, maar het betekent dat het Overzicht pas volledig wordt na de validatie van de PostHog-rijen.
+
+## 15. Eindstand en merge-aanbeveling
+
+**Checks op de huidige stand van de branch (2026-12-07):** typecheck schoon; lint 0 fouten (3 bestaande waarschuwingen); build groen; 3220 tests groen in 206 bestanden (fase 04: 3088). De eindreview voegde gerichte regressietests toe voor: de poort in alle vier standen en in de studioberekening, definitie-ontvalidatie, technische weergave, regels en bestellingen (bol.com met meerdere bestelregels, Daisycon-delen), uitbetaald versus goedgekeurd voor uitbetaling, annuleringen en negatieve correcties, de datum van registratie versus waarneming versus goedkeuring, uitval van een netwerk, het onleesbare vorige bestand, het zegel van snapshots, en foutberichten zonder antwoordtekst. De Studio is opnieuw in een echte Chrome getest met synthetische cijfers (desktop 1280 en telefoon 390 breed, zonder horizontale overloop): twee getallen, zes keer "Nog niet gevalideerd", de technische weergave met de waarden, en na het omzetten van de statussen alle getallen.
+
+**Vóór de merge noodzakelijk (gedaan):** de poort en de definitiecontrole; de scheiding van regels, bestellingen en uitbetaald; het beschermen van de snapshotgeschiedenis; veilige foutberichten; geen aangenomen ingangsdata; de PR heeft geen conflict (`MERGEABLE`, `CLEAN`).
+
+**Pas na de merge en de eerste echte runs mogelijk:** de livegang en de meetmomenten vaststellen; *Dagcijfers* en *Wekelijkse analyses* met de hand draaien en het log nalopen; *Querycontrole*; de onzekere veldnamen van de netwerken controleren; de PostHog-rijen en de netwerkcijfers per stuk valideren en de statussen in een gecontroleerde commit omzetten; de Studio publiceren (met uw toestemming) en nalopen of Verkoop, de sleutel en de koppelingen werken; `COMPARISON_DEFINITION_FROM` zetten op de eerste volle dag als die afwijkt van 2026-12-07.
+
+**Merge-aanbeveling:** **merge is verantwoord.** De wijziging raakt de website, SEO, rangschikking, tracking en Netlify niet, schrijft pas na de merge via workflows, en toont geen enkel niet-gecontroleerd cijfer als managementcijfer. Het risico zit niet in de code maar in wat nog niet is gedraaid: de netwerkaanroepen kunnen bij de eerste run anders antwoorden dan de documentatie zegt; dat leidt tot "onbekend" of een mislukte bron in het log, niet tot een verkeerd cijfer in de Studio. Aanbevolen volgorde: merge #394 (documentatie) en #395; wacht op de build van 2026-12-07; draai daarna de runs en de validatie uit de overdracht.

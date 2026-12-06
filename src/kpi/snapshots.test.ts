@@ -11,7 +11,7 @@ const range = (from: string, to: string) => {
   return out;
 };
 const tx = (id: string, date: string, status: Transaction['status'], commissie: number | null): Transaction => ({
-  sleutel: `awin:p:${id}`, netwerk: 'awin', programma: 'p', winkel: 'w', plek: null, geregistreerd: date, status, netwerkStatus: status, uitbetaald: 'onbekend',
+  sleutel: `awin:p:${id}`, bestelling: id, statusDatum: null, netwerk: 'awin', programma: 'p', winkel: 'w', plek: null, geregistreerd: date, status, netwerkStatus: status, uitbetaald: 'onbekend',
   commissie, orderwaarde: null, eersteGezien: date, laatstGezien: date, laatstGewijzigd: date, historie: [],
 });
 const input = (over: Partial<SnapshotInput> = {}): SnapshotInput => ({
@@ -86,7 +86,9 @@ describe('the snapshots', () => {
   it('marks a snapshot of a KPI that is not validated yet, and keeps the last stand when the source fails later', () => {
     const snaps = updateSnapshots([], input({ register: [tx('1', '2026-11-05', 'goedgekeurd', 2)] }), '2026-12-10');
     expect(snaps.find((s) => s.kpiId === 'AFF-02')!.actueel.kwaliteit).toBe('niet_gevalideerd');
-    expect(snaps.find((s) => s.kpiId === 'GRO-01')!.actueel.kwaliteit).toBe('ok');
+    // GRO-01 changed its definition on 2026-12-06 and is not validated for the new version; Search Console is unchanged.
+    expect(snaps.find((s) => s.kpiId === 'GRO-01')!.actueel.kwaliteit).toBe('niet_gevalideerd');
+    expect(snaps.find((s) => s.kpiId === 'SEO-06')!.actueel.kwaliteit).toBe('ok');
     const failed = updateSnapshots(snaps, input({ dagen: [], google: [], registerVolledig: false }), '2026-12-11');
     expect(failed.find((s) => s.kpiId === 'GRO-01')!.actueel.waarde).toBe(300);
   });

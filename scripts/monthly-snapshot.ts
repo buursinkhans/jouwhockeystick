@@ -5,6 +5,7 @@
 // Run with: npm run snapshots:update -- dagcijfers.json verkoop.json
 import { readFileSync, writeFileSync } from 'node:fs';
 import { seal, unseal, type Sealed } from '../src/marketing/seal';
+import { safeError } from '../src/affiliate/safeError';
 import { updateSnapshots, type Snapshot } from '../src/kpi/snapshots';
 import { coverage, summarize, type Transaction } from '../src/affiliate/transactions';
 
@@ -12,7 +13,7 @@ type Part<T> = { ok: boolean; value?: T };
 type Daily = { kpi?: { sessies?: Part<{ dagen: (string | number)[][] }>; google?: Part<{ dagen: [string, number, number][] }>; organisch?: Part<{ dagen: [string, number][] }> } };
 type Sales = { affiliate?: { register: Transaction[]; netwerken: Record<string, 'status' | 'totalen' | 'fout' | 'geen'>; vanaf?: string }; snapshots?: Snapshot[] };
 
-const why = (e: unknown) => (e instanceof Error ? e.message.slice(0, 120) : 'onbekende fout');
+const why = (e: unknown) => safeError(e, 120);
 
 function main() {
   const key = process.env.VERKOOP_SLEUTEL;

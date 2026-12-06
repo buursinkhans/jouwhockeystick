@@ -4,13 +4,14 @@
  * never hold a figure. "Ran" is technical validation; whether the numbers are right is a second step (a person
  * puts one control figure next to a known number) and is recorded in src/kpi/registry.ts by a reviewed commit.
  */
+import { safeError } from '../affiliate/safeError';
 import { FUNNELS, INTELLIGENCE_QUERIES, funnelQuery } from './intelligence';
 import { SHOP_QUERIES, shopQuery } from './shopQueries';
 
 export type CheckLine = { id: string; ok: boolean; rows: number | null; ms: number; fout: string };
 export type Run = (query: string, name: string) => Promise<unknown[][]>;
 
-const shorten = (message: string) => message.replace(/https?:\/\/\S+/g, '[adres]').replace(/\s+/g, ' ').slice(0, 200);
+const shorten = (error: unknown) => safeError(error, 200);
 
 /** Every query with its id, over `start`..`end` (Amsterdam days) and the first full day of the impressions as `since`. */
 export function allQueries(start: string, end: string, since: string): { id: string; query: string }[] {
@@ -31,7 +32,7 @@ export async function runChecks(queries: readonly { id: string; query: string }[
       const rows = await run(query, `querycontrole-${id}`);
       out.push({ id, ok: true, rows: rows.length, ms: Date.now() - begin, fout: '' });
     } catch (e) {
-      out.push({ id, ok: false, rows: null, ms: Date.now() - begin, fout: shorten(e instanceof Error ? e.message : 'onbekende fout') });
+      out.push({ id, ok: false, rows: null, ms: Date.now() - begin, fout: shorten(e) });
     }
   }
   return out;

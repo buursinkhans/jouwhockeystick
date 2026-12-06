@@ -21,9 +21,10 @@ window.JhsRegistry = {
     "$pageview"
    ],
    "validatie": {
-    "state": "bestaand",
-    "sinds": "2026-11-27",
-    "opmerking": "Dagquery uit src/kpi/data.ts, in gebruik sinds KPI Performance."
+    "state": "niet_gevalideerd",
+    "sinds": null,
+    "voorVersie": null,
+    "opmerking": "Definitie gewijzigd sinds de controle (gecontroleerd voor v2, nu v3 (filter van 2026-12-06)): opnieuw controleren. Dagquery uit src/kpi/data.ts. Geaccepteerd onder de definitie van 2026-11-27; het verkeersfilter veranderde op 2026-12-06."
    }
   },
   "SEO-01": {
@@ -48,7 +49,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nieuwe query (organicQuery); nog niet in PostHog uitgevoerd."
+    "opmerking": "Nieuwe query (organicQuery); nog niet in PostHog uitgevoerd.",
+    "voorVersie": null
    }
   },
   "SEO-03": {
@@ -287,9 +289,10 @@ window.JhsRegistry = {
     "retailer_click"
    ],
    "validatie": {
-    "state": "bestaand",
-    "sinds": "2026-11-27",
-    "opmerking": "Winkelklikken uit de dagquery; middenklik sinds opdracht 02 nog zonder eigen reeks."
+    "state": "niet_gevalideerd",
+    "sinds": null,
+    "voorVersie": null,
+    "opmerking": "Definitie gewijzigd sinds de controle (gecontroleerd voor v1, nu v2): opnieuw controleren. Winkelklikken uit de dagquery. Geaccepteerd voor de middenklik (opdracht 02) en het nieuwe verkeersfilter; die zijn nog niet gecontroleerd."
    }
   },
   "WIN-03": {
@@ -325,7 +328,7 @@ window.JhsRegistry = {
    "trafficFilter": "Live site, groep visitor (rapportagefilter, geen bewijs van menselijke bezoekers); dezelfde filter voor teller en noemer",
    "period": "Per periode van twee weken, een maand of een kwartaal, tegen de vorige periode",
    "since": "2026-10-06",
-   "definitionVersion": "v1",
+   "definitionVersion": "v2 (filter van 2026-12-06)",
    "updates": "dagelijks",
    "limits": "Commerciele intentie, geen aankoop. Geen unieke personen en geen meerdaagse attributie.",
    "tier": "management",
@@ -335,9 +338,10 @@ window.JhsRegistry = {
     "retailer_click"
    ],
    "validatie": {
-    "state": "bestaand",
-    "sinds": "2026-11-27",
-    "opmerking": "Bezoeken met klik gedeeld door bezoeken, uit de dagquery."
+    "state": "niet_gevalideerd",
+    "sinds": null,
+    "voorVersie": null,
+    "opmerking": "Definitie gewijzigd sinds de controle (gecontroleerd voor v1, nu v2 (filter van 2026-12-06)): opnieuw controleren. Bezoeken met klik gedeeld door bezoeken, uit de dagquery. Geaccepteerd onder het oude verkeersfilter; het nieuwe is nog niet gecontroleerd."
    }
   },
   "SEO-02": {
@@ -360,7 +364,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "bestaand",
     "sinds": "2026-11-27",
-    "opmerking": "Search Console per dag, in gebruik sinds KPI Performance."
+    "opmerking": "Search Console per dag, in gebruik sinds KPI Performance; definitie ongewijzigd.",
+    "voorVersie": "v1"
    }
   },
   "SEO-06": {
@@ -383,7 +388,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "bestaand",
     "sinds": "2026-11-27",
-    "opmerking": "Search Console per dag, in gebruik sinds KPI Performance."
+    "opmerking": "Search Console per dag, in gebruik sinds KPI Performance; definitie ongewijzigd.",
+    "voorVersie": "v1"
    }
   },
   "SEO-07": {
@@ -425,7 +431,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Transactieregister nog niet tegen de echte netwerken gelezen."
+    "opmerking": "Transactieregister nog niet tegen de echte netwerken gelezen.",
+    "voorVersie": null
    }
   },
   "AFF-02": {
@@ -448,7 +455,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Transactieregister nog niet tegen de echte netwerken gelezen."
+    "opmerking": "Transactieregister nog niet tegen de echte netwerken gelezen.",
+    "voorVersie": null
    }
   },
   "AFF-05": {
@@ -703,6 +711,17 @@ window.JhsRegistry = {
  ],
  "vergelijkDefinitieVanaf": "2026-12-07",
  "queries": {
+  "GP": {
+   "titel": "Groeikansen per landingspagina",
+   "vraag": "Welke landingspagina krijgt een groeikans?",
+   "let_op": "Google en PostHog alleen op pagina en periode samengevoegd.",
+   "validatie": {
+    "state": "niet_gevalideerd",
+    "sinds": null,
+    "opmerking": "Nieuwe analyse (Search Console per pagina met zes categorie\u00ebn); nog nooit gedraaid en gecontroleerd.",
+    "voorVersie": null
+   }
+  },
   "F1": {
    "titel": "Productcatalogus naar winkelklik",
    "vraag": "Productcatalogus naar winkelklik",
@@ -710,7 +729,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd."
+    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.",
+    "voorVersie": null
    }
   },
   "F2": {
@@ -720,7 +740,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd."
+    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.",
+    "voorVersie": null
    }
   },
   "F3": {
@@ -730,7 +751,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd."
+    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.",
+    "voorVersie": null
    }
   },
   "F4": {
@@ -740,7 +762,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd."
+    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.",
+    "voorVersie": null
    }
   },
   "F5": {
@@ -750,7 +773,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd."
+    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.",
+    "voorVersie": null
    }
   },
   "F6": {
@@ -760,7 +784,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd."
+    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.",
+    "voorVersie": null
    }
   },
   "F7": {
@@ -770,7 +795,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd."
+    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.",
+    "voorVersie": null
    }
   },
   "C01": {
@@ -780,7 +806,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd."
+    "opmerking": "In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd.",
+    "voorVersie": null
    }
   },
   "C02": {
@@ -790,7 +817,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd."
+    "opmerking": "In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd.",
+    "voorVersie": null
    }
   },
   "C03": {
@@ -800,7 +828,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd."
+    "opmerking": "In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd.",
+    "voorVersie": null
    }
   },
   "C04": {
@@ -810,7 +839,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd."
+    "opmerking": "In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd.",
+    "voorVersie": null
    }
   },
   "C05": {
@@ -820,7 +850,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd."
+    "opmerking": "In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd.",
+    "voorVersie": null
    }
   },
   "C06": {
@@ -830,7 +861,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd."
+    "opmerking": "In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd.",
+    "voorVersie": null
    }
   },
   "C07": {
@@ -840,7 +872,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd."
+    "opmerking": "In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd.",
+    "voorVersie": null
    }
   },
   "C08": {
@@ -850,7 +883,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd."
+    "opmerking": "In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd.",
+    "voorVersie": null
    }
   },
   "C09": {
@@ -860,7 +894,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd."
+    "opmerking": "In opdracht 03 op syntax gecontroleerd op data zonder vertoningen (nul rijen); nog geen cijfer gecontroleerd.",
+    "voorVersie": null
    }
   },
   "Q01": {
@@ -870,7 +905,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd."
+    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.",
+    "voorVersie": null
    }
   },
   "Q02": {
@@ -880,7 +916,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd."
+    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.",
+    "voorVersie": null
    }
   },
   "Q03": {
@@ -890,7 +927,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd."
+    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.",
+    "voorVersie": null
    }
   },
   "Q04": {
@@ -900,7 +938,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd."
+    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.",
+    "voorVersie": null
    }
   },
   "Q05": {
@@ -910,7 +949,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd."
+    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.",
+    "voorVersie": null
    }
   },
   "Q06": {
@@ -920,7 +960,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd."
+    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.",
+    "voorVersie": null
    }
   },
   "Q07": {
@@ -930,7 +971,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd."
+    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.",
+    "voorVersie": null
    }
   },
   "Q08": {
@@ -940,7 +982,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd."
+    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.",
+    "voorVersie": null
    }
   },
   "Q09": {
@@ -950,7 +993,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd."
+    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.",
+    "voorVersie": null
    }
   },
   "Q10": {
@@ -960,7 +1004,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd."
+    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.",
+    "voorVersie": null
    }
   },
   "Q11": {
@@ -970,7 +1015,8 @@ window.JhsRegistry = {
    "validatie": {
     "state": "niet_gevalideerd",
     "sinds": null,
-    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd."
+    "opmerking": "Nog niet in PostHog uitgevoerd en nog niet onafhankelijk gecontroleerd.",
+    "voorVersie": null
    }
   }
  }

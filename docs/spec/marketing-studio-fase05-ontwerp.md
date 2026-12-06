@@ -9,6 +9,7 @@
 - De statustabel staat in KPI › Omzet, niet in het tabblad Verkoop, en de paginatabel in KPI › Traffic, niet in het tabblad SEO (één plek per cijfer, geen dubbel scherm). De tabbladen Verkoop en SEO zijn ongewijzigd.
 - De organische sessies zijn een aparte query in een eigen deel (`kpi.organisch`); AI-referrals per platform zitten in analyse Q02 (kolom `ai_platform`).
 - Het register wordt één keer per dag aan de netwerken gevraagd (ochtendrun); de twee middagruns hergebruiken het register en rekenen alleen de samenvattingen opnieuw uit.
+- **Eindreview (2026-12-07):** `uitgevoerd` toont geen getal meer (alleen `gevalideerd` en `bestaand`); technisch berekende resultaten staan in een afgescheiden technische validatieweergave; een status geldt voor één definitieversie, dus een gewijzigde definitie ontvalideert zichzelf; een verkoop is een bestelling (regels en bestellingen zijn gescheiden); goedgekeurd voor uitbetaling is niet uitbetaald; een netwerk dat uitvalt geeft "niet volledig actueel" met zijn laatste succes; een onleesbaar vorig verkoopbestand wordt nooit door een leeg bestand vervangen en het origineel van een snapshot heeft een zegel; foutberichten bewaren alleen onze eigen tekst.
 - Zes SEO-kanscategorieën met uitgeschreven criteria (`src/seo/pageOpportunities.ts`) vervangen de vier kanslabels van onderdeel 3.3.
  Datum 2026-12-06. Branch `feature/marketing-studio-intelligence-center`, gebaseerd op de branch van PR #393 (fase 05 bouwt op het KPI-register en de queries daarvan).
 

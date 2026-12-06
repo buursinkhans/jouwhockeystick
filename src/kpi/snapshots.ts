@@ -9,8 +9,9 @@
  * never zero, and a month that the source does not fully cover gets no snapshot yet.
  * Amounts: the approved commission is an amount and therefore only exists in the sealed file.
  */
+import { createHash } from 'node:crypto';
 import { DAY_COLUMNS } from './data';
-import { KPI_REGISTRY, KPI_VALIDATION } from './registry';
+import { KPI_REGISTRY, SHOWS_NUMBER, effectiveValidation } from './registry';
 import { summarize, type Transaction } from '../affiliate/transactions';
 
 export type SnapshotQuality = 'ok' | 'onvolledig' | 'niet_gevalideerd';
@@ -20,11 +21,18 @@ export type Snapshot = {
   periode: string;
   definitieversie: string;
   bron: string;
-  origineel: Stand & { vastgelegd: string; kwaliteit: SnapshotQuality };
+  /**
+   * The stand when the month closed. `hash` seals the original (KPI, month, definition version, value, numerator,
+   * denominator, day recorded): a later run checks it, so a change of the original cannot go unnoticed.
+   */
+  origineel: Stand & { vastgelegd: string; kwaliteit: SnapshotQuality; hash: string };
   actueel: Stand & { bijgewerkt: string; kwaliteit: SnapshotQuality };
   /** actueel minus origineel; null when either is missing. */
   verschil: number | null;
+  /** The days WE saw the stand change (not the days the network approved or rejected anything). */
   correcties: { datum: string; van: number | null; naar: number | null }[];
+  /** 'afwijkend': the original no longer matches its seal; the snapshot is left as it is and shown as a warning. */
+  integriteit: 'ok' | 'afwijkend';
 };
 
 export type SnapshotInput = {
@@ -87,15 +95,20 @@ export function standOf(kpiId: string, month: string, input: SnapshotInput): Sta
       if (!input.registerVolledig || !input.registerVanaf || input.registerVanaf > `${month}-01`) return { waarde: null, teller: null, noemer: null, tot: null };
       const s = summarize(input.register, `${month}-01`, to).goedgekeurd;
       // A complete register with no approved transaction in the month is a measured zero, not a missing figure.
-      return known(kpiId === 'AFF-01' ? s.aantal : (s.commissie ?? 0));
+      // A sale is an order: an order with several approved lines counts once.
+      return known(kpiId === 'AFF-01' ? s.bestellingen : (s.commissie ?? 0));
     }
     default: return { waarde: null, teller: null, noemer: null, tot: null };
   }
 }
 
+const sealOf = (kpiId: string, periode: string, versie: string, o: Stand & { vastgelegd: string }) =>
+  createHash('sha256').update([kpiId, periode, versie, o.waarde, o.teller, o.noemer, o.vastgelegd].join('|')).digest('hex').slice(0, 24);
+export const verifySnapshot = (s: Snapshot) => s.origineel.hash === sealOf(s.kpiId, s.periode, s.definitieversie, s.origineel);
+
 const definition = (id: string) => KPI_REGISTRY.find((k) => k.id === id);
 const quality = (kpiId: string, stand: Stand): SnapshotQuality =>
-  stand.waarde === null ? 'onvolledig' : KPI_VALIDATION[kpiId]?.state === 'niet_gevalideerd' ? 'niet_gevalideerd' : 'ok';
+  stand.waarde === null ? 'onvolledig' : SHOWS_NUMBER.includes(effectiveValidation(kpiId)?.state ?? 'niet_gevalideerd') ? 'ok' : 'niet_gevalideerd';
 
 /**
  * Brings the snapshots up to date. For every closed month and KPI: no snapshot yet and a full stand: create it with
@@ -120,12 +133,15 @@ export function updateSnapshots(existing: readonly Snapshot[], input: SnapshotIn
         if (stand.waarde === null) continue;
         const created: Snapshot = {
           kpiId: id, periode: month, definitieversie: def.definitionVersion, bron: def.source,
-          origineel: { ...stand, vastgelegd: today, kwaliteit: quality(id, stand) },
+          origineel: { ...stand, vastgelegd: today, kwaliteit: quality(id, stand), hash: sealOf(id, month, def.definitionVersion, { ...stand, vastgelegd: today }) },
           actueel: { ...stand, bijgewerkt: today, kwaliteit: quality(id, stand) },
-          verschil: 0, correcties: [],
+          verschil: 0, correcties: [], integriteit: 'ok',
         };
         out.push(created);
         byKey.set(key, created);
+      } else if (!verifySnapshot(known)) {
+        // The original does not match its seal: leave the snapshot untouched and mark it.
+        known.integriteit = 'afwijkend';
       } else if (stand.waarde !== null) {
         if (stand.waarde !== known.actueel.waarde) known.correcties.push({ datum: today, van: known.actueel.waarde, naar: stand.waarde });
         known.actueel = { ...stand, bijgewerkt: today, kwaliteit: quality(id, stand) };

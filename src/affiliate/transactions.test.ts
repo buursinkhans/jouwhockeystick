@@ -65,7 +65,8 @@ describe('status translation per network', () => {
     ] };
     const rows = readBol(body);
     expect(rows.map((r) => r.status)).toEqual(['in_afwachting', 'goedgekeurd', 'afgekeurd', 'onbekend']);
-    expect(rows.map((r) => r.uitbetaald)).toEqual(['nee', 'ja', 'onbekend', 'onbekend']);
+    // approved for payment is NOT paid out: the payment process has started
+    expect(rows.map((r) => r.uitbetaald)).toEqual(['nee', 'gestart', 'onbekend', 'onbekend']);
     expect(rows[3]!.commissie).toBeNull();
     expect(rows[0]!.sleutel).toBe('bol:bol:A1-i1');
   });
@@ -138,7 +139,8 @@ describe('totals per status', () => {
     expect(s.geregistreerd.aantal).toBe(6);
     expect(s.in_afwachting.aantal + s.goedgekeurd.aantal + s.afgekeurd.aantal + s.onbekend.aantal).toBe(6);
     expect(s.goedgekeurd).toMatchObject({ aantal: 2, commissie: 8 });
-    expect(s.uitbetaald.aantal).toBe(1);
+    expect(s.uitbetaald.aantal).toBe(0); // bol says only that the payment process started
+    expect(s.betaalprocesGestart.aantal).toBe(1);
     expect(s.onbekendeNetwerkStatussen).toEqual(['awin: mystery']);
   });
 
@@ -191,6 +193,6 @@ describe('the look-back window', () => {
 describe('incoming rows carry no personal data', () => {
   it('has only transaction, programme, place, date, status and amounts', () => {
     const [row] = readAwin([{ ...awinRow(1, 'approved', 2), customerCountry: 'NL', publisherUrl: 'x', email: 'a@b.c' }], { programma: 'x', winkel: 'y' }) as Incoming[];
-    expect(Object.keys(row!).sort()).toEqual(['commissie', 'geregistreerd', 'netwerk', 'netwerkStatus', 'orderwaarde', 'plek', 'programma', 'sleutel', 'status', 'uitbetaald', 'winkel']);
+    expect(Object.keys(row!).sort()).toEqual(['bestelling', 'commissie', 'geregistreerd', 'netwerk', 'netwerkStatus', 'orderwaarde', 'plek', 'programma', 'sleutel', 'status', 'statusDatum', 'uitbetaald', 'winkel']);
   });
 });

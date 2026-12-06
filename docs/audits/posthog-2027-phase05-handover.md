@@ -6,9 +6,11 @@ Labels: **[FEIT]**, **[AANNAME]**, **[HYPOTHESE]**, **[AANBEVELING]**.
 
 ## 1. Wat u straks ziet, in gewone taal
 
-Op het tabblad **KPI** (onderdeel Overzicht) staan bovenaan acht rijen. Vijf tonen meteen een getal. Drie zeggen "Nog niet gevalideerd": organische sessies en de goedgekeurde verkopen en commissie. Dat verandert pas als een controle is gedaan (onderdeel 4). Onder de rijen staat een uitklapbare sectie Datakwaliteit, met de bronnen, de verkeerskwaliteit en de momenten waarop de wijzigingen live gingen. De andere onderdelen (Traffic, Engagement, Conversie, Omzet) hebben extra tabellen die uit de wekelijkse analyse komen; tot die gevalideerd zijn staat er alleen waarom er nog niets staat.
+Op het tabblad **KPI** (onderdeel Overzicht) staan bovenaan acht rijen. **Alleen een gecontroleerd cijfer is een managementcijfer.** Op de dag van de livegang tonen twee rijen een getal: Google-vertoningen en Google-klikken. De andere zes zeggen "Nog niet gevalideerd": drie PostHog-rijen omdat hun definitie op 2026-12-06 veranderde (verkeersfilter, middenklik) en drie omdat ze nieuw zijn (organische sessies, goedgekeurde verkopen en commissie). Een cijfer dat wel is berekend maar nog niet gecontroleerd, staat nergens als getal in het beheer; het staat in de uitklapsectie **Technische validatie · geen managementcijfers**, onderaan het Overzicht, zodat u het naast PostHog of een netwerkportaal kunt leggen. Daaronder staat de sectie Datakwaliteit (bronnen met hun laatste succes, verkeerskwaliteit, meetmomenten). De tabellen van de weekanalyses in Traffic, Engagement, Conversie en Omzet blijven leeg ("Nog niet gevalideerd") tot hun analyse is gecontroleerd.
 
 ## 2. De Studio veilig bijwerken (instructies voor het privé artifact)
+
+**Wat er nu gepubliceerd is** (alleen-lezen vastgesteld op 2026-12-07): versie `1796423949-18b7`; acht bestanden (`index.html`, `kpi.js`, `kpi-tab.js`, `slideart.js`, `videoart.js`, drie mp3-bestanden); capabilities: een database met 14 regels (`commands`, `posts`, `videos`, `plan`, `markt`, `state`, `community`, `accounts`, `feedback`, `dagbericht`, `ideeen`, `verkoop`, `reacties`, `targets`), twee MCP-servers (Claude Code Remote met `fire_trigger`; Metricool met `getScheduledPosts` en `getAnalyticsDataByMetrics`), `sample` en `user`. Het gepubliceerde `index.html` is gelijk aan de repository. De gepubliceerde `kpi.js` en `kpi-tab.js` zijn **ouder dan main** (zonder Jumbo Sports en Decathlon in de partnerlijsten); publiceren brengt ze dus ook op main-niveau.
 
 **Wat verandert:** vier bestanden en de pagina zelf. De studiodatabase, de collecties (`targets`, `dagbericht`, `verkoop`, `ideeen`, `reacties` en de rest), de rechten, de koppelingen (Metricool, Claude Code Remote) en de bewaarde sleutel veranderen niet. Er is geen nieuwe collectie. [FEIT: de nieuwe code schrijft nergens; de bestaande test dat de KPI-tab alleen een nieuwe targetversie schrijft, is groen.]
 
@@ -22,17 +24,19 @@ Op het tabblad **KPI** (onderdeel Overzicht) staan bovenaan acht rijen. Vijf ton
 
 - `file_path`: `social/studio/index.html`
 - `url`: `https://claude.ai/artifact/WWvotNj8EKx9GCbapJtUe2`
-- `files`: `{"kpi-registry.js": "social/studio/kpi-registry.js", "kpi-overview.js": "social/studio/kpi-overview.js", "kpi.js": "social/studio/kpi.js", "kpi-tab.js": "social/studio/kpi-tab.js"}`. De andere bestanden (`slideart.js`, `videoart.js`) weglaten: ze blijven staan.
+- `files`: `{"kpi-registry.js": "social/studio/kpi-registry.js", "kpi-overview.js": "social/studio/kpi-overview.js", "kpi.js": "social/studio/kpi.js", "kpi-tab.js": "social/studio/kpi-tab.js"}`. De andere bestanden laat u weg: `slideart.js`, `videoart.js` en de drie mp3-bestanden (`muziek.mp3`, `sfx-pop.mp3`, `sfx-whoosh.mp3`) staan alleen in het artifact en niet in de repository; weglaten laat ze staan, meegeven zou ze vervangen.
 - `capabilities` **weglaten**: ze blijven dan staan, inclusief de database en de koppelingen. Alleen als een sessie ze toch opnieuw moet opgeven: de vorm staat in `social/studio/README.md`.
 - Dit is een wijziging aan uw Studio: vraag uw toestemming vóór het publiceren; een agent doet dit niet op eigen gezag.
 
 **Controleren na het publiceren** (vijf minuten):
 
 1. Open de Studio, tabblad Vandaag, en typ zo nodig de sleutel (die staat al in uw privé deel).
-2. Tabblad KPI › Overzicht: acht rijen in twee groepen, drie met "Nog niet gevalideerd" (of de getallen als de status al is omgezet).
+2. Tabblad KPI › Overzicht: acht rijen in twee groepen; twee met een getal (Google) en zes met "Nog niet gevalideerd", tenzij de statussen al zijn omgezet. De sectie "Technische validatie" laat zien wat er is berekend.
 3. De bestaande kaarten, de groeigrafiek en "Targets beheren" staan onder het kopje "Voortgang tegen targets" en werken zoals eerst. Targets openen en weer sluiten, niets opslaan.
 4. Tabbladen Verkoop, Conversie, SEO en Social: ongewijzigd.
 5. Uitklapsectie Datakwaliteit: de bronnen met hun stand.
+
+**Wat bewaard blijft** [AANNAME tot de eerste publicatie: dit volgt uit de beschrijving van de Artifact-tool, niet uit een uitgevoerde publicatie]: de database en haar rechten staan los van de bestanden; zonder `capabilities` in de publicatie blijven de bestaande staan; bestanden die u weglaat blijven bewaard; de sleutel staat in uw privé deel van de database en niet in het artifact; de geplande cloudtaak is een aparte taak en wordt niet aangeraakt. Controleer na het publiceren dat tabblad Verkoop en de bewaarde sleutel nog werken (controlestap 4).
 
 **Terugdraaien:** publiceer de bewaarde kopie van stap 3 naar dezelfde url. De data in de database blijft; er is niets om terug te draaien. Het register en de snapshots staan in de versleutelde bestanden, niet in de Studio.
 
@@ -52,13 +56,16 @@ Een status verandert alleen in `src/kpi/registry.ts` (`KPI_VALIDATION`, `QUERY_V
 
 | Status | Betekenis | Studio |
 |---|---|---|
-| `niet_gevalideerd` | nog nooit tegen de echte bron gedraaid, of nog niet gecontroleerd | geen getal; wel de reden |
-| `uitgevoerd` | gedraaid, inhoud nog niet gecontroleerd | getal met label "Nog niet gecontroleerd", zonder kleur of target |
-| `gevalideerd` | een persoon heeft een controlegetal naast een bekend aantal gelegd | getal, normaal; kleine aantallen blijven "indicatief" |
-| `bestaand` | de bron draait al wekenlang in de Studio (KPI Performance) | getal, normaal |
+| `niet_gevalideerd` | nog nooit tegen de echte bron gedraaid, of de definitie is gewijzigd sinds de controle | geen getal; wel de reden. Het berekende staat alleen in de technische validatie |
+| `uitgevoerd` | gedraaid, inhoud nog niet gecontroleerd | **ook geen getal** (aangescherpt na de eindreview); alleen in de technische validatie |
+| `gevalideerd` | een persoon heeft een controlegetal naast een bekend aantal gelegd | getal, normaal; kleine aantallen (onder 30 waarnemingen bij een ratio, onder 10 bestellingen bij verkopen) blijven "indicatief" |
+| `bestaand` | de bron draait al wekenlang in de Studio (KPI Performance), alleen voor de definitieversie waarvoor hij werd geaccepteerd | getal, normaal |
+
+**Een gewijzigde definitie ontvalideert zichzelf:** elke status heeft `voorVersie`. Verandert `definitionVersion` van een KPI, dan is de status automatisch `niet_gevalideerd` (`effectiveValidation`). Bij het zetten van een status op `gevalideerd` zet u `voorVersie` op de huidige definitieversie.
 
 **Per KPI**
 
+- *Relevante sessies, winkelklikken, commerciële sessieconversie:* hun definitie veranderde op 2026-12-06 (verkeersfilter, middenklik). Leg een dag naast PostHog: relevante sessies tegen het aantal sessies met een paginaweergave in het bezoekersfilter, winkelklikken tegen `retailer_click`. De technische validatie toont de waarde, de teller en de noemer. Zet daarna `voorVersie` op de huidige versie en de status op `gevalideerd`.
 - *Organische sessies:* draai de analyse; vergelijk het aantal sessies uit Google over een dag met PostHog (Sessions, filter op `$referring_domain` google). Een UTM-bron van Google of Bing telt als campagne en hoort er dus niet in.
 - *Goedgekeurde verkopen en commissie:* leg de status van tien transacties uit het register naast het portaal van het netwerk (Awin, TradeTracker, Daisycon, bol.com); het totaal van een maand naast het maandoverzicht. Controleer ook dat een transactie die in het portaal "goedgekeurd" is, dat in het register is. Daarna `uitgevoerd` of `gevalideerd`.
 - *Analyses (F, Q, C):* eerst *Querycontrole* (draait zij?), dan één controlegetal per analyse zoals de briefing in `posthog-2027-phase04-validatie-vooraf.md` beschrijft, en pas daarna de status.

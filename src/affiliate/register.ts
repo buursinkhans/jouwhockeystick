@@ -4,6 +4,7 @@
  * tested without a network. Nothing here writes a file or logs an amount: a failure names the network and the
  * HTTP status only.
  */
+import { safeError } from './safeError';
 import { chunk, coverage, lookbackWindow, mergeRegister, summarize, type Coverage, type Incoming, type NetworkId, type NetworkState, type Summary, type Transaction } from './transactions';
 
 export type Source = {
@@ -17,10 +18,12 @@ export type RunResult = {
   register: Transaction[];
   /** 'status' when every source of the network was read, 'fout' when one failed, 'totalen' for Odyssey. */
   netwerken: Record<string, NetworkState>;
+  /** The networks that were read completely in this run. Their `laatsteSucces` moves to today; the others keep their old day. */
+  geslaagd: string[];
   fouten: string[];
 };
 
-const why = (e: unknown) => (e instanceof Error ? e.message.replace(/https?:\/\/\S+/g, '[adres]').slice(0, 160) : 'onbekende fout');
+const why = (e: unknown) => safeError(e);
 
 /**
  * Reads every source over the look-back window and merges what it got. A source that fails changes nothing for its
@@ -33,19 +36,22 @@ export async function updateRegister(input: { previous: readonly Transaction[]; 
   let register = [...input.previous];
   const netwerken: Record<string, NetworkState> = { odyssey: 'totalen' };
   const fouten: string[] = [];
+  const failedNetworks = new Set<string>();
   for (const source of input.sources) {
     const incoming: Incoming[] = [];
     try {
       for (const part of chunk(window.from, window.to, source.maxDays ?? 30)) incoming.push(...(await source.read(part)));
     } catch (e) {
       netwerken[source.network] = 'fout';
+      failedNetworks.add(source.network);
       fouten.push(`${source.network}: ${why(e)}`);
       continue;
     }
     if (netwerken[source.network] !== 'fout') netwerken[source.network] = 'status';
     register = mergeRegister(register, incoming, input.today);
   }
-  return { register, netwerken, fouten };
+  const geslaagd = [...new Set(input.sources.map((x) => x.network))].filter((n) => !failedNetworks.has(n));
+  return { register, netwerken, geslaagd, fouten };
 }
 
 export type PeriodSummary = { van: string; tot: string; samenvatting: Summary; dekking: Coverage };
