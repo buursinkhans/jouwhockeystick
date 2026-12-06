@@ -71,7 +71,8 @@ export function OfferCardSummary({
   // "Laagste totaalprijs" with something to compare (2026-11-09); one shop or unknown shipping: no claim.
   const strictLowest = price.kind === 'shop' && price.lowest;
   // What the direct link shows: the shop's price only when it is the price on the card.
-  const directPrice = direct ? clickPriceFor(direct, comparableOffers(offers, { size: null, now }), lowest !== null && direct === lowest) : {};
+  const comparable = comparableOffers(offers, { size: null, now });
+  const directPrice = direct ? clickPriceFor(direct, comparable, lowest !== null && direct === lowest) : {};
 
   return (
     <div>
@@ -111,7 +112,7 @@ export function OfferCardSummary({
                 productName={productName}
                 placement="card_chips"
                 productUrl={direct.productUrl}
-                offer={{ position: 1, offerCount: count, priceShown: lowest !== null }}
+                offer={{ position: 1, offerCount: count, presentedCount: 1, pricedCount: comparable.length, priceShown: lowest !== null }}
                 product={item}
                 price={directPrice}
                 className="mx-auto inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-sm font-semibold text-veld hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-veld"
@@ -128,7 +129,7 @@ export function OfferCardSummary({
                 productName={productName}
                 placement="card_chips"
                 productUrl={direct.productUrl}
-                offer={{ position: 1, offerCount: 1, priceShown: lowest !== null }}
+                offer={{ position: 1, offerCount: 1, presentedCount: 1, pricedCount: comparable.length, priceShown: lowest !== null }}
                 product={item}
                 price={directPrice}
                 variant="primary"
