@@ -65,6 +65,7 @@ Sectie `/hockeyschoenen` op deze site (issue #100), in fasen gebouwd. Leidend is
 - Voeg geen externe dependency toe zonder eerst te onderzoeken of de bestaande stack het kan oplossen.
 - Voeg nooit secrets toe aan code, logs, Git, tests, documentatie of prompts.
 - Wijzig geen productieconfiguratie, DNS, betalingen, CMS-publicatie of deployment zonder expliciete instructie.
+- **Productie bouwt één keer per dag, bewust** (besluit eigenaar, kosten; decision log 2026-11-08 en 2026-12-06). De workflow *Geplande publicatie* start elke ochtend om 04:03 UTC (05:03 of 06:03 Nederlandse tijd) een Netlify-build via de build hook, als er iets live moet. Een merge naar main staat dus pas de volgende ochtend live, ook als `version.txt` nog de oude commit toont. Dat is geen storing. Behoud deze frequentie, start geen handmatige deploys of build hooks en wijzig `netlify.toml`, `DAILY_BUILD_ONLY` of de publicatieworkflow niet zonder uitdrukkelijke toestemming van de eigenaar. Poll `version.txt` niet; ga uit van de eerstvolgende geplande build. Rapporten en workflows op main (KPI-definities, rapportcode) draaien wel direct na de merge; alleen de code in de browser en op de server van de site wacht op de build.
 
 ## GEO / SEO
 - Belangrijke kenniscontent moet direct beschikbaar zijn in server-rendered HTML.

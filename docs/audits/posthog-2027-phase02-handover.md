@@ -6,11 +6,11 @@
 
 ## 0. Livegang: werkelijke datum en tijd (in te vullen bij de merge)
 
-Alles hieronder geldt vanaf het moment dat de wijzigingen **in productie staan**, niet vanaf het moment van de merge of een aangenomen datum. De velden hieronder zijn leeg tot de eigenaar de merge meldt; ze worden dan ingevuld.
+Alles hieronder geldt vanaf het moment dat de wijzigingen **in productie staan**, niet vanaf het moment van de merge of een aangenomen datum. Merge: 2026-12-06 18:48 UTC. De site wordt één keer per dag gebouwd, dus de livegang is de build van 2026-12-07 (verwacht rond 04:05 UTC); de velden hieronder worden ingevuld nadat die build is gecontroleerd.
 
 | Onderdeel | Waarde |
 |---|---|
-| Merge-commit | _in te vullen_ |
+| Merge-commit | `7392a999f2080b03638ec909d32f4f9b7b30c6ed` (PR #389, 2026-12-06 18:48 UTC) |
 | **Livegang (UTC)** | _in te vullen_ |
 | Livegang (Amsterdam) | _in te vullen_ |
 | Eerste volle dag (Amsterdam) met de nieuwe KPI-definitie (`COMPARISON_DEFINITION_FROM`) | _in te vullen; standaard de dag na de livegang_ |
@@ -19,7 +19,7 @@ Alles hieronder geldt vanaf het moment dat de wijzigingen **in productie staan**
 **Zo stel je de werkelijke livegang vast** (niet aannemen):
 
 1. `curl -s https://jouwhockeystick.nl/version.txt | head -1` toont de commit die live staat; hij moet gelijk zijn aan de merge-commit.
-2. De workflow IndexNow wacht na elke push tot `version.txt` die commit toont en eindigt dan. Zijn eindtijd is dus het moment van livegang: `gh run list --workflow indexnow.yml --limit 5 --json createdAt,updatedAt,headSha,conclusion` en neem `updatedAt` van de run met `headSha` gelijk aan de merge-commit (nauwkeurig tot de wachttijd van de workflow, enkele tientallen seconden). Alternatief: de publicatietijd van de deploy in Netlify.
+2. **Productie bouwt één keer per dag** (besluit eigenaar, decision log 2026-12-06): de merge staat pas live na de build van de volgende ochtend (04:03 UTC, de workflow *Geplande publicatie*). De IndexNow-run van de merge-commit geeft na 25 minuten op en zegt dus niets. Neem de run van *Geplande publicatie* van die ochtend: `gh run list --workflow publicatie.yml --limit 3 --json createdAt,updatedAt,conclusion` en de IndexNow-run die daarna volgt (`updatedAt` = moment waarop `version.txt` de commit toont). Alternatief: de publicatietijd van de deploy in Netlify. Tot dan geldt: oude code, geen nieuwe velden.
 3. Gaat de wijziging na 2026-12-06 live, zet dan `COMPARISON_DEFINITION_FROM` in `src/kpi/definitions.ts` op de dag **na** de livegang, in dezelfde commit of een direct volgende, en noteer dat in het decision log. Een rapport dat de nieuwe code draait, telt namelijk ook al gepubliceerde dagen vanaf die datum met de nieuwe definitie.
 
 ## 1. Events en velden die veranderden
