@@ -33,6 +33,7 @@ describe('traffic channels', () => {
     ['google.nl', 'google'],
     ['www.bing.com', 'bing'],
     ['duckduckgo.com', 'other_search'],
+    ['search.brave.com', 'other_search'],
     ['l.instagram.com', 'social'],
     ['t.co', 'social'],
     ['utm:ig', 'social'],

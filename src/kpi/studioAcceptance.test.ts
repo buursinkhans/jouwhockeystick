@@ -253,7 +253,7 @@ describe('validation gate in the older tables', () => {
     const t = targets({ '2026-12': { googleKlikken: { primair: 100 } } });
     expect(K.evaluate(m, t, 'top10', K.period('maand', '2026-12-05')).oordeel).toBe('niet_gevalideerd'); // measured weekly since the search-term analysis, not yet validated
     expect(K.evaluate(m, t, 'googleCtr', K.period('maand', '2026-12-05')).oordeel).toBe('geen_target');
-    expect(K.evaluate(m, t, 'bezoeken', K.period('maand', '2026-12-05')).oordeel).toBe('niet_gevalideerd');
+    expect(K.evaluate(m, t, 'vergelijker', K.period('maand', '2026-12-05')).oordeel).toBe('niet_gevalideerd');
     expect(K.evaluate(K.model(null, null), t, 'googleKlikken', K.period('maand', '2026-12-05')).oordeel).toBe('niet_beschikbaar');
   });
 

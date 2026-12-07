@@ -87,9 +87,9 @@ export const LEGACY_COMPARE_EVENTS = [
  *
  * This is a change in how the reports count, not in the site: every report that runs this code counts
  * the days from this date on with the new definition, also days that were already published. The date
- * must therefore be the first full day AFTER the day this change goes live. 2026-12-07 assumes a merge on
- * 2026-12-06; if it goes live later, set this date to the day after the real go-live in the same commit
+ * must therefore be the first full day AFTER the day this change goes live. 2026-12-08 follows the real go-live of
+ * 2026-12-07 at 13:38 UTC (version.txt, commit de3f30d); if it goes live later, set this date to the day after the real go-live in the same commit
  * as the merge, and write the real date and time in docs/audits/posthog-2027-phase02-handover.md and in the
  * decision log. A test keeps this date and the decision log in step.
  */
-export const COMPARISON_DEFINITION_FROM = '2026-12-07';
+export const COMPARISON_DEFINITION_FROM = '2026-12-08';
