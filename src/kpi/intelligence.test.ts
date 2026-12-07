@@ -66,6 +66,9 @@ describe('traffic channels', () => {
     expect(sql).toContain("'chatgpt.com'");
     expect(sql).toContain("'utm:chatgpt.com'");
     expect(sql).not.toContain('\\');
+    // HogQL requires three arguments for substring: found by the first real query check (2026-12-07), HTTP 400.
+    expect(sql).toContain('substring(lower(src), 5, 200)');
+    expect(sql).not.toMatch(/substring\([^()]*\), \d+\)/);
     expect(sql.indexOf("startsWith(lower(src), 'utm:')")).toBeLessThan(sql.indexOf('google[.]'));
   });
 });

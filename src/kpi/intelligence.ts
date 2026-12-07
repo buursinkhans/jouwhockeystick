@@ -86,7 +86,7 @@ export function channelSql(source = 'src'): string {
   const s = `lower(${source})`;
   const aiUtm = Object.keys(AI_UTM_SOURCES).map((k) => `'utm:${k}'`);
   const aiReferrers = Object.keys(AI_REFERRER_DOMAINS).map((k) => `'${k}'`);
-  return `multiIf(${s} IN ('', '$direct'), 'direct_unknown', ${s} IN (${[...aiUtm, ...aiReferrers].join(', ')}), 'ai_referral', startsWith(${s}, 'utm:'), if(match(substring(${s}, 5), '${SOCIAL_UTM}'), 'social', 'campaign'), position(${s}, 'jouwhockeystick') > 0, 'own_site', match(${s}, '${GOOGLE}'), 'google', match(${s}, '${BING}'), 'bing', match(${s}, '${OTHER_SEARCH}'), 'other_search', match(${s}, '${SOCIAL}'), 'social', 'other_site')`;
+  return `multiIf(${s} IN ('', '$direct'), 'direct_unknown', ${s} IN (${[...aiUtm, ...aiReferrers].join(', ')}), 'ai_referral', startsWith(${s}, 'utm:'), if(match(substring(${s}, 5, 200), '${SOCIAL_UTM}'), 'social', 'campaign'), position(${s}, 'jouwhockeystick') > 0, 'own_site', match(${s}, '${GOOGLE}'), 'google', match(${s}, '${BING}'), 'bing', match(${s}, '${OTHER_SEARCH}'), 'other_search', match(${s}, '${SOCIAL}'), 'social', 'other_site')`;
 }
 
 /**
