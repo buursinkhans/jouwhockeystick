@@ -499,11 +499,11 @@ GROUP BY landing, kanaal ORDER BY sessies DESC LIMIT 300
 
 Vraag: Hoeveel sessies komen uit Google, Bing, social, AI-referrals, AI-agents en onbekend?
 
-Let op: AI-agents staan buiten het bezoekersfilter en alleen hier apart. Direct en onbekend zijn een kanaal.
+Let op: AI-agents staan buiten het bezoekersfilter en alleen hier apart. Een AI-referral per platform bewijst geen vermelding in een AI-antwoord. Direct en onbekend zijn een kanaal.
 
 ```sql
 -- Q02 Kanalen: bezoekers, AI-referrals, AI-agents en onbekend verkeer
-SELECT groep, multiIf(lower(src) IN ('', '$direct'), 'direct_unknown', lower(src) IN ('utm:chatgpt.com', 'chatgpt.com', 'chat.openai.com', 'perplexity.ai', 'www.perplexity.ai', 'copilot.microsoft.com', 'gemini.google.com', 'claude.ai'), 'ai_referral', startsWith(lower(src), 'utm:'), if(match(substring(lower(src), 5), 'tiktok|instagram|youtube|facebook|^ig$|^fb$|^yt$'), 'social', 'campaign'), position(lower(src), 'jouwhockeystick') > 0, 'own_site', match(lower(src), '(^|[.])google[.]'), 'google', match(lower(src), '(^|[.])bing[.]'), 'bing', match(lower(src), '(^|[.])(duckduckgo|ecosia|yahoo)[.]'), 'other_search', match(lower(src), '(^|[.])(instagram|facebook|tiktok|youtube|linkedin|pinterest|twitter|whatsapp)[.]|(^|[.])(t[.]co|x[.]com)$'), 'social', 'other_site') AS kanaal, count() AS sessies, countIf(klik > 0) AS met_winkelklik
+SELECT groep, multiIf(lower(src) IN ('', '$direct'), 'direct_unknown', lower(src) IN ('utm:chatgpt.com', 'chatgpt.com', 'chat.openai.com', 'perplexity.ai', 'www.perplexity.ai', 'copilot.microsoft.com', 'gemini.google.com', 'claude.ai'), 'ai_referral', startsWith(lower(src), 'utm:'), if(match(substring(lower(src), 5), 'tiktok|instagram|youtube|facebook|^ig$|^fb$|^yt$'), 'social', 'campaign'), position(lower(src), 'jouwhockeystick') > 0, 'own_site', match(lower(src), '(^|[.])google[.]'), 'google', match(lower(src), '(^|[.])bing[.]'), 'bing', match(lower(src), '(^|[.])(duckduckgo|ecosia|yahoo)[.]'), 'other_search', match(lower(src), '(^|[.])(instagram|facebook|tiktok|youtube|linkedin|pinterest|twitter|whatsapp)[.]|(^|[.])(t[.]co|x[.]com)$'), 'social', 'other_site') AS kanaal, multiIf(lower(src) IN ('chatgpt.com', 'chat.openai.com', 'utm:chatgpt.com'), 'ChatGPT', lower(src) IN ('perplexity.ai', 'www.perplexity.ai'), 'Perplexity', lower(src) IN ('copilot.microsoft.com'), 'Copilot', lower(src) IN ('gemini.google.com'), 'Gemini', lower(src) IN ('claude.ai'), 'Claude', '') AS ai_platform, count() AS sessies, countIf(klik > 0) AS met_winkelklik
 FROM (
   SELECT toString(properties.$session_id) AS sid, any(multiIf(properties.$host NOT IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl'), 'development', multiIf(match(coalesce(toString(properties.$browser), ''), '(?i)claude'), 'ai_agent', coalesce(toString(properties.$timezone), '') IN ('', 'UTC', 'Etc/UTC', 'Etc/Unknown') OR (coalesce(toFloat(properties.$screen_width), 0) = 800 AND coalesce(toFloat(properties.$screen_height), 0) = 600) OR (coalesce(toFloat(properties.$screen_width), 0) > 0 AND coalesce(toFloat(properties.$viewport_width), 0) > 1.5 * coalesce(toFloat(properties.$screen_width), 0)) OR match(coalesce(toString(properties.$browser), ''), '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview'), 'technical', NOT (coalesce(toString(properties.$timezone), '') LIKE 'Europe/%' OR coalesce(toString(properties.$timezone), '') IN ('Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', 'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira', 'Atlantic/Reykjavik')), 'outside', 'visitor'))) AS groep,
     argMinIf(if(coalesce(toString(properties.utm_source), '') != '', concat('utm:', toString(properties.utm_source)), coalesce(toString(properties.$referring_domain), '$direct')), timestamp, event = '$pageview') AS src,
@@ -512,7 +512,7 @@ FROM (
   WHERE timestamp >= toDateTime('2026-12-01 00:00:00', 'Europe/Amsterdam') AND timestamp < toDateTime('2027-01-01 00:00:00', 'Europe/Amsterdam') AND properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event IN ('$pageview', 'retailer_click') AND toString(properties.$session_id) != ''
   GROUP BY sid HAVING countIf(event = '$pageview') > 0
 )
-GROUP BY groep, kanaal ORDER BY sessies DESC LIMIT 200
+GROUP BY groep, kanaal, ai_platform ORDER BY sessies DESC LIMIT 200
 ```
 
 ### Q03 Productinteresse

@@ -89,6 +89,19 @@ export function channelSql(source = 'src'): string {
   return `multiIf(${s} IN ('', '$direct'), 'direct_unknown', ${s} IN (${[...aiUtm, ...aiReferrers].join(', ')}), 'ai_referral', startsWith(${s}, 'utm:'), if(match(substring(${s}, 5), '${SOCIAL_UTM}'), 'social', 'campaign'), position(${s}, 'jouwhockeystick') > 0, 'own_site', match(${s}, '${GOOGLE}'), 'google', match(${s}, '${BING}'), 'bing', match(${s}, '${OTHER_SEARCH}'), 'other_search', match(${s}, '${SOCIAL}'), 'social', 'other_site')`;
 }
 
+/**
+ * The AI platform behind a source, as a HogQL expression over a source expression ('' when the source is no AI
+ * assistant): the same exact domains and utm values as `trafficChannel`. A referral shows that a visitor clicked a link
+ * from that assistant; it proves no citation in an answer.
+ */
+export function aiPlatformSql(source = 'src'): string {
+  const s = `lower(${source})`;
+  const platforms = new Map<string, string[]>();
+  for (const [domain, name] of Object.entries(AI_REFERRER_DOMAINS)) platforms.set(name, [...(platforms.get(name) ?? []), `'${domain}'`]);
+  for (const [value, name] of Object.entries(AI_UTM_SOURCES)) platforms.set(name, [...(platforms.get(name) ?? []), `'utm:${value}'`]);
+  return `multiIf(${[...platforms].map(([name, values]) => `${s} IN (${values.join(', ')}), '${name}'`).join(', ')}, '')`;
+}
+
 /* ------------------------------------------------------------------ building blocks */
 
 const at = (date: string) => `toDateTime('${date} 00:00:00', '${TZ}')`;
@@ -450,7 +463,7 @@ GROUP BY landing, kanaal ORDER BY sessies DESC LIMIT 300`;
 /** Q02: the channels in one table, with the AI agents (an assistant that fetches a page) kept apart from AI referrals. */
 export function channelsQuery(start: string, end: string): string {
   return `-- Q02 Kanalen: bezoekers, AI-referrals, AI-agents en onbekend verkeer
-SELECT groep, ${channelSql('src')} AS kanaal, count() AS sessies, countIf(klik > 0) AS met_winkelklik
+SELECT groep, ${channelSql('src')} AS kanaal, ${aiPlatformSql('src')} AS ai_platform, count() AS sessies, countIf(klik > 0) AS met_winkelklik
 FROM (
   SELECT ${SID} AS sid, any(${TRAFFIC_SEGMENT(LIVE_HOSTS)}) AS groep,
     argMinIf(${SOURCE}, timestamp, event = '$pageview') AS src,
@@ -459,7 +472,7 @@ FROM (
   WHERE ${between(start, end)} AND properties.$host IN (${list(LIVE_HOSTS)}) AND event IN ('$pageview', 'retailer_click') AND ${SID} != ''
   GROUP BY sid HAVING countIf(event = '$pageview') > 0
 )
-GROUP BY groep, kanaal ORDER BY sessies DESC LIMIT 200`;
+GROUP BY groep, kanaal, ai_platform ORDER BY sessies DESC LIMIT 200`;
 }
 
 /**
@@ -631,7 +644,7 @@ GROUP BY dag ORDER BY dag`;
 
 export const INTELLIGENCE_QUERIES: readonly IntelligenceQuery[] = [
   { id: 'Q01', title: 'Landingspagina en kanaal', question: "Welke landingspagina's brengen sessies met productinteresse, advies, winkelvertoning en winkelklik?", caveat: 'Eerste paginaweergave en bron van de sessie. Vertoningen tellen vanaf de ingangsdatum. Een UTM-bron van Google of Bing is een gemarkeerde campagnelink en geen organisch verkeer.', build: (s, e, since) => landingQuery(s, e, since) },
-  { id: 'Q02', title: 'Kanalen en AI-verkeer', question: 'Hoeveel sessies komen uit Google, Bing, social, AI-referrals, AI-agents en onbekend?', caveat: 'AI-agents staan buiten het bezoekersfilter en alleen hier apart. Direct en onbekend zijn een kanaal.', build: (s, e) => channelsQuery(s, e) },
+  { id: 'Q02', title: 'Kanalen en AI-verkeer', question: 'Hoeveel sessies komen uit Google, Bing, social, AI-referrals, AI-agents en onbekend?', caveat: 'AI-agents staan buiten het bezoekersfilter en alleen hier apart. Een AI-referral per platform bewijst geen vermelding in een AI-antwoord. Direct en onbekend zijn een kanaal.', build: (s, e) => channelsQuery(s, e) },
   { id: 'Q03', title: 'Productinteresse', question: 'Welke producten, merken en lijsten krijgen actieve klikken?', caveat: 'Voor opdracht 04 bestond de kaartklik alleen op /zaalsticks. Een onbekende plek telt niet mee in het gemiddelde.', build: (s, e) => productInterestQuery(s, e) },
   { id: 'Q04', title: 'Productlagen', question: 'Hoeveel sessies zagen een adviesproduct of aanbodblok, klikten op een product en zagen een winkelknop?', caveat: 'Getoond is niet aangeklikt. Beschikbaar (aanbod in de catalogus) is geen event.', build: (s, e, since) => productLayersQuery(s, e, since) },
   { id: 'Q05', title: 'Homepage', question: 'Hoe vaak is de homepage landing, en welke route volgt?', caveat: 'Vervolgroute alleen via CTA- en blokklikken; paginaweergaven erna staan in F1 tot F7.', build: (s, e) => homepageQuery(s, e) },

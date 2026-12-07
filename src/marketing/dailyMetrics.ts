@@ -4,6 +4,7 @@
 // (docs/marketing/dagbericht.md). Counts only: no persons, no amounts.
 import { z } from 'zod';
 import { Kpi } from '../kpi/data';
+import { Inzicht } from '../kpi/insight';
 import { SeoReport } from '../seo/opportunities';
 
 export const DAY_MS = 86_400_000;
@@ -129,6 +130,8 @@ export const Dagcijfers = z.object({
   seo: part(SeoReport).optional(),
   /** KPI Performance (src/kpi/data.ts): daily session counts and Search Console days since the start. */
   kpi: Kpi.optional(),
+  /** The weekly analyses (src/kpi/insight.ts), read from the sealed inzicht.json; optional until the first weekly run. */
+  inzicht: part(Inzicht).optional(),
 });
 export type Dagcijfers = z.infer<typeof Dagcijfers>;
 

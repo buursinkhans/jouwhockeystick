@@ -19,6 +19,14 @@ export function problems(name, json) {
       ...plain.map((key) => `leesbaar veld "${key}"`),
     ];
   }
+  if (name === 'seo.json' || name === 'inzicht.json') {
+    // The monthly SEO report and the weekly analyses: metadata plus one sealed part, nothing readable (opdracht 05).
+    const allowed = ['versie', 'gemaakt', 'maand', 'regelset', 'versleuteld'];
+    return [
+      ...(sealed(json.versleuteld) ? [] : ['geen versleuteld deel']),
+      ...Object.keys(json).filter((key) => !allowed.includes(key)).map((key) => `leesbaar veld "${key}"`),
+    ];
+  }
   // verkoop.json and an old dagcijfers-detail.json are sealed as a whole.
   return sealed(json) ? [] : ['niet versleuteld'];
 }
@@ -26,7 +34,7 @@ export function problems(name, json) {
 export function check(folder) {
   const found = [];
   if (!existsSync(join(folder, 'dagcijfers.json'))) found.push('dagcijfers.json: ontbreekt');
-  for (const name of ['dagcijfers.json', 'dagcijfers-detail.json', 'verkoop.json']) {
+  for (const name of ['dagcijfers.json', 'dagcijfers-detail.json', 'verkoop.json', 'seo.json', 'inzicht.json']) {
     const path = join(folder, name);
     if (!existsSync(path)) continue;
     let json;

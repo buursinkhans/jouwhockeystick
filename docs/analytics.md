@@ -123,6 +123,18 @@ Definities en queries voor het Intelligence Center staan in `src/kpi/registry.ts
 - **Verkeersbron** van een sessie: de eerste paginaweergave (utm_source, anders de verwijzer): Google, Bing, overige zoekmachines, social, AI-referral, AI-agent (groep `ai_agent`), campagne, onbekend of direct.
 - **Geld:** winkelomzet, affiliatecommissie en eigen omzet (geen) zijn drie verschillende zaken, en PostHog meet commerciële intentie, geen aankoop.
 
+## Marketingstudio: Management Overview, affiliatestatussen en weekanalyses (opdracht 05, 2026-12-07)
+
+Geen nieuwe meting op de site: er zijn geen nieuwe events. Wat er bijkwam, draait in de workflows en de Studio, versleuteld en zonder nieuwe Netlify-build. Volledige beschrijving: `docs/audits/posthog-2027-phase05-results.md` en `-handover.md`.
+
+- **Eén register:** `src/kpi/registry.ts` is de bron van de KPI-definities; `social/studio/kpi-registry.js` wordt eruit gegenereerd (`npm run studio:registry`) en een test faalt bij afwijking. De Studio houdt alleen zijn rekenregels.
+- **Validatiepoort:** alleen een gevalideerde of eerder geaccepteerde bron toont een getal (`gevalideerd`, `bestaand`). `niet_gevalideerd` en `uitgevoerd` (gedraaid, inhoud niet gecontroleerd) tonen **geen getal**, ook niet in verdieping, trend, targets, SEO-kanslabels of financiële tabellen; wat is berekend staat alleen in de afgescheiden technische validatieweergave, die geen managementcijfers bevat. Een status geldt voor één definitieversie: verandert die, dan is de KPI vanzelf weer niet gevalideerd. Een status verandert alleen in een gecontroleerde commit. Een handmatige workflow (*Querycontrole*) draait de queries één keer en logt alleen aantallen rijen.
+- **Acht hoofd-KPI's:** Google-vertoningen, Google-klikken, relevante sessies, organische sessies, winkelklikken, commerciële sessieconversie, goedgekeurde affiliateverkopen en -commissies. Perioden: 14, 30 en 90 dagen, maand, kwartaal en jaar, uit de echte dagen, zonder extrapolatie; het verschil is altijd met een stuk van gelijke lengte.
+- **Organische sessies:** sessies waarvan de eerste paginaweergave uit een zoekmachine kwam (Google, Bing, overige), eigen query in een eigen deel `kpi.organisch`. Een UTM-bron van Google of Bing is een gemarkeerde campagne en telt niet mee.
+- **Transactieregister** (`src/affiliate/`): één rij per transactieregel met sleutel `netwerk:programma:id` (bol.com: bestelregel, Daisycon: deel); een **verkoop is een bestelling** en een bestelling kan uit meer regels bestaan; statussen in afwachting, goedgekeurd, afgekeurd, onbekend; uitbetaald apart (bol.com "goedgekeurd voor uitbetaling" is *betaalproces gestart*, niet uitbetaald); negatieve correcties tellen niet als verkoop; de oorspronkelijke netwerkstatus blijft bewaard. Een transactie wordt in de maand van haar registratie gerapporteerd, met de status van vandaag. Awin, TradeTracker, Daisycon en bol.com (orderrapport) leveren een status; Odyssey (Decathlon) alleen totalen en blijft onbekend. Gedeeltelijke netwerkdekking wordt altijd getoond.
+- **Maandsnapshots:** op de 4e van de volgende maand de oorspronkelijke stand, daarnaast de actuele stand, het verschil en de correcties; kwartaal en jaar uit opgetelde tellers en noemers.
+- **Weekanalyses:** funnels (F1 tot F7), klantanalyses (Q01 tot Q11), winkelanalyses (C01 tot C09) en groeikansen per pagina, versleuteld, elke maandag en met de hand.
+
 ## Eigen verkeer uitsluiten
 
 Open de site eenmaal op elk eigen apparaat met `?intern=aan`, bijvoorbeeld `https://jouwhockeystick.nl/?intern=aan`. Vanaf dan stuurt die browser geen PostHog-metingen en geen funnel-events meer. `?intern=uit` zet het weer terug. Code: `src/lib/analytics/internal.ts`.

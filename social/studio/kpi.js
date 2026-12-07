@@ -46,20 +46,20 @@
 
   const DEFS = {
     googleKlikken: def('Google-klikken', 'som', 'n', 'google', 'klikken', '', GOOGLE, 'Alle organische klikken in Google.', 'De laatste drie dagen ontbreken.'),
-    bezoeken: def('Websitebezoeken', 'som', 'n', 'sessies', 'bezoeken', '', SESSIONS, VISIT, 'Zonder cookies; hetzelfde apparaat op twee dagen telt twee keer.'),
-    partnerCtr: def('Partner-CTR', 'ratio', 'pct', 'sessies', 'bezoeken met een partnerklik', 'alle bezoeken', SESSIONS, VISIT, 'Een klik zegt niets over een bestelling.'),
+    bezoeken: def('Relevante sessies', 'som', 'n', 'sessies', 'bezoeken', '', SESSIONS, VISIT, 'Zonder cookies; hetzelfde apparaat op twee dagen telt twee keer.'),
+    partnerCtr: def('Commerciële sessieconversie', 'ratio', 'pct', 'sessies', 'bezoeken met een partnerklik', 'alle bezoeken', SESSIONS, VISIT, 'Een klik zegt niets over een bestelling.'),
     verkopen: def('Verkopen', 'som', 'n', 'verkoop', 'orders', '', SALES, PENDING, 'Alleen per maand; niet te herleiden tot een bezoek.'),
     affiliateOmzet: def('Affiliate-omzet', 'som', 'eur', 'verkoop', 'commissie', '', SALES, PENDING, 'Goedgekeurd en voorlopig staan nog niet apart.'),
     vertoningen: def('Google-vertoningen', 'som', 'n', 'google', 'vertoningen', '', GOOGLE, 'Alle organische vertoningen.', 'De laatste drie dagen ontbreken.'),
     googleCtr: def('Google CTR', 'ratio', 'pct', 'google', 'klikken', 'vertoningen', GOOGLE, 'Totalen over de periode.', 'De laatste drie dagen ontbreken.'),
     top10: def('Relevante zoektermen top 10', 'stand', 'n', 'geen', 'zoektermen', '', 'Nog niet gemeten', 'De lijst met relevante zoektermen moet nog worden vastgelegd.', 'Komt in een latere fase.'),
     top3: def('Relevante zoektermen top 3', 'stand', 'n', 'geen', 'zoektermen', '', 'Nog niet gemeten', 'De lijst met relevante zoektermen moet nog worden vastgelegd.', 'Komt in een latere fase.'),
-    vergelijker: def('Gebruik productvergelijker', 'ratio', 'pct', 'sessies', 'bezoeken met een vergelijkactie', 'alle bezoeken', SESSIONS, 'Vergelijkactie vanaf 07-12-2026: offer_compare_click, compare_open, advice_compare_click, versus_view of compare_page_view. Een winkelklik, een filter of een klik in een contentblok telt niet. Daarvoor telden ook product_card_click, catalog_filter, indoor_selection en catalog_block_click mee, dus de reeks maakt op die datum een sprong.', 'Een gewone paginaweergave telt niet.'),
+    vergelijker: def('Gebruik productvergelijker', 'ratio', 'pct', 'sessies', 'bezoeken met een vergelijkactie', 'alle bezoeken', SESSIONS, 'Vergelijkactie vanaf 07-12-2026 (de datum wordt na de livegang bevestigd, zie COMPARISON_DEFINITION_FROM): compare_select, compare_open, advice_compare_click of offer_compare_click. Een winkelklik, een filter, een klik in een contentblok en het bezoeken van een vergelijkpagina (versus_view, compare_page_view) tellen niet. Daarvoor telden ook product_card_click, catalog_filter, indoor_selection, catalog_block_click en versus_view mee, dus de reeks maakt op die datum een sprong.', 'Een gewone paginaweergave telt niet.'),
     wijzerStart: def('Start Stickwijzer', 'ratio', 'pct', 'sessies', 'bezoeken aan de startpagina met een gestarte wijzer', 'bezoeken aan de startpagina', SESSIONS, 'Alleen bezoeken die de startpagina zagen.', 'Starts van elders tellen hier niet mee.'),
     wijzerVoltooid: def('Voltooiing Stickwijzer', 'ratio', 'pct', 'sessies', 'bezoeken met gestart en afgerond', 'bezoeken met gestart', SESSIONS, 'Binnen hetzelfde bezoek.', 'Later afronden telt niet.'),
     resultaatCtr: def('Klik vanuit het wijzerresultaat', 'ratio', 'pct', 'sessies', 'bezoeken met een partnerklik in het stickadvies', 'bezoeken met een resultaat', SESSIONS, 'Klik met plek "stickwijzer".', 'Klikken na doorbladeren naar een stickpagina tellen niet.'),
     sessiesMetKlik: def('Bezoeken met partnerklik', 'som', 'n', 'sessies', 'bezoeken met een partnerklik', '', SESSIONS, VISIT, 'Een klik zegt niets over een bestelling.'),
-    partnerKlikken: def('Partnerklikken (site)', 'som', 'n', 'sessies', 'klikken naar een winkel', '', SESSIONS, 'Elke klik telt.', 'Wijkt af van de kliks die netwerken registreren.'),
+    partnerKlikken: def('Winkelklikken', 'som', 'n', 'sessies', 'klikken naar een winkel', '', SESSIONS, 'Elke klik telt.', 'Wijkt af van de kliks die netwerken registreren.'),
     netwerkKlikken: def('Geregistreerde affiliateklikken', 'som', 'n', 'verkoop', 'kliks volgens de netwerken', '', SALES, 'Zoals de partner rapporteert.', 'Daka en Jumbo Sports geven geen kliks.'),
     partnerConversie: def('Indicatieve partnerconversie', 'ratio', 'pct', 'gemengd', 'orders', 'bezoeken met een partnerklik', SALES + '; ' + SESSIONS, 'Het rekenmodel achter de targets.', 'Twee databronnen, geen bewezen conversie per bezoeker.'),
     affiliateConversie: def('Affiliateconversie', 'ratio', 'pct', 'verkoop', 'orders van partners met kliks', 'geregistreerde affiliateklikken', SALES, 'Zonder Daka, Jumbo Sports en Decathlon.', 'Een order kan van een klik in een eerdere maand komen.'),
@@ -71,6 +71,20 @@
     omzetPer1000: def('Omzet per 1.000 bezoeken', 'ratio', 'eur', 'gemengd', 'commissie x 1.000', 'bezoeken', SALES + '; ' + SESSIONS, 'Dezelfde maanden.', 'Twee databronnen.'),
     epc: def('Verdiensten per klik (EPC)', 'ratio', 'eur', 'verkoop', 'commissie van partners met kliks', 'geregistreerde affiliateklikken', SALES, 'Zonder Daka, Jumbo Sports en Decathlon.', 'Een order kan van een klik in een eerdere maand komen.'),
   };
+  /*
+   * One definition per KPI (opdracht 05): where the central register (src/kpi/registry.ts, generated as
+   * kpi-registry.js) knows a KPI, its name, numerator, limits and definition version come from there. A test fails
+   * when the static names above differ from the register, so the studio cannot drift away unnoticed.
+   */
+  const REGISTRY = window.JhsRegistry || null;
+  if (REGISTRY) {
+    for (const [id, key] of Object.entries(REGISTRY.studioKeys || {})) {
+      const r = REGISTRY.kpis[id];
+      if (!r || !DEFS[key]) continue;
+      Object.assign(DEFS[key], { naam: r.name, teller: r.numerator, noemer: r.denominator === 'niet van toepassing' ? '' : r.denominator, beperkingen: r.limits, definitieversie: r.definitionVersion, registerId: id });
+      DEFS[key].formule = DEFS[key].noemer ? DEFS[key].teller + ' / ' + DEFS[key].noemer : 'som van ' + DEFS[key].teller;
+    }
+  }
   const PRIMARY = ['googleKlikken', 'bezoeken', 'partnerCtr', 'verkopen', 'affiliateOmzet'];
   /* The KPIs a target can be set for, in the order of the form. */
   const TARGETABLE = ['googleKlikken', 'bezoeken', 'partnerCtr', 'verkopen', 'affiliateOmzet', 'vertoningen', 'googleCtr', 'top10', 'top3', 'vergelijker', 'wijzerStart', 'wijzerVoltooid', 'resultaatCtr', 'sessiesMetKlik', 'partnerConversie', 'orderwaarde', 'commissie', 'winkelomzet'];
@@ -93,7 +107,7 @@
   }
   const minDate = (a, b) => (a < b ? a : b);
 
-  const PERIODS = { maand: 'Deze maand', vorigeMaand: 'Vorige maand', kwartaal: 'Dit kwartaal', vorigKwartaal: 'Vorig kwartaal', jaar: 'Jaar tot nu' };
+  const PERIODS = { d14: '14 dagen', d30: '30 dagen', d90: '90 dagen', maand: 'Deze maand', vorigeMaand: 'Vorige maand', kwartaal: 'Dit kwartaal', vorigKwartaal: 'Vorig kwartaal', jaar: 'Jaar tot nu' };
 
   /* `ref` is the last full day. start/fullEnd are the calendar period, end is the part that has passed. */
   function period(kind, ref) {
@@ -198,8 +212,8 @@
   const missing = (reden) => ({ waarde: null, teller: null, noemer: null, tot: null, compleet: false, onvolledig: false, orders: null, reden });
   const ratio = (teller, noemer, factor) => (noemer > 0 ? (teller / noemer) * factor : null);
 
-  /* The value of a KPI over start..end, from the totals. Missing is null, never zero. */
-  function value(m, key, start, end) {
+  /* The value of a KPI over start..end, from the totals. Missing is null, never zero. UNGATED: only the technical validation view reads this. */
+  function valueRaw(m, key, start, end) {
     const d = DEFS[key];
     if (!d || d.source === 'geen') return missing('Nog niet gemeten.');
     const out = (teller, noemer, data, extra) => ({
@@ -272,6 +286,24 @@
       case 'commissiePerVerkoop': return result(s.commissie, s.orders);
       default: return missing('Onbekende KPI.');
     }
+  }
+
+  /*
+   * The validation gate (opdracht 05, final review): a KPI that is in the central register and not validated has no
+   * management value: no number in the cards, the trend, the targets, the growth chart or the tables. `uitgevoerd` (ran, content
+   * not checked) is blocked like `niet_gevalideerd`. Without the register (an older publication) nothing is blocked, as before.
+   */
+  const BLOCKED = { niet_gevalideerd: 'Nog niet gevalideerd: geen cijfer getoond.', uitgevoerd: 'Uitgevoerd, inhoudelijk nog niet gecontroleerd: geen cijfer getoond.' };
+  function gateOf(key) {
+    const d = DEFS[key];
+    if (!REGISTRY || !d || !d.registerId) return 'bestaand';
+    const r = REGISTRY.kpis[d.registerId];
+    return r && r.validatie ? r.validatie.state : 'niet_gevalideerd';
+  }
+  function value(m, key, start, end) {
+    const state = gateOf(key);
+    if (BLOCKED[state]) return { ...missing(BLOCKED[state]), poort: state };
+    return valueRaw(m, key, start, end);
   }
 
   /* ---- targets ---- */
@@ -406,7 +438,7 @@
 
   window.JhsKpi = {
     DEFS, PRIMARY, TARGETABLE, PARTNERS, PERIODS, DAY_COLUMNS, NO_CONCLUSION, MIN_ORDERS, MIN_DENOMINATOR,
-    period, previous, monthsIn, addDays, model, value, evaluate, trend14, analysis, series,
+    period, previous, monthsIn, addDays, model, value, valueRaw, gateOf, BLOCKED, evaluate, trend14, analysis, series,
     latestTargets, newVersion, targetField, targetToDate, status,
   };
 })();
