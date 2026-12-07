@@ -217,7 +217,7 @@ describe('the validation gate: only validated figures are management figures (fi
     expect(changed.kpis['GRO-01']!.validatie).toMatchObject({ state: 'niet_gevalideerd' });
     expect(changed.kpis['GRO-01']!.validatie!.opmerking).toContain('Definitie gewijzigd');
     expect(changed.kpis['CON-01']!.validatie).toMatchObject({ state: 'niet_gevalideerd' });
-    expect(changed.kpis['WIN-02']!.validatie).toMatchObject({ state: 'niet_gevalideerd' });
+    expect(changed.kpis['WIN-02']!.validatie).toMatchObject({ state: 'gevalideerd', voorVersie: 'v2' });
     // Search Console is unchanged since it was accepted
     expect(changed.kpis['SEO-02']!.validatie).toMatchObject({ state: 'bestaand' });
     expect(changed.kpis['SEO-06']!.validatie).toMatchObject({ state: 'bestaand' });
@@ -230,9 +230,9 @@ describe('the validation gate: only validated figures are management figures (fi
     expect(effectiveValidation('SEO-02', moved)!.state).toBe('niet_gevalideerd');
   });
 
-  it('is applied by default: with the real register only the unchanged Google figures show a number at first', () => {
+  it('is applied by default: with the real register only the Google figures and the checked shop clicks show a number', () => {
     const rows = view(studioRegistry());
-    expect(rows.filter((r) => r.waarde !== null).map((r) => r.id)).toEqual(['SEO-02', 'SEO-06']);
+    expect(rows.filter((r) => r.waarde !== null).map((r) => r.id)).toEqual(['SEO-02', 'SEO-06', 'WIN-02']);
   });
 
   it('also holds for the cards, trend and targets of the studio (the same calculation)', () => {

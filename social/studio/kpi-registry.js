@@ -398,10 +398,10 @@ window.JhsRegistry = {
     "retailer_click"
    ],
    "validatie": {
-    "state": "niet_gevalideerd",
-    "sinds": null,
-    "voorVersie": null,
-    "opmerking": "Definitie gewijzigd sinds de controle (gecontroleerd voor v1, nu v2): opnieuw controleren. Winkelklikken uit de dagquery. Geaccepteerd voor de middenklik (opdracht 02) en het nieuwe verkeersfilter; die zijn nog niet gecontroleerd."
+    "state": "gevalideerd",
+    "sinds": "2026-12-07",
+    "voorVersie": "v2",
+    "opmerking": "Controlegetal door de eigenaar op 2026-12-07: een PostHog-telling van retailer_click met hetzelfde bezoekersfilter gaf 25 klikken (22 nov t/m 5 dec) en 19 (8 nov t/m 21 nov), gelijk aan de Studio. Een ondergrens: blokkers en het contextmenu worden niet gemeten."
    }
   },
   "WIN-03": {

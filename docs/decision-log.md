@@ -4434,3 +4434,13 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Belangrijke keuzes:** Reviewmodel versie 1 behouden, alleen optionele velden toegevoegd. Eén browservalidator in plaats van Zod. Eerst acties, daarna de review schrijven (geen transacties beschikbaar). De validatiepoort is niet omzeild en geen status gewijzigd. De collectie `ideeen` is niet hergebruikt. Socialmedia-informatie is niet opgenomen. De declaratie van de pagina moet bij de publicatie worden uitgebreid met `reviews` en `acties` (lezen admin, schrijven owner). Details: `docs/spec/marketing-studio-ai-management-review.md`.
 
 **Betrokken bestanden:** `social/studio/{kpi-review,kpi-review-tab,kpi-tab}.js`, `social/studio/index.html`, `src/kpi/studioReview.test.ts`, `scripts/studio-browser-test.mjs`, `docs/spec/marketing-studio-ai-management-review.md`, `docs/audits/posthog-2027-phase06-{results,handover}.md`.
+
+## 2026-12-07 — WIN-02 Winkelklikken gevalideerd voor v2
+
+**Besluit (eigenaar):** WIN-02 krijgt de status `gevalideerd` voor definitieversie v2 (middenklik en bezoekersfilter van 2026-12-06).
+
+**Controle door de eigenaar:** een PostHog-telling van `retailer_click` met hetzelfde bezoekersfilter (tijdzone Amsterdam, zelfde query als `src/kpi/data.ts`) naast de Studio. 22 nov t/m 5 dec: 25 in beide; 8 nov t/m 21 nov: 19 in beide. Het getal blijft een ondergrens (blokkers en het contextmenu worden niet gemeten) en zegt niets over aankopen.
+
+**Gevolg:** WIN-02 toont een getal in het Overzicht en komt in het managementpakket. Alleen WIN-02 is gewijzigd; CON-01 en de overige KPI's blijven `niet_gevalideerd` tot hun eigen controle. Een latere wijziging van de definitie zet de status vanzelf terug. De Studio toont de wijziging pas na een nieuwe publicatie van `kpi-registry.js`.
+
+**Betrokken bestanden:** `src/kpi/registry.ts`, `social/studio/kpi-registry.js` (gegenereerd), `src/kpi/studioOverview.test.ts`.

@@ -108,7 +108,8 @@ export const KPI_VALIDATION: Record<string, Validation> = {
   'SEO-02': bestaand('v1', 'Search Console per dag, in gebruik sinds KPI Performance; definitie ongewijzigd.'),
   'SEO-06': bestaand('v1', 'Search Console per dag, in gebruik sinds KPI Performance; definitie ongewijzigd.'),
   'SEO-01': nog('Nieuwe query (organicQuery); nog niet in PostHog uitgevoerd.'),
-  'WIN-02': bestaand('v1', 'Winkelklikken uit de dagquery. Geaccepteerd voor de middenklik (opdracht 02) en het nieuwe verkeersfilter; die zijn nog niet gecontroleerd.'),
+  // Gecontroleerd door de eigenaar op 2026-12-07: PostHog-query (zelfde bezoekersfilter, tijdzone Amsterdam) naast de Studio: 22 nov t/m 5 dec 25 klikken en 8 nov t/m 21 nov 19 klikken, beide gelijk.
+  'WIN-02': { state: 'gevalideerd', sinds: '2026-12-07', voorVersie: 'v2', opmerking: 'Controlegetal door de eigenaar op 2026-12-07: een PostHog-telling van retailer_click met hetzelfde bezoekersfilter gaf 25 klikken (22 nov t/m 5 dec) en 19 (8 nov t/m 21 nov), gelijk aan de Studio. Een ondergrens: blokkers en het contextmenu worden niet gemeten.' },
   'CON-01': bestaand('v1', 'Bezoeken met klik gedeeld door bezoeken, uit de dagquery. Geaccepteerd onder het oude verkeersfilter; het nieuwe is nog niet gecontroleerd.'),
   // The studio showed Google CTR in KPI Performance (decision log 2026-11-27) with the same formula; the combined register line SEO-07 was never given a state, so it fell to not validated. CTR is split from the position and carried over like SEO-02 and SEO-06. To be confirmed by the owner (acceptance test 2026-12-07).
   'SEO-07': bestaand('v1', 'Klikken gedeeld door vertoningen uit Search Console, in gebruik sinds KPI Performance; formule ongewijzigd. Alleen de CTR; de positie is een eigen KPI (SEO-08).'),
