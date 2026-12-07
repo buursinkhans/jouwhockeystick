@@ -31,6 +31,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Vorige week ophalen (voor de historie van de zoektermen)
+        run: |
+          if git fetch -q origin social-state && git cat-file -e origin/social-state:video/studio/state/inzicht.json 2>/dev/null; then
+            git show origin/social-state:video/studio/state/inzicht.json > "$RUNNER_TEMP/vorig-inzicht.json"
+            echo "VORIG_INZICHT=$RUNNER_TEMP/vorig-inzicht.json" >> "$GITHUB_ENV"
+          else
+            echo "Geen vorig bestand: de historie begint nu."
+          fi
       - name: Analyses maken (versleuteld)
         env:
           POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}

@@ -10,6 +10,8 @@ Tabbladen bovenaan (sinds 2026-11-12, samengevoegd met Agent-orkest): **Vandaag*
 
 **Management Overview (opdracht 05, 2026-12-07):** het onderdeel Overzicht van KPI begint met acht rijen in twee groepen (Groei & vindbaarheid, Commercie & rendement), uit `kpi-overview.js`; de definities komen uit het centrale register via `kpi-registry.js` (gegenereerd uit `src/kpi/registry.ts` met `npm run studio:registry`; een test faalt bij afwijking). Een cijfer uit een bron die nog niet gevalideerd is, toont geen getal. De overdracht (publiceren, controleren, terugdraaien) staat in `docs/audits/posthog-2027-phase05-handover.md`.
 
+**Zoektermen in de top (2026-12-07):** kaart op het tabblad Traffic met de relevante zoektermen in de top 3, 10 en 20 uit de wekelijkse analyse; zie [docs/audits/zoektermen-top-posities-2026-12-07.md](../../docs/audits/zoektermen-top-posities-2026-12-07.md).
+
 KPI Performance (decision log 2026-11-27) is het managementoverzicht, met vijf onderdelen: Overzicht (vijf kaarten, groei tegen plan, analyse, stand van de data, targets), Traffic, Engagement, Conversie en Omzet.
 
 - `kpi.js` is de ene plek met de definities en rekenregels (formule, bron, aannames, beperkingen); `kpi-tab.js` tekent. Test: `src/kpi/studioKpi.test.ts`.
