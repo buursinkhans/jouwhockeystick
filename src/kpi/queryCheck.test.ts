@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { FUNNELS, INTELLIGENCE_QUERIES } from './intelligence';
 import { SHOP_QUERIES } from './shopQueries';
-import { allQueries, formatLine, runChecks } from './queryCheck';
+import { allQueries, formatLine, postHogDetail, runChecks } from './queryCheck';
 
 describe('the manual query check', () => {
   const all = allQueries('2027-01-01', '2027-01-03', '2026-12-08');
 
   it('covers every funnel and every analysis', () => {
-    expect(all.map((q) => q.id).sort()).toEqual([...FUNNELS.map((f) => f.id), ...INTELLIGENCE_QUERIES.map((q) => q.id), ...SHOP_QUERIES.map((q) => q.id)].sort());
+    expect(all.map((q) => q.id).sort()).toEqual([...FUNNELS.map((f) => f.id), ...INTELLIGENCE_QUERIES.map((q) => q.id), ...SHOP_QUERIES.map((q) => q.id), 'ORG'].sort());
   });
 
   it('logs only the outcome and the row count, never a value', async () => {
@@ -42,5 +42,25 @@ describe('the manual query check', () => {
     let max = 0;
     await runChecks(all, async () => { active++; max = Math.max(max, active); await new Promise((r) => setTimeout(r, 1)); active--; return []; });
     expect(max).toBe(1);
+  });
+
+  it('shows the PostHog detail of a rejected query (HTTP 400) and nothing else of the answer', () => {
+    const body = '{"type":"validation_error","code":"unsupported","detail":"Unsupported function: substring","attr":null,"secret":"987654321"}';
+    const error = new Error(`PostHog-query mislukt (HTTP 400): ${body}`);
+    expect(postHogDetail(error)).toBe('Unsupported function: substring');
+    const line = formatLine({ id: 'Q01', ok: false, rows: null, ms: 5, fout: 'PostHog-query mislukt (HTTP 400) | PostHog: Unsupported function: substring' });
+    expect(line).toContain('Unsupported function: substring');
+    expect(line).not.toContain('987654321');
+  });
+
+  it('shows no detail for any other error, and scrubs addresses and tokens from the detail', () => {
+    expect(postHogDetail(new Error('PostHog-query mislukt (HTTP 500): {"detail":"interne fout 5"}'))).toBeNull();
+    expect(postHogDetail(new Error('PostHog weigert de sleutel (HTTP 403)'))).toBeNull();
+    expect(postHogDetail(new Error('PostHog-query mislukt (HTTP 400): {"detail":"zie https://x.example/a?token=SECRET"}'))).not.toMatch(/SECRET|https/);
+  });
+
+  it('keeps the detail out of a run for an error without one', async () => {
+    const lines = await runChecks(allQueries('2027-01-01', '2027-01-03', '2026-12-08'), async () => { throw new Error('PostHog-query mislukt (HTTP 400): {"type":"x"}'); }, ['Q01']);
+    expect(lines[0]!.fout).toBe('PostHog-query mislukt (HTTP 400)');
   });
 });

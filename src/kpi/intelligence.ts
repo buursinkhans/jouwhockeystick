@@ -636,7 +636,7 @@ export function qualityQuery(start: string, end: string, since = IMPRESSIONS_SIN
 SELECT toString(${day('timestamp')}) AS dag, countIf(event = '$pageview') AS paginaweergaven, uniqIf(${SID}, event = 'offer_block_view') AS sessies_met_aanbodblok,
   countIf(event = 'offer_block_view') AS aanbodblokken, countIf(event = 'retailer_impression') AS vertoningen, countIf(event = 'retailer_click') AS klikken,
   countIf(event = 'product_card_click') AS kaartkliks, uniq(${SID}) AS sessies,
-  if(${day('timestamp')} < toDate('${since}'), 'voor de ingangsdatum', if(countIf(event = 'offer_block_view') > 0 AND countIf(event = 'retailer_impression') = 0, 'mogelijke meetafwijking: aanbodblokken maar geen vertoningen', 'geen afwijking gezien')) AS beoordeling
+  if(toDate(dag) < toDate('${since}'), 'voor de ingangsdatum', if(countIf(event = 'offer_block_view') > 0 AND countIf(event = 'retailer_impression') = 0, 'mogelijke meetafwijking: aanbodblokken maar geen vertoningen', 'geen afwijking gezien')) AS beoordeling
 FROM events
 WHERE ${between(start, end)} AND ${LIVE_VISITORS}
 GROUP BY dag ORDER BY dag`;
