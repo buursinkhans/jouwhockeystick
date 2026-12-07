@@ -20,7 +20,7 @@ describe('the daily run with the transaction register and the snapshots (opdrach
   });
 
   it('asks the networks once a day, not in the two afternoon runs', () => {
-    expect(daily).toContain("AFFILIATE_REGISTER: ${{ (github.event_name == 'workflow_dispatch' || github.event.schedule == '31 4 * * *') && '1' || '0' }}");
+    expect(daily).toContain("AFFILIATE_REGISTER: ${{ (github.event_name == 'workflow_dispatch' || github.event.schedule == '17 3 * * *') && '1' || '0' }}");
     expect(read('scripts/daily-sales.ts')).toContain("process.env.AFFILIATE_REGISTER === '1' || previous.netwerken === null");
   });
 

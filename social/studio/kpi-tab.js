@@ -152,6 +152,18 @@
    * Four things per source: the last measuring day, when the file was made, when the Studio's copy was made, and what is behind.
    */
   const stamp = (iso) => (iso ? new Date(iso).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' }) : 'onbekend');
+  /* A clear warning when the daily file or the Studio's copy is older than a normal gap between runs (2026-12-07). */
+  function staleNotice(f) {
+    const fr = K.freshness(f.c && f.c.gemaakt, f.kopie, Date.now());
+    if (!fr.stale) return '';
+    const hours = (n) => (n === null ? 'onbekend' : n < 1.5 ? 'minder dan 2 uur' : 'ongeveer ' + Math.round(n) + ' uur');
+    return '<div class="td-card kp-warn" role="status"><h3>Let op: deze cijfers zijn niet van vandaag</h3><span class="sub">' +
+      'Het bestand met de cijfers is gemaakt op ' + esc(stamp(f.c && f.c.gemaakt)) + ' (' + esc(hours(fr.fileHours)) + ' geleden)' +
+      (f.kopie ? ' en de kopie in de Studio op ' + esc(stamp(f.kopie)) + '.' : '.') +
+      ' Normaal komt er twee keer per dag een nieuwe kopie. Een of meer dagen kunnen dus ontbreken, vooral de laatste. ' +
+      'Een run die u zelf start, staat pas na de eerstvolgende kopie (07:03 of 17:03) in de Studio.</span></div>';
+  }
+
   function dataCard(m, p, f) {
     let technisch = 0, buiten = 0;
     for (const [date, row] of m.days) {
@@ -473,7 +485,7 @@
     statusEl.innerHTML = '<b>' + esc(p.label) + '</b>: ' + esc(day(p.start)) + ' t/m ' + esc(day(p.end)) + ' · gegevens: PostHog t/m ' + esc(day(m.range.sessies.last)) + (gl ? ', Google t/m ' + esc(day(gl)) : '') + (targets ? ' · targets van ' + esc(new Date(targets.vastgelegd).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' })) : ' · ' + esc(targetNote));
     bar.innerHTML = chips('Onderdeel', TABS, tab) + chips('Periode', K.PERIODS, periodKind);
 
-    let h = '';
+    let h = staleNotice(f);
     if (!f.c || !f.c.kpi) {
       h += '<p class="td-empty">De KPI-cijfers komen bij de eerstvolgende run van de dagcijfers. Oudere dagcijfers hebben dit deel nog niet.</p>';
     }

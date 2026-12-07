@@ -253,6 +253,24 @@ for (const [w, h] of [[1440, 900], [1024, 768]]) {
   await ctx.close();
 }
 
+// 6. waarschuwing bij verouderde cijfers
+{
+  const { page, ctx } = await open(1280, 900);
+  const setFile = (hoursAgo) => page.evaluate(({ c, h }) => {
+    const iso = (x) => new Date(Date.now() - x * 3600000).toISOString();
+    window.jhsCijfers = { datum: '2026-12-05', c: { ...c, gemaakt: iso(h) }, locked: false, kopie: iso(Math.max(1, h - 3)) };
+    window.dispatchEvent(new Event('jhs-cijfers'));
+  }, { c: cijfers, h: hoursAgo });
+  await setFile(34);
+  await page.waitForTimeout(300);
+  const warn = (await page.locator('#kp-body .kp-warn').count()) > 0 ? await page.textContent('#kp-body .kp-warn') : '';
+  check(/niet van vandaag/.test(warn) && /Normaal komt er twee keer per dag/.test(warn), 'oud bestand (34 uur) geeft een duidelijke waarschuwing bovenaan KPI');
+  await setFile(5);
+  await page.waitForTimeout(300);
+  check((await page.locator('#kp-body .kp-warn').count()) === 0, 'vers bestand (5 uur) geeft geen waarschuwing');
+  await ctx.close();
+}
+
 await browser.close();
 server.close();
 console.log(failures.length ? `\n${failures.length} controle(s) mislukt` : '\nAlle controles geslaagd');

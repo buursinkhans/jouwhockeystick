@@ -6,7 +6,7 @@ Elke ochtend de cijfers van gisteren met een korte duiding, en om 17:00 een upda
 
 | Stap | Wat | Wanneer (Amsterdam, winter) |
 |---|---|---|
-| 1 | Workflow **Dagcijfers** (`.github/workflows/dagcijfers.yml`, `npm run metrics:daily`) leest PostHog, Search Console en Bing en zet `video/studio/state/dagcijfers.json` op de branch `social-state`: leesbaar alleen metadata (dag, welke bronnen gelukt zijn, en per hoofdmetriek of die opvallend hoger of lager is), alle cijfers versleuteld. | 05:31 |
+| 1 | Workflow **Dagcijfers** (`.github/workflows/dagcijfers.yml`, `npm run metrics:daily`) leest PostHog, Search Console en Bing en zet `video/studio/state/dagcijfers.json` op de branch `social-state`: leesbaar alleen metadata (dag, welke bronnen gelukt zijn, en per hoofdmetriek of die opvallend hoger of lager is), alle cijfers versleuteld. | 04:17 |
 | 2 | Geplande taak **Dagbericht** (claude.ai, cloud) kopieert dat bestand ongewijzigd naar de database van de Marketingstudio (collectie `dagbericht`). Hij kan de cijfers niet lezen en schrijft geen bericht. | 07:03 |
 | 3 | Bij een uitschieter (metadata `opvallend`) een pushmelding zonder getal; anders niets. Opent de eigenaar het tabblad Vandaag, dan ontsleutelt zijn browser de cijfers en schrijft Noor het dagbericht, dat in de database wordt bewaard. | 07:03 en bij openen |
 
@@ -20,7 +20,7 @@ Elke reeks heeft 35 dagen. `vergelijking` zet de laatste dag tegen het gemiddeld
 
 Alleen aantallen: geen personen, geen IP-adressen, geen bedragen of commissie. Sinds de beveiligingsreview van 2026-11-13 (PR A, keuze eigenaar: optie 2 met richting) staat er op `social-state` geen leesbaar cijfer meer: alles gaat versleuteld met `VERKOOP_SLEUTEL` in het veld `versleuteld` van `dagcijfers.json`, net als de verkoopcijfers. Leesbaar zijn alleen `versie`, `gemaakt`, `dag`, `bronnen` (per bron gelukt of niet) en `opvallend` (per hoofdmetriek "hoger", "lager" of null, zonder getal). De sleutel staat alleen in GitHub Secrets en in het privé deel van de database van de eigenaar, nooit bij de geplande taak.
 
-Twee keer per dag (besluit eigenaar 2026-11-12): de workflow draait om 04:31, 14:31 en 15:31 UTC (de twee middagtijden vangen zomer- en wintertijd op), de geplande taak om 07:03 en 17:03 Amsterdamse tijd. De middagrun voegt `posthog.value.vandaag` (vandaag tot nu) en in Verkoop de periode `vandaag` toe; het dagbericht zelf blijft van de ochtend.
+Twee keer per dag (besluit eigenaar 2026-11-12): de workflow draait sinds 2026-12-07 om 03:17 en 13:17 UTC (04:17 of 05:17 en 14:17 of 15:17 Amsterdamse tijd; vroeg genoeg om een late GitHub-start op te vangen), de geplande taak kopieert om 07:03 en 17:03 Amsterdamse tijd. Is het bestand ouder dan 20 uur of de kopie ouder dan 16 uur, dan toont de Studio bovenaan KPI een duidelijke waarschuwing. De middagrun voegt `posthog.value.vandaag` (vandaag tot nu) en in Verkoop de periode `vandaag` toe; het dagbericht zelf blijft van de ochtend.
 
 ## Instructie voor de geplande taak
 
@@ -59,7 +59,7 @@ Het tabblad **Conversie** toont de laatste 7 dagen (Amsterdamse dagen, tot en me
 - **In de browser:** het tabblad Vandaag opent de cijfers met de bewaarde sleutel (zie Verkoop) en deelt ze met het tabblad Conversie (`window.jhsCijfers`, gebeurtenis `jhs-cijfers`). Het tabblad Conversie ontsleutelt niets zelf en schrijft niets. Is er geen sleutel, dan staat er dat de cijfers versleuteld zijn; staat het deel er niet in, dan wacht het op de volgende run.
 - **Vraag Noor** kent de Conversie-cijfers ook (alleen in het gesprek, niet in het dagbericht zelf).
 - **Wat het niet laat zien:** welke zoekopdrachten niets opleveren (de getypte tekst wordt niet vastgelegd) en bestellingen via zoeken (de netwerken splitsen per plek, niet per bron).
-- **Zichtbaar na de eerstvolgende run** van Dagcijfers (05:31 Amsterdam, winter). Eerder staat er "Nog geen conversiecijfers".
+- **Zichtbaar na de eerstvolgende run** van Dagcijfers (04:17 Amsterdam, winter). Eerder staat er "Nog geen conversiecijfers".
 
 ## SEO (tabblad in de Marketingstudio, sinds 2026-11-25)
 

@@ -4444,3 +4444,15 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Gevolg:** WIN-02 toont een getal in het Overzicht en komt in het managementpakket. Alleen WIN-02 is gewijzigd; CON-01 en de overige KPI's blijven `niet_gevalideerd` tot hun eigen controle. Een latere wijziging van de definitie zet de status vanzelf terug. De Studio toont de wijziging pas na een nieuwe publicatie van `kpi-registry.js`.
 
 **Betrokken bestanden:** `src/kpi/registry.ts`, `social/studio/kpi-registry.js` (gegenereerd), `src/kpi/studioOverview.test.ts`.
+
+## 2026-12-07 — Dagcijfers op logischer momenten en een waarschuwing bij oude cijfers
+
+**Aanleiding:** de geplande runs van Dagcijfers kwamen te laat of werden door GitHub overgeslagen (6 dec: geen ochtendrun; 7 dec: eerste geplande run om 15:53 UTC). Daardoor stond er in de Studio een kopie van de avond ervoor, met PostHog twee dagen achter. Er was geen enkele geplande run mislukt.
+
+**Besluit (eigenaar):** geen extra moment erbij, maar logischer tijden. De workflow draait nu om 03:17 en 13:17 UTC (04:17 of 05:17 en 14:17 of 15:17 Amsterdamse tijd), ruim vóór de kopieën van Dagbericht om 07:03 en 17:03, en niet op de drukke hele en halve uren. De drie oude tijden (04:31, 14:31, 15:31 UTC) vervallen. De ochtendrun blijft degene die ook de affiliateregister bijwerkt (`AFFILIATE_REGISTER`).
+
+**Waarschuwing:** bovenaan het tabblad KPI toont de Studio een duidelijke melding als het bestand ouder is dan 20 uur of de kopie ouder dan 16 uur (het langste normale gat is de nacht). De melding noemt wanneer het bestand en de kopie zijn gemaakt en dat de laatste dagen kunnen ontbreken. Ontbreekt de tijd van het bestand, dan waarschuwt de Studio ook; een onbekende kopie alleen niet.
+
+**Gevolg:** geen extra runs, geen extra kosten, geen wijziging in de cijfers of validatiestatussen. De Studio toont de melding pas na een nieuwe publicatie van `kpi.js`, `kpi-tab.js` en `index.html`. De workflow-tijden gelden direct na de merge.
+
+**Betrokken bestanden:** `.github/workflows/dagcijfers.yml`, `social/studio/{kpi,kpi-tab}.js`, `social/studio/index.html`, `src/kpi/studioAcceptance.test.ts`, `src/affiliate/workflow.test.ts`, `scripts/studio-browser-test.mjs`, `docs/marketing/dagbericht.md`.

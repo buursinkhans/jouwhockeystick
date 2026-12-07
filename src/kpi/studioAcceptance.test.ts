@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DAY_COLUMNS } from './data';
+import { studioRegistry } from './studioRegistry';
 
 /**
  * Acceptance test of the Marketingstudio (2026-12-07): the chosen period must really change every figure, targets stay
@@ -287,5 +288,31 @@ describe('daily file format', () => {
     expect(KpiSearchDay.safeParse(['2026-12-01', 3, 120]).success).toBe(true);
     expect(KpiSearchDay.safeParse(['2026-12-01', 3, 120, 4.62]).success).toBe(true);
     expect(KpiSearchDay.safeParse(['2026-12-01', 3]).success).toBe(false);
+  });
+});
+
+describe('freshness of the daily file (warning at the top of KPI)', () => {
+  const lib = () => {
+    const win: { JhsKpi?: unknown; JhsRegistry?: unknown } = { JhsRegistry: studioRegistry() };
+    new Function('window', readFileSync('social/studio/kpi.js', 'utf8'))(win);
+    return win.JhsKpi as { freshness(made: string | null, copied: string | null, nowMs: number): { stale: boolean; late: string[]; fileHours: number | null; copyHours: number | null } };
+  };
+  const now = Date.parse('2026-12-07T10:00:00Z');
+  const ago = (h: number) => new Date(now - h * 3_600_000).toISOString();
+  it('is quiet when both the file and the copy are within a normal gap', () => {
+    expect(lib().freshness(ago(6), ago(3), now)).toMatchObject({ stale: false, late: [] });
+    expect(lib().freshness(ago(19), ago(15), now).stale).toBe(false);
+  });
+  it('warns when the file is older than 20 hours (a missed run)', () => {
+    const r = lib().freshness(ago(34), ago(3), now);
+    expect(r.stale).toBe(true);
+    expect(r.late).toContain('bestand');
+  });
+  it('warns when the copy is older than 16 hours', () => {
+    expect(lib().freshness(ago(10), ago(17), now).late).toContain('kopie');
+  });
+  it('warns when the time of the file is unknown, and never warns about an unknown copy alone', () => {
+    expect(lib().freshness(null, ago(1), now)).toMatchObject({ stale: true, late: ['onbekend'] });
+    expect(lib().freshness(ago(2), null, now).stale).toBe(false);
   });
 });

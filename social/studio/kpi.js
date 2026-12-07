@@ -537,6 +537,19 @@
     return last ? daysBetween(last, today) - 1 : null;
   }
 
+  /* How old the daily file and the Studio's copy are, in hours, and whether that is more than a normal gap between runs.
+   * The file is made at about 04:17 and 14:17 and copied at 07:03 and 17:03 (Amsterdam); the longest normal wait is the night. */
+  const FRESH = { fileHours: 20, copyHours: 16 };
+  function freshness(made, copied, nowMs) {
+    const age = (iso) => { const t = iso ? Date.parse(iso) : NaN; return Number.isFinite(t) && Number.isFinite(nowMs) ? Math.max(0, (nowMs - t) / 3600000) : null; };
+    const file = age(made), copy = age(copied);
+    const late = [];
+    if (file === null) late.push('onbekend');
+    else if (file > FRESH.fileHours) late.push('bestand');
+    if (copy !== null && copy > FRESH.copyHours) late.push('kopie');
+    return { fileHours: file, copyHours: copy, stale: late.length > 0, late };
+  }
+
   /* The last 14 full days against the 14 before; daily sources only. */
   function trend14(m, key) {
     const source = DEFS[key].source;
@@ -581,7 +594,7 @@
 
   window.JhsKpi = {
     DEFS, PRIMARY, TARGETABLE, PARTNERS, PERIODS, DAY_COLUMNS, NO_CONCLUSION, MIN_ORDERS, MIN_DENOMINATOR,
-    period, previous, windowFor, isMonthly, monthsIn, addDays, model, value, valueRaw, gateOf, BLOCKED, evaluate, trend14, analysis, series, targetRange, nextTarget, development, behind, OORDEEL, ROLLING,
+    period, previous, windowFor, isMonthly, monthsIn, addDays, model, value, valueRaw, gateOf, BLOCKED, evaluate, trend14, analysis, series, targetRange, nextTarget, development, behind, freshness, FRESH, OORDEEL, ROLLING,
     latestTargets, newVersion, targetField, targetToDate, status,
   };
 })();

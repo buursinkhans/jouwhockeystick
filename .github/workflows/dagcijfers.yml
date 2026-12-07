@@ -10,11 +10,10 @@ name: Dagcijfers
 on:
   schedule:
     # Twice a day (owner, 2026-11-12): the morning figures and an afternoon update.
-    # GitHub cron is UTC; the two afternoon times make sure a run of before 17:00
-    # Amsterdam exists in winter and in summer.
-    - cron: '31 4 * * *' # 05:31 winter, 06:31 summer
-    - cron: '31 14 * * *' # 15:31 winter, 16:31 summer
-    - cron: '31 15 * * *' # 16:31 winter, 17:31 summer
+    # Times chosen 2026-12-07 so a late GitHub start still arrives before the Studio copies (07:03 and 17:03 Amsterdam):
+    # 03:17 UTC is 04:17 winter / 05:17 summer; 13:17 UTC is 14:17 winter / 15:17 summer. Off the busy :00 and :30 marks.
+    - cron: '17 3 * * *'
+    - cron: '17 13 * * *'
   workflow_dispatch:
 
 permissions:
@@ -104,7 +103,7 @@ jobs:
           # Days of look-back for the transaction register (30 to 730; 120 by default).
           AFFILIATE_LOOKBACK_DAYS: ${{ vars.AFFILIATE_LOOKBACK_DAYS }}
           # The networks are asked once a day: in the morning run and by hand, not in the two afternoon runs.
-          AFFILIATE_REGISTER: ${{ (github.event_name == 'workflow_dispatch' || github.event.schedule == '31 4 * * *') && '1' || '0' }}
+          AFFILIATE_REGISTER: ${{ (github.event_name == 'workflow_dispatch' || github.event.schedule == '17 3 * * *') && '1' || '0' }}
         run: |
           set +e
           npm run --silent sales:daily -- "$RUNNER_TEMP/verkoop.json"
