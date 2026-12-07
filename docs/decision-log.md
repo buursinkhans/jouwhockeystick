@@ -4466,3 +4466,9 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Niet aangepast:** `marketing/winterplan-veldseizoen.md` (planningsdocument, noemt "vijf winkels") en `marketing/dagbericht.md` (klopt met de code: Jumbo Sports staat daar nog niet in de dagcijfers).
 
 **Betrokken bestanden:** `docs/{review-agent,content-agent,orchestrator,analytics,README,decision-log}.md`.
+
+## 2026-12-08 — pdp-herontwerp gearchiveerd
+
+**Besluit (eigenaar):** het voorstel `pdp-herontwerp.md` (2026-11-22, stickpagina: sectievolgorde, sticky balk, gedeelde maatkeuze) is niet besloten en wordt gearchiveerd in `docs/archief/`. De rij in `docs/README.md` is vervangen door een verwijzing in het archiefoverzicht. Het bestand stond eerder alleen lokaal en was nooit op main.
+
+**Betrokken bestanden:** `docs/archief/pdp-herontwerp.md`, `docs/README.md`.

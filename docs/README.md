@@ -10,7 +10,6 @@ Alle afspraken en handboeken op één plek. Begin bij `CLAUDE.md` in de root: da
 | [`stickwijzer/vergelijking-v12-v13.md`](stickwijzer/vergelijking-v12-v13.md) | Vaste testprofielen, oude en nieuwe regels naast elkaar (`npm run stickwijzer:bench`). |
 | [`spec/hockeyschoenen-keuzemodel.md`](spec/hockeyschoenen-keuzemodel.md) | Het keuzemodel voor hockeyschoenen: vragen, beslisregels, productmodel, resultaatpagina en acceptatietests van de sectie `/hockeyschoenen` (issue #100). **Leidend**; afwijkingen leggen we vast in de decision log. |
 | [`spec/prijsvergelijking.md`](spec/prijsvergelijking.md) | Prijsvergelijking per stick: spelregels, gegevensmodel, koppelen tussen winkels en de architectuurkeuze. Besloten 2026-10-26, fase 1 gebouwd 2026-10-27. |
-| [`spec/pdp-herontwerp.md`](spec/pdp-herontwerp.md) | Voorstel (2026-11-22) voor de volgende stap op de stickpagina: sectievolgorde, sticky balk mobiel, gedeelde maatkeuze, vergelijken hoger, trust. Wacht op besluiten. |
 | [`spec/marketing-studio-intelligence-center.md`](spec/marketing-studio-intelligence-center.md) | Ontwerp (2026-12-06) van het Intelligence Center in de Marketingstudio: architectuur, informatie-indeling, opslag en beveiliging, AI-reviewformaat en voorstel voor opdracht 05 en 06. Niets gebouwd. |
 | [`audits/posthog-2027-phase04-results.md`](audits/posthog-2027-phase04-results.md) en [`-handover.md`](audits/posthog-2027-phase04-handover.md) | PostHog-programma opdracht 04: meetgaten, KPI-register, funnels en herbruikbare queries voor ChatGPT. |
 | [`spec/marketing-studio-fase05-ontwerp.md`](spec/marketing-studio-fase05-ontwerp.md) | Ontwerp en bouwafwijkingen van het Intelligence Center in de Marketingstudio (opdracht 05): schermen, datastromen, affiliatestatussen, snapshots. Goedgekeurd en gebouwd. |
@@ -74,6 +73,6 @@ Deze workflows lezen alleen en maken een rapport, meestal als issue. De orchestr
 
 ## Overig
 
-- [`archief/`](archief/): documenten die niet meer gelden maar bewaard blijven, zoals de pitch voor een lokale winkelpartner.
+- [`archief/`](archief/): documenten die niet meer gelden maar bewaard blijven, zoals de pitch voor een lokale winkelpartner en het voorstel voor het herontwerp van de stickpagina ([`archief/pdp-herontwerp.md`](archief/pdp-herontwerp.md), 2026-11-22, nooit besloten).
 - `video/teksten/`: uploadteksten per video.
 - `.github/ISSUE_TEMPLATE/`: sjablonen voor content- en videobriefs.
