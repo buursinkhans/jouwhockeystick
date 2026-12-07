@@ -86,8 +86,8 @@ describe('the snapshots', () => {
   it('marks a snapshot of a KPI that is not validated yet, and keeps the last stand when the source fails later', () => {
     const snaps = updateSnapshots([], input({ register: [tx('1', '2026-11-05', 'goedgekeurd', 2)] }), '2026-12-10');
     expect(snaps.find((s) => s.kpiId === 'AFF-02')!.actueel.kwaliteit).toBe('niet_gevalideerd');
-    // GRO-01 changed its definition on 2026-12-06 and is not validated for the new version; Search Console is unchanged.
-    expect(snaps.find((s) => s.kpiId === 'GRO-01')!.actueel.kwaliteit).toBe('niet_gevalideerd');
+    // GRO-01 was validated for its current version on 2026-12-07; Search Console is unchanged.
+    expect(snaps.find((s) => s.kpiId === 'GRO-01')!.actueel.kwaliteit).toBe('ok');
     expect(snaps.find((s) => s.kpiId === 'SEO-06')!.actueel.kwaliteit).toBe('ok');
     const failed = updateSnapshots(snaps, input({ dagen: [], google: [], registerVolledig: false }), '2026-12-11');
     expect(failed.find((s) => s.kpiId === 'GRO-01')!.actueel.waarde).toBe(300);

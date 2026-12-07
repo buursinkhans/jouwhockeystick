@@ -23,14 +23,21 @@ type Lib = {
 type Overview = { rijen: Json[] };
 const source = readFileSync('social/studio/kpi-review.js', 'utf8');
 
-function load() {
-  const win: Json = { JhsRegistry: studioRegistry() };
+/** The real register, with GRO-01 set back to not validated: the gate tests need a KPI that has a technical figure but no released number (GRO-01 itself was validated on 2026-12-07). */
+function registryWithoutGro01() {
+  const reg = JSON.parse(JSON.stringify(studioRegistry()));
+  reg.kpis['GRO-01'].validatie = { state: 'niet_gevalideerd', sinds: null, opmerking: 'Test: niet gevalideerd.', voorVersie: null };
+  return reg;
+}
+
+function load(registry: Json = studioRegistry()) {
+  const win: Json = { JhsRegistry: registry };
   new Function('window', readFileSync('social/studio/kpi.js', 'utf8'))(win);
   new Function('window', readFileSync('social/studio/kpi-overview.js', 'utf8'))(win);
   new Function('window', source)(win);
   return { R: win.JhsReview as Lib, K: win.JhsKpi as Json, O: win.JhsOverview as { overview(c: unknown, v: unknown, kind: string, today: string): Overview } };
 }
-const { R, O } = load();
+const { R, O } = load(registryWithoutGro01());
 
 const range = (from: string, to: string) => {
   const out: string[] = [];
@@ -73,12 +80,14 @@ describe('analysis package', () => {
     expect(kpi('SEO-06').waarde).toBe(4 * 14);
     const hidden = (packet.kpis as Json[]).filter((k) => !k.waardeVrijgegeven);
     expect(hidden.length).toBeGreaterThan(0);
+    const gateOpen = (id: string) => ['gevalideerd', 'bestaand'].includes(rows.find((r) => r.id === id)?.state);
     for (const k of hidden) {
       expect(k.waarde).toBeNull();
       expect(k.vorigeWaarde).toBeNull();
       expect(k.ontwikkeling).toBeNull();
       expect(k.targetrealisatie).toBeNull();
-      expect(k.beperkingen.join(' ')).toMatch(/gevalideerd|gegevens|Geen/i);
+      // a KPI the gate released but whose data is not there yet carries no gate reason
+      if (!gateOpen(k.kpiId)) expect(k.beperkingen.join(' ')).toMatch(/gevalideerd|gegevens|Geen/i);
     }
   });
 

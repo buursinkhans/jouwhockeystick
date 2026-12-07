@@ -21,10 +21,10 @@ window.JhsRegistry = {
     "$pageview"
    ],
    "validatie": {
-    "state": "niet_gevalideerd",
-    "sinds": null,
-    "voorVersie": null,
-    "opmerking": "Definitie gewijzigd sinds de controle (gecontroleerd voor v2, nu v3 (filter van 2026-12-06)): opnieuw controleren. Dagquery uit src/kpi/data.ts. Geaccepteerd onder de definitie van 2026-11-27; het verkeersfilter veranderde op 2026-12-06."
+    "state": "gevalideerd",
+    "sinds": "2026-12-07",
+    "voorVersie": "v3 (filter van 2026-12-06)",
+    "opmerking": "Controlegetal 2026-12-07: 107 relevante sessies (22 nov t/m 5 dec), onafhankelijke telling gelijk aan de dagquery. Het verkeersfilter zelf (groep visitor) is een rapportagefilter en geen bewijs van menselijke bezoekers."
    }
   },
   "SEO-01": {
@@ -32,13 +32,13 @@ window.JhsRegistry = {
    "name": "Organische sessies (zoekmachines)",
    "area": "seo-geo",
    "source": "posthog",
-   "numerator": "Sessies waarvan de eerste paginaweergave uit Google, Bing of een andere zoekmachine kwam",
+   "numerator": "Sessies waarvan de eerste paginaweergave uit Google, Bing of een andere zoekmachine (DuckDuckGo, Ecosia, Yahoo, Brave) kwam",
    "denominator": "Relevante sessies (GRO-01)",
    "calculation": "Aantal en aandeel per kanaal (Q02)",
    "trafficFilter": "Live site, groep visitor (rapportagefilter, geen bewijs van menselijke bezoekers); dezelfde filter voor teller en noemer",
    "period": "Per periode van twee weken, een maand of een kwartaal, tegen de vorige periode",
    "since": "2026-10-06",
-   "definitionVersion": "v1",
+   "definitionVersion": "v2",
    "updates": "dagelijks",
    "limits": "Gebaseerd op de verwijzer; een zoekmachine zonder verwijzer valt onder direct/onbekend.",
    "tier": "management",
@@ -47,10 +47,10 @@ window.JhsRegistry = {
     "$pageview"
    ],
    "validatie": {
-    "state": "niet_gevalideerd",
-    "sinds": null,
-    "opmerking": "Nieuwe query (organicQuery); nog niet in PostHog uitgevoerd.",
-    "voorVersie": null
+    "state": "gevalideerd",
+    "sinds": "2026-12-07",
+    "voorVersie": "v2",
+    "opmerking": "Controlegetal 2026-12-07 (22 nov t/m 5 dec, groep visitor): onafhankelijke telling Google 35, DuckDuckGo, Ecosia, Yahoo en Brave samen 6, Bing 0, dus 41 organische sessies; de organicQuery gaf 40 voor de toevoeging van Brave en geeft 41 erna. AI-verwijzingen (33) staan apart onder SEO-04, niet onder organisch."
    }
   },
   "SEO-03": {
@@ -447,10 +447,10 @@ window.JhsRegistry = {
     "retailer_click"
    ],
    "validatie": {
-    "state": "niet_gevalideerd",
-    "sinds": null,
-    "voorVersie": null,
-    "opmerking": "Definitie gewijzigd sinds de controle (gecontroleerd voor v1, nu v2 (filter van 2026-12-06)): opnieuw controleren. Bezoeken met klik gedeeld door bezoeken, uit de dagquery. Geaccepteerd onder het oude verkeersfilter; het nieuwe is nog niet gecontroleerd."
+    "state": "gevalideerd",
+    "sinds": "2026-12-07",
+    "voorVersie": "v2 (filter van 2026-12-06)",
+    "opmerking": "Controlegetal 2026-12-07 (22 nov t/m 5 dec): 16 van de 107 relevante sessies hebben een winkelklik (15,0%), de 25 winkelklikken in die periode zijn gelijk aan de controle van WIN-02."
    }
   },
   "SEO-02": {
@@ -911,26 +911,26 @@ window.JhsRegistry = {
   {
    "fase": "02",
    "onderdeel": "Herkomst en winkelklik (#389)",
-   "livegang": null,
+   "livegang": "2026-12-07T13:38:06Z",
    "eersteEvent": null,
-   "eersteVolleDag": null
+   "eersteVolleDag": "2026-12-08"
   },
   {
    "fase": "03",
    "onderdeel": "Winkelvertoningen (#391)",
-   "livegang": null,
+   "livegang": "2026-12-07T13:38:06Z",
    "eersteEvent": null,
-   "eersteVolleDag": null
+   "eersteVolleDag": "2026-12-08"
   },
   {
    "fase": "04",
    "onderdeel": "Kaartklik, filterkeuze en definities (#393)",
-   "livegang": null,
+   "livegang": "2026-12-07T13:38:06Z",
    "eersteEvent": null,
-   "eersteVolleDag": null
+   "eersteVolleDag": "2026-12-08"
   }
  ],
- "vergelijkDefinitieVanaf": "2026-12-07",
+ "vergelijkDefinitieVanaf": "2026-12-08",
  "queries": {
   "GP": {
    "titel": "Groeikansen per landingspagina",

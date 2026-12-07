@@ -166,7 +166,7 @@ export function sourceLabel(key: string): string {
   if (k === '' || k === '$direct') return 'Direct';
   if (k.includes('jouwhockeystick')) return 'Eigen site';
   if (/(^|\.)google\./.test(k)) return 'Google';
-  if (/(^|\.)(bing|duckduckgo|ecosia|yahoo)\./.test(k)) return 'Andere zoekmachine';
+  if (/(^|\.)(bing|duckduckgo|ecosia|yahoo|brave)\./.test(k)) return 'Andere zoekmachine';
   if (/(^|\.)(instagram|facebook|tiktok|youtube|linkedin|pinterest|twitter|whatsapp)\.|(^|\.)(t\.co|x\.com)$/.test(k)) {
     return `Social: ${k.replace(/^(www|m|l|lm)\./, '').split('.')[0]}`;
   }

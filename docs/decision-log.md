@@ -4457,6 +4457,25 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Betrokken bestanden:** `.github/workflows/dagcijfers.yml`, `social/studio/{kpi,kpi-tab}.js`, `social/studio/index.html`, `src/kpi/studioAcceptance.test.ts`, `src/affiliate/workflow.test.ts`, `scripts/studio-browser-test.mjs`, `docs/marketing/dagbericht.md`.
 
+## 2026-12-07 — GRO-01, CON-01 en SEO-01 gevalideerd, Brave als zoekmachine, livegang vastgelegd
+
+**Besluit (eigenaar):** GRO-01 (v3), CON-01 (v2) en SEO-01 (v2) krijgen de status `gevalideerd`. De eigenaar bevestigde Google-klikken en gemiddelde positie (SEO-06, SEO-08) tegen Search Console; de overige controlegetallen zijn op 2026-12-07 uit PostHog gelezen in een sessie met toegang, en door de eigenaar goedgekeurd met het openen van deze pull request.
+
+**Controlegetallen (22 nov t/m 5 dec, Amsterdamse dagen, groep visitor):**
+- GRO-01: 107 relevante sessies. Een onafhankelijke telling (`uniqIf` over de pageviews) en de som van de dagen uit `src/kpi/data.ts` geven hetzelfde getal.
+- CON-01: 16 van de 107 sessies hebben een winkelklik (15,0%). De 25 winkelklikken in die periode zijn gelijk aan de controle van WIN-02.
+- SEO-01: onafhankelijk Google 35, DuckDuckGo, Ecosia, Yahoo en Brave samen 6, Bing 0, samen 41. De bestaande query gaf 40, omdat Brave niet als zoekmachine werd herkend.
+
+**Brave:** `OTHER_SEARCH` in `src/kpi/intelligence.ts` en de kanaalindeling in `src/analytics-report/conversion.ts` herkennen nu ook `brave`. De definitie van SEO-01 is daarmee v2 (de status is voor v2 gegeven). Het verschil is één sessie in twee weken.
+
+**Livegang:** `version.txt` toonde op 2026-12-07 de commit `de3f30d`, gebouwd om 13:38 UTC. Die bevat #389, #391 en #393. De eerste volle meetdag is 2026-12-08. `COMPARISON_DEFINITION_FROM` staat daarom op 2026-12-08 (was 2026-12-07) en de meetmomenten van fase 02, 03 en 04 zijn ingevuld met livegang 2026-12-07T13:38:06Z. Een eerste waargenomen event is er nog niet: `compare_select`, `compare_open`, `advice_compare_click` en `retailer_impression` kwamen op 2026-12-07 om 15:15 UTC nog niet voor in PostHog.
+
+**Niet gewijzigd:** ENG-01 t/m ENG-04 blijven `niet_gevalideerd` (te weinig data: 5 gestarte wijzers in twee weken, en de nieuwe events zijn nog niet waargenomen). Ook SEO-08 t/m SEO-11, AFF-01 en AFF-02 en alle analysequeries blijven zoals ze waren.
+
+**Open punt:** het register noemt voor ENG-02 en ENG-03 de events `quiz_start` en `quiz_complete`, de dagquery in `src/kpi/data.ts` telt `advice_started` en `advice_completed`. In de gecontroleerde periode zijn de aantallen gelijk. De afwijking moet worden rechtgezet vóór ENG-02 en ENG-03 worden gevalideerd.
+
+**Betrokken bestanden:** `src/kpi/{registry,intelligence,definitions}.ts`, `src/kpi/intelligence.test.ts`, `src/analytics-report/conversion.ts`, `social/studio/kpi-registry.js` (gegenereerd).
+
 ## 2026-12-07 — handboeken op zeven partnerwinkels gezet
 
 **Aanleiding:** een audit van de agent-handboeken (AI-skillsonderzoek) vond handboeken die nog vijf of twee winkels noemden, terwijl `src/lib/retailers.ts` en CLAUDE.md er zeven kennen. De review-agent en de content-agent gebruiken die lijsten.
