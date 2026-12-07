@@ -176,6 +176,83 @@ for (const [w, h] of [[1440, 900], [1024, 768]]) {
   await ctx.close();
 }
 
+// 5. Management review (opdracht 06): prepare, import with preview, approve; hostile text stays text; invalid import writes nothing. Fictional review, in-memory database.
+{
+  const memory = `(() => {
+    const store = {}; const subs = {};
+    const snapOf = (name) => { const docs = Object.values(store[name] || {}).map((d) => ({ id: d.id || d.reviewId, data: () => JSON.parse(JSON.stringify(d)) })); return { docs, forEach(f) { docs.forEach(f); }, empty: !docs.length, size: docs.length }; };
+    window.__store = store; window.__writes = 0;
+    const col = (name) => { const q = { orderBy: () => q, where: () => q, limit: () => q,
+      doc: (id) => ({ get: async () => ({ exists: !!(store[name] && store[name][id]), data: () => (store[name] || {})[id] }), set: async (d) => { (store[name] = store[name] || {})[id] = JSON.parse(JSON.stringify(d)); window.__writes += 1; if (subs[name]) subs[name](snapOf(name)); }, onSnapshot: (cb) => cb({ exists: false, data: () => null }) }),
+      get: async () => snapOf(name),
+      onSnapshot: (cb) => { subs[name] = cb; cb(name === 'targets' ? { docs: [{ id: 't', data: () => (${JSON.stringify(targetDoc)}) }], forEach() {}, empty: false, size: 1 } : snapOf(name)); return () => {}; } }; return q; };
+    window.claude = { use: async (k) => (k === 'db' ? { collection: col } : k === 'user' ? { isOwner: async () => true, id: async () => 'u_test' } : null), sample: async () => ({}) };
+  })();`;
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  await page.addInitScript(memory);
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  await page.goto(base + '#kpi');
+  await page.evaluate((c) => { window.jhsCijfers = { datum: '2026-12-05', c, locked: false, kopie: '2026-12-07T06:03:59.000Z' }; window.dispatchEvent(new Event('jhs-cijfers')); }, cijfers);
+  await page.waitForSelector('#kp-review .td-card', { timeout: 10000 });
+  check(/Managementcyclus/.test(await page.textContent('#kp-review')), 'managementreview: sectie staat in KPI, Overzicht (geen extra hoofdtabblad)');
+  check((await page.$$('nav.tabs a')).length === 11, 'managementreview: nog steeds elf hoofdtabbladen');
+  await page.click('summary:has-text("Managementreview voorbereiden")');
+  await page.click('button:has-text("Pakket samenstellen")');
+  const pack = await page.inputValue('#kp-packet');
+  check(/"pakketVersie"/.test(pack) && !/"technisch"\s*:/.test(pack), 'managementreview: pakket zonder technische controlegetallen');
+  check(JSON.parse(pack).kpis.length === 8, 'managementreview: pakket bevat de acht primaire KPI\'s');
+  check((await page.evaluate(() => window.__writes)) === 0, 'managementreview: voorbereiden schrijft niets naar de database');
+  const fill = (text) => page.evaluate((t) => { const el = document.getElementById('kp-import'); el.value = t; el.dispatchEvent(new Event('input', { bubbles: true })); }, text);
+  await page.click('summary:has-text("Managementreview importeren")');
+  await fill('{ geen json');
+  await page.click('button:has-text("Controleer")');
+  check(/Er is niets opgeslagen/.test(await page.textContent('#kp-review')) && (await page.evaluate(() => window.__writes)) === 0, 'managementreview: ongeldige import toont een foutmelding en schrijft niets');
+  const review = await page.evaluate(() => {
+    const t = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' });
+    const add = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+    const r = JSON.parse(JSON.stringify(window.JhsReview.EXAMPLE_REVIEW));
+    r.reportDate = t; r.reviewId = t + '-tweewekelijks-pwtest1';
+    r.analysisPeriod = { start: add(t, -14), end: add(t, -1) }; r.comparisonPeriod = { start: add(t, -28), end: add(t, -15) };
+    r.priorityActions[0].evaluateOn = add(t, 30);
+    r.summary = '<img src=x onerror="window.__pwned=1"> Fictieve samenvatting';
+    return JSON.stringify(r);
+  });
+  await fill(review);
+  await page.click('button:has-text("Controleer")');
+  const preview = await page.textContent('#kp-review');
+  check(/Preview: nog niets opgeslagen/.test(preview) && (await page.evaluate(() => window.__writes)) === 0, 'managementreview: geldige import toont eerst een preview zonder op te slaan');
+  check(/<img src=x/.test(preview) && (await page.$$('#kp-review img')).length === 0 && (await page.evaluate(() => window.__pwned)) === undefined, 'managementreview: vijandige tekst blijft tekst en wordt niet uitgevoerd');
+  await page.click('button:has-text("Bevestigen en opslaan")');
+  await page.waitForTimeout(200);
+  const written = await page.evaluate(() => ({ reviews: Object.keys(window.__store.reviews || {}), acties: Object.values(window.__store.acties || {}).map((a) => a.status) }));
+  check(written.reviews.length === 1 && written.acties.join() === 'voorgesteld', `managementreview: opgeslagen als één review met één voorgestelde actie (${JSON.stringify(written)})`);
+  check(/Voorgesteld door AI/.test(await page.textContent('#kp-review')), 'managementreview: de actie staat als voorgesteld in de lijst en bij de prioriteiten');
+  await fill(review);
+  await page.click('button:has-text("Controleer")');
+  check(/al geïmporteerd/.test(await page.textContent('#kp-review')), 'managementreview: dezelfde review-id wordt geweigerd');
+  await page.click('button[data-act="move"][data-to="goedgekeurd"]');
+  await page.waitForTimeout(200);
+  const status = await page.evaluate(() => Object.values(window.__store.acties)[0].status);
+  check(status === 'goedgekeurd', 'managementreview: de eigenaar keurt de actie goed');
+  const fresh = await page.evaluate(() => Object.keys(window.__store).sort().join());
+  check(fresh === 'acties,reviews', 'managementreview: alleen de collecties reviews en acties zijn geschreven (targets onaangeroerd)');
+  await page.click('summary:has-text("Eerdere reviews")');
+  check(/pwtest1/.test(await page.textContent('#kp-review')), 'managementreview: de opgeslagen review is terug te lezen');
+  for (const [w, h] of [[390, 800], [1024, 768]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.waitForTimeout(150);
+    const geo = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, barTop: document.querySelector('#kp-bar').getBoundingClientRect().top, topBottom: document.querySelector('.topbar').getBoundingClientRect().bottom }));
+    check(geo.over <= 1, `managementreview ${w}px: geen horizontale scroll (${geo.over}px)`);
+    if (w > 760) check(geo.barTop >= geo.topBottom - 0.5, `managementreview ${w}px: periodeknoppen blijven onder de navigatie`);
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.click('#present');
+  await page.waitForTimeout(300);
+  check(/Managementcyclus/.test(await page.textContent('#kp-review')) && (await page.evaluate(() => document.documentElement.classList.contains('present'))), 'managementreview: presentatiemodus toont de sectie');
+  await ctx.close();
+}
+
 await browser.close();
 server.close();
 console.log(failures.length ? `\n${failures.length} controle(s) mislukt` : '\nAlle controles geslaagd');

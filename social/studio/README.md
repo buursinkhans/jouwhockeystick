@@ -12,6 +12,8 @@ Tabbladen bovenaan (sinds 2026-11-12, samengevoegd met Agent-orkest): **Vandaag*
 
 **Zoektermen in de top (2026-12-07):** kaart op het tabblad Traffic met de relevante zoektermen in de top 3, 10 en 20 uit de wekelijkse analyse; zie [docs/audits/zoektermen-top-posities-2026-12-07.md](../../docs/audits/zoektermen-top-posities-2026-12-07.md).
 
+**Managementreview en acties (opdracht 06, 2026-12-07):** in KPI, Overzicht: pakket voor ChatGPT samenstellen, review importeren met preview, actielijst en evaluatie. Logica in `kpi-review.js`, weergave en opslag in `kpi-review-tab.js`; reviews en acties staan in de collecties `reviews` en `acties`. Zie [docs/spec/marketing-studio-ai-management-review.md](../../docs/spec/marketing-studio-ai-management-review.md).
+
 KPI Performance (decision log 2026-11-27) is het managementoverzicht, met vijf onderdelen: Overzicht (vijf kaarten, groei tegen plan, analyse, stand van de data, targets), Traffic, Engagement, Conversie en Omzet.
 
 - `kpi.js` is de ene plek met de definities en rekenregels (formule, bron, aannames, beperkingen); `kpi-tab.js` tekent. Test: `src/kpi/studioKpi.test.ts`.
@@ -36,5 +38,5 @@ Publiceer met de Artifact-tool naar de bestaande url, met:
 
 - `file_path`: `social/studio/index.html`;
 - `url`: `https://claude.ai/artifact/WWvotNj8EKx9GCbapJtUe2`;
-- `files`: `{"slideart.js": "video/studio/slideart.js", "videoart.js": "video/studio/videoart.js", "kpi.js": "social/studio/kpi.js", "kpi-tab.js": "social/studio/kpi-tab.js", "kpi-registry.js": "social/studio/kpi-registry.js", "kpi-overview.js": "social/studio/kpi-overview.js"}` (alleen de bestanden die veranderd zijn; weglaten houdt de gepubliceerde versie);
-- de bestaande capabilities. Laat je `capabilities` weg, dan blijven ze staan. Geef je ze opnieuw, dan in deze vorm: de `db`-regels van de collecties (`commands`, `posts`, `videos`, `plan`, `markt`, `state`, `community` en `accounts`: lezen view, schrijven owner; `feedback`: alleen owner; `dagbericht`, `ideeen`, `verkoop` en `targets`: lezen admin, schrijven owner; `reacties`: lezen en schrijven owner), `user`, `sample` (Vraag Noor), en `mcp` met `Claude Code Remote` (`fire_trigger`) en `Metricool Social Media Management` (`getScheduledPosts`, `getAnalyticsDataByMetrics`).
+- `files`: `{"slideart.js": "video/studio/slideart.js", "videoart.js": "video/studio/videoart.js", "kpi.js": "social/studio/kpi.js", "kpi-tab.js": "social/studio/kpi-tab.js", "kpi-registry.js": "social/studio/kpi-registry.js", "kpi-overview.js": "social/studio/kpi-overview.js", "kpi-review.js": "social/studio/kpi-review.js", "kpi-review-tab.js": "social/studio/kpi-review-tab.js"}` (alleen de bestanden die veranderd zijn; weglaten houdt de gepubliceerde versie);
+- de bestaande capabilities. Laat je `capabilities` weg, dan blijven ze staan. Geef je ze opnieuw, dan in deze vorm: de `db`-regels van de collecties (`commands`, `posts`, `videos`, `plan`, `markt`, `state`, `community` en `accounts`: lezen view, schrijven owner; `feedback`: alleen owner; `dagbericht`, `ideeen`, `verkoop`, `targets`, `reviews` en `acties`: lezen admin, schrijven owner; `reacties`: lezen en schrijven owner), `user`, `sample` (Vraag Noor), en `mcp` met `Claude Code Remote` (`fire_trigger`) en `Metricool Social Media Management` (`getScheduledPosts`, `getAnalyticsDataByMetrics`).

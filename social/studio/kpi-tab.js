@@ -50,6 +50,9 @@
   let formOpen = false;
   let formMessage = '';
 
+  /* The view state for the review section (kpi-review-tab.js): it follows the tab and the central period choice, and can set the period. */
+  window.JhsKpiView = { getTab: () => tab, getPeriod: () => periodKind, getTargets: () => targets, setPeriod: (kind) => { if (K.PERIODS[kind]) { periodKind = kind; render(); } } };
+
   const yesterday = () => K.addDays(new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Amsterdam' }), -1);
 
   const chips = (name, options, current) =>
@@ -269,9 +272,7 @@
   function overviewBlock(c, v) {
     const today = K.addDays(yesterday(), 1);
     const o = O.overview(c, v, periodKind, today);
-    return '<div class="ov">' + o.groepen.map((g) => '<h3>' + esc(g.naam) + '</h3>' + g.rijen.map(overviewRow).join('')).join('') + '</div>' +
-      '<div class="ov-reserve"><div class="td-card"><h3>Managementreview</h3><span class="sub">Hier komt de laatste ChatGPT-review, met de datum van de review los van de datum van de cijfers. Beschikbaar in fase 06.</span></div>' +
-      '<div class="td-card"><h3>Top 3 acties</h3><span class="sub">Hier komen de drie prioritaire verbeteracties met opvolging en resultaat. Vertrouwelijke acties blijven privé. Beschikbaar in fase 06.</span></div></div>';
+    return '<div class="ov">' + o.groepen.map((g) => '<h3>' + esc(g.naam) + '</h3>' + g.rijen.map(overviewRow).join('')).join('') + '</div>';
   }
   function qualityBlock(c, v) {
     const q = O.quality(c, v, K.addDays(yesterday(), 1));
@@ -500,6 +501,7 @@
       h += definitions(ROWS[tab]);
     }
     body.innerHTML = h;
+    window.dispatchEvent(new Event('jhs-kpi-view'));
   }
 
   /* ---- targets: shown and edited apart from the figures, so a data refresh never wipes what is being typed ---- */
