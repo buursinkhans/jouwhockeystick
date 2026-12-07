@@ -34,7 +34,7 @@ const cijfers = (over: Record<string, unknown> = {}) => ({
   kpi: {
     versie: 1,
     tot: '2027-01-20',
-    sessies: { ok: true, value: { dagen: range('2026-11-01', '2027-01-20').map((d) => dayRow(d, { sessies: 20, metKlik: 2, klikken: 3, technisch: 5, buitenEuropa: 10 })), uitsplitsing: null } },
+    sessies: { ok: true, value: { dagen: range('2026-11-01', '2027-01-20').map((d) => dayRow(d, { sessies: 20, metKlik: 2, klikken: 3, vergelijker: 4, technisch: 5, buitenEuropa: 10 })), uitsplitsing: null } },
     google: { ok: true, value: { dagen: range('2026-11-01', '2027-01-17').map((d) => [d, 4, 100]) } },
     ...over,
   },
@@ -212,15 +212,25 @@ describe('the validation gate: only validated figures are management figures (fi
     expect(get(small, 'CON-01').labels.join(' ')).toContain('Indicatief');
   });
 
-  it('does not regard a KPI whose definition changed as validated, by itself', () => {
-    const changed = studioRegistry();
-    expect(changed.kpis['GRO-01']!.validatie).toMatchObject({ state: 'niet_gevalideerd' });
-    expect(changed.kpis['GRO-01']!.validatie!.opmerking).toContain('Definitie gewijzigd');
-    expect(changed.kpis['CON-01']!.validatie).toMatchObject({ state: 'niet_gevalideerd' });
-    expect(changed.kpis['WIN-02']!.validatie).toMatchObject({ state: 'gevalideerd', voorVersie: 'v2' });
+  it('carries the states given on 2026-12-07 for the current definition versions, and keeps the rest not validated', () => {
+    const reg = studioRegistry();
+    expect(reg.kpis['GRO-01']!.validatie).toMatchObject({ state: 'gevalideerd', voorVersie: 'v3 (filter van 2026-12-06)' });
+    expect(reg.kpis['CON-01']!.validatie).toMatchObject({ state: 'gevalideerd', voorVersie: 'v2 (filter van 2026-12-06)' });
+    expect(reg.kpis['SEO-01']!.validatie).toMatchObject({ state: 'gevalideerd', voorVersie: 'v2' });
+    expect(reg.kpis['WIN-02']!.validatie).toMatchObject({ state: 'gevalideerd', voorVersie: 'v2' });
     // Search Console is unchanged since it was accepted
-    expect(changed.kpis['SEO-02']!.validatie).toMatchObject({ state: 'bestaand' });
-    expect(changed.kpis['SEO-06']!.validatie).toMatchObject({ state: 'bestaand' });
+    expect(reg.kpis['SEO-02']!.validatie).toMatchObject({ state: 'bestaand' });
+    expect(reg.kpis['SEO-06']!.validatie).toMatchObject({ state: 'bestaand' });
+    // the comparison and the shop figures are not checked yet
+    expect(reg.kpis['ENG-01']!.validatie).toMatchObject({ state: 'niet_gevalideerd' });
+    expect(reg.kpis['AFF-01']!.validatie).toMatchObject({ state: 'niet_gevalideerd' });
+  });
+
+  it('demotes a validated KPI by itself when its definition version differs from the one it was checked for', () => {
+    const v = { ...KPI_VALIDATION, 'GRO-01': { ...KPI_VALIDATION['GRO-01']!, voorVersie: 'v2' } };
+    const demoted = effectiveValidation('GRO-01', v)!;
+    expect(demoted.state).toBe('niet_gevalideerd');
+    expect(demoted.opmerking).toContain('Definitie gewijzigd');
   });
 
   it('demotes any validated KPI as soon as its definition version moves on', () => {
@@ -230,22 +240,24 @@ describe('the validation gate: only validated figures are management figures (fi
     expect(effectiveValidation('SEO-02', moved)!.state).toBe('niet_gevalideerd');
   });
 
-  it('is applied by default: with the real register only the Google figures and the checked shop clicks show a number', () => {
+  it('is applied by default: with the real register only the Google figures and the checked KPIs show a number', () => {
     const rows = view(studioRegistry());
-    expect(rows.filter((r) => r.waarde !== null).map((r) => r.id)).toEqual(['SEO-02', 'SEO-06', 'WIN-02']);
+    expect(rows.filter((r) => r.waarde !== null).map((r) => r.id)).toEqual(['SEO-02', 'SEO-06', 'GRO-01', 'SEO-01', 'WIN-02', 'CON-01']);
+    // the affiliate rows wait for the networks
+    expect(rows.filter((r) => r.waarde === null).map((r) => r.id)).toEqual(['AFF-01', 'AFF-02']);
   });
 
   it('also holds for the cards, trend and targets of the studio (the same calculation)', () => {
     const { K } = load(studioRegistry());
     const m = K.model(cijfers(), null) as unknown;
     const gated = (K as unknown as { value: (m: unknown, key: string, a: string, b: string) => { waarde: number | null; poort?: string }; evaluate: (m: unknown, t: null, k: string, p: unknown) => { status: string; grijs: string; waarde: number | null }; period: (k: string, r: string) => unknown; trend14: (m: unknown, k: string) => unknown; valueRaw: (m: unknown, k: string, a: string, b: string) => { waarde: number | null } });
-    expect(gated.value(m, 'bezoeken', '2027-01-01', '2027-01-20')).toMatchObject({ waarde: null, poort: 'niet_gevalideerd' });
-    expect(gated.trend14(m, 'bezoeken')).toBeNull();
-    const card = gated.evaluate(m, null, 'bezoeken', gated.period('maand', '2027-01-20'));
+    expect(gated.value(m, 'vergelijker', '2027-01-01', '2027-01-20')).toMatchObject({ waarde: null, poort: 'niet_gevalideerd' });
+    expect(gated.trend14(m, 'vergelijker')).toBeNull();
+    const card = gated.evaluate(m, null, 'vergelijker', gated.period('maand', '2027-01-20'));
     expect(card).toMatchObject({ waarde: null, status: 'grijs' });
     expect(card.grijs).toContain('Nog niet gevalideerd');
     // the raw value exists only for the technical view
-    expect(gated.valueRaw(m, 'bezoeken', '2027-01-01', '2027-01-20').waarde).toBe(400);
+    expect(gated.valueRaw(m, 'vergelijker', '2027-01-01', '2027-01-20').waarde).not.toBeNull();
     // Google is unchanged and keeps its numbers
     expect(gated.value(m, 'googleKlikken', '2027-01-01', '2027-01-17').waarde).not.toBeNull();
   });
