@@ -4406,3 +4406,11 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Belangrijke keuzes:** geen telling per netwerk in het openbare log (de inhoud van het transactieregister is alleen in de privé Studio te lezen); de back-up van de private Studio staat buiten de repository; de Studio is niet gepubliceerd. Rapport: `docs/audits/posthog-2027-ingebruikname.md`.
 
 **Betrokken bestanden:** `src/kpi/{intelligence,queryCheck}.ts` en tests, `scripts/query-check.ts`, `docs/audits/posthog-2027-phase04-handover.md`, `docs/audits/posthog-2027-ingebruikname.md`.
+
+## 2026-12-07 — acceptatietest Marketingstudio: periode, targets, validatiepoort en bronactualiteit
+
+**Wat:** Eén periodedefinitie voor de hele KPI-tab (14, 30, 90 dagen, maand, vorige maand, kwartaal, vorig kwartaal, jaar); targets per periode uit de maandtargets (absoluut tijdsevenredig, percentage nooit verlaagd); kolommen Werkelijk, Target, Vorige periode, Ontwikkeling, Realisatie en Status; per kaart één oorzaak in plaats van "Niet beoordeeld"; de vier engagement-KPI's (ENG-01 t/m ENG-04) in het register als niet gevalideerd; Google CTR (SEO-07) apart van de gemiddelde positie (SEO-08); positie per dag in de dagcijfers; tabel "Stand van de data" met laatste meetdag, bestand en Studio-kopie; vaste KPI-balk onder de hoofdnavigatie.
+
+**Reden:** De eerste acceptatietest liet zien dat 14, 30 en 90 dagen in de oudere kaarten stil "Deze maand" rekenden, dat "Verschil" ontwikkeling en targetrealisatie door elkaar liet lopen, en dat de poort niet gold voor KPI's zonder registerregel. Zie `docs/audits/marketing-studio-acceptatie-2026-12-07.md`.
+
+**Belangrijke keuze:** SEO-07 (CTR) staat als bestaand voor v1, net als SEO-02 en SEO-06, omdat de formule sinds KPI Performance ongewijzigd is. Dat is een voorstel aan de eigenaar, geen nieuwe controle. Geen enkele andere status is gewijzigd. De top 10 en top 3 van relevante zoektermen zijn niet gebouwd: de woordenlijst en drempel moet de eigenaar vaststellen.

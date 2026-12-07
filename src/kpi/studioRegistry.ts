@@ -4,7 +4,7 @@
  * when the two differ. One definition per KPI: the studio reads names, numerators, denominators, limits, the
  * definition version and the validation state from this file and keeps only its own calculations.
  */
-import { KPI_REGISTRY, MEASUREMENT_MOMENTS, OVERVIEW_ROWS, QUERY_VALIDATION, STUDIO_KEYS, effectiveValidation } from './registry';
+import { KPI_REGISTRY, MEASUREMENT_MOMENTS, OVERVIEW_ROWS, QUERY_VALIDATION, STUDIO_GATE_ALIAS, STUDIO_KEYS, effectiveValidation } from './registry';
 import { COMPARISON_DEFINITION_FROM } from './definitions';
 import { FUNNELS, INTELLIGENCE_QUERIES } from './intelligence';
 import { SHOP_QUERIES } from './shopQueries';
@@ -14,6 +14,7 @@ export function studioRegistry() {
     kpis: Object.fromEntries(KPI_REGISTRY.map((k) => [k.id, { ...k, validatie: effectiveValidation(k.id) }])),
     overzicht: OVERVIEW_ROWS,
     studioKeys: STUDIO_KEYS,
+    gateAlias: STUDIO_GATE_ALIAS,
     meetmomenten: MEASUREMENT_MOMENTS,
     vergelijkDefinitieVanaf: COMPARISON_DEFINITION_FROM,
     queries: Object.fromEntries([

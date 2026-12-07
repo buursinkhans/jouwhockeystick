@@ -55,11 +55,10 @@
   /* ---- ranges ---- */
   /* The stretch to read for a range kind, ending at `through` (the last day this source has), and the one to compare with. */
   function span(kind, through, ref) {
-    if (kind === 'd14' || kind === 'd30' || kind === 'd90') {
-      const n = Number(kind.slice(1));
-      const end = through;
-      const start = addDays(end, -(n - 1));
-      return { kind, start, end, prev: { start: addDays(start, -n), end: addDays(start, -1) }, label: RANGES[kind] };
+    /* The one period definition lives in kpi.js: a rolling stretch ends at the last day the source has. */
+    if (K.ROLLING[kind]) {
+      const rp = K.period(kind, through);
+      return { kind, start: rp.start, end: rp.end, prev: K.previous(rp, rp.end), label: RANGES[kind] };
     }
     const p = K.period(kind, ref);
     const end = through < p.end ? through : p.end;
@@ -130,6 +129,8 @@
     const s = span(kind, through, m.tot || through);
     const now = K.valueRaw(m, key, s.start, s.end);
     row.tot = now.tot;
+    row.periode = { start: s.start, end: now.tot || s.end };
+    row.vorigePeriode = s.prev || null;
     row.peildatum = through;
     row.reden = now.reden || '';
     let prev = null;
@@ -217,6 +218,20 @@
       const q = Math.floor((m - 1) / 3) * 3 + 1;
       chosen = [0, 1, 2].map((i) => ym(y, q + i)).filter((x) => a.maanden[x]);
       const pq = q === 1 ? [ym(y - 1, 10), ym(y - 1, 11), ym(y - 1, 12)] : [0, 1, 2].map((i) => ym(y, q - 3 + i));
+      before = pq.every((x) => a.maanden[x]) ? pq : null;
+    } else if (kind === 'vorigeMaand') {
+      const pm = m === 1 ? ym(y - 1, 12) : ym(y, m - 1);
+      const ppm = Number(pm.slice(5, 7)) === 1 ? ym(Number(pm.slice(0, 4)) - 1, 12) : ym(Number(pm.slice(0, 4)), Number(pm.slice(5, 7)) - 1);
+      chosen = a.maanden[pm] ? [pm] : [];
+      before = a.maanden[ppm] ? [ppm] : null;
+    } else if (kind === 'vorigKwartaal') {
+      const q = Math.floor((m - 1) / 3) * 3 + 1;
+      const qy = q === 1 ? y - 1 : y;
+      const qs = q === 1 ? 10 : q - 3;
+      chosen = [0, 1, 2].map((i) => ym(qy, qs + i)).filter((x) => a.maanden[x]);
+      const pqy = qs === 1 ? qy - 1 : qy;
+      const pqs = qs === 1 ? 10 : qs - 3;
+      const pq = [0, 1, 2].map((i) => ym(pqy, pqs + i));
       before = pq.every((x) => a.maanden[x]) ? pq : null;
     } else if (kind === 'jaar') {
       chosen = months.filter((x) => x.startsWith(String(y)));

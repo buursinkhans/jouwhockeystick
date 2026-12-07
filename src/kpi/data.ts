@@ -89,8 +89,8 @@ export type KpiSessions = z.infer<typeof KpiSessions>;
 export const KpiOrganicDay = z.tuple([z.string(), n]);
 export type KpiOrganicDay = z.infer<typeof KpiOrganicDay>;
 
-/** Date, clicks, impressions. */
-export const KpiSearchDay = z.tuple([z.string(), n, n]);
+/** Date, clicks, impressions and, in files made after the acceptance correction of 2026-12-07, the day's average position (impression-weighted when added up). Older files have three values: the position is then unknown, never zero. */
+export const KpiSearchDay = z.union([z.tuple([z.string(), n, n, z.number().nonnegative()]), z.tuple([z.string(), n, n])]);
 export type KpiSearchDay = z.infer<typeof KpiSearchDay>;
 
 const part = <T extends z.ZodType>(value: T) =>

@@ -380,14 +380,15 @@ async function kpiGoogle(today: string): Promise<Kpi['google']> {
     for (const site of candidates) {
       try {
         const rows = (await gscQuery(token, site, first, latest, 'date'))
-          .map((r) => ({ date: r.keys[0] ?? '', klikken: r.clicks, vertoningen: r.impressions }))
+          .map((r) => ({ date: r.keys[0] ?? '', klikken: r.clicks, vertoningen: r.impressions, positie: r.position }))
           .sort((a, b) => a.date.localeCompare(b.date));
         const begin = rows[0]?.date;
         const end = rows.at(-1)?.date;
         // Days before the first and after the last reported day stay unknown, never zero.
         if (!begin || !end) return { ok: true, value: { dagen: [] } };
-        const dagen = fillDays(rows, dateRange(begin, end), (date) => ({ date, klikken: 0, vertoningen: 0 }));
-        return { ok: true, value: { dagen: dagen.map((d): [string, number, number] => [d.date, d.klikken, d.vertoningen]) } };
+        const dagen = fillDays(rows, dateRange(begin, end), (date) => ({ date, klikken: 0, vertoningen: 0, positie: null as number | null }));
+        // A day without impressions has no position: the third value stays out, so the studio weights by impressions and never by a made-up zero.
+        return { ok: true, value: { dagen: dagen.map((d): [string, number, number] | [string, number, number, number] => (typeof d.positie === 'number' && d.vertoningen > 0 ? [d.date, d.klikken, d.vertoningen, Math.round(d.positie * 100) / 100] : [d.date, d.klikken, d.vertoningen])) } };
       } catch (e) {
         failures.push(why(e));
       }

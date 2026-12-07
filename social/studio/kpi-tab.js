@@ -24,17 +24,17 @@
   const show = (key, v) => {
     if (v === null || v === undefined) return '–';
     const unit = K.DEFS[key].unit;
-    return unit === 'eur' ? eur.format(v) : unit === 'pct' ? nf1.format(v) + '%' : nf.format(v);
+    return unit === 'eur' ? eur.format(v) : unit === 'pct' ? nf1.format(v) + '%' : unit === 'pos' ? nf1.format(v) : nf.format(v);
   };
 
   const TABS = { overzicht: 'Overzicht', traffic: 'Traffic', engagement: 'Engagement', conversie: 'Conversie', omzet: 'Omzet' };
   const ROWS = {
-    traffic: ['googleKlikken', 'vertoningen', 'googleCtr', 'bezoeken', 'top10', 'top3'],
+    traffic: ['googleKlikken', 'vertoningen', 'googleCtr', 'googlePositie', 'bezoeken', 'top10', 'top3'],
     engagement: ['vergelijker', 'wijzerStart', 'wijzerVoltooid', 'resultaatCtr'],
     conversie: ['partnerCtr', 'sessiesMetKlik', 'partnerKlikken', 'netwerkKlikken', 'verkopen', 'partnerConversie', 'affiliateConversie', 'websiteConversie'],
     omzet: ['affiliateOmzet', 'winkelomzet', 'orderwaarde', 'commissie', 'commissiePerVerkoop', 'omzetPer1000', 'epc'],
   };
-  const STATUS = { groen: 'Op schema', oranje: 'Net onder target', rood: 'Achter op target', grijs: 'Niet beoordeeld' };
+  const STATUS = { groen: 'Op schema', oranje: 'Net onder target', rood: 'Achter op target' };
   const PLACES = { stickwijzer: 'Stickwijzer', productpagina: 'Productpagina', catalogus: 'Catalogus', vergelijk: 'Vergelijken', zaalkeuze: 'Zaalkeuze', schoenpagina: 'Schoenpagina', schoenencatalogus: 'Schoenencatalogus', schoenwijzer: 'Schoenenwijzer', blackfriday: 'Black Friday', versus: 'Reeksvergelijking', artikel: 'Artikel', compare_table: 'Stickpagina: vergelijkingsblok', card_chips: 'Productkaart: winkelknop', actie_link: 'Actiepagina van een winkel' };
   const SHOPS = { bolcom: 'bol.com', passasports: 'PassaHockey', plutosport: 'Plutosport', hockeycity: 'HockeyCity', daka: 'Daka', jumbosports: 'Jumbo Sports', decathlon: 'Decathlon' };
 
@@ -57,24 +57,32 @@
     Object.entries(options).map(([k, v]) => '<button type="button" class="chip" data-' + (name === 'Onderdeel' ? 'tab' : name === 'Periode' ? 'period' : 'chart') + '="' + esc(k) + '" aria-pressed="' + (k === current) + '">' + esc(v) + '</button>').join('') +
     '</div>';
 
-  function delta(key, now, before) {
-    if (K.DEFS[key].unit === 'pct') {
-      const d = now - before;
-      return (d > 0 ? '+' : '') + nf1.format(d) + ' punt';
-    }
-    if (before === 0) return now === 0 ? 'gelijk' : 'nieuw';
-    const d = Math.round(((now - before) / before) * 100);
-    return (d > 0 ? '+' : '') + d + '%';
+  /* Three different things, never mixed up: development against the previous period, achievement of the target, deviation from the target. */
+  const signed = (v) => (v > 0 ? '+' : '') + nf1.format(v);
+  function developmentText(o) {
+    if (!o) return '–';
+    if (o.soort === 'gelijk') return 'gelijk';
+    if (o.soort === 'nieuw') return 'nieuw (vorige periode 0)';
+    if (o.soort === 'punt') return signed(o.waarde) + ' procentpunt';
+    if (o.soort === 'plaatsen') return signed(o.waarde) + ' plaatsen';
+    return signed(o.waarde) + '%';
   }
+  const deviationText = (o) => (o ? (o.soort === 'punt' ? signed(o.waarde) + ' procentpunt' : signed(o.waarde) + '%') : '–');
+  const realisationText = (c) => (c.realisatie === null ? '–' : Math.round(c.realisatie * 100) + '%');
+  const range = (r) => (r ? day(r.start) + ' t/m ' + day(r.end) : '');
 
-  const badge = (c) => '<span class="pill st-' + c.status + '">' + STATUS[c.status] + (c.status !== 'grijs' && c.pct !== null ? ' · ' + Math.round(c.pct * 100) + '%' : '') + '</span>';
+  const badge = (c) => (c.oordeel === 'beoordeeld'
+    ? '<span class="pill st-' + c.status + '">' + STATUS[c.status] + '</span>'
+    : '<span class="pill st-grijs" title="' + esc(c.grijs) + '">' + esc(K.OORDEEL[c.oordeel] || c.oordeel) + '</span>');
 
+  /* The target as the owner set it: shown whatever the validation says, and never invented. */
   function targetLine(c) {
     if (c.targetNu === null) {
-      return c.eersteTarget ? 'Geen target voor deze periode. Eerste target: ' + monthName(c.eersteTarget, true) + '.' : 'Geen target voor deze periode.';
+      const n = c.volgendeTarget;
+      return 'Geen target ingesteld voor deze periode.' + (n && n.primair !== null ? ' Eerstvolgende target: ' + monthName(n.maand, true) + ', ' + show(c.key, n.primair) + '.' : '');
     }
     const sum = K.DEFS[c.key].kind === 'som';
-    let t = sum ? 'Target t/m ' + day(c.tot) + ': ' + show(c.key, c.targetNu) + (c.target !== null ? ' van ' + show(c.key, c.target) : '') : 'Target: ' + show(c.key, c.targetNu);
+    let t = sum ? 'Target t/m ' + day(c.tot) + ': ' + show(c.key, c.targetNu) + (c.target !== null && c.target !== c.targetNu ? ' van ' + show(c.key, c.target) : '') + ' (tijdsevenredig deel van het maandtarget)' : 'Target: ' + show(c.key, c.targetNu) + ' (niveau, niet tijdsevenredig)';
     if (c.vloerNu !== null) t += ' · ondergrens ' + show(c.key, c.vloerNu);
     return t;
   }
@@ -83,16 +91,18 @@
     const c = K.evaluate(m, targets, key, p);
     const trend = K.trend14(m, key);
     const lines = [targetLine(c)];
-    if (c.grijs && c.waarde !== null && c.targetNu !== null) lines.push(c.grijs);
-    if (c.reden) lines.push(c.reden);
-    if (c.vorige) lines.push('Tegen ' + day(c.vorige.start) + ' t/m ' + day(c.vorige.end) + ': ' + delta(key, c.waarde, c.vorige.waarde));
+    if (c.realisatie !== null) lines.push('Targetrealisatie ' + realisationText(c) + ' · afwijking van het target ' + deviationText(c.afwijking));
+    if (c.waarde === null) lines.push(c.grijs || c.reden);
+    else if (c.oordeel !== 'beoordeeld' && c.targetNu !== null) lines.push(c.grijs);
+    if (c.waarde !== null && c.reden) lines.push(c.reden);
+    if (c.vorige) lines.push('Ontwikkeling tegen ' + range(c.vorige) + ' (' + show(key, c.vorige.waarde) + '): ' + developmentText(c.ontwikkeling));
     if (trend) lines.push('Laatste 14 dagen ' + show(key, trend.nu) + ', de 14 ervoor ' + show(key, trend.ervoor));
     if (c.prognose !== null) lines.push('Prognose maandeinde, rechtgetrokken: ' + show(key, c.prognose));
     return {
       c,
       html: '<div class="kpi kp-card"><span class="k-lbl">' + esc(K.DEFS[key].naam) + '</span><span class="k-val">' + esc(show(key, c.waarde)) + '</span><span>' + badge(c) + '</span>' +
-        lines.map((l) => '<span class="k-cmp">' + esc(l) + '</span>').join('') +
-        '<span class="kp-src">' + esc(K.DEFS[key].source === 'verkoop' ? 'Partnerrapporten, voorlopig' : K.DEFS[key].source === 'google' ? 'Google' : 'PostHog') + (c.tot ? ' · t/m ' + esc(day(c.tot)) : '') + '</span></div>',
+        lines.filter(Boolean).map((l) => '<span class="k-cmp">' + esc(l) + '</span>').join('') +
+        '<span class="kp-src">' + esc(K.DEFS[key].source === 'verkoop' ? 'Partnerrapporten, voorlopig' : K.DEFS[key].source === 'google' ? 'Google' : 'PostHog') + (c.periode ? ' · ' + esc(range(c.periode)) : '') + '</span></div>',
     };
   }
 
@@ -133,19 +143,32 @@
     return h + '</div>';
   }
 
-  function dataCard(m, p) {
+  /*
+   * Freshness per source (acceptance test 2026-12-07). A successful workflow does not mean the Studio is up to date: the
+   * figures travel from the source to the daily file, from there to a copy in the Studio, and only then are drawn.
+   * Four things per source: the last measuring day, when the file was made, when the Studio's copy was made, and what is behind.
+   */
+  const stamp = (iso) => (iso ? new Date(iso).toLocaleString('nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Amsterdam' }) : 'onbekend');
+  function dataCard(m, p, f) {
     let technisch = 0, buiten = 0;
     for (const [date, row] of m.days) {
       if (date >= p.start && date <= p.end) { technisch += row.technisch; buiten += row.buitenEuropa; }
     }
+    const today = K.addDays(yesterday(), 1);
+    const gemaakt = f && f.c && f.c.gemaakt;
+    const late = (src) => { const n = K.behind(m, src, today); return n === null ? 'ontbreekt' : n <= 1 ? 'actueel' : n + ' dagen achter'; };
+    const copy = f && f.kopie ? stamp(f.kopie) : 'onbekend';
+    const inz = f && f.c && f.c.inzicht && f.c.inzicht.ok ? f.c.inzicht.value : null;
     const rows = [
-      ['PostHog', m.range.sessies.last ? 't/m ' + day(m.range.sessies.last) : 'ontbreekt', 'sessies, sessieconversie, engagement'],
-      ['Google Search Console', m.range.google.last ? 't/m ' + day(m.range.google.last) : 'ontbreekt', 'klikken, vertoningen, CTR'],
-      ['Partnerrapporten', m.salesRead ? 'gelezen ' + new Date(m.salesRead).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' }) : 'niet geopend', 'verkopen, omzet'],
+      ['PostHog', m.range.sessies.last ? day(m.range.sessies.last) : 'ontbreekt', stamp(gemaakt), copy, late('sessies')],
+      ['Google Search Console', m.range.google.last ? day(m.range.google.last) : 'ontbreekt', stamp(gemaakt), copy, late('google') + ' (loopt van zichzelf ongeveer drie dagen achter)'],
+      ['Wekelijkse analyses', inz && inz.periode ? day(inz.periode.end) : 'niet opgehaald', inz ? stamp(inz.gemaakt) : 'onbekend', copy, 'eigen analyseperiode, niet die van de periodeknop'],
+      ['Partnerrapporten', m.salesRead ? 'per kalendermaand' : 'niet geopend', m.salesRead ? stamp(m.salesRead) : 'onbekend', 'onbekend', 'drie keer per dag'],
     ];
-    return '<div class="td-card"><h3>Stand van de data</h3><table class="td-table"><thead><tr><th>Bron</th><th>Laatste cijfers</th><th>Gebruikt voor</th></tr></thead><tbody>' +
+    return '<div class="td-card"><h3>Stand van de data</h3><table class="td-table"><thead><tr><th>Bron</th><th>Laatste meetdag</th><th>Bestand gemaakt</th><th>Kopie in de Studio</th><th>Stand</th></tr></thead><tbody>' +
       rows.map((r) => '<tr>' + r.map((v) => '<td>' + esc(v) + '</td>').join('') + '</tr>').join('') + '</tbody></table>' +
       m.errors.map((e) => '<p class="vk-err">' + esc(e.bron + ' niet gelezen: ' + e.reden) + '</p>').join('') +
+      '<span class="sub">De geplande taak Dagbericht zet het bestand twee keer per dag (07:03 en 17:03) in de Studio. Een workflow die u zelf start, staat pas na de eerstvolgende kopie in de Studio.</span>' +
       (m.days.size ? '<span class="sub">Niet meegeteld in deze periode: ' + nf.format(technisch) + ' bezoeken met kenmerken van een bot, ' + nf.format(buiten) + ' van buiten Europa.</span>' : '') +
       '</div>';
   }
@@ -153,13 +176,18 @@
   function kpiTable(m, p, keys, title) {
     const rows = keys.map((key) => {
       const c = K.evaluate(m, targets, key, p);
-      const note = [c.reden, c.grijs && c.grijs !== c.reden && c.targetNu !== null ? c.grijs : ''].filter(Boolean).map((t) => t.replace(/\.$/, '')).join('. ');
+      const targetable = K.TARGETABLE.includes(key);
+      const differs = c.periode && (c.periode.start !== p.start || c.periode.end !== p.end);
+      const note = [c.waarde === null ? c.grijs || c.reden : c.reden, c.waarde !== null && c.oordeel !== 'beoordeeld' && c.targetNu !== null ? c.grijs : '', differs ? 'Gerekend over ' + range(c.periode) : '', c.periodeNota && c.waarde !== null ? c.periodeNota : ''].filter(Boolean).map((t) => t.replace(/\.$/, '')).filter((t, i, all) => all.indexOf(t) === i).join('. ');
+      const targetCell = !targetable ? '<span class="sub">geen target mogelijk</span>' : c.targetNu === null ? '<span class="sub">Geen target ingesteld</span>' + (c.volgendeTarget && c.volgendeTarget.primair !== null ? '<span class="sub">Volgend: ' + esc(monthName(c.volgendeTarget.maand, false) + ' ' + c.volgendeTarget.maand.slice(0, 4) + ': ' + show(key, c.volgendeTarget.primair)) + '</span>' : '') : esc(show(key, c.targetNu));
       return '<tr><td class="q">' + esc(K.DEFS[key].naam) + (note ? '<br><span class="sub">' + esc(note) + '</span>' : '') + '</td>' +
-        '<td class="n">' + esc(show(key, c.waarde)) + '</td><td class="n">' + esc(show(key, c.targetNu)) + '</td>' +
-        '<td class="n">' + esc(c.vorige ? delta(key, c.waarde, c.vorige.waarde) : '–') + '</td>' +
-        '<td>' + (K.TARGETABLE.includes(key) ? badge(c) : '<span class="sub">geen target</span>') + '</td></tr>';
+        '<td class="n">' + esc(show(key, c.waarde)) + '</td><td class="n">' + targetCell + '</td>' +
+        '<td class="n">' + esc(c.vorige ? show(key, c.vorige.waarde) : '–') + '</td>' +
+        '<td class="n">' + esc(c.vorige ? developmentText(c.ontwikkeling) : '–') + '</td>' +
+        '<td class="n">' + esc(realisationText(c)) + '</td>' +
+        '<td>' + badge(c) + '</td></tr>';
     }).join('');
-    return '<div class="td-card kp-wide"><h3>' + esc(title) + '</h3><table class="td-table"><thead><tr><th>KPI</th><th class="n">Werkelijk</th><th class="n">Target tot nu</th><th class="n">Verschil</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    return '<div class="td-card kp-wide"><h3>' + esc(title) + '</h3><span class="sub">Periode ' + esc(p.label.toLowerCase()) + ': ' + esc(range(p)) + '. Ontwikkeling is het verschil met de vorige vergelijkbare periode; targetrealisatie is werkelijk gedeeld door het target. Dat zijn twee verschillende berekeningen.</span><table class="td-table"><thead><tr><th>KPI</th><th class="n">Werkelijk</th><th class="n">Target</th><th class="n">Vorige periode</th><th class="n">Ontwikkeling</th><th class="n">Realisatie</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
   const definitions = (keys) =>
@@ -180,6 +208,7 @@
   }
 
   function partnerCard(m, p) {
+    if (p.rolling) return '<div class="td-card kp-wide"><h3>Per partner en maand</h3><span class="sub">De partnerrapporten komen per kalendermaand. De periodeknop "' + esc(p.label.toLowerCase()) + '" geldt hier niet: kies een maand, kwartaal of Jaar tot nu.</span></div>';
     const months = p.months.filter((mo) => m.sales.has(mo));
     if (!months.length) {
       return '<div class="td-card kp-wide"><h3>Per partner en maand</h3><span class="sub">' + (m.sales.size ? 'Geen verkoopcijfers in deze periode.' : 'Open de verkoopcijfers op het tabblad <a href="#verkoop">Verkoop</a>.') + '</span></div>';
@@ -228,7 +257,8 @@
     const d = r.definitie;
     const detail = '<div class="ov-detail">' +
       (r.reden ? '<span>' + esc(r.reden) + '</span>' : '') +
-      (r.vorige !== null ? '<span><b>Vorige periode:</b> ' + esc(fmt(r, r.vorige)) + '</span>' : '') +
+      (r.periode ? '<span><b>Periode:</b> ' + esc(range(r.periode)) + (r.vorigePeriode && r.vorige !== null ? ' · <b>Vergeleken met:</b> ' + esc(range(r.vorigePeriode)) : '') + '</span>' : '') +
+      (r.vorige !== null ? '<span><b>Vorige periode:</b> ' + esc(fmt(r, r.vorige)) + (r.verschil ? ' · <b>Ontwikkeling:</b> ' + esc(changeText(r)) + ' (verschil met de vorige periode, geen vergelijking met een target)' : '') + '</span>' : '') +
       (d ? '<span><b>Teller:</b> ' + esc(d.teller) + '</span><span><b>Noemer:</b> ' + esc(d.noemer) + '</span><span><b>Beperkingen:</b> ' + esc(d.beperkingen) + '</span><span><b>Definitie:</b> ' + esc(d.versie) + ' · ' + esc(r.id) + ' · bijgewerkt ' + esc(d.frequentie) + '</span>' : '') +
       (r.opmerking ? '<span><b>Validatie:</b> ' + esc(r.opmerking) + '</span>' : '') +
       (r.dekking && r.dekking.zonder.length ? '<span><b>Zonder status:</b> ' + esc(r.dekking.zonder.join(', ')) + '</span>' : '') +
@@ -368,6 +398,22 @@
       const p = part.value.paginas;
       if (p && p.ok && !O.SHOWS[queryState('GP')]) tables += '<details><summary>GP Groeikansen per landingspagina · niet gevalideerd</summary>' + pagesTable(part, p, !!O.SHOWS[queryState('Q01')], false) + '</details>';
     }
+    /* The other figures of the tabs that are not validated either: calculated, but only for comparing with the source. */
+    const overviewIds = new Set(rows.map((r) => r.id));
+    const m = K.model(c, v);
+    const p = K.period(periodKind, m.tot || yesterday());
+    const extra = [...new Set(Object.values(ROWS).flat())].filter((key) => {
+      const d = K.DEFS[key];
+      const id = d && (d.registerId || (R && R.gateAlias && R.gateAlias[key]));
+      return id && !overviewIds.has(id) && ['niet_gevalideerd', 'uitgevoerd'].includes(K.gateOf(key));
+    });
+    const extraRows = extra.map((key) => {
+      const d = K.DEFS[key];
+      const w = d.source === 'google' || d.source === 'sessies' ? K.windowFor(p, m.range[d.source].last) : null;
+      const raw = w ? K.valueRaw(m, key, w.start, w.end) : null;
+      const prev = raw && raw.waarde !== null && w.prev ? K.valueRaw(m, key, w.prev.start, w.prev.end) : null;
+      return '<tr><td class="q">' + esc(d.naam) + '<span class="sub">' + esc(d.registerId || (R.gateAlias && R.gateAlias[key]) || '') + '</span></td><td>' + esc(K.gateOf(key) === 'uitgevoerd' ? 'uitgevoerd, niet gecontroleerd' : 'niet gevalideerd') + '</td><td class="n">' + (raw && raw.waarde !== null ? esc(show(key, raw.waarde)) : '–') + '</td><td class="n">' + (raw && raw.teller !== null && raw.noemer !== null ? esc(nf.format(raw.teller) + ' van ' + nf.format(raw.noemer)) : '') + '</td><td class="n">' + (prev && prev.waarde !== null ? esc(show(key, prev.waarde)) : '–') + '</td><td>' + esc(w ? range({ start: w.start, end: raw && raw.tot ? raw.tot : w.end }) : '–') + '</td><td>' + esc(raw && raw.waarde === null ? raw.reden : '') + '</td></tr>';
+    }).join('');
     let affiliate = '';
     if (v && !O.gate('AFF-01').toont) {
       const p = O.affiliatePeriods(v, periodKind);
@@ -375,7 +421,7 @@
     }
     return '<details class="td-card kp-wide kp-tech"><summary><b>Technische validatie</b> · geen managementcijfers</summary>' +
       '<span class="sub">Alleen om te controleren of een bron werkt en klopt: leg een getal naast het portaal of PostHog. Deze getallen zijn geen managementcijfers en staan nergens anders in de Studio. Een status verandert alleen in een gecontroleerde commit (docs/audits/posthog-2027-phase05-handover.md).</span>' +
-      (kpiRows ? '<table class="td-table"><thead><tr><th>KPI</th><th>Status</th><th class="n">Waarde</th><th class="n">Teller en noemer</th><th class="n">Vorige periode</th><th>Peildatum</th><th></th></tr></thead><tbody>' + kpiRows + '</tbody></table>' : '<span class="sub">Alle KPI\'s van het Overzicht zijn gevalideerd.</span>') +
+      (kpiRows || extraRows ? '<table class="td-table"><thead><tr><th>KPI</th><th>Status</th><th class="n">Waarde</th><th class="n">Teller en noemer</th><th class="n">Vorige periode</th><th>Peildatum of periode</th><th></th></tr></thead><tbody>' + kpiRows + extraRows + '</tbody></table>' : '<span class="sub">Alle KPI\'s zijn gevalideerd.</span>') +
       affiliate + tables + '</details>';
   }
 
@@ -390,7 +436,8 @@
     }
     const m = K.model(f.c, window.jhsVerkoop);
     const p = K.period(periodKind, m.tot || yesterday());
-    statusEl.innerHTML = '<b>' + esc(p.label) + '</b>: ' + esc(day(p.start)) + ' t/m ' + esc(day(p.end)) + (targets ? ' · targets van ' + esc(new Date(targets.vastgelegd).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' })) : ' · ' + esc(targetNote));
+    const gl = m.range.google.last;
+    statusEl.innerHTML = '<b>' + esc(p.label) + '</b>: ' + esc(day(p.start)) + ' t/m ' + esc(day(p.end)) + ' · gegevens: PostHog t/m ' + esc(day(m.range.sessies.last)) + (gl ? ', Google t/m ' + esc(day(gl)) : '') + (targets ? ' · targets van ' + esc(new Date(targets.vastgelegd).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' })) : ' · ' + esc(targetNote));
     bar.innerHTML = chips('Onderdeel', TABS, tab) + chips('Periode', K.PERIODS, periodKind);
 
     let h = '';
@@ -400,11 +447,11 @@
     const b = m.breakdown;
     const span = b ? 'Laatste 28 dagen, ' + day(b.periode.start) + ' t/m ' + day(b.periode.end) : '';
     if (tab === 'overzicht') {
-      if (O) { h += overviewBlock(f.c, window.jhsVerkoop); h += qualityBlock(f.c, window.jhsVerkoop); h += technicalBlock(f.c, window.jhsVerkoop); h += '<h3 class="kp-sub">Voortgang tegen targets' + (/^d\d+$/.test(periodKind) ? ' (deze maand)' : '') + '</h3>'; }
+      if (O) { h += overviewBlock(f.c, window.jhsVerkoop); h += qualityBlock(f.c, window.jhsVerkoop); h += technicalBlock(f.c, window.jhsVerkoop); h += '<h3 class="kp-sub">Voortgang tegen targets</h3>'; }
       const cards = K.PRIMARY.map((k) => card(m, p, k));
       h += '<div class="td-kpis kp-cards">' + cards.map((c) => c.html).join('') + '</div>';
       h += chart(m);
-      h += '<div class="td-grid">' + analysisCard(cards.map((c) => c.c)) + dataCard(m, p) + '</div>';
+      h += '<div class="td-grid">' + analysisCard(cards.map((c) => c.c)) + dataCard(m, p, f) + '</div>';
       h += definitions(K.PRIMARY);
     } else {
       h += kpiTable(m, p, ROWS[tab], TABS[tab]);

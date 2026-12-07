@@ -201,6 +201,115 @@ window.JhsRegistry = {
    ],
    "validatie": null
   },
+  "ENG-01": {
+   "id": "ENG-01",
+   "name": "Gebruik productvergelijker",
+   "area": "productinteresse",
+   "source": "posthog",
+   "numerator": "Relevante sessies met een vergelijkactie (compare_select, compare_open, advice_compare_click of offer_compare_click)",
+   "denominator": "Relevante sessies (GRO-01)",
+   "calculation": "Aandeel in procent, uit de totalen van de periode",
+   "trafficFilter": "Live site, groep visitor (rapportagefilter, geen bewijs van menselijke bezoekers); dezelfde filter voor teller en noemer",
+   "period": "Per periode van twee weken, een maand of een kwartaal, tegen de vorige periode",
+   "since": "COMPARISON_DEFINITION_FROM (src/kpi/definitions.ts)",
+   "definitionVersion": "v2",
+   "updates": "dagelijks",
+   "limits": "Een winkelklik, een filter, een klik in een contentblok en het bezoeken van een vergelijkpagina tellen niet. Voor de ingangsdatum telden andere acties mee: de reeks heeft op die datum een sprong.",
+   "tier": "detail",
+   "availability": "beschikbaar",
+   "events": [
+    "compare_select",
+    "compare_open",
+    "advice_compare_click",
+    "offer_compare_click"
+   ],
+   "validatie": {
+    "state": "niet_gevalideerd",
+    "sinds": null,
+    "opmerking": "Definitie van de vergelijkactie veranderde op COMPARISON_DEFINITION_FROM en het verkeersfilter op 2026-12-06; nog niet gecontroleerd.",
+    "voorVersie": null
+   }
+  },
+  "ENG-02": {
+   "id": "ENG-02",
+   "name": "Start Stickwijzer",
+   "area": "advies",
+   "source": "posthog",
+   "numerator": "Relevante sessies met de startpagina en een gestarte wijzer",
+   "denominator": "Relevante sessies met de startpagina",
+   "calculation": "Aandeel in procent, uit de totalen van de periode",
+   "trafficFilter": "Live site, groep visitor (rapportagefilter, geen bewijs van menselijke bezoekers); dezelfde filter voor teller en noemer",
+   "period": "Per periode van twee weken, een maand of een kwartaal, tegen de vorige periode",
+   "since": "2026-11-27",
+   "definitionVersion": "v2",
+   "updates": "dagelijks",
+   "limits": "Starts van elders tellen hier niet mee.",
+   "tier": "detail",
+   "availability": "beschikbaar",
+   "events": [
+    "quiz_start"
+   ],
+   "validatie": {
+    "state": "niet_gevalideerd",
+    "sinds": null,
+    "opmerking": "Het verkeersfilter veranderde op 2026-12-06; nog niet gecontroleerd.",
+    "voorVersie": null
+   }
+  },
+  "ENG-03": {
+   "id": "ENG-03",
+   "name": "Voltooiing Stickwijzer",
+   "area": "advies",
+   "source": "posthog",
+   "numerator": "Relevante sessies met een gestarte en afgeronde wijzer",
+   "denominator": "Relevante sessies met een gestarte wijzer",
+   "calculation": "Aandeel in procent, uit de totalen van de periode",
+   "trafficFilter": "Live site, groep visitor (rapportagefilter, geen bewijs van menselijke bezoekers); dezelfde filter voor teller en noemer",
+   "period": "Per periode van twee weken, een maand of een kwartaal, tegen de vorige periode",
+   "since": "2026-11-27",
+   "definitionVersion": "v2",
+   "updates": "dagelijks",
+   "limits": "Alleen binnen hetzelfde bezoek; later afronden telt niet.",
+   "tier": "detail",
+   "availability": "beschikbaar",
+   "events": [
+    "quiz_start",
+    "quiz_complete"
+   ],
+   "validatie": {
+    "state": "niet_gevalideerd",
+    "sinds": null,
+    "opmerking": "Het verkeersfilter veranderde op 2026-12-06; nog niet gecontroleerd.",
+    "voorVersie": null
+   }
+  },
+  "ENG-04": {
+   "id": "ENG-04",
+   "name": "Klik vanuit het wijzerresultaat",
+   "area": "advies",
+   "source": "posthog",
+   "numerator": "Relevante sessies met een winkelklik met plek stickwijzer",
+   "denominator": "Relevante sessies met een wijzerresultaat",
+   "calculation": "Aandeel in procent, uit de totalen van de periode",
+   "trafficFilter": "Live site, groep visitor (rapportagefilter, geen bewijs van menselijke bezoekers); dezelfde filter voor teller en noemer",
+   "period": "Per periode van twee weken, een maand of een kwartaal, tegen de vorige periode",
+   "since": "2026-11-27",
+   "definitionVersion": "v2",
+   "updates": "dagelijks",
+   "limits": "Klikken na doorbladeren naar een stickpagina tellen niet.",
+   "tier": "detail",
+   "availability": "beschikbaar",
+   "events": [
+    "quiz_complete",
+    "retailer_click"
+   ],
+   "validatie": {
+    "state": "niet_gevalideerd",
+    "sinds": null,
+    "opmerking": "Het verkeersfilter veranderde op 2026-12-06; nog niet gecontroleerd.",
+    "voorVersie": null
+   }
+  },
   "CNT-01": {
    "id": "CNT-01",
    "name": "Content naar product",
@@ -394,22 +503,51 @@ window.JhsRegistry = {
   },
   "SEO-07": {
    "id": "SEO-07",
-   "name": "Google: CTR en gemiddelde positie",
+   "name": "Google CTR",
    "area": "seo-geo",
    "source": "search-console",
-   "numerator": "Klikken (CTR); gemiddelde positie zoals Search Console die geeft",
-   "denominator": "Vertoningen (CTR)",
-   "calculation": "Zoals Search Console het geeft, per pagina en zoekopdracht",
+   "numerator": "Klikken",
+   "denominator": "Vertoningen",
+   "calculation": "Totaal klikken gedeeld door totaal vertoningen over de periode; nooit een gemiddelde van daglijks berekende percentages",
    "trafficFilter": "Niet van toepassing (Google-gegevens)",
    "period": "Per periode van twee weken, een maand of een kwartaal, tegen de vorige periode",
    "since": "2026-10-06",
    "definitionVersion": "v1",
    "updates": "wekelijks",
-   "limits": "Seizoen (veld en zaal) werkt door in vertoningen: vergelijk met dezelfde periode van een jaar eerder zodra die er is, en lees positie en CTR apart.",
+   "limits": "Seizoen (veld en zaal) werkt door in vertoningen: vergelijk met dezelfde periode van een jaar eerder zodra die er is, en lees CTR en positie apart.",
    "tier": "detail",
    "availability": "beschikbaar",
    "events": [],
-   "validatie": null
+   "validatie": {
+    "state": "bestaand",
+    "sinds": "2026-11-27",
+    "opmerking": "Klikken gedeeld door vertoningen uit Search Console, in gebruik sinds KPI Performance; formule ongewijzigd. Alleen de CTR; de positie is een eigen KPI (SEO-08).",
+    "voorVersie": "v1"
+   }
+  },
+  "SEO-08": {
+   "id": "SEO-08",
+   "name": "Google gemiddelde positie",
+   "area": "seo-geo",
+   "source": "search-console",
+   "numerator": "Positie maal vertoningen, per dag opgeteld",
+   "denominator": "Vertoningen",
+   "calculation": "Gewogen met de vertoningen zoals Search Console het rekent; nooit een ongewogen gemiddelde van daggemiddelden. Een gemiddelde positie is geen dagelijks vastgestelde ranking",
+   "trafficFilter": "Niet van toepassing (Google-gegevens)",
+   "period": "Per periode van twee weken, een maand of een kwartaal, tegen de vorige periode",
+   "since": "Eerste Dagcijfers-run na de acceptatiecorrectie (positie per dag staat daarvoor niet in de dagcijfers)",
+   "definitionVersion": "v1",
+   "updates": "dagelijks",
+   "limits": "Loopt ongeveer drie dagen achter. Een zoekterm of pagina met weinig vertoningen heeft een onzekere positie. Oudere dagcijfers hebben geen positie: dan is de positie onbekend, nooit nul.",
+   "tier": "detail",
+   "availability": "nieuwe data nodig",
+   "events": [],
+   "validatie": {
+    "state": "niet_gevalideerd",
+    "sinds": null,
+    "opmerking": "Nieuw: de positie per dag staat pas in de dagcijfers na de eerste run met de acceptatiecorrectie en is nooit met Search Console vergeleken.",
+    "voorVersie": null
+   }
   },
   "AFF-01": {
    "id": "AFF-01",
@@ -682,9 +820,17 @@ window.JhsRegistry = {
   "SEO-02": "vertoningen",
   "SEO-06": "googleKlikken",
   "SEO-07": "googleCtr",
+  "SEO-08": "googlePositie",
+  "ENG-01": "vergelijker",
+  "ENG-02": "wijzerStart",
+  "ENG-03": "wijzerVoltooid",
+  "ENG-04": "resultaatCtr",
   "GRO-01": "bezoeken",
   "WIN-02": "partnerKlikken",
   "CON-01": "partnerCtr"
+ },
+ "gateAlias": {
+  "sessiesMetKlik": "CON-01"
  },
  "meetmomenten": [
   {

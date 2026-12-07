@@ -52,6 +52,7 @@
     affiliateOmzet: def('Affiliate-omzet', 'som', 'eur', 'verkoop', 'commissie', '', SALES, PENDING, 'Goedgekeurd en voorlopig staan nog niet apart.'),
     vertoningen: def('Google-vertoningen', 'som', 'n', 'google', 'vertoningen', '', GOOGLE, 'Alle organische vertoningen.', 'De laatste drie dagen ontbreken.'),
     googleCtr: def('Google CTR', 'ratio', 'pct', 'google', 'klikken', 'vertoningen', GOOGLE, 'Totalen over de periode.', 'De laatste drie dagen ontbreken.'),
+    googlePositie: def('Google gemiddelde positie', 'stand', 'pos', 'google', 'positie maal vertoningen, per dag', 'vertoningen', GOOGLE, 'Gewogen met de vertoningen, zoals Search Console het rekent; nooit een gemiddelde van daggemiddelden.', 'Een gemiddelde positie is geen dagelijks vastgestelde ranking.'),
     top10: def('Relevante zoektermen top 10', 'stand', 'n', 'geen', 'zoektermen', '', 'Nog niet gemeten', 'De lijst met relevante zoektermen moet nog worden vastgelegd.', 'Komt in een latere fase.'),
     top3: def('Relevante zoektermen top 3', 'stand', 'n', 'geen', 'zoektermen', '', 'Nog niet gemeten', 'De lijst met relevante zoektermen moet nog worden vastgelegd.', 'Komt in een latere fase.'),
     vergelijker: def('Gebruik productvergelijker', 'ratio', 'pct', 'sessies', 'bezoeken met een vergelijkactie', 'alle bezoeken', SESSIONS, 'Vergelijkactie vanaf 07-12-2026 (de datum wordt na de livegang bevestigd, zie COMPARISON_DEFINITION_FROM): compare_select, compare_open, advice_compare_click of offer_compare_click. Een winkelklik, een filter, een klik in een contentblok en het bezoeken van een vergelijkpagina (versus_view, compare_page_view) tellen niet. Daarvoor telden ook product_card_click, catalog_filter, indoor_selection, catalog_block_click en versus_view mee, dus de reeks maakt op die datum een sprong.', 'Een gewone paginaweergave telt niet.'),
@@ -109,8 +110,18 @@
 
   const PERIODS = { d14: '14 dagen', d30: '30 dagen', d90: '90 dagen', maand: 'Deze maand', vorigeMaand: 'Vorige maand', kwartaal: 'Dit kwartaal', vorigKwartaal: 'Vorig kwartaal', jaar: 'Jaar tot nu' };
 
-  /* `ref` is the last full day. start/fullEnd are the calendar period, end is the part that has passed. */
+  /*
+   * ONE period definition for the whole studio (acceptance test 2026-12-07). `ref` is the last full Amsterdam day.
+   * A rolling period (14, 30, 90 days) ends at `ref`; a calendar period runs from its first day to `ref` at most.
+   * Every figure, table, chart, target and comparison reads its stretch from here: nothing keeps its own range.
+   */
+  const ROLLING = { d14: 14, d30: 30, d90: 90 };
   function period(kind, ref) {
+    if (ROLLING[kind]) {
+      const n = ROLLING[kind];
+      const start = addDays(ref, -(n - 1));
+      return { key: kind, label: PERIODS[kind], start, fullEnd: ref, end: ref, months: monthsIn(start, ref), rolling: n };
+    }
     const [y, m] = parts(ref);
     const q = Math.floor(m / 3) * 3;
     const ranges = {
@@ -127,6 +138,10 @@
 
   /* The comparable earlier range for a range that ends at `through`; null when there is none. */
   function previous(p, through) {
+    if (p.rolling) {
+      const start = addDays(through, -(p.rolling - 1));
+      return { start: addDays(start, -p.rolling), end: addDays(start, -1) };
+    }
     const [y, m] = parts(p.start);
     if (p.key === 'maand' || p.key === 'vorigeMaand') {
       const start = monthStart(y, m - 1);
@@ -141,6 +156,21 @@
     return null;
   }
 
+  /*
+   * The stretch one source can show for a period: it ends at the source's last day (Search Console runs about three days
+   * behind PostHog), never past the period, and a rolling period keeps its length. `prev` is the equally long stretch before.
+   * Null when the source has nothing in the period. `verkort` is true when the source ends before the period does.
+   */
+  function windowFor(p, last) {
+    if (!last) return null;
+    const end = minDate(p.end, last);
+    if (end < p.start) return null;
+    const start = p.rolling ? addDays(end, -(p.rolling - 1)) : p.start;
+    return { start, end, prev: previous(p, end), verkort: end < p.end };
+  }
+  /* Sales and the mixed KPIs exist per calendar month: a rolling period cannot be applied to them. */
+  const isMonthly = (key) => DEFS[key] && (DEFS[key].source === 'verkoop' || DEFS[key].source === 'gemengd');
+
   /* ---- the data ---- */
   function model(cijfers, verkoop) {
     const k = cijfers && cijfers.kpi;
@@ -150,7 +180,11 @@
       m.breakdown = k.sessies.value.uitsplitsing;
     } else if (k && k.sessies) m.errors.push({ bron: 'PostHog', reden: k.sessies.reden });
     if (k && k.google && k.google.ok) {
-      for (const [date, klikken, vertoningen] of k.google.value.dagen) m.google.set(date, { klikken, vertoningen });
+      /* A fourth value is the day's average position (newer files). Weighted by impressions when added up over a period. */
+      for (const [date, klikken, vertoningen, positie] of k.google.value.dagen) {
+        const has = typeof positie === 'number' && Number.isFinite(positie);
+        m.google.set(date, { klikken, vertoningen, positieGewicht: has ? positie * vertoningen : 0, zonderPositie: has ? 0 : vertoningen });
+      }
     } else if (k && k.google) m.errors.push({ bron: 'Google Search Console', reden: k.google.reden });
     if (verkoop) {
       m.salesRead = verkoop.gemaakt || null;
@@ -231,6 +265,11 @@
       const g = daily(m.google, m.range.google, start, end);
       if (!g) return missing('Geen cijfers uit Google voor deze periode.');
       if (key === 'googleCtr') return out(g.total.klikken || 0, g.total.vertoningen || 0, g);
+      if (key === 'googlePositie') {
+        /* Impression-weighted over the whole period. A day without a position (older files) makes the period unknown, never a guess. */
+        if (g.total.zonderPositie > 0) return { ...missing('De positie ontbreekt voor een deel van de dagen (oudere gegevens).'), tot: g.to };
+        return out(g.total.positieGewicht || 0, g.total.vertoningen || 0, g);
+      }
       return out(g.total[key === 'vertoningen' ? 'vertoningen' : 'klikken'] || 0, null, g);
     }
     if (d.source === 'sessies') {
@@ -293,11 +332,14 @@
    * management value: no number in the cards, the trend, the targets, the growth chart or the tables. `uitgevoerd` (ran, content
    * not checked) is blocked like `niet_gevalideerd`. Without the register (an older publication) nothing is blocked, as before.
    */
-  const BLOCKED = { niet_gevalideerd: 'Nog niet gevalideerd: geen cijfer getoond.', uitgevoerd: 'Uitgevoerd, inhoudelijk nog niet gecontroleerd: geen cijfer getoond.' };
+  const BLOCKED = { niet_gevalideerd: 'Nog niet gevalideerd: geen cijfer getoond.', uitgevoerd: 'Technisch uitgevoerd, inhoudelijk nog niet gecontroleerd: geen cijfer getoond.' };
   function gateOf(key) {
     const d = DEFS[key];
-    if (!REGISTRY || !d || !d.registerId) return 'bestaand';
-    const r = REGISTRY.kpis[d.registerId];
+    if (!REGISTRY || !d) return 'bestaand';
+    /* A studio figure that shares a register definition (sessiesMetKlik is the numerator of CON-01) shares its gate. */
+    const id = d.registerId || (REGISTRY.gateAlias && REGISTRY.gateAlias[key]);
+    if (!id) return 'bestaand';
+    const r = REGISTRY.kpis[id];
     return r && r.validatie ? r.validatie.state : 'niet_gevalideerd';
   }
   function value(m, key, start, end) {
@@ -360,38 +402,138 @@
     return pct >= 1 ? 'groen' : pct >= 0.85 ? 'oranje' : 'rood';
   }
 
+  /*
+   * The target for any stretch, from the monthly targets (acceptance test 2026-12-07). The owner sets a target per month.
+   * - A sum (clicks, orders, commission) is a month total: it counts pro rata per day for the days of the stretch that fall in
+   *   that month, which is what the month total means. Every month it touches must have a target, otherwise there is none.
+   * - A ratio or position (conversion, engagement, CTR) is a level, not a total: never pro rata, never lowered because the period is
+   *   short. It counts only when every month it touches has the same value.
+   */
+  function targetRange(targets, key, start, end, field) {
+    const months = monthsIn(start, end);
+    if (!months.length || start > end) return null;
+    const values = months.map((mo) => amount(targets && targets.maanden && targets.maanden[mo] && targets.maanden[mo][key] && targets.maanden[mo][key][field]));
+    if (values.includes(null)) return null;
+    if (DEFS[key].kind !== 'som') return values.every((v) => v === values[0]) ? values[0] : null;
+    let total = 0;
+    months.forEach((mo, i) => {
+      const [y, mi] = parts(mo + '-01');
+      const from = start > monthStart(y, mi) ? start : monthStart(y, mi);
+      const to = end < monthEnd(y, mi) ? end : monthEnd(y, mi);
+      total += (values[i] * daysBetween(from, to)) / dim(mo);
+    });
+    return total;
+  }
+
+  /* The next month, from `from` on, in which the owner set a target for this KPI. Shown when the period itself has none. */
+  function nextTarget(targets, key, from) {
+    const mo = firstTargetMonth(targets, key, from.slice(0, 7));
+    if (!mo) return null;
+    const row = targets.maanden[mo][key];
+    return { maand: mo, primair: amount(row.primair), vloer: amount(row.vloer), ambitie: amount(row.ambitie) };
+  }
+
+  /* The change against the earlier stretch. A percentage point for a percentage, a percentage otherwise; never infinite growth from zero. */
+  function development(key, now, before) {
+    if (now === null || before === null || now === undefined || before === undefined) return null;
+    if (DEFS[key].unit === 'pct') return { soort: 'punt', waarde: Math.round((now - before) * 10) / 10 };
+    if (DEFS[key].unit === 'pos') return { soort: 'plaatsen', waarde: Math.round((now - before) * 10) / 10 };
+    if (before === 0) return { soort: now === 0 ? 'gelijk' : 'nieuw', waarde: null };
+    return { soort: 'pct', waarde: Math.round(((now - before) / before) * 100) };
+  }
+
+  /* Why a card has no colour. One cause per card, so "not judged" never has to cover several different reasons. */
+  const OORDEEL = {
+    beoordeeld: 'Beoordeeld',
+    niet_beschikbaar: 'Niet beschikbaar',
+    nog_niet_gemeten: 'Nog niet gemeten',
+    niet_gevalideerd: 'Niet gevalideerd',
+    uitgevoerd: 'Technisch uitgevoerd, niet gecontroleerd',
+    geen_target: 'Geen target ingesteld',
+    periode_niet_beschikbaar: 'Niet voor deze periode',
+    onvolledig: 'Onvolledige gegevens',
+    te_weinig: 'Te weinig waarnemingen',
+  };
+
   /* Everything a card needs for one KPI over one period. */
   function evaluate(m, targets, key, p) {
     const d = DEFS[key];
-    const now = value(m, key, p.start, p.end);
-    const through = now.tot || p.end;
-    const field = (f) => targetField(targets, key, p.months, f);
-    const toDate = (f) => targetToDate(targets, key, p.months, through, f);
-    const out = { key, ...now, target: field('primair'), vloer: field('vloer'), ambitie: field('ambitie'), targetNu: toDate('primair'), vloerNu: toDate('vloer'), pct: null, status: 'grijs', grijs: '', prognose: null, vorige: null, eersteTarget: null };
-    if (out.targetNu === null) out.eersteTarget = firstTargetMonth(targets, key, p.months[0]);
+    const out = { key, waarde: null, teller: null, noemer: null, tot: null, compleet: false, onvolledig: false, orders: null, reden: '', target: null, vloer: null, ambitie: null, targetNu: null, vloerNu: null, pct: null, realisatie: null, afwijking: null, ontwikkeling: null, status: 'grijs', oordeel: 'niet_beschikbaar', grijs: '', prognose: null, vorige: null, eersteTarget: null, volgendeTarget: null, periode: null, periodeNota: '' };
 
-    if (now.waarde === null) out.grijs = now.reden || 'Geen gegevens.';
-    else if (!targets) out.grijs = 'Nog geen targets ingevoerd.';
-    else if (out.targetNu === null || out.targetNu <= 0) out.grijs = 'Geen target voor deze periode.';
-    else if (now.onvolledig) out.grijs = 'Onvolledige cijfers.';
-    else if (!now.compleet) out.grijs = 'De meting dekt niet de hele periode.';
-    else if ((key === 'verkopen' || key === 'affiliateOmzet') && now.orders < MIN_ORDERS) out.grijs = 'Minder dan ' + MIN_ORDERS + ' orders: te weinig om te beoordelen.';
-    else if (d.kind === 'ratio' && now.noemer < MIN_DENOMINATOR) out.grijs = 'Minder dan ' + MIN_DENOMINATOR + ' ' + d.noemer + ': te weinig om te beoordelen.';
-    if (now.waarde !== null && out.targetNu > 0) out.pct = now.waarde / out.targetNu;
-    if (!out.grijs) out.status = status(out.pct);
+    /* The stretch this source can show for the chosen period. */
+    let w;
+    if (isMonthly(key)) {
+      if (p.rolling) {
+        /* Partner reports come per calendar month. The rolling choice is not applied silently: say so. */
+        out.oordeel = 'periode_niet_beschikbaar';
+        out.reden = 'Deze cijfers komen per kalendermaand uit de partnerrapporten en zijn niet voor ' + p.label.toLowerCase() + ' te berekenen. Kies een maand, kwartaal of het jaar.';
+        out.grijs = out.reden;
+        out.periodeNota = out.reden;
+        return out;
+      }
+      w = { start: p.start, end: p.end, prev: null, verkort: false };
+    } else {
+      const last = d.source === 'geen' ? null : m.range[d.source] && m.range[d.source].last;
+      w = windowFor(p, last);
+      if (!w) w = { start: p.start, end: p.end, prev: null, verkort: false };
+    }
+
+    const now = value(m, key, w.start, w.end);
+    Object.assign(out, now);
+    const through = now.tot || w.end;
+    out.periode = { start: w.start, end: through, verkort: w.verkort && !isMonthly(key) };
+    if (out.periode.verkort) out.periodeNota = 'De bron loopt tot ' + through + '.';
+
+    /* Targets are the owner's goals: shown whatever the validation says, never computed from a measured value. */
+    /* The whole period's target: a calendar period to its last day, a rolling one for its own length. targetNu is the part up to the last day with data. */
+    const fullEnd = p.rolling ? w.end : p.fullEnd;
+    out.target = targetRange(targets, key, w.start, fullEnd, 'primair');
+    out.vloer = targetRange(targets, key, w.start, fullEnd, 'vloer');
+    out.ambitie = targetRange(targets, key, w.start, fullEnd, 'ambitie');
+    out.targetNu = targetRange(targets, key, w.start, through, 'primair');
+    out.vloerNu = targetRange(targets, key, w.start, through, 'vloer');
+    if (out.targetNu === null) out.volgendeTarget = nextTarget(targets, key, w.start);
+    if (out.targetNu === null) out.eersteTarget = firstTargetMonth(targets, key, w.start.slice(0, 7));
+
+    if (now.waarde === null) {
+      out.oordeel = now.poort || (d.source === 'geen' ? 'nog_niet_gemeten' : 'niet_beschikbaar');
+      out.grijs = now.reden || 'Geen gegevens.';
+    } else if (!targets) { out.oordeel = 'geen_target'; out.grijs = 'Nog geen targets ingevoerd.'; }
+    else if (out.targetNu === null || out.targetNu <= 0) { out.oordeel = 'geen_target'; out.grijs = 'Geen target ingesteld voor deze periode.'; }
+    else if (now.onvolledig) { out.oordeel = 'onvolledig'; out.grijs = 'Onvolledige cijfers.'; }
+    else if (!now.compleet) { out.oordeel = 'onvolledig'; out.grijs = 'De meting dekt niet de hele periode.'; }
+    else if ((key === 'verkopen' || key === 'affiliateOmzet') && now.orders < MIN_ORDERS) { out.oordeel = 'te_weinig'; out.grijs = 'Minder dan ' + MIN_ORDERS + ' orders: te weinig om te beoordelen.'; }
+    else if (d.kind === 'ratio' && now.noemer < MIN_DENOMINATOR) { out.oordeel = 'te_weinig'; out.grijs = 'Minder dan ' + MIN_DENOMINATOR + ' ' + d.noemer + ': te weinig om te beoordelen.'; }
+    else out.oordeel = 'beoordeeld';
+
+    /* Target realisation and the deviation from the target: only for a figure that may be shown, against a target that exists. */
+    if (now.waarde !== null && out.targetNu > 0) {
+      out.pct = now.waarde / out.targetNu;
+      out.realisatie = out.pct;
+      out.afwijking = d.unit === 'pct' ? { soort: 'punt', waarde: Math.round((now.waarde - out.targetNu) * 10) / 10 } : { soort: 'pct', waarde: Math.round((now.waarde / out.targetNu - 1) * 100) };
+    }
+    if (out.oordeel === 'beoordeeld') out.status = status(out.pct);
 
     if (p.key === 'maand' && (key === 'googleKlikken' || key === 'bezoeken') && now.waarde !== null && now.compleet && Number(through.slice(8)) >= FORECAST_FROM_DAY) {
       out.prognose = Math.round((now.waarde / Number(through.slice(8))) * dim(through.slice(0, 7)));
     }
 
     /* Compare equal stretches only: sales exist per month, so only whole periods. */
-    const monthly = d.source === 'verkoop' || d.source === 'gemengd';
-    const before = now.waarde !== null && now.compleet && !now.onvolledig && (!monthly || p.end >= p.fullEnd) ? previous(p, through) : null;
+    const before = now.waarde !== null && now.compleet && !now.onvolledig && (!isMonthly(key) || p.end >= p.fullEnd) ? (isMonthly(key) ? previous(p, through) : w.prev) : null;
     if (before) {
       const prev = value(m, key, before.start, before.end);
-      if (prev.waarde !== null && prev.compleet && !prev.onvolledig) out.vorige = { waarde: prev.waarde, start: before.start, end: before.end };
+      if (prev.waarde !== null && prev.compleet && !prev.onvolledig) {
+        out.vorige = { waarde: prev.waarde, start: before.start, end: before.end };
+        out.ontwikkeling = development(key, now.waarde, prev.waarde);
+      }
     }
     return out;
+  }
+
+  /* How many days a source is behind `today` (an Amsterdam date); null without data. */
+  function behind(m, source, today) {
+    const last = m.range[source] && m.range[source].last;
+    return last ? daysBetween(last, today) - 1 : null;
   }
 
   /* The last 14 full days against the 14 before; daily sources only. */
@@ -438,7 +580,7 @@
 
   window.JhsKpi = {
     DEFS, PRIMARY, TARGETABLE, PARTNERS, PERIODS, DAY_COLUMNS, NO_CONCLUSION, MIN_ORDERS, MIN_DENOMINATOR,
-    period, previous, monthsIn, addDays, model, value, valueRaw, gateOf, BLOCKED, evaluate, trend14, analysis, series,
+    period, previous, windowFor, isMonthly, monthsIn, addDays, model, value, valueRaw, gateOf, BLOCKED, evaluate, trend14, analysis, series, targetRange, nextTarget, development, behind, OORDEEL, ROLLING,
     latestTargets, newVersion, targetField, targetToDate, status,
   };
 })();
