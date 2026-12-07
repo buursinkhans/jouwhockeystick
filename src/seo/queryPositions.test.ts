@@ -8,6 +8,8 @@ const matcher = buildMatcher({
     { brand: 'adidas', name: 'adidas Fabela Kromaskin .1' },
     { brand: 'Osaka', name: 'Osaka Pro Tour Limited' },
     { brand: 'Brabo', name: 'Brabo Elite Tomahawk' },
+    { brand: 'Grays', name: 'Grays AC700 Dynabow S' },
+    { brand: 'Brabo', name: 'Brabo Elite Forged' },
   ],
 });
 
@@ -26,6 +28,8 @@ describe('judge: wat telt als hockeyterm', () => {
     expect(relevant('adidas')).toBe(false);
     expect(relevant('adidas schoenen')).toBe(false);
     expect(relevant('osaka')).toBe(false);
+    expect(relevant('cyclone')).toBe(false);
+    expect(relevant('malik')).toBe(false);
     expect(relevant('osaka weer')).toBe(false);
   });
   it('telt een dubbelzinnig merk met hockeycontext wel', () => {
@@ -101,12 +105,43 @@ describe('summarise', () => {
   });
 });
 
+describe('modelherkenning zonder merk', () => {
+  it('erkent een modelcode los, maar een naam van gewone woorden alleen met merk of hockeywoord', () => {
+    expect(relevant('ac700 dynabow')).toBe(true);
+    expect(relevant('elite forged')).toBe(false);
+    expect(relevant('brabo elite forged')).toBe(true);
+  });
+});
+
+describe('dekking: afkapping, anonimisering en drempel zijn gescheiden', () => {
+  const rows = [row('hockeystick', 100, 2), row('zaalstick', 3, 4), row('hockeyschoenen', 7, 9)];
+  it('rekent het onderdrempelige en geanonimiseerde deel uit', () => {
+    const r = summarise({ ...base, rows, totalImpressions: 150 });
+    expect(r.dekking.vertoningenTermen).toBe(110);
+    expect(r.dekking.vertoningenOnderDrempel).toBe(3);
+    expect(r.dekking.vertoningenGeanonimiseerd).toBe(40);
+    expect(r.dekking.afgekapt).toBe(false);
+  });
+  it('noemt het geanonimiseerde deel niet als de lijst is afgekapt of het totaal ontbreekt', () => {
+    expect(summarise({ ...base, rows, totalImpressions: 150, truncated: true }).dekking.vertoningenGeanonimiseerd).toBeNull();
+    expect(summarise({ ...base, rows, totalImpressions: null }).dekking.vertoningenGeanonimiseerd).toBeNull();
+  });
+});
+
 describe('historie', () => {
   it('vergelijkt alleen weken met dezelfde definitie en drempel', () => {
     const first = summarise({ ...base, rows: [row('hockeystick', 10, 2)] });
     const second = summarise({ ...base, rows: [row('hockeystick', 10, 2)], tot: '2026-12-12', previous: [...first.historie, { tot: '2026-11-21', definitie: 'zoekterm-v0', drempel: 5, aantal: 1, top3: 1, top10: 1, top20: 1 }] });
     expect(second.historie).toHaveLength(3);
     expect(comparableHistory(second)).toHaveLength(2);
+  });
+  it('houdt één regel per week, ook bij een handmatige run op een andere dag', () => {
+    const first = summarise({ ...base, rows: [row('hockeystick', 10, 2)], tot: '2026-12-02' });
+    const rerun = summarise({ ...base, rows: [row('hockeystick', 10, 2)], tot: '2026-12-04', previous: first.historie });
+    expect(rerun.historie).toHaveLength(1);
+    expect(rerun.historie[0]?.tot).toBe('2026-12-04');
+    const next = summarise({ ...base, rows: [row('hockeystick', 10, 2)], tot: '2026-12-09', previous: rerun.historie });
+    expect(next.historie).toHaveLength(2);
   });
   it('vervangt een herhaalde week in plaats van te verdubbelen', () => {
     const first = summarise({ ...base, rows: [row('hockeystick', 10, 2)] });

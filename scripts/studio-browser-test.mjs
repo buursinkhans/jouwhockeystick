@@ -168,7 +168,7 @@ for (const [w, h] of [[1440, 900], [1024, 768]]) {
   await page.click('#kp-bar button[data-tab="traffic"]');
   const text = await page.textContent('#kp-body');
   check(/Zoektermen in de top/.test(text) && /minimaal 5 vertoningen/.test(text) && /zoekterm-v1/.test(text), 'zoektermkaart toont bron, drempel en definitie');
-  check(/80% van alle vertoningen/.test(text) && /niet afgekapt/.test(text), 'zoektermkaart toont dekking en dat de lijst niet is afgekapt');
+  check(/80% van alle vertoningen/.test(text) && /niet afgekapt door de API/.test(text), 'zoektermkaart toont dekking en dat de lijst niet is afgekapt');
   check(/niet gevalideerd/i.test(text) && /Technisch, niet gecontroleerd/.test(text), 'zoektermaantallen staan onder "technisch" zolang ze niet gevalideerd zijn');
   check(/tellen niet op/.test(text) && /adidas/.test(text), 'clustertotalen "tellen niet op" en de onbekende termenlijst is zichtbaar');
   const topRow = await cell(page, 'Relevante zoektermen in de top 10', 1);

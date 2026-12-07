@@ -35,7 +35,7 @@ const brandKey = (text: string) => squash(text.toLowerCase().replace(/^the[\s-]+
 const HOCKEY_CONTEXT = /^(hockey\w*|\w*hockeystick\w*|sticks?|\w+sticks?|keeper\w*|scheenbeschermer\w*|mondbeschermer\w*)$/;
 const hasHockeyContext = (words: readonly string[]) => words.some((word) => HOCKEY_CONTEXT.test(word));
 
-type Model = { brand: string; tokens: string[] };
+type Model = { brand: string; tokens: string[]; code: boolean };
 
 export type Matcher = {
   brands: readonly string[];
@@ -51,8 +51,9 @@ export function buildMatcher(catalog: CatalogTerms, config: { ambiguousBrands: r
   for (const { brand, name } of catalog.models) {
     const brandSquash = brandKey(brand);
     const brandWords = new Set(wordsOf(brand));
-    const tokens = wordsOf(name).filter((word) => !brandWords.has(word) && !stop.has(word) && !/^\d{1,4}$/.test(word) && !/^\d+(?:cm|inch)$/.test(word));
-    if (tokens.length >= 2) models.push({ brand: brandSquash, tokens });
+    const tokens = wordsOf(name).filter((word) => word.length > 1 && !brandWords.has(word) &&!stop.has(word) && !/^\d{1,4}$/.test(word) && !/^\d+(?:cm|inch)$/.test(word));
+    // A model code (letters and digits, like ac700 or ckf75) is specific; a name of everyday words ("elite forged") needs its brand.
+    if (tokens.length >= 2) models.push({ brand: brandSquash, tokens, code: tokens.some((t) => /\d/.test(t) && /[a-z]/.test(t)) });
   }
   return { brands, ambiguous: new Set(config.ambiguousBrands.map((b) => brandKey(b))), models };
 }
@@ -92,11 +93,11 @@ export function judge(rawQuery: string, matcher: Matcher): Relevance {
   const found = brandsIn(words, matcher);
   const brandHit = found.length > 0;
 
-  // A specific catalog model (brand plus model name, or a long enough model name alone) is recognised without a hockey word.
+  // A specific catalog model (brand plus model name, or a model code with its name alone) is recognised without a hockey word.
   const modelHit = matcher.models.some((model) => {
     if (!model.tokens.every((token) => words.includes(token))) return false;
     if (found.includes(model.brand)) return true;
-    return !matcher.ambiguous.has(model.brand) && model.tokens.join('').length >= 10;
+    return model.code && !matcher.ambiguous.has(model.brand);
   });
 
   const plainBrand = found.some((brand) => !matcher.ambiguous.has(brand));
@@ -147,12 +148,23 @@ export const QueryPositions = z.object({
     metDrempel: z.number(),
     vertoningenTermen: z.number(),
     vertoningenTotaal: z.number().nullable(),
+    /** Impressions of terms under the threshold (known, not counted). */
+    vertoningenOnderDrempel: z.number().optional(),
+    /** Total minus the impressions of all terms read: anonymised terms. Null when the list was cut off or the total is unknown. */
+    vertoningenGeanonimiseerd: z.number().nullable().optional(),
     rijen: z.number(),
     afgekapt: z.boolean(),
   }),
   historie: z.array(z.object({ tot: z.string(), definitie: z.string(), drempel: z.number(), aantal: z.number(), top3: z.number(), top10: z.number(), top20: z.number() })),
 });
 export type QueryPositions = z.infer<typeof QueryPositions>;
+
+/** Monday of the week of a day (yyyy-mm-dd), the key of the weekly history line. */
+export function weekOf(day: string): string {
+  const date = new Date(`${day}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
+  return date.toISOString().slice(0, 10);
+}
 
 const counts = (rows: readonly { position: number }[]): Counts => ({
   aantal: rows.length,
@@ -213,7 +225,8 @@ export function summarise(input: SummaryInput): QueryPositions {
   };
 
   const historyEntry = { tot: input.tot, definitie: config.definitie, drempel: config.minImpressions, aantal: gemeten.aantal, top3: gemeten.top3, top10: gemeten.top10, top20: gemeten.top20 };
-  const kept = [...(input.previous ?? []).filter((h) => h.tot !== input.tot), historyEntry].slice(-config.historyWeeks);
+  // One line per week: a second run in the same week (a manual rerun) replaces the first.
+  const kept = [...(input.previous ?? []).filter((h) => weekOf(h.tot) !== weekOf(input.tot)), historyEntry].slice(-config.historyWeeks);
 
   return {
     definitie: config.definitie,
@@ -229,6 +242,8 @@ export function summarise(input: SummaryInput): QueryPositions {
       metDrempel: eligible.length,
       vertoningenTermen: terms.reduce((sum, t) => sum + t.impressions, 0),
       vertoningenTotaal: input.totalImpressions,
+      vertoningenOnderDrempel: terms.filter((t) => t.impressions < config.minImpressions).reduce((sum, t) => sum + t.impressions, 0),
+      vertoningenGeanonimiseerd: input.truncated || input.totalImpressions === null ? null : Math.max(0, input.totalImpressions - terms.reduce((sum, t) => sum + t.impressions, 0)),
       rijen: input.rows.length,
       afgekapt: input.truncated,
     },

@@ -187,7 +187,7 @@ export const QUERY_POSITIONS = {
    * Brand names that are also everyday words, places or general sports brands. They count only with a hockey context (a stick or
    * hockey word) or together with a catalog model name. Any other catalog brand counts on its own as a hockey brand.
    */
-  ambiguousBrands: ['adidas', 'nike', 'osaka', 'princess', 'stag', 'ritual', 'reece', 'naked', 'balling', 'korok', 'dita', 'ravi', 'yibbi', 'scoop', 'tk', 'y1', 'csign', 'jdh'],
+  ambiguousBrands: ['adidas', 'nike', 'osaka', 'princess', 'stag', 'ritual', 'reece', 'naked', 'balling', 'korok', 'dita', 'ravi', 'yibbi', 'scoop', 'tk', 'y1', 'csign', 'jdh', 'malik', 'cyclone'],
   /** Words in a catalog model name that say nothing about the model: left out when the model signature is made. */
   modelStopWords: ['hockeystick', 'hockey', 'stick', 'zaalhockeystick', 'veldhockeystick', 'indoor', 'zaal', 'veld', 'junior', 'jr', 'senior', 'sr', 'kinder', 'bow', 'lowbow', 'midbow', 'probow', 'mid', 'low', 'carbon', 'composite', 'hout', 'houten', 'glasvezel', 'zwart', 'wit', 'blauw', 'rood', 'groen', 'roze', 'grijs', 'goud', 'zilver', 'oranje', 'geel', 'paars', 'lichtroze', 'voor', 'de', 'het', 'een', 'en', 'met', 'van'],
 } as const;

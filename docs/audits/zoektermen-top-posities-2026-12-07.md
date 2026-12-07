@@ -17,8 +17,8 @@ Een term telt mee als hij aantoonbaar over hockey of onze producten gaat:
 
 1. een hockeywoord in de term (hockey, stick, zaalstick, keeper, scheenbeschermer, enzovoort);
 2. een merk uit de catalogus dat alleen met hockey wordt geassocieerd (bijvoorbeeld Grays, Brabo);
-3. een specifiek catalogusmodel (merk plus modelnaam, of een lange modelnaam los);
-4. een dubbelzinnig merk alleen met hockeycontext: **adidas, nike, osaka, princess, stag, ritual** en de andere merken in `ambiguousBrands` tellen dus niet los. "osaka" of "adidas schoenen" telt niet, "osaka hockeystick" wel.
+3. een specifiek catalogusmodel: merk plus modelnaam, of een modelcode los (letters en cijfers, zoals ac700 of ckf75). Een modelnaam van gewone woorden ("elite forged", "gold extreme") telt alleen samen met het merk of een hockeywoord, omdat 103 modelnamen in de catalogus los te algemeen zijn;
+4. een dubbelzinnig merk alleen met hockeycontext: **adidas, nike, osaka, princess, stag, ritual, malik, cyclone** en de andere merken in `ambiguousBrands` tellen dus niet los. "osaka" of "adidas schoenen" telt niet, "osaka hockeystick" wel.
 
 De modelherkenning komt uit de catalogus (816 producten bij het bouwen), zodat er geen grote handmatige woordenlijst nodig is. Wat we niet herkennen, telt niet mee en komt (maximaal 25, hoogste vertoningen eerst) in de lijst "Termen die we niet herkennen" voor beoordeling door de eigenaar.
 
@@ -35,11 +35,12 @@ Bron, meetperiode, drempel, definitie, dekking (aantal gelezen termen, termen bo
 - Het script leest in pagina's van 25.000 rijen (`startRow`) tot een pagina minder rijen geeft dan gevraagd. Bij 100.000 rijen stopt het en meldt "afgekapt"; dat staat dan zichtbaar op de kaart. Het wordt nooit stil weggelaten.
 - Een tweede verzoek zonder dimensie geeft het totaal aantal vertoningen. Het aandeel van de gelezen termen daarin is de dekking.
 - Search Console laat **geanonimiseerde zoektermen** weg uit de rijen per term (privacy). Het totaal telt ze wel mee, dus de dekking kan onder de 100% liggen. Dat is een beperking van de bron, geen fout.
+- Het verlies is in drie oorzaken gesplitst en staat zo op de kaart: (1) afkapping door de API (de limiet van 100.000 rijen), (2) geanonimiseerde zoektermen (totaal minus alle gelezen termen; onbekend bij afkapping) en (3) termen onder de drempel (wel gelezen, niet meegeteld). Totaal en termen komen uit twee verzoeken op dezelfde property, met dezelfde periode, hetzelfde zoektype en `dataState: final`, dus ze zijn vergelijkbaar.
 - Wat dit niet kan: de werkelijke dekking per cluster, en termen onder de ~5 vertoningen die Google niet teruggeeft.
 
 ## Historie en vergelijkbaarheid
 
-Elke wekelijkse run voegt één regel toe (`historie`: einddatum, definitie, drempel, aantal, top 3, top 10, top 20), maximaal 52 weken. De workflow `inzicht.yml` haalt eerst het vorige versleutelde bestand op en het script opent het; is het er maar niet leesbaar, dan stopt de run met code 4 en wordt niets overschreven. Een trend vergelijkt alleen weken met dezelfde definitie en drempel: verandert een van beide, dan begint de vergelijking opnieuw. Mislukt alleen het lezen van Search Console, dan blijft de historie behouden.
+Elke wekelijkse run voegt één regel per week toe (een tweede run in dezelfde week, bijvoorbeeld een handmatige, vervangt de eerste) (`historie`: einddatum, definitie, drempel, aantal, top 3, top 10, top 20), maximaal 52 weken. De workflow `inzicht.yml` haalt eerst het vorige versleutelde bestand op en het script opent het; is het er maar niet leesbaar, dan stopt de run met code 4 en wordt niets overschreven. Een trend vergelijkt alleen weken met dezelfde definitie en drempel: verandert een van beide, dan begint de vergelijking opnieuw. Mislukt alleen het lezen van Search Console, dan blijft de historie behouden.
 
 ## Validatie en targets
 
