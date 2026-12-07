@@ -10,6 +10,7 @@ import { writeFileSync } from 'node:fs';
 import {
   awinAdvertiserRaw,
   awinTransactionsRaw,
+  bolOrdersRaw,
   bolRaw,
   bolToken,
   daisyconRaw,
@@ -18,6 +19,7 @@ import {
   tradeTrackerCampaignRaw,
   tradeTrackerRaw,
   tradeTrackerSession,
+  tradeTrackerTransactionsRaw,
 } from '../src/analytics-report/partnerApi';
 import { hogql, readPosthogConfig } from '../src/analytics-report/hogql';
 import { parseSiteClicks, SITE_CLICK_PARTNERS, siteClicksQuery } from '../src/analytics-report/siteClicks';
@@ -27,10 +29,14 @@ import { monthPeriods } from '../src/kpi/months';
 import { awinMoney, bolMoney, daisyconMoney, tradeTrackerCampaignMoney, tradeTrackerMoney, type Money } from '../src/analytics-report/salesMoney';
 import { DAKA_DAISYCON, HOCKEYCITY_TRADETRACKER, JUMBO_DAISYCON, PASSASPORTS_TRADETRACKER, PLUTOSPORT_AWIN } from '../src/lib/retailers';
 import { seal } from '../src/marketing/seal';
+import { readPrevious } from '../src/affiliate/previous';
+import { safeError } from '../src/affiliate/safeError';
+import { summaries, updateRegister, type Source } from '../src/affiliate/register';
+import { lookbackWindow, readAwin, readBol, readDaisycon, readTradeTracker } from '../src/affiliate/transactions';
 
 const DAY = 86_400_000;
 const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
-const why = (e: unknown) => (e instanceof Error ? e.message : 'onbekende fout');
+const why = (e: unknown) => safeError(e);
 
 type Result = Money | { fout: string };
 type PeriodKey = 'vandaag' | 'gisteren' | 'week' | 'vorigeWeek' | 'maand';
@@ -87,6 +93,12 @@ async function perPeriod(
 /** First month with sales figures in KPI Performance; at most the last 15 months are read. */
 const FIRST_MONTH = '2026-10';
 
+/** The days of look-back for the transaction register (configurable; 120 by default, opdracht 05). */
+const lookbackDays = () => {
+  const n = Number(process.env.AFFILIATE_LOOKBACK_DAYS);
+  return Number.isInteger(n) && n >= 30 && n <= 730 ? n : 120;
+};
+
 async function main() {
   const passphrase = process.env.VERKOOP_SLEUTEL;
   if (!passphrase) {
@@ -95,6 +107,12 @@ async function main() {
     return;
   }
   const now = new Date();
+  const previous = readPrevious(process.env.VORIG_VERKOOP, passphrase);
+  if (previous.staat === 'onleesbaar') {
+    process.stderr.write('Vorig verkoopbestand kon niet worden geopend (andere sleutel of beschadigd): niets geschreven, het vorige bestand blijft staan.\n');
+    process.exitCode = 2;
+    return;
+  }
   const months = monthPeriods(now, FIRST_MONTH);
   const ps: Record<string, Period> = { ...periods(now), ...months };
   const tt = tradeTrackerSession();
@@ -161,6 +179,36 @@ async function main() {
     },
   ];
 
+  // The transaction register (opdracht 05): one row per transaction with one set of statuses; a failing network
+  // keeps its previous rows. Decathlon (Odyssey) only gives totals and stays "onbekend".
+  const todayDay = iso(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  // The Daisycon export holds both programmes and bol's token serves every window: ask once, not per shop or chunk.
+  const exportCache = new Map<string, Promise<unknown>>();
+  const daisyconOnce = (w: Period) => {
+    const key = `${w.from}/${w.to}`;
+    if (!exportCache.has(key)) exportCache.set(key, daisyconRaw(w));
+    return exportCache.get(key)!;
+  };
+  let bolTokenOnce: Promise<string> | null = null;
+  const bolAccess = () => (bolTokenOnce ??= bolToken());
+  const sources: Source[] = [
+    { network: 'awin', maxDays: 31, read: async (w) => readAwin(await awinTransactionsRaw(w), { programma: PLUTOSPORT_AWIN.advertiserId, winkel: 'plutosport' }) },
+    { network: 'tradetracker', read: async (w) => readTradeTracker(await tradeTrackerTransactionsRaw(await tt, PASSASPORTS_TRADETRACKER, w), { programma: PASSASPORTS_TRADETRACKER.campaignId, winkel: 'passahockey' }) },
+    { network: 'tradetracker', read: async (w) => readTradeTracker(await tradeTrackerTransactionsRaw(await tt, HOCKEYCITY_TRADETRACKER, w), { programma: HOCKEYCITY_TRADETRACKER.campaignId, winkel: 'hockeycity' }) },
+    { network: 'daisycon', read: async (w) => readDaisycon(await daisyconOnce(w), { programma: DAKA_DAISYCON.programId, winkel: 'daka' }) },
+    { network: 'daisycon', read: async (w) => readDaisycon(await daisyconOnce(w), { programma: JUMBO_DAISYCON.programId, winkel: 'jumbosports' }) },
+    { network: 'bol', read: async (w) => readBol(await bolOrdersRaw(await bolAccess(), w)) },
+  ];
+  // The networks are asked once a day (the morning run), not in the other two daily runs: those reuse the register
+  // and only recompute the summaries. A first run without a previous file always asks.
+  const refresh = process.env.AFFILIATE_REGISTER === '1' || previous.netwerken === null;
+  const run = refresh
+    ? await updateRegister({ previous: previous.register, today: todayDay, lookbackDays: lookbackDays(), sources })
+    : { register: previous.register, netwerken: previous.netwerken ?? { odyssey: 'totalen' as const }, geslaagd: [] as string[], fouten: [] as string[] };
+  // Each network keeps its own "last success" day: a failing network keeps its old day and is shown as not up to date.
+  const laatsteSucces = { ...previous.laatsteSucces, ...Object.fromEntries(run.geslaagd.map((n) => [n, todayDay])) };
+  const affiliate = { versie: 1, gemaakt: now.toISOString(), terugkijken: lookbackDays(), laatsteSucces, vanaf: previous.vanaf && previous.vanaf < lookbackWindow(todayDay, lookbackDays()).from ? previous.vanaf : lookbackWindow(todayDay, lookbackDays()).from, netwerken: run.netwerken, ...summaries(run.register, run.netwerken, todayDay, FIRST_MONTH), register: run.register };
+
   // Shop clicks from PostHog where the network gives none. A failure leaves them unknown.
   let clickError: string | null = null;
   try {
@@ -192,6 +240,8 @@ async function main() {
     maanden,
     gemaakt: new Date().toISOString(),
     periodes: periods(now),
+    affiliate,
+    ...(previous.snapshots === undefined ? {} : { snapshots: previous.snapshots }),
     partners: split,
     noot: 'Inclusief orders die de partner nog moet goedkeuren; afgewezen orders tellen niet. Daka, Jumbo Sports en Decathlon geven zelf geen kliks: bij * staan de winkelklikken die PostHog op de site telt. Die tellen niet mee in het totaal en de totale conversie, omdat netwerken anders meten. Bij Decathlon alleen het aantal verkopen (voorlopig), geen bedragen bij verkopen.',
   };
@@ -204,6 +254,7 @@ async function main() {
       .map(([k, r]) => `${p.naam} (${k}): ${(r as { fout: string }).fout}`),
   );
   if (clickError) failed.push(`PostHog-winkelklikken: ${clickError}`);
+  failed.push(...run.fouten.map((f) => `Transactieregister ${f}`));
   for (const line of failed) process.stderr.write(`${line}\n`);
   if (failed.length) process.exitCode = 2;
 }

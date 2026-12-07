@@ -1,0 +1,84 @@
+# Weekly analyses for the Marketingstudio (opdracht 05): funnels, customer and shop analyses and the growth chances
+# per landing page. Read-only. Writes ONE sealed file (video/studio/state/inzicht.json, sealed with VERKOOP_SLEUTEL) to
+# the branch social-state; the daily figures embed it (like the SEO report), so the scheduled task still copies the
+# same unchanged files. The repository and its logs are public: the log holds one line per analysis (executed and the
+# number of rows, or the error), never a value. Heavy queries run here, weekly or by hand, not in every daily run.
+name: Wekelijkse analyses
+
+on:
+  schedule:
+    - cron: '17 5 * * 1' # Mondays 05:17 UTC, before the Orchestrator and the Weekrapport
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  # Shares the branch with the daily figures and the Publiceerder's record.
+  group: social-state
+  cancel-in-progress: false
+
+jobs:
+  inzicht:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Vorige week ophalen (voor de historie van de zoektermen)
+        run: |
+          if git fetch -q origin social-state && git cat-file -e origin/social-state:video/studio/state/inzicht.json 2>/dev/null; then
+            git show origin/social-state:video/studio/state/inzicht.json > "$RUNNER_TEMP/vorig-inzicht.json"
+            echo "VORIG_INZICHT=$RUNNER_TEMP/vorig-inzicht.json" >> "$GITHUB_ENV"
+          else
+            echo "Geen vorig bestand: de historie begint nu."
+          fi
+      - name: Analyses maken (versleuteld)
+        env:
+          POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}
+          POSTHOG_PROJECT_ID: ${{ vars.POSTHOG_PROJECT_ID }}
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+          VERKOOP_SLEUTEL: ${{ secrets.VERKOOP_SLEUTEL }}
+        # Exit code 2 = written, but one or more analyses failed: save the file anyway, fail the run afterwards.
+        run: |
+          set +e
+          npm run --silent insight:weekly -- "$RUNNER_TEMP/inzicht.json"
+          code=$?
+          echo "code=$code" >> "$GITHUB_ENV"
+          [ "$code" -eq 0 ] || [ "$code" -eq 2 ]
+      - name: Alleen versleuteld?
+        run: |
+          node -e '
+            const f = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+            const allowed = ["versie", "gemaakt", "versleuteld"];
+            const extra = Object.keys(f).filter((k) => !allowed.includes(k));
+            if (extra.length || !f.versleuteld || f.versleuteld.alg !== "PBKDF2-SHA256/AES-256-GCM") {
+              console.error("inzicht.json is niet (alleen) versleuteld; niet opgeslagen."); process.exit(1);
+            }' "$RUNNER_TEMP/inzicht.json"
+      - name: Op social-state zetten
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin social-state; then git checkout -q -B social-state origin/social-state; else git checkout -q -b social-state; fi
+          mkdir -p video/studio/state
+          for attempt in 1 2 3; do
+            cp "$RUNNER_TEMP/inzicht.json" video/studio/state/inzicht.json
+            git add video/studio/state/inzicht.json
+            git diff --cached --quiet && { echo "Geen wijziging."; break; }
+            git commit -q -m "Wekelijkse analyses $(date -u +%F)"
+            git push -q origin social-state && break
+            git fetch -q origin social-state && git reset -q --hard origin/social-state
+            [ "$attempt" -eq 3 ] && { echo "Schrijven lukte niet na 3 pogingen." >&2; exit 1; }
+          done
+      - name: Analyse mislukt?
+        if: env.code == '2'
+        run: |
+          echo "Een of meer analyses mislukten (zie de regels hierboven). Het bestand is wel opgeslagen." >&2
+          exit 1

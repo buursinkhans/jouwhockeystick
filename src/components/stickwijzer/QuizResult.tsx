@@ -28,6 +28,8 @@ import { CheckIcon } from '@/components/ui/icons';
 import { AdviceClick, adviceClickContext, type AdviceClickAnswers } from '@/lib/analytics/adviceContext';
 import { trackEvent } from '@/lib/analytics/track';
 import { Button, ButtonLink } from '@/components/ui/Button';
+import { productPath } from '@/catalog/paths';
+import { AdviceProductClick } from '@/components/catalog/CardClickTracking';
 import { RecommendationCard } from './RecommendationCard';
 import { PartnerLinkNote } from '@/components/ui/PartnerLinkNote';
 import { ShareAdviceButton } from './ShareAdviceButton';
@@ -197,7 +199,9 @@ export function QuizResult({
                   <p className="text-sm font-semibold text-inkt">{roleLead(item.role)}</p>
                 )}
                 <AdviceClick.Provider value={adviceClickContext(item, index + 1, advice.route, trackingAnswers)}>
-                  <RecommendationCard item={item} route={advice.route} />
+                  <AdviceProductClick page="stickwijzer" slug={item.product.slug} brand={item.product.brand} type="stick" checked={!item.product.feedImport} role={item.role} rank={index + 1} productHref={productPath(item.product)}>
+                    <RecommendationCard item={item} route={advice.route} />
+                  </AdviceProductClick>
                 </AdviceClick.Provider>
               </div>
             ))}
@@ -275,7 +279,9 @@ export function QuizResult({
                     key={item.product.slug}
                     value={adviceClickContext(item, advice.results.length + index + 1, advice.route, trackingAnswers)}
                   >
-                    <RecommendationCard item={item} route={advice.route} />
+                    <AdviceProductClick page="stickwijzer" slug={item.product.slug} brand={item.product.brand} type="stick" checked={!item.product.feedImport} role={item.role} rank={advice.results.length + index + 1} productHref={productPath(item.product)}>
+                      <RecommendationCard item={item} route={advice.route} />
+                    </AdviceProductClick>
                   </AdviceClick.Provider>
                 ))}
               </div>

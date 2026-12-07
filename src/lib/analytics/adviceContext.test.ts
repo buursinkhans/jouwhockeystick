@@ -43,7 +43,7 @@ describe('retailer_click with and without an advice', () => {
     retailer: 'bolcom',
     brand: 'Grays',
     productName: 'GR 5000',
-    placement: 'stickwijzer',
+    placement: 'stickwijzer' as const,
     linkType: 'product' as const,
     position: 1,
     offerCount: 3,

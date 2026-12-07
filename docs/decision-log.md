@@ -4261,6 +4261,221 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Wat:** de artikelkolom gaat van 768 naar 896 pixels. Op een breed scherm is de lopende tekst iets groter, en tabellen en de rekenhulp steken aan beide kanten uit tot ongeveer 975 pixels. Tabellen hebben meer witruimte, grotere letters en om en om een lichte achtergrond. In de lengtetabel staan maat, centimeters en links compacter. Op de telefoon verandert alleen de lichte achtergrond per rij. Geen wijziging in tekst, titels of structured data. Geldt voor alle kennisartikelen en blogs en gaat mee met de PR hierboven.
 
+## 2026-12-06 — Seizoensagenda: nieuwe referentie-export met zaal- en schoentermen
+
+**Wat:** twee Google Trends-exports van 2026-12-06 (Nederland, web, alle categorieën, 5 jaar). De eerste is geïmporteerd als referentie: `hockeystick`, `zaalhockeystick`, `zaalstick`, `hockeyschoenen` en `hockeyschoen`. Bestand: `data/trends/referentie-2026-12-06.json`. De seizoensagenda is opnieuw gemaakt met `npm run trends:agenda`, zonder handwerk.
+
+**Gevolg voor de agenda:** de agenda neemt de nieuwste referentie als anker. De nieuwe export is anders bemonsterd dan die van 2026-11-25 (andere periode, andere schaal), dus het jaarpatroon van `hockeystick` verschuift licht: augustus stijgt met 67 punten (was 59), maart met 42 (was 37), september is geen aparte golf meer (was +15) en februari komt als nieuwe, grensgeval-golf binnen (+16, drempel 15). Die februari-golf is een rondingsverschil van één punt en geen nieuw seizoen; lees hem niet als aanleiding om content te verschuiven.
+
+**Wat de termen laten zien (jaargemiddelde per maand uit 2022 tot en met 2025, index tegenover het eigen gemiddelde):**
+- `zaalhockeystick` en `zaalstick`: nul van februari tot en met augustus, stijgen vanaf oktober en pieken in november (ongeveer 6 tot 8 keer het gemiddelde), december nog ruim 2,5 keer. Gelijkenis tussen jaren 0,98. Bevestigt het besluit van 2026-11-25: zaalcontent begin oktober live.
+- `hockeyschoenen`: pieken in augustus (ongeveer 2,3 keer het gemiddelde) en september (1,7 keer), met een tweede, kleinere golf in maart (1,3 keer). Weinig vraag in december en januari. Gelijkenis 0,96, betrouwbaarheid goed. De schoenenvraag volgt dus het veldseizoen, niet de zaal- en cadeaupiek van november (`hockeystick` is dan het hoogst, `hockeyschoenen` ligt op het gemiddelde).
+- `hockeyschoen` (enkelvoud) volgt hetzelfde patroon, klein (tot 12), alleen als richting.
+- Groei: `hockeyschoenen` ongeveer +20 procent in 2025 tegenover 2022 (474 tegen 395, som van de maandindexen over het kalenderjaar); `hockeystick` ongeveer +14 procent (689 tegen 604).
+
+**Schoenen als eigen thema:** tweede export van 2026-12-06 zonder `hockeystick` (`data/trends/schoenen-2026-12-06.json`, thema `schoenen`), zodat de agenda er een eigen thema en voorbereidingsvenster voor geeft. `hockeyschoenen grays` is overal 0 en is weggelaten.
+- `hockeyschoenen` (goed, gelijkenis 0,96) piekt in maart en in augustus tot en met september. Voorbereiden: 4 jan t/m 1 feb (maart) en 6 jun t/m 4 jul (augustus).
+- `hockeyschoenen adidas` en `hockeyschoenen asics` (richting) volgen dat patroon; adidas heeft ook een kleine juni-golf. `hockeyschoenen kind` (richting, gelijkenis 0,65) piekt in maart, mei, augustus en september. `hockeyschoenen nike` is te klein om te lezen.
+- `zaalschoenen hockey` (richting, klein, hooguit 9) piekt in november en december: de schoenvraag voor zaal volgt de zaalstickpiek, maar is veel kleiner. Voorbereiden: 6 sep t/m 4 okt.
+- Groei 2025 tegenover 2022 (som van de maandindexen): `hockeyschoenen` ongeveer +20 procent, `hockeyschoenen asics` ongeveer +43 procent, `hockeyschoenen adidas` ongeveer +7 procent. De termen met `kind` en `zaalschoenen` zijn te klein voor een groeicijfer.
+
+**Bewust niet:** geen wijziging aan `marketing/sites/jouwhockeystick.json`, aan `docs/orchestrator.md` of aan `src/seo/`. Termen uit een referentie-export staan niet als thema in de agenda; daarom is de schoenenvraag apart geëxporteerd.
+
+**Gecontroleerd:** `src/seo`-tests (205 geslaagd). De typecheck meldt alleen ontbrekende afbeeldingen die niets met deze wijziging te maken hebben.
+
+## 2026-12-06 — PostHog: datakwaliteit, winkelklik en herkomst (opdracht 02 van de PostHog-audit)
+
+**Opdracht eigenaar (2026-12-06), met addenda:** verbeter de betrouwbaarheid, privacy en commerciële bruikbaarheid van de bestaande PostHog-metingen, zonder nieuwe architectuur, nieuwe tooling of nieuwe persistente identificatie. Uitgangspunt: de audit (`docs/audits/posthog-2027-*.md`, audit-commit `bda5e6f`). Uitgebreid verslag: `docs/audits/posthog-2027-phase02-results.md`.
+
+**Wat er verandert:**
+- **Privacy:** de zoektekst (`/zoeken?q=…`) en de antwoorden in een gedeeld advies gaan niet meer naar PostHog: elke waarde van een event, ook geneste, wordt vlak vóór het versturen schoongemaakt. Geen autocapture op de zoekpagina. Test met synthetische zoektermen. Simple Analytics laat de waarde van parameters al weg (documentatie van de dienst); niets aan de site nodig. Historische events (72, van 5 dag-bezoekers, 2026-11-04 tot en met 2026-12-03) zijn niet verwijderd: beslisvoorstel in de resultaten. Geen vrije zoektekst in toekomstige SEO-meting. Privacyverklaring niet gewijzigd: de code doet nu wat het besluit van 2026-11-24 zegt.
+- **Winkelklik (`retailer_click`)**: middenklik wordt gemeten (`onAuxClick`), met `clickType`; het contextmenu en lang drukken niet (de browser meldt niet dat de winkel opent). Nieuwe optionele velden: `network`, `page`, `clickType`, `productSlug`, `productType`, `checked`, `priceEur`, `shippingEur`, `shippingKnown`, `totalShownEur`, `isStrictlyLowest`, `lowestTied`. Onbekend is nooit nul of false; vier toestanden van "laagste prijs" (aantoonbaar laagste, gedeeld, aantoonbaar niet, onbekend). Geen wijziging aan de volgorde of de winkelrangschikking.
+- **Herkomst in de partnerlink:** de winkelknop op een productkaart krijgt de pagina voor de plek: `zaalsticks_card_chips` (TradeTracker: `zaalsticks-card-chips`). Andere plekken blijven gelijk. Het verkooprapport leest nu ook de streepjesspelling van TradeTracker en de nieuwe waarden; oude waarden houden hun label, er wordt geen herkomst verzonnen. Maximale lengte en tekens per netwerk zijn niet uit de repository te controleren: controle na livegang.
+- **KPI "Gebruik productvergelijker":** vanaf 2026-12-07 alleen actief gebruik van een vergelijkfunctie (`src/kpi/definitions.ts`): `compare_select`, `compare_open`, `advice_compare_click`, `offer_compare_click`. Een bezoek aan een vergelijkingspagina (`versus_view`, `compare_page_view`) telt niet; die events blijven. De oude lijst blijft voor de dagen ervoor. 2026-12-07 gaat uit van een livegang op 2026-12-06; de werkelijke ingangsdatum is de dag na de livegang en wordt in de handover vastgelegd. Het probleem was classificatie, geen dubbele telling van sessies. `catalog_block_click` en `shoe_filter` blijven bestaan. De reeks springt op 2026-12-07 omlaag.
+- **Oude plekken lezen als één plek:** `productpagina` is `compare_table` en de oude kaartplekken zijn `card_chips` in de KPI-klikken en het Conversie-rapport. PostHog zelf wordt niet herschreven.
+- **Verkeersgroepen:** vijf exclusieve groepen (`development`, `ai_agent`, `technical`, `outside`, `visitor`); transparante query. Twee kapotte filterregels hersteld: de bot-test las `$raw_user_agent`, dat PostHog na verwerking verwijdert (leest nu `$browser`); de dagcijfers lazen `$geoip_country_code`, dat in dit project niet bestaat (nu de tijdzone van de browser). **Geen** regel voor desktop-Chrome, ontbrekende verwijzer, UTC of korte sessies zonder bewijs; het segment direct desktop-Chrome (sinds 2026-12-05) valt al buiten de cijfers via de tijdzone, terwijl eerder hetzelfde type verkeer gewone bezoekers was.
+- **Eigen automatisering:** een browser met `navigator.webdriver` of `jhs-intern` in de user agent telt als intern. Geen eigen proces in de repository opent de live site met JavaScript.
+- **Autocapture:** blijft aan als controle en voor heatmaps, nooit een KPI; niet op de zoekpagina. Individuele vergelijking met `retailer_click`: 45 van 45 binnen 3 seconden bij hetzelfde id.
+- **Kleine punten:** toegestane `placement`-waarden vastgelegd (`RETAILER_PLACEMENTS`), HockeyCity-actielink vervangt `_` in de referentie, eventregister-test, zes bestaande events in code getest, instructie voor eigen apparaten.
+- **Eindbeoordeling (2026-12-06):** een winkel met onbekende verzendkosten is nooit `isStrictlyLowest: true`; waar een ontbrekende prijs of verzending de uitkomst kan veranderen, ontbreekt het veld. Nieuw naast de aantoonbaar laagste totaalprijs: `isLowestShown`, het laagste getoonde bedrag. Regressietests, ook over alle combinaties van prijzen en verzendkosten. De vergelijk-KPI telt alleen gebruik van een functie; een bezoek aan een vergelijkingspagina niet. Uitvoeringsvoorstel voor de 72 events: `docs/audits/posthog-2027-search-data-deletion-proposal.md` (niets uitgevoerd). Validatiequeries gecorrigeerd en getest, met een proefbezoek met een verzonnen zoekterm na de deploy en een vaste plek voor de werkelijke livegang in de handover.
+- **Niet gedaan (buiten scope):** winkelvertoningen per winkel (opdracht 03), nieuwe klik-ID's, nieuwe dashboards, funnels, A/B-tests, session recordings, hernoeming van events.
+
+**Besluiten die nog openstaan voor de eigenaar:** wat er met de 72 events met zoektekst gebeurt (laten staan of verwijderen via support; anonimiseren beschrijft PostHog niet); of de sub-ID met pagina voor alle netwerken goed aankomt (controle na livegang).
+
+## 2026-12-06 — Artikel: zaalhockeyschoenen of gewone indoorschoenen (#131)
+
+**Wat:** `/kennis/zaalhockeyschoenen-of-indoorschoenen` (slug uit de brief, `publishedAt` 2026-11-05), in het thema Hockeyschoenen. Beantwoordt of je een echte zaalhockeyschoen nodig hebt: de zool (indoor, non-marking) en de pasvorm tellen, niet de naam. Legt uit wat non-marking is, hoe je het nagaat (winkel en zaal) en wat de melding "niet bevestigd dat de zool non-marking is" betekent (onze inschatting op de foto, of onbekend). De aantallen komen uit `src/catalog/shoes`. De schoenpagina's en de schoenenwijzer linken vanzelf naar het artikel (`shoeArticles.ts`).
+
+**Bewust niet:** geen "beste schoen", prijzen, maten, voorraad of modelclaims in vaste tekst; geen millimeterregel; geen zaalregels van bonden of zalen (alleen "kan per zaal verschillen"); geen advies bij pijn of blessure; geen herhaling van het stickartikel `veldstick-zaalhockey`, waar het artikel naar linkt.
+
+## 2026-12-06 — Productie bouwt één keer per dag: uitgangspunt voor agents en voor het meten
+
+**Besluit eigenaar (2026-12-06):** Netlify bouwt productie bewust één keer per dag om de kosten te beperken. Een deploy die na een merge niet meteen live staat is geen storing. Dit geldt als uitgangspunt en wordt zonder uitdrukkelijke toestemming van de eigenaar niet gewijzigd.
+
+**Hoe het werkt (al bestaand, besluit 2026-11-08):** `DAILY_BUILD_ONLY=1` laat Netlify een push naar main overslaan; de workflow *Geplande publicatie* bouwt elke ochtend om 04:03 UTC via de build hook als er iets live moet (artikel dat verschijnt, siteaanpassingen op main, verlopen prijzen).
+
+**Gevolgen:**
+- Handmatige deploys, build hooks en het pollen van `version.txt` horen niet bij het werk van een agent. Na een merge: wacht op de eerstvolgende geplande build en controleer dan.
+- Opdracht 02 (PR #389, merge 2026-12-06 18:48 UTC) staat live na de build van 2026-12-07 (verwacht rond 04:05 UTC). De werkelijke tijd wordt na die build vastgelegd in `docs/audits/posthog-2027-phase02-handover.md`, onderdeel 0.
+- **Twee soorten wijzigingen met een verschillende ingangsdatum:** de KPI-definitie en andere rapportcode draaien vanaf de merge (de rapporten lezen main); die ingangsdatum is 2026-12-07 en blijft staan. De metingen in de browser (nieuwe velden op `retailer_click`, schoongemaakte zoek-URL, middenklik) gelden pas vanaf de build. De eerste volle dag met die metingen is **2026-12-08**; 2026-12-07 is een gemengde dag (oude code tot ongeveer 06:05 Nederlandse tijd). Voor validatie telt een dag na de build.
+- Opdracht 03 (winkelvertoningen) wordt op een eigen branch gebouwd en getest en pas gemerged nadat opdracht 02 in productie is gevalideerd. Zo blijft de meetreeks per wijziging te dateren.
+- IndexNow wacht op een push 25 minuten op `version.txt` en geeft dan op. Verbeterpunt, nog niet doorgevoerd: zie het voorstel in de pull request.
+
+## 2026-12-06 — PostHog: winkelvertoningen per knop (opdracht 03)
+
+**Besluit en bouw (gebouwd 2026-12-06, live na de eerste dagelijkse build na de merge; de merge volgt pas als opdracht 02 in productie is gevalideerd):** nieuw event `retailer_impression`: één winkelknop van één winkel is in beeld geweest. Overzicht: `docs/audits/posthog-2027-phase03-results.md` en `-handover.md`.
+
+- **Definitie:** minstens 50% van de knop in beeld, minstens 500 ms aaneengesloten, tabblad op de voorgrond; één gedeelde IntersectionObserver, geen scroll-listener, geen polling. Voorgestelde drempels, geen standaard; `trigger: click` laat zien of ze te streng zijn.
+- **Waar:** in `RetailerLink` en `ShopPromoLink`, de enige componenten die een winkelknop renderen. Zo zijn alle plekken gedekt zonder meting per pagina. Ingeklapte winkels zijn geen knop en tellen pas als ze open en in beeld zijn; een productkaart meldt alleen de getoonde winkel.
+- **Eigenschappen:** dezelfde als `retailer_click`, gebouwd door één functie (`retailerContext`) en met de prijsfeiten uit `clickPriceFor` (opdracht 02); plus `trigger` (`visible` of `click`). Nieuw op beide events: `presentedCount` (gepresenteerde knoppen) en `pricedCount` (winkels met een actuele prijs), want `offerCount` blijft het aantal beschikbare winkels. Geen presentatie-ID: sessie, winkel, product, plek en positie volstaan.
+- **Snelle klik:** een klik voor de 500 ms geeft één vertoning met `trigger: click` vlak vóór de klik, nooit dubbel.
+- **Ontdubbeling:** per paginaweergave één vertoning per winkel, product, plek, positie en getoond bedrag, in het geheugen van de pagina; geen opslag, cookie of ID. Een ander bedrag of een andere positie na een maatkeuze is een nieuwe vertoning.
+- **Bestemming:** alleen PostHog (`POSTHOG_ONLY_EVENTS` in `trackEvent`), niet naar Simple Analytics: geen dubbele registratie en geen extra Simple Analytics-events. In de wachtrij tijdens het laden van PostHog nemen vertoningen hoogstens 30 van de 50 plaatsen in, zodat ze `quiz_start` en klikken niet verdringen.
+- **Schoenwijzer:** `offer_block_view` (plek `schoenwijzer`) ontbrak en staat er nu. De KPI "Prijsvergelijking bekeken" telt die blokken vanaf de livegang mee.
+- **Verkeer:** dezelfde verkeersgroepen en hetzelfde bezoekersfilter op klik en vertoning; het filter is een rapportagefilter, geen bewijs dat elke sessie een mens is. Intern en eigen geautomatiseerd verkeer sturen geen vertoning.
+- **Volume en kosten:** verwacht 1 tot 10 extra events per bezoek (3 als uitgangspunt). De eerste 1.000.000 events per maand zijn gratis bij PostHog (geverifieerd 2026-12-06); bij het verwachte scenario blijft het totaal daaronder tot ongeveer 100.000 bezoeken per maand. Geen extra kosten bij de huidige omvang; geen sampling.
+- **Niet gewijzigd:** rangschikking en prijsvergelijking, SEO, deployment, PostHog-instellingen. De privacyverklaring wel, zie hieronder. Geen presentatie-ID, geen klik-ID, geen nieuwe afhankelijkheid.
+
+**Eindreview en besluiten van de eigenaar (2026-12-06):**
+- **Drempel en registratie:** 50% van de knop en 500 ms aanvaard; vertoningen via zichtbaarheid (`trigger: visible`) en via een klik (`trigger: click`) blijven apart geregistreerd en apart analyseerbaar. Elke verhouding in de queries heeft een eigen teller en noemer; nooit alle klikken gedeeld door alleen de zichtbare vertoningen.
+- **Leesregels:** onder 100 vertoningen of onder 10 klikken is het indicatief; vanaf 100 en 10 voorlopig inzicht; vanaf 500 en 30 beter onderbouwd. Geen statistische significantie; kleine aantallen worden nooit verborgen.
+- **Privacyverklaring, versie 1.11 (2026-12-06):** één zin erbij: "Om onze product- en prijsvergelijking te verbeteren, meten wij onder andere welke winkelaanbiedingen op het scherm zichtbaar zijn en welke links naar webwinkels worden aangeklikt." Geen claim van volledige anonimiteit. Opdracht van de eigenaar, dus geen overtreding van de regel "geen wijziging aan privacytekst zonder expliciete opdracht".
+- **Ontdubbelingssleutel aangescherpt:** de sleutel bevat nu ook verzendkosten, bekende verzendkosten, prijsstand (`isStrictlyLowest`, `lowestTied`) en `pricedCount`. Reden: een zichtbare wijziging van de stand (bijvoorbeeld een nieuwe "laagste totaalprijs") telde eerst niet als nieuwe vertoning. `offerCount`, `presentedCount` en een wissel van lengte of maat zonder ander bedrag staan er bewust niet in. Geen extra events.
+- **Browsertests:** complete stickwijzer- en schoenwijzerflow op de productiebuild met lokaal onderschepte analytics en geblokkeerde partnerhosts; zie `posthog-2027-phase03-results.md`, onderdeel 17. Een verborgen of ingeklapte rij was in die flows niet uitlokbaar (hoogstens twee winkels per advies; de uitklapknop wordt in de UI niet gebruikt).
+- **IndexNow:** besluit van de eigenaar dat de trigger in een aparte PR wordt aangepast, niet in #391. Voorwaarden: IndexNow pas na een geslaagde publicatie van de gewijzigde pagina's, de dagelijkse deployfrequentie blijft gelijk, geen betaalde tooling, geen onnodige polling, geen verlies van indexeringsmeldingen en geen groene run wanneer de vereiste publicatie niet plaatsvond.
+- **Merge:** pas na validatie van opdracht 02 in productie (eerstvolgende dagelijkse build, ongeveer 2026-12-07 04:05 UTC). De werkelijke livegang wordt pas daarna in de handover ingevuld.
+
+## 2026-12-06 — IndexNow alleen na de geplande publicatie, en rood als er niet gepubliceerd is
+
+**Besluit (eigenaar, 2026-12-06):** de trigger van `indexnow.yml` wordt aangepast in een aparte PR, los van de PostHog-opdrachten. De dagelijkse deployfrequentie (decision log 2026-11-08 en 2026-12-06) blijft ongewijzigd.
+
+- **Probleem:** de workflow startte ook bij elke push naar main en wachtte dan tot 25 minuten (50 keer 30 seconden) op `version.txt`. Productie bouwt maar één keer per dag, dus die wachttijd was altijd verloren en eindigde in een melding of waarschuwing met een groene status. Dezelfde workflow eindigde ook groen als een geplande build niet live kwam, terwijl de vereiste publicatie niet had plaatsgevonden.
+- **Nieuw:** alleen `workflow_dispatch`. "Geplande publicatie" start IndexNow na de build met de vorige live commit (uit `version.txt`) en de nieuwe commit. De pagina's die een merge wijzigde, worden zo bij de eerstvolgende geplande publicatie gemeld.
+- **Alleen na een geslaagde publicatie:** staat de commit na 25 minuten niet live, dan faalt de run (rode status, foutmelding) en meldt niets. Eerder was dat een waarschuwing met groene status.
+- **Geen verlies van meldingen:** de volgende geplande publicatie neemt als "vorige live commit" weer de nog oude commit uit `version.txt`, en meldt dus hetzelfde bereik opnieuw. Gaat het mis nadat de site wel live kwam (de run faalt bij het melden zelf), dan kan dat met de hand worden hersteld: *Run workflow* met `before` en `after` ingevuld.
+- **Niet gewijzigd:** deployfrequentie, `netlify.toml`, `DAILY_BUILD_ONLY`, de publicatieworkflow, `scripts/indexnow.ts`, de handmatige modi `changed` en `all`. Geen betaalde tooling, geen nieuwe polling (de bestaande wachtlus draait alleen in de dagelijkse run), geen secrets.
+- **Controle na de merge:** bij de eerstvolgende geplande publicatie die bouwt, moet de run *IndexNow* groen eindigen nadat de commit live staat. Een rode run betekent dat er niets is gemeld en dat de volgende dag dezelfde pagina's opnieuw worden aangeboden.
+- **Betrokken bestanden:** `.github/workflows/indexnow.yml`, `docs/decision-log.md`.
+
+## 2026-12-06 — PostHog: klant-, SEO- en managementinzicht (opdracht 04 van de PostHog-audit)
+
+**Wat:** (1) `product_card_click` meet nu elke productkaart en elk adviesproduct dat zijn pagina opent (`/sticks`, `/zaalsticks`, `/hockeyschoenen`, `/zoeken`, stickwijzer, schoenwijzer), met `productSlug`, `productType`, `brand` en in een advies `adviceRole`; voorheen alleen `/zaalsticks`. (2) `catalog_filter` krijgt bij een formulier `changed`: de veldnamen die de bezoeker veranderde, zodat klaargezette waarden (sticklengte 36,5 en budget 100) niet als keuze tellen. (3) `advice_product_viewed` is een getoond product en geen productinteresse meer (`PRODUCT_INTEREST_EVENTS`); `quiz_*` is de canonieke meting van beide wijzers en `advice_*` nooit erbij op te tellen. (4) KPI-register (`src/kpi/registry.ts`), kanaalindeling en interpretatieniveau, zeven funnels en elf analyses (`src/kpi/intelligence.ts`), overdracht en ontwerp van het Intelligence Center (`docs/spec/marketing-studio-intelligence-center.md`).
+
+**Reden:** de opdracht vroeg om alleen aantoonbare meetgaten te dichten en één definitie per KPI. De drie gaten zijn in de code aangetoond en met een browsertest bevestigd (onaangeroerd formulier: `changed` leeg).
+
+**Belangrijke keuzes:** merkpagina's houden `brand_stick_click` (nooit dubbel); homepage, Black Friday en gerelateerde schoenen krijgen geen kaartklik (geen aantoonbaar gat). Reviews, commissies en strategie komen alleen privé terecht: de repository en de branch `social-state` zijn openbaar. Geen dashboard, geen deployment, geen wijziging aan rangschikking, advieslogica, SEO of privacyverklaring. De queries zijn niet tegen PostHog gedraaid (geen leessleutel); validatie na de eerste dagelijkse build staat in de resultaten.
+
+**Betrokken bestanden:** `src/lib/analytics/{events,cardClick,changedFields}.ts`, `src/components/catalog/{CardClickTracking,FilterTracking,ProductGrid}.tsx`, `src/components/shoes/ShoeResults.tsx`, `src/components/{stickwijzer/QuizResult,schoenenwijzer/ShoeAdviceView}.tsx`, de pagina's `sticks`, `zoeken`, `hockeyschoenen`, `src/kpi/{definitions,registry,intelligence}.ts`, `docs/audits/posthog-2027-phase04-*.md`, `docs/spec/marketing-studio-intelligence-center.md`, `docs/analytics.md`.
+
+## 2026-12-06 — Opdracht 04: aanvullende review van de analytische definities
+
+**Wat:** (1) De funnels F1 tot F7 lezen volgorde strikt (gretige keten, gelijke tijdstempels in volgorde) en scheiden "bereikt na instap" van "strikt chronologische conversie"; ze bestaan als HogQL en als testbare referentie. (2) Q01 tot Q11 gecorrigeerd (kanaal bij UTM van Google en AI, productSlug, onbekende positie, adviesproduct versus aanbodblok, route alleen bij afronding, filtered_product_view geen bewijs van een keuze, directe versus ondersteunde zoekconversie, verband in tijd bij de lengtehulp, eerste waarneming per eigenschap, mogelijke meetafwijking). (3) Standaard-ingangsdatum voor vertoningen 2026-12-08. (4) Financiële definities: winkelomzet, eigen productverkopen, affiliatecommissie, eigen omzet, directe kosten en operationeel resultaat apart; AFF-04 vervangen. (5) Acht primaire management-KPI's (eigenaar). (6) De Studio wordt gericht uitgebreid in bestaande tabbladen; vertrouwelijke strategische acties blijven privé, GitHub-issues alleen voor technische taken; JSON-import blijft de voorkeur voor ChatGPT-reviews.
+
+**Reden:** review van ChatGPT op de resultaten, handover en spec van opdracht 04. De eerste funnelversie liet een zoekactie met eigen resultaat en een gelijktijdige vertoning en klik uit de keten vallen, en las de volgorde van verplichte stappen niet.
+
+**Belangrijke keuze:** geen live HogQL-validatie geclaimd; de queries zijn niet tegen PostHog gedraaid. Geen nieuwe tracking en geen brede refactoring.
+
+**Betrokken bestanden:** `src/kpi/{intelligence,registry}.ts` en tests, `docs/audits/posthog-2027-phase04-{results,handover}.md`, `docs/spec/marketing-studio-intelligence-center.md`.
+
+## 2026-12-07 — Marketingstudio: Management Overview, affiliatestatussen en weekanalyses (opdracht 05)
+
+**Wat:** (1) Het tabblad KPI krijgt als Overzicht acht compacte rijen in twee groepen (Google-vertoningen, Google-klikken, relevante sessies, organische sessies; winkelklikken, commerciële sessieconversie, goedgekeurde affiliateverkopen en -commissies), met verschil, trend, bronactualiteit, kwaliteitslabels en verdieping, in de perioden 14, 30 en 90 dagen, maand, kwartaal en jaar. (2) `src/kpi/registry.ts` is de enige bron van de definities; de Studio leest ze uit een gegenereerd bestand en een test faalt bij afwijking. (3) Een validatiepoort: geen getal uit een bron die niet gevalideerd is; de statussen staan in het register en veranderen alleen in een gecontroleerde commit. (4) Een versleuteld transactieregister per affiliatetransactie met vier statussen, uitbetaald apart, 120 dagen terugkijken (instelbaar), één keer per dag naar de netwerken. (5) Private maandsnapshots met het origineel, de actuele stand en de correcties. (6) Wekelijkse analyses en zes SEO-kanscategorieën per pagina, versleuteld. (7) Een handmatige workflow *Querycontrole* die alleen aantallen rijen logt. (8) De opschoonworkflow controleert ook `seo.json` en `inzicht.json`.
+
+**Reden:** de eigenaar wil één omgeving waarin hij in vijf minuten ziet hoe het gaat, zonder dat een nog niet gecontroleerde query als managementcijfer gaat gelden. Goedgekeurd is niet uitbetaald, en gedeeltelijke netwerkdekking is nooit een volledig resultaat.
+
+**Belangrijke keuzes en afwijkingen van het ontwerp:** bol.com levert volgens zijn eigen documentatie wel een status per bestelregel (het ontwerp zei totalen); Odyssey (Decathlon) levert alleen totalen en blijft onbekend. Statustabel en paginatabel staan in KPI › Omzet en KPI › Traffic, niet in de tabbladen Verkoop en SEO. Geen nieuwe events, geen wijziging aan de site, SEO, rangschikking, advieslogica, Netlify of het deploymentbeleid. `COMPARISON_DEFINITION_FROM` is niet gewijzigd: de livegang is nog niet vastgesteld (productie draait op de build van 2026-12-05). Geen reviewimport of actieagenda (fase 06).
+
+**Betrokken bestanden:** `src/kpi/{registry,studioRegistry,snapshots,insight,queryCheck,shopQueries,intelligence,data}.ts`, `src/affiliate/*`, `src/seo/pageOpportunities.ts`, `social/studio/{kpi-overview,kpi-registry,kpi,kpi-tab}.js` en `index.html`, `scripts/{daily-sales,daily-metrics,monthly-snapshot,weekly-insight,query-check,build-studio-registry}.ts`, `.github/workflows/{dagcijfers,inzicht,querycontrole}.yml`, `.github/scripts/social-state-check.mjs`.
+
+## 2026-12-07 — Eindreview fase 05: validatiepoort, bestellingen, zegel en foutberichten
+
+**Wat:** (1) `uitgevoerd` toont geen getal meer: alleen `gevalideerd` en `bestaand` zijn managementcijfers; technisch berekende resultaten staan alleen in een afgescheiden technische validatieweergave. De poort zit in de berekening zelf, dus ook in kaarten, trend, targets, SEO-kanslabels en financiële tabellen. (2) Een status geldt voor één definitieversie (`voorVersie`): bij een gewijzigde definitie is de KPI vanzelf niet gevalideerd. Daardoor zijn relevante sessies, winkelklikken en commerciële sessieconversie (verkeersfilter en middenklik van 2026-12-06) niet gevalideerd tot een persoon ze controleert. (3) Het transactieregister onderscheidt regels en bestellingen; een verkoop is een bestelling. bol.com's "goedgekeurd voor uitbetaling" is *betaalproces gestart* en geen uitbetaald; negatieve correcties tellen niet als verkoop. (4) Een netwerk dat uitvalt of dagen geleden slaagde geeft "niet volledig actueel" met zijn laatste succes; de vorige gegevens blijven staan. (5) Een onleesbaar vorig verkoopbestand wordt nooit vervangen door een leeg bestand (de run schrijft dan niets), en het origineel van een snapshot heeft een zegel. (6) Foutberichten in de nieuwe scripts bewaren alleen onze eigen tekst tot en met de HTTP-status.
+
+**Reden:** eindreview van de eigenaar op PR #395. `uitgevoerd` met een getal wekte de indruk van een managementcijfer; de oude `bestaand`-status gold voor elke definitieversie; `approvedForPayment` was als uitbetaald gelezen; een foutbericht van een netwerk kon antwoordtekst in het openbare log zetten.
+
+**Belangrijke keuze:** geen ingangsdata of meetmomenten aangenomen: productie draait nog op de build van 2026-12-05 en de meetmomenten blijven "nog niet vastgesteld". Op de dag van de livegang tonen daardoor maar twee van de acht rijen een getal (Google); dat is bedoeld.
+
+**Betrokken bestanden:** `src/kpi/{registry,snapshots,studioRegistry}.ts`, `src/affiliate/{transactions,register,previous,safeError}.ts`, `social/studio/{kpi,kpi-overview,kpi-tab}.js`, `scripts/{daily-sales,daily-metrics,weekly-insight,monthly-snapshot}.ts`, `src/kpi/queryCheck.ts`, tests, `docs/audits/posthog-2027-phase05-{results,handover}.md`.
+
+## 2026-12-07 — Ingebruikname fase 02 t/m 05: eerste echte runs
+
+**Wat:** #394 en #395 zijn gemerged (08:40 en 08:45 UTC). Productie draait nog op de build van 2026-12-05: er is op 2026-12-07 nog geen run van *Geplande publicatie* geweest (de scheduler start hem op wisselende tijden). Daarom zijn de livegang, de eerste volle meetdag, `MEASUREMENT_MOMENTS` en `COMPARISON_DEFINITION_FROM` **niet gewijzigd**. De workflows *Dagcijfers* (twee keer), *Wekelijkse analyses* en *Querycontrole* zijn gedraaid. De eerste echte run vond drie fouten in onze eigen queries, alle HTTP 400 van PostHog: `substring` met twee argumenten in de kanaaluitdrukking (organische sessies, Q01, Q02), een niet-gegroepeerde kolom in Q11, en Q10 als zeventien losse scans die HTTP 504 gaven. Gecorrigeerd in een aparte PR: `substring(…, 5, 200)`, Q11 op de alias van de dag, Q10 als één scan die alleen de eerste en laatste dag toont, en de handmatige querycontrole toont bij HTTP 400 alleen het veld `detail` van PostHog.
+
+**Reden:** een technisch geslaagde query is nog geen gevalideerde KPI; de validatiestatussen zijn niet gewijzigd. De funnels met `groupArrayIf` en lambda's, en de winkelanalyses, werden wel aanvaard.
+
+**Belangrijke keuzes:** geen telling per netwerk in het openbare log (de inhoud van het transactieregister is alleen in de privé Studio te lezen); de back-up van de private Studio staat buiten de repository; de Studio is niet gepubliceerd. Rapport: `docs/audits/posthog-2027-ingebruikname.md`.
+
+**Betrokken bestanden:** `src/kpi/{intelligence,queryCheck}.ts` en tests, `scripts/query-check.ts`, `docs/audits/posthog-2027-phase04-handover.md`, `docs/audits/posthog-2027-ingebruikname.md`.
+
+## 2026-12-07 — acceptatietest Marketingstudio: periode, targets, validatiepoort en bronactualiteit
+
+**Wat:** Eén periodedefinitie voor de hele KPI-tab (14, 30, 90 dagen, maand, vorige maand, kwartaal, vorig kwartaal, jaar); targets per periode uit de maandtargets (absoluut tijdsevenredig, percentage nooit verlaagd); kolommen Werkelijk, Target, Vorige periode, Ontwikkeling, Realisatie en Status; per kaart één oorzaak in plaats van "Niet beoordeeld"; de vier engagement-KPI's (ENG-01 t/m ENG-04) in het register als niet gevalideerd; Google CTR (SEO-07) apart van de gemiddelde positie (SEO-08); positie per dag in de dagcijfers; tabel "Stand van de data" met laatste meetdag, bestand en Studio-kopie; vaste KPI-balk onder de hoofdnavigatie.
+
+**Reden:** De eerste acceptatietest liet zien dat 14, 30 en 90 dagen in de oudere kaarten stil "Deze maand" rekenden, dat "Verschil" ontwikkeling en targetrealisatie door elkaar liet lopen, en dat de poort niet gold voor KPI's zonder registerregel. Zie `docs/audits/marketing-studio-acceptatie-2026-12-07.md`.
+
+**Belangrijke keuze:** SEO-07 (CTR) staat als bestaand voor v1, net als SEO-02 en SEO-06, omdat de formule sinds KPI Performance ongewijzigd is. Dat is een voorstel aan de eigenaar, geen nieuwe controle. Geen enkele andere status is gewijzigd. De top 10 en top 3 van relevante zoektermen zijn niet gebouwd: de woordenlijst en drempel moet de eigenaar vaststellen.
+
+## 2026-12-07 — zoektermen in de top 3, 10 en 20 (definitie zoekterm-v1)
+
+**Wat:** Wekelijkse analyse uit Search Console van relevante zoektermen in de top 3, 10 en 20 (laatste 28 beschikbare dagen, minimaal 5 vertoningen, elke term één keer, cumulatief, plus positiegroepen), met eigen merk apart, clusters die niet optellen, een lijst van maximaal 25 onbekende termen ter beoordeling, dekking en afkapping, en een historie die alleen met dezelfde definitie en drempel vergelijkt. Nieuwe registerregels SEO-09, SEO-10 en SEO-11 (niet gevalideerd) en een kaart op het tabblad Traffic.
+
+**Reden:** De top 10 en top 3 stonden sinds de vorige opdracht als "nog niet gemeten". Relevantie is aangetoond via hockeywoorden, hockeymerken en catalogusmodellen; algemene merken (adidas, nike) en dubbelzinnige plaatsnamen (osaka) tellen niet zonder hockeycontext.
+
+**Belangrijke keuzes:** De targets voor top 3 en top 10 zijn niet gewijzigd en er is geen target voor top 20; er is geen nulmeting tot de eerste run. De poort is niet versoepeld. Geen nieuwe tooling, database, events of deploys. Details: `docs/audits/zoektermen-top-posities-2026-12-07.md`.
+
+**Betrokken bestanden:** `src/seo/{queryPositions,seoConfig}.ts` en test, `scripts/weekly-insight.ts`, `.github/workflows/inzicht.yml`, `src/kpi/{insight,registry}.ts`, `social/studio/{kpi,kpi-tab,kpi-registry}.js`, `scripts/studio-browser-test.mjs`.
+
+## 2026-12-07 — fase 06: AI Management Review en actiemanagement in de Marketingstudio
+
+**Wat:** In KPI, Overzicht: pakket voor ChatGPT samenstellen (alleen vrijgegeven, geaggregeerde gegevens, preview, handmatig kopiëren), JSON-review importeren met validatie en preview, reviews en acties opslaan in de Studio-database (collecties `reviews` en `acties`), actielijst met negen statussen, evaluatievoorstel dat de eigenaar bevestigt, eerdere reviews terugleesbaar en een eenvoudig managementritme. Bestanden: `social/studio/kpi-review.js` en `kpi-review-tab.js`.
+
+**Reden:** De eigenaar wil een doorlopende managementcyclus met bestaande abonnementen (ChatGPT, Claude) zonder nieuwe tooling, AI-API, database, events, agents of deployments. Handmatige overdracht is bewust gekozen; automatisering is niet aantoonbaar eenvoudiger of goedkoper.
+
+**Belangrijke keuzes:** Reviewmodel versie 1 behouden, alleen optionele velden toegevoegd. Eén browservalidator in plaats van Zod. Eerst acties, daarna de review schrijven (geen transacties beschikbaar). De validatiepoort is niet omzeild en geen status gewijzigd. De collectie `ideeen` is niet hergebruikt. Socialmedia-informatie is niet opgenomen. De declaratie van de pagina moet bij de publicatie worden uitgebreid met `reviews` en `acties` (lezen admin, schrijven owner). Details: `docs/spec/marketing-studio-ai-management-review.md`.
+
+**Betrokken bestanden:** `social/studio/{kpi-review,kpi-review-tab,kpi-tab}.js`, `social/studio/index.html`, `src/kpi/studioReview.test.ts`, `scripts/studio-browser-test.mjs`, `docs/spec/marketing-studio-ai-management-review.md`, `docs/audits/posthog-2027-phase06-{results,handover}.md`.
+
+## 2026-12-07 — WIN-02 Winkelklikken gevalideerd voor v2
+
+**Besluit (eigenaar):** WIN-02 krijgt de status `gevalideerd` voor definitieversie v2 (middenklik en bezoekersfilter van 2026-12-06).
+
+**Controle door de eigenaar:** een PostHog-telling van `retailer_click` met hetzelfde bezoekersfilter (tijdzone Amsterdam, zelfde query als `src/kpi/data.ts`) naast de Studio. 22 nov t/m 5 dec: 25 in beide; 8 nov t/m 21 nov: 19 in beide. Het getal blijft een ondergrens (blokkers en het contextmenu worden niet gemeten) en zegt niets over aankopen.
+
+**Gevolg:** WIN-02 toont een getal in het Overzicht en komt in het managementpakket. Alleen WIN-02 is gewijzigd; CON-01 en de overige KPI's blijven `niet_gevalideerd` tot hun eigen controle. Een latere wijziging van de definitie zet de status vanzelf terug. De Studio toont de wijziging pas na een nieuwe publicatie van `kpi-registry.js`.
+
+**Betrokken bestanden:** `src/kpi/registry.ts`, `social/studio/kpi-registry.js` (gegenereerd), `src/kpi/studioOverview.test.ts`.
+
+## 2026-12-07 — Dagcijfers op logischer momenten en een waarschuwing bij oude cijfers
+
+**Aanleiding:** de geplande runs van Dagcijfers kwamen te laat of werden door GitHub overgeslagen (6 dec: geen ochtendrun; 7 dec: eerste geplande run om 15:53 UTC). Daardoor stond er in de Studio een kopie van de avond ervoor, met PostHog twee dagen achter. Er was geen enkele geplande run mislukt.
+
+**Besluit (eigenaar):** geen extra moment erbij, maar logischer tijden. De workflow draait nu om 03:17 en 13:17 UTC (04:17 of 05:17 en 14:17 of 15:17 Amsterdamse tijd), ruim vóór de kopieën van Dagbericht om 07:03 en 17:03, en niet op de drukke hele en halve uren. De drie oude tijden (04:31, 14:31, 15:31 UTC) vervallen. De ochtendrun blijft degene die ook de affiliateregister bijwerkt (`AFFILIATE_REGISTER`).
+
+**Waarschuwing:** bovenaan het tabblad KPI toont de Studio een duidelijke melding als het bestand ouder is dan 20 uur of de kopie ouder dan 16 uur (het langste normale gat is de nacht). De melding noemt wanneer het bestand en de kopie zijn gemaakt en dat de laatste dagen kunnen ontbreken. Ontbreekt de tijd van het bestand, dan waarschuwt de Studio ook; een onbekende kopie alleen niet.
+
+**Gevolg:** geen extra runs, geen extra kosten, geen wijziging in de cijfers of validatiestatussen. De Studio toont de melding pas na een nieuwe publicatie van `kpi.js`, `kpi-tab.js` en `index.html`. De workflow-tijden gelden direct na de merge.
+
+**Betrokken bestanden:** `.github/workflows/dagcijfers.yml`, `social/studio/{kpi,kpi-tab}.js`, `social/studio/index.html`, `src/kpi/studioAcceptance.test.ts`, `src/affiliate/workflow.test.ts`, `scripts/studio-browser-test.mjs`, `docs/marketing/dagbericht.md`.
+
+## 2026-12-07 — GRO-01, CON-01 en SEO-01 gevalideerd, Brave als zoekmachine, livegang vastgelegd
+
+**Besluit (eigenaar):** GRO-01 (v3), CON-01 (v2) en SEO-01 (v2) krijgen de status `gevalideerd`. De eigenaar bevestigde Google-klikken en gemiddelde positie (SEO-06, SEO-08) tegen Search Console; de overige controlegetallen zijn op 2026-12-07 uit PostHog gelezen in een sessie met toegang, en door de eigenaar goedgekeurd met het openen van deze pull request.
+
+**Controlegetallen (22 nov t/m 5 dec, Amsterdamse dagen, groep visitor):**
+- GRO-01: 107 relevante sessies. Een onafhankelijke telling (`uniqIf` over de pageviews) en de som van de dagen uit `src/kpi/data.ts` geven hetzelfde getal.
+- CON-01: 16 van de 107 sessies hebben een winkelklik (15,0%). De 25 winkelklikken in die periode zijn gelijk aan de controle van WIN-02.
+- SEO-01: onafhankelijk Google 35, DuckDuckGo, Ecosia, Yahoo en Brave samen 6, Bing 0, samen 41. De bestaande query gaf 40, omdat Brave niet als zoekmachine werd herkend.
+
+**Brave:** `OTHER_SEARCH` in `src/kpi/intelligence.ts` en de kanaalindeling in `src/analytics-report/conversion.ts` herkennen nu ook `brave`. De definitie van SEO-01 is daarmee v2 (de status is voor v2 gegeven). Het verschil is één sessie in twee weken.
+
+**Livegang:** `version.txt` toonde op 2026-12-07 de commit `de3f30d`, gebouwd om 13:38 UTC. Die bevat #389, #391 en #393. De eerste volle meetdag is 2026-12-08. `COMPARISON_DEFINITION_FROM` staat daarom op 2026-12-08 (was 2026-12-07) en de meetmomenten van fase 02, 03 en 04 zijn ingevuld met livegang 2026-12-07T13:38:06Z. Een eerste waargenomen event is er nog niet: `compare_select`, `compare_open`, `advice_compare_click` en `retailer_impression` kwamen op 2026-12-07 om 15:15 UTC nog niet voor in PostHog.
+
+**Niet gewijzigd:** ENG-01 t/m ENG-04 blijven `niet_gevalideerd` (te weinig data: 5 gestarte wijzers in twee weken, en de nieuwe events zijn nog niet waargenomen). Ook SEO-08 t/m SEO-11, AFF-01 en AFF-02 en alle analysequeries blijven zoals ze waren.
+
+**Open punt:** het register noemt voor ENG-02 en ENG-03 de events `quiz_start` en `quiz_complete`, de dagquery in `src/kpi/data.ts` telt `advice_started` en `advice_completed`. In de gecontroleerde periode zijn de aantallen gelijk. De afwijking moet worden rechtgezet vóór ENG-02 en ENG-03 worden gevalideerd.
+
+**Betrokken bestanden:** `src/kpi/{registry,intelligence,definitions}.ts`, `src/kpi/intelligence.test.ts`, `src/analytics-report/conversion.ts`, `social/studio/kpi-registry.js` (gegenereerd).
+
 ## 2026-12-06 — Artikel "Wanneer zijn je hockeyschoenen versleten?" (#132)
 
 - **Wat:** kennisartikel `hockeyschoenen-versleten` (publicatiedatum 2026-11-06 uit de brief), geregistreerd in `src/content/index.ts` en het thema Hockeyschoenen. De schoenpagina's linken er via `shoeArticles.ts` automatisch naartoe.

@@ -1,5 +1,8 @@
 import type { AdviceRoute } from '@/advice-engine/answers';
 import type { ResultRole } from '@/advice-engine/types';
+import type { ComparePlacement, RetailerNetwork, RetailerPlacement } from '@/lib/retailers';
+import type { ShopPage } from './shopPage';
+import type { ClickType } from './retailerClick';
 
 /**
  * Keuzehulp funnel events (implementation spec §10). The spec also lists
@@ -26,6 +29,79 @@ export type AdviceAnalyticsEvent = {
   timestamp: string;
 };
 
+/**
+ * What a shop button says about its place and what the visitor saw there. The one shape behind both
+ * `retailer_click` and `retailer_impression` (decision log 2026-12-06, opdracht 03), so a click and the
+ * impression it belongs to can be matched on the same properties.
+ */
+export type RetailerCommercial = {
+    retailer: string;
+    brand: string;
+    productName: string;
+    placement: RetailerPlacement;
+    /** Direct product page or a search; 'actie' = a shop's action or sale page (/black-friday-hockey). */
+    linkType: 'product' | 'search' | 'actie';
+    /**
+     * Added 2026-12-06; absent on older clicks. The affiliate network behind the shop ('bol_partner',
+     * 'tradetracker', 'awin', 'daisycon', 'odyssey'), the kind of page the link sits on, and how it was
+     * activated (a middle-button click is only reported since this date; the context menu never).
+     */
+    network?: RetailerNetwork;
+    page?: ShopPage;
+    /**
+     * Added 2026-12-06: the product behind the click ('stick' and 'schoen' with its slug, 'actie' for a
+     * shop's action page without one), whether we checked it by hand, and what the visitor saw at that
+     * shop at that moment. Amounts only when a current price was on screen; `shippingEur` only when the
+     * shipping is known (`shippingKnown`; false = `totalShownEur` is the price alone), so unknown is
+     * never zero. `isStrictlyLowest`: true = provably the strictly lowest total, false = provably not,
+     * absent = unknown; `lowestTied`: another shop has exactly the same lowest total. `isLowestShown`: the
+     * amount on screen was the lowest shown (a shop with unknown shipping shows its price alone), which says
+     * nothing about the real total.
+     */
+    productSlug?: string;
+    productType?: 'stick' | 'schoen' | 'actie';
+    checked?: boolean;
+    priceEur?: number;
+    shippingEur?: number;
+    totalShownEur?: number;
+    shippingKnown?: boolean;
+    isStrictlyLowest?: boolean;
+    lowestTied?: true;
+    isLowestShown?: boolean;
+    /** In "Waar te koop": place in the sorted list (1 = top), number of shops, and whether an amount was shown. */
+    position?: number;
+  offerCount?: number;
+    /**
+     * Added 2026-12-07 (opdracht 03), next to `offerCount` (the shops that have this product): how many shop
+     * buttons the block showed when the event was sent (a product card shows one of several; a folded block
+     * shows the rows that are open), and how many shops had a current price in the lengths compared. These
+     * three are different numbers: available, presented, with a price. Absent on older clicks.
+     */
+    presentedCount?: number;
+    pricedCount?: number;
+    priceShown?: boolean;
+    /**
+     * Only for a click inside a stickwijzer advice (2026-11-11): the role key
+     * and the place of the clicked stick in the advice, the route and two
+     * answers (budget band, reason for a new stick). Absent elsewhere, so
+     * older reports keep working. `position` stays the place of the shop.
+     */
+    adviceRole?: ResultRole;
+    /**
+     * True when this stick page was opened from a result of the search in the
+     * header earlier in the same visit (2026-11-24, see searchContext.ts).
+     * Absent elsewhere. Says nothing about what was typed.
+     */
+    fromSearch?: boolean;
+    adviceRank?: number;
+    /** A shoe with a price segment (2026-12-04): its segment and group. Absent for sticks and shoes without one. */
+    segment?: 'instap' | 'midden' | 'top';
+    group?: 'senior' | 'junior';
+    adviceRoute?: AdviceRoute;
+    budgetBand?: string;
+    replacementReason?: string;
+};
+
 export type AnalyticsEvent =
   | {
       name: 'quiz_start';
@@ -48,39 +124,22 @@ export type AnalyticsEvent =
       replacementReason?: string;
     }
   | { name: 'interest_submit'; source: string; hasProductSlug: boolean }
-  | {
+  | ({
       name: 'retailer_click';
-      retailer: string;
-      brand: string;
-      productName: string;
-      placement: string;
-      /** Direct product page or a search; 'actie' = a shop's action or sale page (/black-friday-hockey). */
-      linkType: 'product' | 'search' | 'actie';
-      /** In "Waar te koop": place in the sorted list (1 = top), number of shops, and whether an amount was shown. */
-      position?: number;
-      offerCount?: number;
-      priceShown?: boolean;
+      /** How the link was activated; see ClickType. Absent on clicks from before 2026-12-07. */
+      clickType?: ClickType;
+    } & RetailerCommercial)
+  | ({
+      name: 'retailer_impression';
       /**
-       * Only for a click inside a stickwijzer advice (2026-11-11): the role key
-       * and the place of the clicked stick in the advice, the route and two
-       * answers (budget band, reason for a new stick). Absent elsewhere, so
-       * older reports keep working. `position` stays the place of the shop.
+       * Added 2026-12-07 (opdracht 03). One button of one shop was on screen: at least half of it for at
+       * least half a second, with the page in the foreground. Same properties as retailer_click, taken
+       * from the same place, so the two can be counted per shop and per position. 'visible' = seen that
+       * long; 'click' = the visitor clicked before that (a click implies the button was on screen), so
+       * every click has its impression. PostHog only: it is not sent to Simple Analytics.
        */
-      adviceRole?: ResultRole;
-      /**
-       * True when this stick page was opened from a result of the search in the
-       * header earlier in the same visit (2026-11-24, see searchContext.ts).
-       * Absent elsewhere. Says nothing about what was typed.
-       */
-      fromSearch?: boolean;
-      adviceRank?: number;
-      /** A shoe with a price segment (2026-12-04): its segment and group. Absent for sticks and shoes without one. */
-      segment?: 'instap' | 'midden' | 'top';
-      group?: 'senior' | 'junior';
-      adviceRoute?: AdviceRoute;
-      budgetBand?: string;
-      replacementReason?: string;
-    }
+      trigger: 'visible' | 'click';
+    } & RetailerCommercial)
   | {
       /** A link to a shoe brand page (2026-12-04): a brand card on /hockeyschoenen or "Meer merk-schoenen" on a model page. */
       name: 'shoe_brand_card_click';
@@ -97,7 +156,7 @@ export type AnalyticsEvent =
   | {
       /** The "Waar te koop" block came into view (once per page view and placement). */
       name: 'offer_block_view';
-      placement: string;
+      placement: RetailerPlacement;
       offerCount: number;
       /** Shops in the block with a current price. */
       pricedCount: number;
@@ -120,6 +179,13 @@ export type AnalyticsEvent =
       budget?: string;
       bow?: string;
       brand?: string;
+      /**
+       * Added in opdracht 04 (2026-12-06), on `source: 'form'` only: the names of the fields the visitor changed
+       * on the form, comma separated, empty when none ("Toon sticks" on the values the form opened with, such as the
+       * preselected length and budget). The other fields were filled in already, not chosen. Names only, no values.
+       * A merkknop click is always a choice. Absent on events from before this date: unknown, not "none".
+       */
+      changed?: string;
     }
   | {
       /**
@@ -170,14 +236,26 @@ export type AnalyticsEvent =
     }
   | {
       /**
-       * A click on a stick card that opens its page (2026-11-09). Position in
-       * the list as shown (1 = top); `filtered` = on a filtered list.
+       * A click on a card or an advised product that opens its own page: the one event for "active product
+       * interest" (2026-11-09 on /zaalsticks; extended in opdracht 04, 2026-12-06). `page` is the list the card
+       * sits in: 'zaalsticks', 'sticks', 'hockeyschoenen' (the overview, the brand pages and the price
+       * ladders), 'zoeken' (the results on /zoeken, sticks and shoes in their own list) or, for an advised
+       * product, 'stickwijzer' or 'schoenwijzer'. Position in the list as shown (1 = top; in an advice its
+       * place in the advice). `filtered` = on a filtered list. A product that was only shown (a card in view, an
+       * advised product) is not interest: that is `advice_product_viewed` or nothing, never this event.
+       * Brand pages under /merken keep `brand_stick_click`, so a click is never counted twice. Opdracht 04
+       * added `productSlug`, `productType`, `brand` and `adviceRole`; older clicks have none of them.
        */
       name: 'product_card_click';
-      page: 'zaalsticks';
+      page: 'zaalsticks' | 'sticks' | 'hockeyschoenen' | 'zoeken' | 'stickwijzer' | 'schoenwijzer';
       position: number;
       checked: boolean;
       filtered: boolean;
+      productSlug?: string;
+      productType?: 'stick' | 'schoen';
+      brand?: string;
+      /** Only in an advice: the role of the advised product ('best_match' and so on, the same keys as on retailer_click). */
+      adviceRole?: string;
     }
   | {
       /** "Vergelijk deze stick" ticked or unticked on a card (2026-11-09); count = sticks selected after it. */
@@ -259,7 +337,7 @@ export type AnalyticsEvent =
        * placement 'productpagina' or 'schoenpagina'.
        */
       name: 'offer_compare_click';
-      placement: string;
+      placement: ComparePlacement;
       offerCount: number;
     }
   | {

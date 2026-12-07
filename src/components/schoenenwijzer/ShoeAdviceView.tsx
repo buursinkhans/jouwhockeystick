@@ -1,7 +1,10 @@
 'use client';
 
 import Link from 'next/link';
+import { AdviceProductClick } from '@/components/catalog/CardClickTracking';
+import { OfferBlockView } from '@/components/offers/OfferBlockView';
 import { OfferRows } from '@/components/offers/OfferRows';
+import { isPriceFresh } from '@/catalog/offers/sort';
 import { NonMarkingWarning } from '@/components/shoes/NonMarkingWarning';
 import { ShoeArticleLinks } from '@/components/shoes/ShoeArticleLinks';
 import type { ShoeArticleLink } from '@/content/shoeArticles';
@@ -94,16 +97,24 @@ function Item({ item, extraChecks, certaintyOf }: { item: ShoeAdviceItem; extraC
 
       {item.offers.length > 0 && (
         <div className="mt-4 border-t border-rand pt-3">
-          <OfferRows
-            brand={item.shoe.brand}
-            productName={`${item.shoe.brand} ${item.shoe.model}`}
+          {/* The block counts as seen once, like on the shoe page (opdracht 03): offer_block_view had no sender here. */}
+          <OfferBlockView
             placement="schoenwijzer"
-            offers={item.offers}
-            nowIso={new Date().toISOString()}
-            visible={2}
-            more={{ kind: 'link', href: `/hockeyschoenen/${item.shoe.slug}` }}
-            detail="full"
-          />
+            offerCount={item.offers.length}
+            pricedCount={item.offers.filter((o) => isPriceFresh(o, new Date())).length}
+          >
+            <OfferRows
+              brand={item.shoe.brand}
+              productName={`${item.shoe.brand} ${item.shoe.model}`}
+              item={{ productSlug: item.shoe.slug, productType: 'schoen', checked: item.shoe.feedImport === undefined }}
+              placement="schoenwijzer"
+              offers={item.offers}
+              nowIso={new Date().toISOString()}
+              visible={2}
+              more={{ kind: 'link', href: `/hockeyschoenen/${item.shoe.slug}` }}
+              detail="full"
+            />
+          </OfferBlockView>
           <p className="mt-1 text-xs text-inkt/70">
             <Link href={PARTNER_LINK_URL} className="underline hover:text-veld">
               {PARTNER_LINK_LABEL}
@@ -181,8 +192,20 @@ export function ShoeAdviceView({
             </div>
           ) : (
             <div className="mt-4 grid gap-6 lg:grid-cols-2">
-              {part.items.map((item) => (
-                <Item key={item.shoe.slug} item={item} extraChecks={notes.checks} certaintyOf={notes.certainty} />
+              {part.items.map((item, index) => (
+                <AdviceProductClick
+                  key={item.shoe.slug}
+                  page="schoenwijzer"
+                  slug={item.shoe.slug}
+                  brand={item.shoe.brand}
+                  type="schoen"
+                  checked={item.shoe.feedImport === undefined}
+                  role={item.role}
+                  rank={index + 1}
+                  productHref={`/hockeyschoenen/${item.shoe.slug}`}
+                >
+                  <Item item={item} extraChecks={notes.checks} certaintyOf={notes.certainty} />
+                </AdviceProductClick>
               ))}
             </div>
           )}

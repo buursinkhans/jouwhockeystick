@@ -7,16 +7,15 @@ import { VISITOR } from './visitorFilter';
 
 /** Only events from the live site count, never from previews or localhost. */
 export const LIVE_HOSTS = ['jouwhockeystick.nl', 'www.jouwhockeystick.nl'];
-export const BOT_PATTERN = '(?i)bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview';
 
 /**
  * The one filter of every report: the live site, and only what counts as a
- * visitor (./visitorFilter.ts). The user-agent test stays for the day the
- * property is sent; today it removes nothing.
+ * visitor (./visitorFilter.ts). Until 2026-12-06 a second test read `$raw_user_agent`, which
+ * PostHog removes after processing, so it never matched; the bot test now reads the browser name
+ * inside VISITOR (decision log 2026-12-06).
  */
 export const LIVE_VISITORS = [
   `properties.$host IN (${LIVE_HOSTS.map((h) => `'${h}'`).join(', ')})`,
-  `NOT match(coalesce(toString(properties.$raw_user_agent), ''), '${BOT_PATTERN}')`,
   VISITOR,
 ].join(' AND ');
 
@@ -49,4 +48,16 @@ export async function hogql(config: PosthogConfig, query: string, name: string):
   }
   const body = (await response.json()) as { results?: unknown[][] };
   return body.results ?? [];
+}
+
+/** Like `hogql`, but with the column names of the answer, for a table the studio draws from the analysis queries. */
+export async function hogqlTable(config: PosthogConfig, query: string, name: string): Promise<{ kolommen: string[]; rijen: unknown[][] }> {
+  const response = await fetch(`${POSTHOG_UI_HOST}/api/projects/${config.projectId}/query/`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${config.key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query: { kind: 'HogQLQuery', query }, name }),
+  });
+  if (!response.ok) throw new Error(`PostHog-query mislukt (HTTP ${response.status})`);
+  const body = (await response.json()) as { results?: unknown[][]; columns?: unknown[] };
+  return { kolommen: (body.columns ?? []).map(String), rijen: body.results ?? [] };
 }

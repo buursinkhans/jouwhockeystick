@@ -92,6 +92,38 @@ export function isStrictlyLowest(comparable: readonly Offer[]): boolean {
   return rest.every((o) => totalPrice(top) < totalPrice(o));
 }
 
+/** The offers a visitor can compare: a current price, in stock, in the chosen length. The set the "Laagste totaalprijs" rule looks at. */
+export const comparableOffers = (offers: readonly Offer[], { size, now }: { size: number | null; now: Date }): Offer[] =>
+  offers.filter((o) => isPriceFresh(o, now) && o.inStock && hasLength(o, size));
+
+/**
+ * Where one offer stands among the comparable ones, in four states the statistics must keep apart
+ * (decision log 2026-12-06):
+ * - 'lowest': provably the strictly lowest total (the rule of the "Laagste totaalprijs" badge);
+ * - 'tied': another shop has exactly the same lowest total;
+ * - 'not_lowest': provably not the lowest, a shop with a known shipping has a lower total;
+ * - 'unknown': cannot be said: not one of the comparable offers, its own shipping unknown, nothing to
+ *   compare with, or a shop with unknown shipping whose total may or may not be lower.
+ * A shop with unknown shipping counts with its price only (a lower bound), so it can never make
+ * another offer look cheaper than it provably is.
+ */
+export type LowestStanding = 'lowest' | 'tied' | 'not_lowest' | 'unknown';
+
+const inCents = (euro: number) => Math.round(euro * 100);
+
+export function lowestStanding(comparable: readonly Offer[], offer: Offer): LowestStanding {
+  if (!comparable.includes(offer) || offer.shippingEur === null) return 'unknown';
+  const others = comparable.filter((o) => o !== offer);
+  if (others.length === 0) return 'unknown';
+  const mine = inCents(totalPrice(offer));
+  const exact = others.filter((o) => o.shippingEur !== null);
+  if (exact.some((o) => inCents(totalPrice(o)) < mine)) return 'not_lowest';
+  if (others.every((o) => inCents(totalPrice(o)) > mine)) return 'lowest';
+  const mayBeLower = others.some((o) => o.shippingEur === null && inCents(totalPrice(o)) <= mine);
+  if (!mayBeLower && exact.some((o) => inCents(totalPrice(o)) === mine)) return 'tied';
+  return 'unknown';
+}
+
 /** Whether the top row of a sorted list gets the "Laagste prijs" badge, in the chosen length (isStrictlyLowest). */
 export function hasLowestBadge(sorted: readonly Offer[], { size, now }: { size: number | null; now: Date }): boolean {
   const comparable = sorted.filter((o) => isPriceFresh(o, now) && o.inStock && hasLength(o, size));

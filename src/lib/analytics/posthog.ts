@@ -1,5 +1,6 @@
 // Relative: next.config.ts loads this file, where the @/ alias does not resolve.
 import { SITE_URL } from '../site';
+import { cleanValue } from './sensitiveUrls';
 
 /**
  * PostHog (EU cloud, Frankfurt) for click behaviour, funnels and heatmaps.
@@ -33,20 +34,16 @@ export function isTrackedHost(hostname: string): boolean {
   return TRACKED_HOSTS.has(hostname.toLowerCase());
 }
 
-/** A shared stick or shoe advice carries the answers in its query (?a=…): never in the statistics (privacy statement 1.5). */
-const SHARED_ADVICE = /(\/(?:stickwijzer|hockeyschoenen\/wijzer)\/advies)\?[^#\s]*/g;
-
 /**
- * Drops the query of a shared stick or shoe advice from every property of an
- * event ($current_url, $referrer, …) before PostHog sends it (decision log 2026-11-01).
+ * Cleans every value of an event before PostHog sends it: the answers in the address of a shared stick
+ * or shoe advice (decision log 2026-11-01) and the text typed in the search (`/zoeken?q=`, decision
+ * log 2026-11-24 and 2026-12-06). Covers $current_url, $referrer, $initial_*, the links in an
+ * autocapture and nested values; see sensitiveUrls.ts. The name is kept: tests and reports use it.
  */
 export function withoutSharedAnswers<T extends { properties: Record<string, unknown> }>(event: T | null): T | null {
   if (!event) return event;
-  const properties: Record<string, unknown> = {};
-  for (const [key, value] of Object.entries(event.properties)) {
-    properties[key] = typeof value === 'string' ? value.replace(SHARED_ADVICE, '$1') : value;
-  }
-  return { ...event, properties };
+  const cleaned = cleanValue(event) as T;
+  return cleaned;
 }
 
 /**
@@ -67,7 +64,12 @@ export const POSTHOG_INIT_OPTIONS = {
   person_profiles: 'identified_only',
   capture_pageview: 'history_change',
   capture_pageleave: true,
-  autocapture: true,
+  // Autocapture stays on as a second, independent count of shop clicks (a control for retailer_click) and
+  // for heatmaps. Privacy policy (decision log 2026-12-06): no input values and no copied text (SDK defaults,
+  // not changed here), no autocapture on the search results page, which repeats what was typed, and
+  // `ph-no-capture` on the shoe quiz and the height calculator. Shop links show up in it with their
+  // full partner URL (our own IDs and sub-ID, no visitor data). Not a KPI: never add it to retailer_click.
+  autocapture: { url_ignorelist: ['/zoeken'] as string[] },
   enable_heatmaps: true,
   capture_dead_clicks: true,
   disable_session_recording: true,

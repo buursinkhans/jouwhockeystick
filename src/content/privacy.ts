@@ -15,8 +15,8 @@ export const PRIVACY = {
   title: 'Privacyverklaring',
   metaDescription:
     'Welke gegevens jouwhockeystick.nl verwerkt en waarom: de stick- en schoenwijzer, het interesseformulier, cookieloze statistieken, hosting en partnerlinks.',
-  version: '1.10',
-  updatedAt: '2026-12-04',
+  version: '1.11',
+  updatedAt: '2026-12-06',
   intro: [
     `${SITE_NAME} gebruikt zo weinig persoonsgegevens als mogelijk. Voor de stickwijzer en de schoenwijzer hoef je geen naam, e-mailadres of geboortedatum op te geven, we plaatsen geen cookies en we gebruiken statistieken zonder cookies of bezoekersprofielen. Alleen als je zelf het interesseformulier invult, ontvangen we contactgegevens.`,
   ],
@@ -57,6 +57,7 @@ export const PRIVACY = {
       paragraphs: [
         'We meten het gebruik van de site met Simple Analytics, een privacyvriendelijke dienst die geen cookies plaatst en geen bezoekersprofielen of IP-adressen opslaat. We zien daardoor alleen geanonimiseerde totalen, zoals het aantal bezoeken per pagina.',
         'Daarnaast tellen we anoniem welke stappen in de stickwijzer worden gezet, welke antwoorden vaak worden gekozen en op welke winkellinks wordt geklikt. Die gebeurtenissen bevatten geen naam, e-mailadres of ander kenmerk waarmee je te herkennen bent. We doen dit op basis van ons gerechtvaardigd belang om de stickwijzer te verbeteren.',
+        'Om onze product- en prijsvergelijking te verbeteren, meten wij onder andere welke winkelaanbiedingen op het scherm zichtbaar zijn en welke links naar webwinkels worden aangeklikt.',
         'Om te zien waar de site onduidelijk is, gebruiken we ook PostHog, met opslag in de Europese Unie (Frankfurt). PostHog registreert anoniem op welke knoppen en links wordt geklikt, hoe ver pagina’s worden gelezen en waar bezoekers in de stickwijzer afhaken, en maakt daar heatmaps van. We gebruiken PostHog zonder cookies en zonder lokale opslag in je browser, we maken geen opnames van bezoeken, en we koppelen niets aan jou als persoon. Wat je in formulieren typt, wordt niet vastgelegd.',
         'De metingen voor PostHog gaan via ons eigen domein naar PostHog in de Europese Unie.',
       ],

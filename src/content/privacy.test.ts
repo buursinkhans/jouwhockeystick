@@ -32,6 +32,12 @@ describe('privacy statement 1.4 (decision log 2026-10-29)', () => {
     expect(text).toMatch(/zonder naam, adres of andere gegevens over wie je bent/);
   });
 
+  it('says that we measure which shop offers are visible and which links are clicked (1.11, decision log 2026-12-06)', () => {
+    expect(all).toMatch(/meten wij onder andere welke winkelaanbiedingen op het scherm zichtbaar zijn en welke links naar webwinkels worden aangeklikt/);
+    // No claim of full anonymity: the sentence says what is measured, nothing more.
+    expect(all).not.toMatch(/volledig anoniem|volledige anonimiteit/);
+  });
+
   it('lists the shops and their image servers as sources of product photos', () => {
     expect(text).toMatch(/bol\.com, PassaSports, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports/);
     expect(text).toMatch(/beeldservers/);
@@ -39,7 +45,7 @@ describe('privacy statement 1.4 (decision log 2026-10-29)', () => {
 
   it('has a new version and date, and keeps the earlier statements', () => {
     // 1.5 since 2026-11-01 (schoenwijzer), 1.6 since 2026-11-03 (HockeyCity); the 1.4 statements stay.
-    expect(['1.4', '1.5', '1.6', '1.7', '1.8', '1.9', '1.10']).toContain(PRIVACY.version);
+    expect(['1.4', '1.5', '1.6', '1.7', '1.8', '1.9', '1.10', '1.11']).toContain(PRIVACY.version);
     expect(PRIVACY.updatedAt >= '2026-10-29').toBe(true);
     expect(all).toMatch(/PostHog via ons eigen domein|via ons eigen domein naar PostHog/);
     expect(all).toMatch(/we plaatsen geen cookies/);

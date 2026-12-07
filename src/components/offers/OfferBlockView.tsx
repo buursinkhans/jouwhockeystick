@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from 'react';
 import { trackEvent } from '@/lib/analytics/track';
+import type { RetailerPlacement } from '@/lib/retailers';
 
 /**
  * Reports `offer_block_view` once, when "Waar te koop" comes into view. Only
@@ -14,7 +15,7 @@ export function OfferBlockView({
   inSizeCount,
   children,
 }: {
-  placement: string;
+  placement: RetailerPlacement;
   offerCount: number;
   pricedCount: number;
   /** Shops with the advised length in stock; only in an advice. */

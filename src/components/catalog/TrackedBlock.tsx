@@ -22,7 +22,7 @@ export function TrackedBlock({
       onClickCapture={(event) => {
         const link = (event.target as HTMLElement).closest('a');
         const href = link?.getAttribute('href');
-        if (!href) return;
+        if (!link || !href) return;
         // Shop buttons are counted as retailer_click; keep partner URLs out.
         const target =
           href.startsWith('/') || href.startsWith('#') ? href : 'winkel';

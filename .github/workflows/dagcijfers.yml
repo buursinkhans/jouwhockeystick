@@ -10,11 +10,10 @@ name: Dagcijfers
 on:
   schedule:
     # Twice a day (owner, 2026-11-12): the morning figures and an afternoon update.
-    # GitHub cron is UTC; the two afternoon times make sure a run of before 17:00
-    # Amsterdam exists in winter and in summer.
-    - cron: '31 4 * * *' # 05:31 winter, 06:31 summer
-    - cron: '31 14 * * *' # 15:31 winter, 16:31 summer
-    - cron: '31 15 * * *' # 16:31 winter, 17:31 summer
+    # Times chosen 2026-12-07 so a late GitHub start still arrives before the Studio copies (07:03 and 17:03 Amsterdam):
+    # 03:17 UTC is 04:17 winter / 05:17 summer; 13:17 UTC is 14:17 winter / 15:17 summer. Off the busy :00 and :30 marks.
+    - cron: '17 3 * * *'
+    - cron: '17 13 * * *'
   workflow_dispatch:
 
 permissions:
@@ -33,7 +32,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -45,6 +44,13 @@ jobs:
         run: |
           if git fetch -q origin social-state && git show origin/social-state:video/studio/state/seo.json > "$RUNNER_TEMP/seo.json" 2>/dev/null; then
             echo "SEO_BESTAND=$RUNNER_TEMP/seo.json" >> "$GITHUB_ENV"
+          fi
+      - name: Wekelijkse analyses ophalen (versleuteld)
+        # The weekly analyses (inzicht.yml) sit sealed on social-state; the daily script opens and seals them again
+        # inside the daily figures (like the SEO report). No file yet: nothing is added.
+        run: |
+          if git fetch -q origin social-state && git show origin/social-state:video/studio/state/inzicht.json > "$RUNNER_TEMP/inzicht.json" 2>/dev/null; then
+            echo "INZICHT_BESTAND=$RUNNER_TEMP/inzicht.json" >> "$GITHUB_ENV"
           fi
       - name: Cijfers ophalen
         env:
@@ -69,10 +75,17 @@ jobs:
           [ -f "$RUNNER_TEMP/dagcijfers.json" ] || exit 0
           node -e '
             const f = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
-            const plain = ["posthog", "google", "bing", "detail", "conversie", "seo", "kpi"].filter((k) => k in f);
+            const plain = ["posthog", "google", "bing", "detail", "conversie", "seo", "kpi", "inzicht"].filter((k) => k in f);
             if (f.versie !== 3 || !f.versleuteld || f.versleuteld.alg !== "PBKDF2-SHA256/AES-256-GCM" || plain.length) {
               console.error("dagcijfers.json is niet (alleen) versleuteld; niet opgeslagen."); process.exit(1);
             }' "$RUNNER_TEMP/dagcijfers.json"
+      - name: Vorig verkoopbestand ophalen (versleuteld)
+        # The transaction register and the month snapshots live sealed inside verkoop.json; each run starts from the
+        # previous file so a transaction is never counted twice (src/affiliate/). No file yet: it starts empty.
+        run: |
+          if git fetch -q origin social-state && git show origin/social-state:video/studio/state/verkoop.json > "$RUNNER_TEMP/vorig-verkoop.json" 2>/dev/null; then
+            echo "VORIG_VERKOOP=$RUNNER_TEMP/vorig-verkoop.json" >> "$GITHUB_ENV"
+          fi
       - name: Verkoop ophalen (versleuteld)
         # Amounts per partner, sealed with VERKOOP_SLEUTEL before they leave this step
         # (docs/marketing/dagbericht.md, Verkoop). Without the key: nothing is written.
@@ -87,12 +100,23 @@ jobs:
           AWIN_API_TOKEN: ${{ secrets.AWIN_API_TOKEN }}
           DAISYCON_EXPORT_URL: ${{ secrets.DAISYCON_EXPORT_URL }}
           ODYSSEY_API_TOKEN: ${{ secrets.ODYSSEY_API_TOKEN }}
+          # Days of look-back for the transaction register (30 to 730; 120 by default).
+          AFFILIATE_LOOKBACK_DAYS: ${{ vars.AFFILIATE_LOOKBACK_DAYS }}
+          # The networks are asked once a day: in the morning run and by hand, not in the two afternoon runs.
+          AFFILIATE_REGISTER: ${{ (github.event_name == 'workflow_dispatch' || github.event.schedule == '17 3 * * *') && '1' || '0' }}
         run: |
           set +e
           npm run --silent sales:daily -- "$RUNNER_TEMP/verkoop.json"
           sales=$?
           echo "sales=$sales" >> "$GITHUB_ENV"
           [ "$sales" -eq 0 ] || [ "$sales" -eq 2 ] || [ "$sales" -eq 3 ]
+      - name: Maandsnapshots bijwerken (versleuteld)
+        # Month snapshots of the management KPIs, sealed inside verkoop.json. Calls no API; names no value.
+        env:
+          VERKOOP_SLEUTEL: ${{ secrets.VERKOOP_SLEUTEL }}
+        run: |
+          [ -f "$RUNNER_TEMP/dagcijfers.json" ] && [ -f "$RUNNER_TEMP/verkoop.json" ] || exit 0
+          npm run --silent snapshots:update -- "$RUNNER_TEMP/dagcijfers.json" "$RUNNER_TEMP/verkoop.json" || true
       - name: Op social-state zetten
         run: |
           git config user.name "github-actions[bot]"

@@ -15,6 +15,9 @@ import { z } from 'zod';
 import { sourceLabel } from '../analytics-report/conversion';
 import { LIVE_HOSTS, LIVE_VISITORS } from '../analytics-report/hogql';
 import { VISITOR_SEGMENT } from '../analytics-report/visitorFilter';
+import { placementComponentSql } from '../analytics-report/placements';
+import { channelSql, SOURCE as FIRST_SOURCE } from './intelligence';
+import { COMPARISON_ACTION_EVENTS, COMPARISON_DEFINITION_FROM, LEGACY_COMPARE_EVENTS } from './definitions';
 
 const TZ = 'Europe/Amsterdam';
 
@@ -26,20 +29,15 @@ export const KPI_MAX_DAYS = 430;
 export const BREAKDOWN_DAYS = 28;
 
 /**
- * "Use of the comparison": a session with at least one of these (owner, 2026-11-27).
- * indoor_selection stopped on 2026-12-04 (replaced by catalog_filter); it stays
- * in the list so the days before that keep their count.
+ * "Use of the comparison": a session with at least one comparison action (src/kpi/definitions.ts).
+ * Until 2026-12-06 the list was LEGACY_COMPARE_EVENTS (owner, 2026-11-27); those days keep it, so the
+ * published series does not change. From COMPARISON_DEFINITION_FROM only COMPARISON_ACTION_EVENTS count:
+ * a shop click, a filter or a click in a content block is no comparison action (decision log 2026-12-06).
  */
-export const COMPARE_EVENTS = [
-  'offer_compare_click',
-  'product_card_click',
-  'catalog_filter',
-  'indoor_selection',
-  'versus_view',
-  'catalog_block_click',
-] as const;
+export const COMPARE_EVENTS = COMPARISON_ACTION_EVENTS;
+export { COMPARISON_DEFINITION_FROM, LEGACY_COMPARE_EVENTS };
 
-const EVENTS = ['$pageview', 'retailer_click', 'advice_started', 'advice_completed', ...COMPARE_EVENTS];
+const EVENTS = ['$pageview', 'retailer_click', 'advice_started', 'advice_completed', ...new Set([...COMPARE_EVENTS, ...LEGACY_COMPARE_EVENTS])];
 
 export const DAY_FIELDS = [
   'sessies',
@@ -87,8 +85,12 @@ export const KpiSessions = z.object({
 });
 export type KpiSessions = z.infer<typeof KpiSessions>;
 
-/** Date, clicks, impressions. */
-export const KpiSearchDay = z.tuple([z.string(), n, n]);
+/** Date, sessions whose first page view came from a search engine (Google, Bing or another). KPI SEO-01. */
+export const KpiOrganicDay = z.tuple([z.string(), n]);
+export type KpiOrganicDay = z.infer<typeof KpiOrganicDay>;
+
+/** Date, clicks, impressions and, in files made after the acceptance correction of 2026-12-07, the day's average position (impression-weighted when added up). Older files have three values: the position is then unknown, never zero. */
+export const KpiSearchDay = z.union([z.tuple([z.string(), n, n, z.number().nonnegative()]), z.tuple([z.string(), n, n])]);
 export type KpiSearchDay = z.infer<typeof KpiSearchDay>;
 
 const part = <T extends z.ZodType>(value: T) =>
@@ -100,6 +102,11 @@ export const Kpi = z.object({
   tot: z.string(),
   sessies: part(KpiSessions),
   google: part(z.object({ dagen: z.array(KpiSearchDay) })),
+  /**
+   * Organic sessions per day (opdracht 05, SEO-01). Optional and apart from `sessies`, so a failing new query never
+   * takes the established series down, and older files simply have no such part: missing, not zero.
+   */
+  organisch: part(z.object({ dagen: z.array(KpiOrganicDay) })).optional(),
 });
 export type Kpi = z.infer<typeof Kpi>;
 
@@ -112,12 +119,13 @@ const day = (expr: string) => `toDate(toTimeZone(${expr}, '${TZ}'))`;
 
 /** One row per day: date, then DAY_FIELDS in order. */
 export function daysQuery(start: string, end: string): string {
-  return `SELECT toString(d), count(), countIf(klik > 0), sum(klik), countIf(verg > 0), countIf(home > 0),
+  return `SELECT toString(d), count(), countIf(klik > 0), sum(klik), countIf(if(d < toDate('${COMPARISON_DEFINITION_FROM}'), verg_oud > 0, verg > 0)), countIf(home > 0),
   countIf(home > 0 AND gestart > 0), countIf(gestart > 0), countIf(gestart > 0 AND klaar > 0), countIf(klaar > 0), countIf(klaar > 0 AND wklik > 0)
 FROM (
   SELECT ${SID} AS sid, ${day('min(timestamp)')} AS d,
     countIf(event = '$pageview') AS pv,
     countIf(event = 'retailer_click') AS klik,
+    countIf(event IN (${list(LEGACY_COMPARE_EVENTS)})) AS verg_oud,
     countIf(event IN (${list(COMPARE_EVENTS)})) AS verg,
     countIf(event = '$pageview' AND properties.$pathname = '/') AS home,
     countIf(event = 'advice_started') AS gestart,
@@ -159,9 +167,13 @@ FROM (
 GROUP BY src, device, landing ORDER BY count() DESC LIMIT 5000`;
 }
 
-/** One row per shop and place: shop, placement, clicks. */
+/**
+ * One row per shop and place: shop, placement, clicks. The place is read as the component it stands for,
+ * so `productpagina` and `compare_table`, or `catalogus` and `card_chips`, are one place before and after
+ * 2026-12-01 (src/analytics-report/placements.ts).
+ */
 export function clicksQuery(start: string, end: string): string {
-  return `SELECT coalesce(toString(properties.retailer), ''), coalesce(toString(properties.placement), ''), count()
+  return `SELECT coalesce(toString(properties.retailer), ''), ${placementComponentSql()}, count()
 FROM events
 WHERE ${between(start, end)} AND ${LIVE_VISITORS} AND event = 'retailer_click'
 GROUP BY 1, 2 ORDER BY count() DESC LIMIT 500`;
@@ -252,4 +264,28 @@ export function parseBreakdown(
     plaatsingen: sumClicks(1),
     paginas: pages.map((r) => ({ key: String(r[0] ?? ''), sessies: int(r[1]), metKlik: int(r[2]) })),
   };
+}
+
+/**
+ * Organic sessions per day: sessions of the visitor group whose FIRST page view came from a search engine
+ * (channel google, bing or other_search, src/kpi/intelligence.ts). A UTM-tagged Google or Bing link is a campaign,
+ * not organic. One row per day that has any session; a day without one is filled with a real zero by the caller.
+ * NOT yet run against PostHog: SEO-01 stays "niet gevalideerd" (src/kpi/registry.ts) until it is.
+ */
+export function organicQuery(start: string, end: string): string {
+  return `SELECT toString(d), countIf(channel IN ('google', 'bing', 'other_search'))
+FROM (
+  SELECT ${SID} AS sid, ${day('min(timestamp)')} AS d,
+    ${channelSql(`argMinIf(${FIRST_SOURCE}, timestamp, event = '$pageview')`)} AS channel
+  FROM events
+  WHERE ${between(start, end)} AND ${LIVE_VISITORS} AND event = '$pageview' AND ${SID} != ''
+  GROUP BY sid
+)
+GROUP BY d ORDER BY d LIMIT ${KPI_MAX_DAYS + 10}`;
+}
+
+/** One row per day for every date of the range; days without a row are a real zero (the query succeeded). */
+export function parseOrganic(rows: unknown[][], dates: readonly string[]): KpiOrganicDay[] {
+  const counts = new Map(rows.map((r) => [String(r[0]), int(r[1])]));
+  return dates.map((date): KpiOrganicDay => [date, counts.get(date) ?? 0]);
 }

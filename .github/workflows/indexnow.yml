@@ -5,17 +5,20 @@
 # only the first line of that file (the commit) counts. Only URLs from the
 # live sitemap are sent; one request per deploy. No secrets: the IndexNow key
 # is public by design. See scripts/indexnow.ts and the decision log of
-# 2026-10-24 and 2026-11-08.
+# 2026-10-24, 2026-11-08 and 2026-12-06.
 #
-# Two starts:
-# - a push to main, for as long as Netlify builds every push;
-# - "Geplande publicatie", after it rebuilt the site through the build hook,
-#   with the previous and the new live commit (daily publishing, 2026-11-08).
+# Start: "Geplande publicatie", after it rebuilt the site through the build
+# hook, with the previous and the new live commit (daily publishing). There is
+# no push trigger: production builds once a day on purpose, so a pushed commit
+# is not live for hours and a run per push could only wait for nothing. The
+# pages a merge changed are reported by the next scheduled publication, from
+# the live commit (version.txt) to the new one, so nothing is lost. A commit
+# that is not live is never reported: when it does not appear in time this run
+# FAILS (red) instead of ending green without having reported anything, and
+# the next scheduled publication covers the same range again.
 name: IndexNow
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       mode:
@@ -47,15 +50,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
       - name: Wachten tot de deploy live staat
-        id: live
-        if: github.event_name == 'push' || inputs.after != ''
+        if: inputs.after != ''
         env:
-          SHA: ${{ inputs.after || github.sha }}
+          SHA: ${{ inputs.after }}
         run: |
           sha="$SHA"
           case "$sha" in *[!0-9a-f]* | '') echo "::error::Geen geldige commit: $sha"; exit 1;; esac
@@ -64,27 +66,19 @@ jobs:
             # Live is this commit, or a newer one that contains it.
             if [ "$live" = "$sha" ] || { [ -n "$live" ] && git merge-base --is-ancestor "$sha" "$live" 2>/dev/null; }; then
               echo "Live: $live"
-              echo "ready=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             echo "Nog niet live (nu: ${live:-onbekend}); poging $attempt van 50."
             sleep 30
           done
-          if [ "${{ github.event_name }}" = "push" ]; then
-            # With daily publishing Netlify does not build a push: the
-            # publication workflow reports these pages after its build.
-            echo "::notice::Deze commit stond na 25 minuten niet live. Bouwt Netlify alleen dagelijks, dan meldt Geplande publicatie deze pagina's na de volgende build."
-          else
-            echo "::warning::Deze commit stond na 25 minuten niet live (Netlify-build mislukt?). Niets gemeld."
-          fi
-          echo "ready=false" >> "$GITHUB_OUTPUT"
-
-      - name: Gewijzigde pagina's melden
-        if: github.event_name == 'push' && steps.live.outputs.ready == 'true'
-        run: npm run --silent indexnow -- changed "${{ github.event.before }}" "${{ github.sha }}"
+          # Not live in time: report nothing and fail, so the run is not green
+          # without the required publication. The next scheduled publication
+          # reports this range again (its "before" is still the old live commit).
+          echo "::error::Commit $sha stond na 25 minuten niet live (Netlify-build mislukt of nog bezig?). Niets gemeld; de volgende geplande publicatie meldt dezelfde pagina's opnieuw."
+          exit 1
 
       - name: Gewijzigde pagina's sinds de vorige live-zetting melden
-        if: github.event_name == 'workflow_dispatch' && inputs.after != '' && steps.live.outputs.ready == 'true'
+        if: inputs.after != ''
         env:
           BEFORE: ${{ inputs.before }}
           AFTER: ${{ inputs.after }}
@@ -94,7 +88,7 @@ jobs:
           npm run --silent indexnow -- changed "$before" "$AFTER"
 
       - name: Handmatig melden
-        if: github.event_name == 'workflow_dispatch' && inputs.after == ''
+        if: inputs.after == ''
         run: |
           if [ "${{ inputs.mode }}" = "all" ]; then
             npm run --silent indexnow -- all

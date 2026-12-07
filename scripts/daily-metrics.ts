@@ -21,6 +21,8 @@ import {
   BREAKDOWN_DAYS,
   clicksQuery,
   daysQuery,
+  organicQuery,
+  parseOrganic,
   excludedQuery,
   KPI_MAX_DAYS,
   KPI_START,
@@ -30,6 +32,8 @@ import {
   parseDays,
   type Kpi,
 } from '../src/kpi/data';
+import { Inzicht } from '../src/kpi/insight';
+import { safeError } from '../src/affiliate/safeError';
 import {
   compareAll,
   Dagcijfers,
@@ -166,7 +170,9 @@ async function posthog(yesterday: string): Promise<Dagcijfers['posthog']> {
 
     const countries = await hogql(
       config,
-      `SELECT coalesce(toString(properties.$geoip_country_code), '?') AS land, count(DISTINCT distinct_id) AS n
+      // The project stores no GeoIP (`$geoip_*` never arrives, IPs are anonymised), so "landen" is the
+      // time zone of the visitor, e.g. Europe/Amsterdam, as the visitor filter reads it (decision log 2026-12-06).
+      `SELECT coalesce(nullIf(toString(properties.$timezone), ''), '?') AS land, count(DISTINCT distinct_id) AS n
        FROM events WHERE event = '$pageview' AND ${yesterdayOnly} GROUP BY land ORDER BY n DESC LIMIT 10`,
       'dagcijfers-landen',
     );
@@ -302,6 +308,24 @@ function seo(key: string): Dagcijfers['seo'] {
   }
 }
 
+/**
+ * The weekly analyses (scripts/weekly-insight.ts): opened here and sealed again inside the daily figures, so the
+ * routine Dagbericht copies the same unchanged file. No file (before the first weekly run) means no part. A failure
+ * here never fails the daily run: the studio shows the reason.
+ */
+function inzicht(key: string): Dagcijfers['inzicht'] {
+  const path = process.env.INZICHT_BESTAND;
+  if (!path || !existsSync(path)) return undefined;
+  try {
+    const file = JSON.parse(readFileSync(path, 'utf8')) as { versleuteld?: Sealed };
+    if (!file.versleuteld) return { ok: false, reden: 'Wekelijkse analyses: het bestand heeft geen versleuteld deel.' };
+    const parsed = Inzicht.safeParse(unseal(file.versleuteld, key));
+    return parsed.success ? { ok: true, value: parsed.data } : { ok: false, reden: 'Wekelijkse analyses: het bestand heeft een onverwachte vorm.' };
+  } catch {
+    return { ok: false, reden: 'Wekelijkse analyses: het bestand kon niet worden geopend (andere sleutel of beschadigd).' };
+  }
+}
+
 /** KPI Performance: the whole series is read again every run, so no history is stored (src/kpi/data.ts). */
 async function kpiSessions(tot: string): Promise<Kpi['sessies']> {
   try {
@@ -328,6 +352,22 @@ async function kpiSessions(tot: string): Promise<Kpi['sessies']> {
   }
 }
 
+/**
+ * Organic sessions per day (SEO-01), in its own try/catch: a failing or invalid new query must never take the
+ * established session series down. Nothing else reads it until the KPI is validated (src/kpi/registry.ts).
+ */
+async function kpiOrganic(tot: string): Promise<NonNullable<Kpi['organisch']>> {
+  try {
+    const config = readPosthogConfig();
+    const oldest = shift(tot, -(KPI_MAX_DAYS - 1));
+    const first = oldest > KPI_START ? oldest : KPI_START;
+    const rows = await hogql(config, organicQuery(first, tot), 'dagcijfers-organisch');
+    return { ok: true, value: { dagen: parseOrganic(rows, dateRange(first, tot)) } };
+  } catch (e) {
+    return { ok: false, reden: `PostHog (organisch): ${safeError(e)}` };
+  }
+}
+
 /** Search Console per day from the start of the site, up to the last day it reported. */
 async function kpiGoogle(today: string): Promise<Kpi['google']> {
   try {
@@ -340,14 +380,15 @@ async function kpiGoogle(today: string): Promise<Kpi['google']> {
     for (const site of candidates) {
       try {
         const rows = (await gscQuery(token, site, first, latest, 'date'))
-          .map((r) => ({ date: r.keys[0] ?? '', klikken: r.clicks, vertoningen: r.impressions }))
+          .map((r) => ({ date: r.keys[0] ?? '', klikken: r.clicks, vertoningen: r.impressions, positie: r.position }))
           .sort((a, b) => a.date.localeCompare(b.date));
         const begin = rows[0]?.date;
         const end = rows.at(-1)?.date;
         // Days before the first and after the last reported day stay unknown, never zero.
         if (!begin || !end) return { ok: true, value: { dagen: [] } };
-        const dagen = fillDays(rows, dateRange(begin, end), (date) => ({ date, klikken: 0, vertoningen: 0 }));
-        return { ok: true, value: { dagen: dagen.map((d): [string, number, number] => [d.date, d.klikken, d.vertoningen]) } };
+        const dagen = fillDays(rows, dateRange(begin, end), (date) => ({ date, klikken: 0, vertoningen: 0, positie: null as number | null }));
+        // A day without impressions has no position: the third value stays out, so the studio weights by impressions and never by a made-up zero.
+        return { ok: true, value: { dagen: dagen.map((d): [string, number, number] | [string, number, number, number] => (typeof d.positie === 'number' && d.vertoningen > 0 ? [d.date, d.klikken, d.vertoningen, Math.round(d.positie * 100) / 100] : [d.date, d.klikken, d.vertoningen])) } };
       } catch (e) {
         failures.push(why(e));
       }
@@ -374,6 +415,7 @@ async function main() {
     tot: shift(today, -1),
     sessies: await kpiSessions(shift(today, -1)),
     google: await kpiGoogle(today),
+    organisch: await kpiOrganic(shift(today, -1)),
   };
   const passphrase = process.env.VERKOOP_SLEUTEL;
   if (!passphrase) {
@@ -383,6 +425,8 @@ async function main() {
   }
   const seoPart = seo(passphrase);
   if (seoPart) out.seo = seoPart;
+  const inzichtPart = inzicht(passphrase);
+  if (inzichtPart) out.inzicht = inzichtPart;
   Dagcijfers.parse(out);
   const file = { ...dagcijfersMeta(out, shift(today, -1)), versleuteld: seal(out, passphrase) };
   writeFileSync(process.argv[2] ?? 'dagcijfers.json', `${JSON.stringify(file)}\n`);
@@ -391,7 +435,7 @@ async function main() {
     const p = out[k];
     if (p && !p.ok) process.stderr.write(`${p.reden}\n`);
   }
-  const kpiFailed = [out.kpi.sessies, out.kpi.google].flatMap((p) => (p.ok ? [] : [p.reden]));
+  const kpiFailed = [out.kpi.sessies, out.kpi.google, out.kpi.organisch].flatMap((p) => (p ? [p] : [])).flatMap((p) => (p.ok ? [] : [p.reden]));
   for (const reden of kpiFailed) process.stderr.write(`${reden}\n`);
   // Exit code 2: written, but one or more sources failed (the workflow still saves the file).
   if (failed.length || kpiFailed.length) process.exitCode = 2;

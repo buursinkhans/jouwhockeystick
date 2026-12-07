@@ -40,6 +40,7 @@ export function ShoeWhereToBuy({ shoe }: { shoe: Shoe }) {
             <OfferRows
               brand={shoe.brand}
               productName={name(shoe)}
+              item={{ productSlug: shoe.slug, productType: 'schoen', checked: shoe.feedImport === undefined }}
               placement="schoenpagina"
               offers={offers}
               nowIso={now.toISOString()}
@@ -75,6 +76,7 @@ export function ShoeOfferSummary({ shoe, placement = 'schoenencatalogus' }: { sh
     <OfferCardSummary
       brand={shoe.brand}
       productName={name(shoe)}
+      item={{ productSlug: shoe.slug, productType: 'schoen', checked: shoe.feedImport === undefined }}
       placement={placement}
       offers={getShoeOffers(shoe)}
       compareHref={shoePath(shoe)}

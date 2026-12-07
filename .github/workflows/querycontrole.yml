@@ -1,0 +1,33 @@
+# Manual check that the analysis queries (src/kpi/intelligence.ts) run in PostHog (opdracht 05, validation gate).
+# Only by hand, never scheduled. The log holds only "executed, N rows" or an error, never a figure: the repository
+# is public. It does not say the numbers are right; that is a second step by a person (docs/audits/posthog-2027-phase05-handover.md).
+name: Querycontrole
+
+on:
+  workflow_dispatch:
+    inputs:
+      queries:
+        description: 'Komma-gescheiden ids (bijvoorbeeld F2,Q03). Leeg: alle.'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Queries uitvoeren (alleen aantallen rijen)
+        env:
+          POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}
+          POSTHOG_PROJECT_ID: ${{ vars.POSTHOG_PROJECT_ID }}
+          QUERIES: ${{ inputs.queries }}
+        run: npm run --silent queries:check -- "$QUERIES"
