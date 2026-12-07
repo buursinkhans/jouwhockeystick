@@ -9,7 +9,7 @@ import { FUNNELS, INTELLIGENCE_QUERIES, funnelQuery } from './intelligence';
 import { organicQuery } from './data';
 import { SHOP_QUERIES, shopQuery } from './shopQueries';
 
-export type CheckLine = { id: string; ok: boolean; rows: number | null; ms: number; fout: string };
+export type CheckLine = { id: string; ok: boolean; rows: number | null; ms: number; fout: string; /** Q10 only: the first and last day of each observation, no counts. */ dagen?: string[] };
 export type Run = (query: string, name: string) => Promise<unknown[][]>;
 
 const shorten = (error: unknown) => safeError(error, 200);
@@ -35,6 +35,17 @@ export function postHogDetail(error: unknown): string | null {
   return detail ? safeError(new Error(detail), 240) : null;
 }
 
+/**
+ * Q10 (first observation per event, property and value) is the one analysis whose answer is a date, not a figure: the
+ * first and the last day an event or property was seen. Those two days are what establishes a go-live and a first full
+ * day, and they say nothing about volume. The count in the last column never leaves the runner.
+ */
+export function firstSeenLines(rows: unknown[][]): string[] {
+  const day = (v: unknown) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '?');
+  const name = (v: unknown) => String(v ?? '').replace(/[^A-Za-z0-9_=$.() -]/g, '').slice(0, 80);
+  return rows.map((r) => `${name(r[0])} | ${name(r[1])} | eerste dag ${day(r[2])} | laatste dag ${day(r[3])}`);
+}
+
 /** Runs them one after the other (PostHog allows only a few at once) and never throws: a failure is a line. */
 export async function runChecks(queries: readonly { id: string; query: string }[], run: Run, only?: readonly string[]): Promise<CheckLine[]> {
   const out: CheckLine[] = [];
@@ -43,7 +54,7 @@ export async function runChecks(queries: readonly { id: string; query: string }[
     const begin = Date.now();
     try {
       const rows = await run(query, `querycontrole-${id}`);
-      out.push({ id, ok: true, rows: rows.length, ms: Date.now() - begin, fout: '' });
+      out.push({ id, ok: true, rows: rows.length, ms: Date.now() - begin, fout: '', ...(id === 'Q10' ? { dagen: firstSeenLines(rows) } : {}) });
     } catch (e) {
       const detail = postHogDetail(e);
       out.push({ id, ok: false, rows: null, ms: Date.now() - begin, fout: shorten(e) + (detail ? ` | PostHog: ${detail}` : '') });
