@@ -133,6 +133,27 @@ for (const [w, h, zoom, label] of [[1440, 900, 1, 'desktop'], [1024, 768, 1, 'la
   await ctx.close();
 }
 
+// 3. Presentation mode: the toolbar stays the remote control, the period buttons stay under it and clickable.
+for (const [w, h] of [[1440, 900], [1024, 768]]) {
+  const { page, ctx } = await open(w, h);
+  await page.click('#present');
+  await page.waitForTimeout(300);
+  const on = await page.evaluate(() => document.documentElement.classList.contains('present'));
+  await page.evaluate(() => window.scrollBy(0, 700));
+  await page.waitForTimeout(100);
+  const geo = await page.evaluate(() => {
+    const t = document.querySelector('.topbar').getBoundingClientRect();
+    const b = document.querySelector('#kp-bar').getBoundingClientRect();
+    const btn = document.querySelector('#kp-bar button').getBoundingClientRect();
+    const hit = document.elementFromPoint(btn.left + btn.width / 2, btn.top + btn.height / 2);
+    return { top: t.top, bottom: t.bottom, barTop: b.top, clickable: !!hit && !!hit.closest('#kp-bar') };
+  });
+  check(on && geo.top >= -0.5 && geo.barTop >= geo.bottom - 0.5 && geo.clickable, `presentatiemodus ${w}px: navigatie zichtbaar, periodeknoppen eronder en aanklikbaar (navigatie tot ${Math.round(geo.bottom)}px, balk ${Math.round(geo.barTop)}px)`);
+  await page.click('#kp-bar button[data-period="d30"]');
+  check((await page.getAttribute('#kp-bar button[data-period="d30"]', 'aria-pressed')) === 'true', `presentatiemodus ${w}px: een periodeknop werkt`);
+  await ctx.close();
+}
+
 await browser.close();
 server.close();
 console.log(failures.length ? `\n${failures.length} controle(s) mislukt` : '\nAlle controles geslaagd');
