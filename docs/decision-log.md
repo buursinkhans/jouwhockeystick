@@ -4456,3 +4456,13 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Gevolg:** geen extra runs, geen extra kosten, geen wijziging in de cijfers of validatiestatussen. De Studio toont de melding pas na een nieuwe publicatie van `kpi.js`, `kpi-tab.js` en `index.html`. De workflow-tijden gelden direct na de merge.
 
 **Betrokken bestanden:** `.github/workflows/dagcijfers.yml`, `social/studio/{kpi,kpi-tab}.js`, `social/studio/index.html`, `src/kpi/studioAcceptance.test.ts`, `src/affiliate/workflow.test.ts`, `scripts/studio-browser-test.mjs`, `docs/marketing/dagbericht.md`.
+
+## 2026-12-07 — handboeken op zeven partnerwinkels gezet
+
+**Aanleiding:** een audit van de agent-handboeken (AI-skillsonderzoek) vond handboeken die nog vijf of twee winkels noemden, terwijl `src/lib/retailers.ts` en CLAUDE.md er zeven kennen. De review-agent en de content-agent gebruiken die lijsten.
+
+**Wijziging:** alleen documentatie. `review-agent.md`, `content-agent.md`, `orchestrator.md`, `analytics.md` en `README.md` noemen nu alle zeven winkels (bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon, Jumbo Sports). De rij over de prijsvergelijking in `README.md` zegt niet meer "nog niet gebouwd".
+
+**Niet aangepast:** `marketing/winterplan-veldseizoen.md` (planningsdocument, noemt "vijf winkels") en `marketing/dagbericht.md` (klopt met de code: Jumbo Sports staat daar nog niet in de dagcijfers).
+
+**Betrokken bestanden:** `docs/{review-agent,content-agent,orchestrator,analytics,README,decision-log}.md`.

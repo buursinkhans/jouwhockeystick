@@ -22,7 +22,7 @@ Hoe de site meet, wat een shop-klik uit de stickwijzer vastlegt, hoe je je eigen
 | `filtered_product_view` | `src/components/catalog/FilteredViewEvent.tsx` | Sinds 2026-12-05. Een gefilterde lijst getoond op `/sticks`, `/zaalsticks` of `/hockeyschoenen`: `productCategory`, `filterTypes`, `filterValues`, `resultCount` (0 = niets paste). |
 | `shoe_brand_card_click`, `shoe_filter` | `src/components/shoes/ShoeBrandLinks.tsx` | Sinds 2026-12-04. `shoe_brand_card_click`: een klik op een merkkaart op `/hockeyschoenen` of op "Meer [merk]-schoenen" op een modelpagina (`merk` = merkslug). `shoe_filter`: een keuze in de schoenenkiezer, met `page` (`overzicht` of `merk`), `merk` op een merkpagina, `filter` (`wie`, `type`, `budget`, `kleur`, `merk`, of `wijzig` en `opnieuw`) en `value`. `retailer_click` op een schoen met een prijssegment krijgt `segment` (`instap`, `midden`, `top`) en `group` (`senior`, `junior`). Geen persoonsgegevens; vraag 7 van de schoenenwijzer blijft buiten analytics. |
 | Conversie-rapport | `conversion-report.yml`, `src/analytics-report/conversion.ts` | Maandag 05:53 UTC: de trechter, afhaken per vraag en kliks per winkel, plek, stick en pagina, uit PostHog. Sinds 2026-11-24 ook het zoeken in de header, de merkpagina's en de reekspagina's (zie "Zoeken, merkpagina's en reekspagina's in het Conversie-rapport"). |
-| Verkooprapport | `sales-report.yml`, `src/analytics-report/sales.ts` | Aantallen kliks en bestellingen per plek: bol.com en PassaHockey, en sinds 2026-11-03 HockeyCity. |
+| Verkooprapport | `sales-report.yml`, `src/analytics-report/sales.ts` | Aantallen kliks en bestellingen per plek: bol.com en PassaHockey, en sinds 2026-11-03 HockeyCity. Daarna kwamen Plutosport, Daka, Decathlon en Jumbo Sports erbij (zie de tabel hieronder). |
 
 ## Van kennisartikel naar winkel (2026-12-05)
 
@@ -153,7 +153,7 @@ Open de site eenmaal op elk eigen apparaat met `?intern=aan`, bijvoorbeeld `http
 
 ## Verkooprapport: wat het toont en wat nog ontbreekt
 
-Het verkooprapport (`sales-report.yml`, maandag 05:41 UTC, issue met label `verkoop`) telt alleen aantallen, nooit bedragen: de repository is openbaar. Sinds 2026-11-11 staan er vijf winkels in, sinds 2026-12-01 zes (Decathlon).
+Het verkooprapport (`sales-report.yml`, maandag 05:41 UTC, issue met label `verkoop`) telt alleen aantallen, nooit bedragen: de repository is openbaar. Sinds 2026-11-11 staan er vijf winkels in, sinds 2026-12-01 zeven (Decathlon en Jumbo Sports).
 
 | Winkel | Bron | Sleutel in de link | Kliks | Verkopen |
 |---|---|---|---|---|
@@ -220,7 +220,7 @@ Sinds 2026-12-01 (besluit eigenaar) staat Decathlon in het verkooprapport en in 
 
 Het enige wat elke winkel en PostHog delen is de **plek** (`placement`): in het netwerk is dat het sub-ID, de `clickref` of de referentie, in PostHog is het `retailer_click.placement`. Daarom kan het rapport nu antwoorden op "welke plek levert verkopen". De vervolgvragen vragen meer dan dat:
 
-1. **Welke retailers converteren het best?** Kan nu al, per winkel: verkopen gedeeld door kliks per week (bol.com, PassaHockey, HockeyCity en Daka; bij Plutosport met de totale kliks). Tel pas conclusies als er over enkele weken genoeg verkopen zijn, en vergelijk de kliks van het netwerk met `retailer_click` in PostHog: een verschil is meetverlies (adblockers).
+1. **Welke retailers converteren het best?** Kan nu al, per winkel: verkopen gedeeld door kliks per week (bol.com, PassaHockey, HockeyCity en Daka; bij Plutosport met de totale kliks; bij Decathlon en Jumbo Sports met de winkelklikken uit PostHog). Tel pas conclusies als er over enkele weken genoeg verkopen zijn, en vergelijk de kliks van het netwerk met `retailer_click` in PostHog: een verschil is meetverlies (adblockers).
 2. **Welke content levert omzet?** Het netwerk kent de pagina niet. Voorstel in twee stappen:
    - Stap A, zonder wijziging aan links: in PostHog per bezoeker-dag het pad van pagina naar winkelklik tellen (zoals de bestaande trechter), dus kliks per instappagina. Gecombineerd met de conversie per winkel uit dit rapport geeft dat een **schatting** van verkopen per pagina, die we ook zo moeten noemen.
    - Stap B, met akkoord van de eigenaar: de pagina in het sub-ID meegeven, bijvoorbeeld `productpagina.<artikel>`. Dat wijzigt de partnerlinks en de plaatsnamen in het rapport (`PLACEMENT_LABELS`).
