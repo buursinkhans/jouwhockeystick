@@ -5,7 +5,7 @@
  * puts one control figure next to a known number) and is recorded in src/kpi/registry.ts by a reviewed commit.
  */
 import { safeError } from '../affiliate/safeError';
-import { FUNNELS, INTELLIGENCE_QUERIES, funnelQuery } from './intelligence';
+import { FUNNELS, INTELLIGENCE_QUERIES, OBSERVATION_LIST, funnelQuery } from './intelligence';
 import { organicQuery } from './data';
 import { SHOP_QUERIES, shopQuery } from './shopQueries';
 
@@ -41,9 +41,9 @@ export function postHogDetail(error: unknown): string | null {
  * day, and they say nothing about volume. The count in the last column never leaves the runner.
  */
 export function firstSeenLines(rows: unknown[][]): string[] {
-  const day = (v: unknown) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '?');
-  const name = (v: unknown) => String(v ?? '').replace(/[^A-Za-z0-9_=$.() -]/g, '').slice(0, 80);
-  return rows.map((r) => `${name(r[0])} | ${name(r[1])} | eerste dag ${day(r[2])} | laatste dag ${day(r[3])}`);
+  const day = (v: unknown) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : 'niet waargenomen');
+  const row = rows[0] ?? [];
+  return OBSERVATION_LIST.map((o, i) => `${o.event} | ${o.waarneming} | eerste dag ${day(row[2 * i])} | laatste dag ${day(row[2 * i + 1])}`);
 }
 
 /** Runs them one after the other (PostHog allows only a few at once) and never throws: a failure is a line. */

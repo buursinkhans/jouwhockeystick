@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FUNNELS, INTELLIGENCE_QUERIES } from './intelligence';
+import { FUNNELS, INTELLIGENCE_QUERIES, OBSERVATION_LIST } from './intelligence';
 import { SHOP_QUERIES } from './shopQueries';
 import { allQueries, firstSeenLines, formatLine, postHogDetail, runChecks } from './queryCheck';
 
@@ -64,12 +64,19 @@ describe('the manual query check', () => {
     expect(lines[0]!.fout).toBe('PostHog-query mislukt (HTTP 400)');
   });
 
-  it('prints for Q10 only the first and last day per observation, never the count', async () => {
-    const rows = [['product_card_click', 'page=sticks', '2026-12-08', '2026-12-09', 123456789], ['retailer_impression', 'trigger=visible', null, null, 5]];
-    expect(firstSeenLines(rows)).toEqual(['product_card_click | page=sticks | eerste dag 2026-12-08 | laatste dag 2026-12-09', 'retailer_impression | trigger=visible | eerste dag ? | laatste dag ?']);
-    const lines = await runChecks(allQueries('2027-01-01', '2027-01-03', '2026-12-08'), async () => rows, ['Q10', 'Q03']);
-    expect(lines.find((l) => l.id === 'Q10')!.dagen).toHaveLength(2);
-    expect(lines.find((l) => l.id === 'Q03')!.dagen).toBeUndefined();
-    expect(JSON.stringify(lines)).not.toContain('123456789');
+  it('prints for Q10 only the first and last day per observation, never a count', async () => {
+    const cells: unknown[] = OBSERVATION_LIST.flatMap(() => ['', '']);
+    cells[0] = '2026-10-06'; cells[1] = '2026-12-06';
+    cells[2] = '2026-12-08'; cells[3] = 'geen datum';
+    const lines = firstSeenLines([[...cells, 123456789]]);
+    expect(lines).toHaveLength(OBSERVATION_LIST.length);
+    expect(lines[0]).toBe(`${OBSERVATION_LIST[0]!.event} | (event zelf) | eerste dag 2026-10-06 | laatste dag 2026-12-06`);
+    expect(lines[1]).toContain('eerste dag 2026-12-08 | laatste dag niet waargenomen');
+    expect(lines[5]).toContain('niet waargenomen | laatste dag niet waargenomen');
+    expect(lines.join(' ')).not.toContain('123456789');
+    const run = await runChecks(allQueries('2027-01-01', '2027-01-03', '2026-12-08'), async () => [[...cells, 123456789]], ['Q10', 'Q03']);
+    expect(run.find((l) => l.id === 'Q10')!.dagen).toHaveLength(OBSERVATION_LIST.length);
+    expect(run.find((l) => l.id === 'Q03')!.dagen).toBeUndefined();
+    expect(JSON.stringify(run)).not.toContain('123456789');
   });
 });

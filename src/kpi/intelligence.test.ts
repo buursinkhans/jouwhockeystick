@@ -7,6 +7,7 @@ import {
   IMPRESSIONS_SINCE_DEFAULT,
   INTELLIGENCE_QUERIES,
   OBSERVATIONS,
+  OBSERVATION_LIST,
   channelSql,
   evaluateFunnel,
   funnelQuery,
@@ -346,12 +347,15 @@ describe('the corrected analyses (review of opdracht 04)', () => {
     expect(q('Q09')).toContain('AS resultaat_onbekend');
   });
 
-  it('Q10 shows the first observation per new property and value, not only per event', () => {
+  it('Q10 gives the first and last day per event, new property and new value, in one pass', () => {
     const sql = q('Q10');
-    for (const o of OBSERVATIONS) expect(sql).toContain(`'${o.property}${o.value === undefined ? '' : `=${o.value}`}' AS waarneming`);
-    expect(sql).toContain('UNION ALL');
-    expect(OBSERVATIONS.some((o) => o.event === 'catalog_filter' && o.property === 'changed')).toBe(true);
-    expect(OBSERVATIONS.some((o) => o.event === 'retailer_impression' && o.value === 'visible')).toBe(true);
+    expect(sql.split('FROM events').length - 1).toBe(1); // one scan, not seventeen
+    expect(sql).not.toContain('UNION ALL');
+    for (const o of OBSERVATIONS) expect(OBSERVATION_LIST.some((x) => x.event === o.event && x.waarneming === `${o.property}${o.value === undefined ? '' : `=${o.value}`}`)).toBe(true);
+    expect(sql).toContain("JSONHas(toString(properties), 'changed')");
+    expect(sql).toContain("coalesce(toString(properties.trigger), '') = 'visible'");
+    expect(sql).not.toMatch(/count\(\)/); // no volume leaves PostHog in this analysis
+    for (let i = 0; i < OBSERVATION_LIST.length; i++) expect(sql).toContain(`AS eerste_${i}`);
   });
 
   it('Q11 calls a day without impressions a possible deviation and gives page views and offer blocks as context', () => {

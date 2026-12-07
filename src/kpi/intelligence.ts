@@ -611,19 +611,31 @@ export const OBSERVATIONS: readonly { event: string; property: string; value?: s
   { event: 'quiz_start', property: 'quiz', value: 'schoen' },
 ];
 
-/** Q10: the real first and last observation of every event, property and value above, on the live site. */
+/** The events whose own first and last day Q10 reports, next to the properties and values above. */
+const OBSERVED_EVENTS = [...new Set(OBSERVATIONS.map((o) => o.event))];
+
+/** Every observation of Q10 in the order of its columns: the event itself first, then the properties and values. */
+export const OBSERVATION_LIST: readonly { event: string; waarneming: string; test: string }[] = [
+  ...OBSERVED_EVENTS.map((event) => ({ event, waarneming: '(event zelf)', test: `event = '${event}'` })),
+  ...OBSERVATIONS.map((o) => ({
+    event: o.event,
+    waarneming: `${o.property}${o.value === undefined ? '' : `=${o.value}`}`,
+    test: `event = '${o.event}' AND ${has(o.property)}${o.value === undefined ? '' : ` AND ${prop(o.property)} = '${quote(o.value)}'`}`,
+  })),
+];
+
+/**
+ * Q10: the real first and last day of every event, property and value above, on the live site, in ONE pass over the events
+ * (one column pair per observation): seventeen separate scans timed out (HTTP 504) in the first real check. An observation that
+ * never happened has an empty day. Only days leave PostHog in this analysis, never a count.
+ */
 export function dataStartQuery(): string {
-  const firstLast = `toString(toDate(toTimeZone(min(timestamp), '${TZ}'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), '${TZ}'))) AS laatste_dag, count() AS events`;
-  const one = (o: (typeof OBSERVATIONS)[number]) => {
-    const test = o.value === undefined ? has(o.property) : `${has(o.property)} AND ${prop(o.property)} = '${quote(o.value)}'`;
-    return `SELECT '${o.event}' AS event, '${o.property}${o.value === undefined ? '' : `=${o.value}`}' AS waarneming, ${firstLast}
-FROM events WHERE properties.$host IN (${list(LIVE_HOSTS)}) AND event = '${o.event}' AND ${test}`;
-  };
-  return `-- Q10 Eerste waarneming per event, eigenschap en waarde (live site)
-SELECT event, '(event zelf)' AS waarneming, ${firstLast}
-FROM events WHERE properties.$host IN (${list(LIVE_HOSTS)}) AND event IN (${list([...new Set(OBSERVATIONS.map((o) => o.event))])}) GROUP BY event
-UNION ALL
-${OBSERVATIONS.map(one).join('\nUNION ALL\n')}`;
+  const day = (fn: string, test: string) => `if(countIf(${test}) = 0, '', toString(toDate(toTimeZone(${fn}If(timestamp, ${test}), '${TZ}'))))`;
+  const columns = OBSERVATION_LIST.flatMap((o, i) => [`${day('min', o.test)} AS eerste_${i}`, `${day('max', o.test)} AS laatste_${i}`]);
+  return `-- Q10 Eerste en laatste dag per event, eigenschap en waarde (live site, een scan)
+SELECT ${columns.join(',\n  ')}
+FROM events
+WHERE properties.$host IN (${list(LIVE_HOSTS)}) AND event IN (${list(OBSERVED_EVENTS)})`;
 }
 
 /**

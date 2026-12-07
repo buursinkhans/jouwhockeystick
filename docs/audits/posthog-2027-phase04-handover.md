@@ -659,60 +659,55 @@ Vraag: Sinds wanneer bestaat elk event, elke nieuwe eigenschap en elke nieuwe wa
 Let op: Gebruik dit voor elke periode over een wijziging heen.
 
 ```sql
--- Q10 Eerste waarneming per event, eigenschap en waarde (live site)
-SELECT event, '(event zelf)' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
-FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event IN ('product_card_click', 'catalog_filter', 'retailer_impression', 'retailer_click', 'offer_block_view', 'quiz_start') GROUP BY event
-UNION ALL
-SELECT 'product_card_click' AS event, 'productSlug' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
-FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'product_card_click' AND JSONHas(toString(properties), 'productSlug')
-UNION ALL
-SELECT 'product_card_click' AS event, 'productType' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
-FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'product_card_click' AND JSONHas(toString(properties), 'productType')
-UNION ALL
-SELECT 'product_card_click' AS event, 'brand' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
-FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'product_card_click' AND JSONHas(toString(properties), 'brand')
-UNION ALL
-SELECT 'product_card_click' AS event, 'adviceRole' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
-FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'product_card_click' AND JSONHas(toString(properties), 'adviceRole')
-UNION ALL
-SELECT 'product_card_click' AS event, 'page=sticks' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
-FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'sticks'
-UNION ALL
-SELECT 'product_card_click' AS event, 'page=hockeyschoenen' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
-FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'hockeyschoenen'
-UNION ALL
-SELECT 'product_card_click' AS event, 'page=zoeken' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
-FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'zoeken'
-UNION ALL
-SELECT 'product_card_click' AS event, 'page=stickwijzer' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
-FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'stickwijzer'
-UNION ALL
-SELECT 'product_card_click' AS event, 'page=schoenwijzer' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
-FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'schoenwijzer'
-UNION ALL
-SELECT 'catalog_filter' AS event, 'changed' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
-FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'catalog_filter' AND JSONHas(toString(properties), 'changed')
-UNION ALL
-SELECT 'retailer_impression' AS event, 'trigger=visible' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
-FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'retailer_impression' AND JSONHas(toString(properties), 'trigger') AND coalesce(toString(properties.trigger), '') = 'visible'
-UNION ALL
-SELECT 'retailer_impression' AS event, 'trigger=click' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
-FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'retailer_impression' AND JSONHas(toString(properties), 'trigger') AND coalesce(toString(properties.trigger), '') = 'click'
-UNION ALL
-SELECT 'retailer_click' AS event, 'presentedCount' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
-FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'retailer_click' AND JSONHas(toString(properties), 'presentedCount')
-UNION ALL
-SELECT 'retailer_click' AS event, 'pricedCount' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
-FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'retailer_click' AND JSONHas(toString(properties), 'pricedCount')
-UNION ALL
-SELECT 'retailer_click' AS event, 'clickType' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
-FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'retailer_click' AND JSONHas(toString(properties), 'clickType')
-UNION ALL
-SELECT 'offer_block_view' AS event, 'placement=schoenwijzer' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
-FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'offer_block_view' AND JSONHas(toString(properties), 'placement') AND coalesce(toString(properties.placement), '') = 'schoenwijzer'
-UNION ALL
-SELECT 'quiz_start' AS event, 'quiz=schoen' AS waarneming, toString(toDate(toTimeZone(min(timestamp), 'Europe/Amsterdam'))) AS eerste_dag, toString(toDate(toTimeZone(max(timestamp), 'Europe/Amsterdam'))) AS laatste_dag, count() AS events
-FROM events WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event = 'quiz_start' AND JSONHas(toString(properties), 'quiz') AND coalesce(toString(properties.quiz), '') = 'schoen'
+-- Q10 Eerste en laatste dag per event, eigenschap en waarde (live site, een scan)
+SELECT if(countIf(event = 'product_card_click') = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'product_card_click'), 'Europe/Amsterdam')))) AS eerste_0,
+  if(countIf(event = 'product_card_click') = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'product_card_click'), 'Europe/Amsterdam')))) AS laatste_0,
+  if(countIf(event = 'catalog_filter') = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'catalog_filter'), 'Europe/Amsterdam')))) AS eerste_1,
+  if(countIf(event = 'catalog_filter') = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'catalog_filter'), 'Europe/Amsterdam')))) AS laatste_1,
+  if(countIf(event = 'retailer_impression') = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'retailer_impression'), 'Europe/Amsterdam')))) AS eerste_2,
+  if(countIf(event = 'retailer_impression') = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'retailer_impression'), 'Europe/Amsterdam')))) AS laatste_2,
+  if(countIf(event = 'retailer_click') = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'retailer_click'), 'Europe/Amsterdam')))) AS eerste_3,
+  if(countIf(event = 'retailer_click') = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'retailer_click'), 'Europe/Amsterdam')))) AS laatste_3,
+  if(countIf(event = 'offer_block_view') = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'offer_block_view'), 'Europe/Amsterdam')))) AS eerste_4,
+  if(countIf(event = 'offer_block_view') = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'offer_block_view'), 'Europe/Amsterdam')))) AS laatste_4,
+  if(countIf(event = 'quiz_start') = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'quiz_start'), 'Europe/Amsterdam')))) AS eerste_5,
+  if(countIf(event = 'quiz_start') = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'quiz_start'), 'Europe/Amsterdam')))) AS laatste_5,
+  if(countIf(event = 'product_card_click' AND JSONHas(toString(properties), 'productSlug')) = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'product_card_click' AND JSONHas(toString(properties), 'productSlug')), 'Europe/Amsterdam')))) AS eerste_6,
+  if(countIf(event = 'product_card_click' AND JSONHas(toString(properties), 'productSlug')) = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'product_card_click' AND JSONHas(toString(properties), 'productSlug')), 'Europe/Amsterdam')))) AS laatste_6,
+  if(countIf(event = 'product_card_click' AND JSONHas(toString(properties), 'productType')) = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'product_card_click' AND JSONHas(toString(properties), 'productType')), 'Europe/Amsterdam')))) AS eerste_7,
+  if(countIf(event = 'product_card_click' AND JSONHas(toString(properties), 'productType')) = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'product_card_click' AND JSONHas(toString(properties), 'productType')), 'Europe/Amsterdam')))) AS laatste_7,
+  if(countIf(event = 'product_card_click' AND JSONHas(toString(properties), 'brand')) = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'product_card_click' AND JSONHas(toString(properties), 'brand')), 'Europe/Amsterdam')))) AS eerste_8,
+  if(countIf(event = 'product_card_click' AND JSONHas(toString(properties), 'brand')) = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'product_card_click' AND JSONHas(toString(properties), 'brand')), 'Europe/Amsterdam')))) AS laatste_8,
+  if(countIf(event = 'product_card_click' AND JSONHas(toString(properties), 'adviceRole')) = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'product_card_click' AND JSONHas(toString(properties), 'adviceRole')), 'Europe/Amsterdam')))) AS eerste_9,
+  if(countIf(event = 'product_card_click' AND JSONHas(toString(properties), 'adviceRole')) = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'product_card_click' AND JSONHas(toString(properties), 'adviceRole')), 'Europe/Amsterdam')))) AS laatste_9,
+  if(countIf(event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'sticks') = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'sticks'), 'Europe/Amsterdam')))) AS eerste_10,
+  if(countIf(event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'sticks') = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'sticks'), 'Europe/Amsterdam')))) AS laatste_10,
+  if(countIf(event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'hockeyschoenen') = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'hockeyschoenen'), 'Europe/Amsterdam')))) AS eerste_11,
+  if(countIf(event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'hockeyschoenen') = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'hockeyschoenen'), 'Europe/Amsterdam')))) AS laatste_11,
+  if(countIf(event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'zoeken') = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'zoeken'), 'Europe/Amsterdam')))) AS eerste_12,
+  if(countIf(event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'zoeken') = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'zoeken'), 'Europe/Amsterdam')))) AS laatste_12,
+  if(countIf(event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'stickwijzer') = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'stickwijzer'), 'Europe/Amsterdam')))) AS eerste_13,
+  if(countIf(event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'stickwijzer') = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'stickwijzer'), 'Europe/Amsterdam')))) AS laatste_13,
+  if(countIf(event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'schoenwijzer') = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'schoenwijzer'), 'Europe/Amsterdam')))) AS eerste_14,
+  if(countIf(event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'schoenwijzer') = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'product_card_click' AND JSONHas(toString(properties), 'page') AND coalesce(toString(properties.page), '') = 'schoenwijzer'), 'Europe/Amsterdam')))) AS laatste_14,
+  if(countIf(event = 'catalog_filter' AND JSONHas(toString(properties), 'changed')) = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'catalog_filter' AND JSONHas(toString(properties), 'changed')), 'Europe/Amsterdam')))) AS eerste_15,
+  if(countIf(event = 'catalog_filter' AND JSONHas(toString(properties), 'changed')) = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'catalog_filter' AND JSONHas(toString(properties), 'changed')), 'Europe/Amsterdam')))) AS laatste_15,
+  if(countIf(event = 'retailer_impression' AND JSONHas(toString(properties), 'trigger') AND coalesce(toString(properties.trigger), '') = 'visible') = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'retailer_impression' AND JSONHas(toString(properties), 'trigger') AND coalesce(toString(properties.trigger), '') = 'visible'), 'Europe/Amsterdam')))) AS eerste_16,
+  if(countIf(event = 'retailer_impression' AND JSONHas(toString(properties), 'trigger') AND coalesce(toString(properties.trigger), '') = 'visible') = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'retailer_impression' AND JSONHas(toString(properties), 'trigger') AND coalesce(toString(properties.trigger), '') = 'visible'), 'Europe/Amsterdam')))) AS laatste_16,
+  if(countIf(event = 'retailer_impression' AND JSONHas(toString(properties), 'trigger') AND coalesce(toString(properties.trigger), '') = 'click') = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'retailer_impression' AND JSONHas(toString(properties), 'trigger') AND coalesce(toString(properties.trigger), '') = 'click'), 'Europe/Amsterdam')))) AS eerste_17,
+  if(countIf(event = 'retailer_impression' AND JSONHas(toString(properties), 'trigger') AND coalesce(toString(properties.trigger), '') = 'click') = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'retailer_impression' AND JSONHas(toString(properties), 'trigger') AND coalesce(toString(properties.trigger), '') = 'click'), 'Europe/Amsterdam')))) AS laatste_17,
+  if(countIf(event = 'retailer_click' AND JSONHas(toString(properties), 'presentedCount')) = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'retailer_click' AND JSONHas(toString(properties), 'presentedCount')), 'Europe/Amsterdam')))) AS eerste_18,
+  if(countIf(event = 'retailer_click' AND JSONHas(toString(properties), 'presentedCount')) = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'retailer_click' AND JSONHas(toString(properties), 'presentedCount')), 'Europe/Amsterdam')))) AS laatste_18,
+  if(countIf(event = 'retailer_click' AND JSONHas(toString(properties), 'pricedCount')) = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'retailer_click' AND JSONHas(toString(properties), 'pricedCount')), 'Europe/Amsterdam')))) AS eerste_19,
+  if(countIf(event = 'retailer_click' AND JSONHas(toString(properties), 'pricedCount')) = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'retailer_click' AND JSONHas(toString(properties), 'pricedCount')), 'Europe/Amsterdam')))) AS laatste_19,
+  if(countIf(event = 'retailer_click' AND JSONHas(toString(properties), 'clickType')) = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'retailer_click' AND JSONHas(toString(properties), 'clickType')), 'Europe/Amsterdam')))) AS eerste_20,
+  if(countIf(event = 'retailer_click' AND JSONHas(toString(properties), 'clickType')) = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'retailer_click' AND JSONHas(toString(properties), 'clickType')), 'Europe/Amsterdam')))) AS laatste_20,
+  if(countIf(event = 'offer_block_view' AND JSONHas(toString(properties), 'placement') AND coalesce(toString(properties.placement), '') = 'schoenwijzer') = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'offer_block_view' AND JSONHas(toString(properties), 'placement') AND coalesce(toString(properties.placement), '') = 'schoenwijzer'), 'Europe/Amsterdam')))) AS eerste_21,
+  if(countIf(event = 'offer_block_view' AND JSONHas(toString(properties), 'placement') AND coalesce(toString(properties.placement), '') = 'schoenwijzer') = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'offer_block_view' AND JSONHas(toString(properties), 'placement') AND coalesce(toString(properties.placement), '') = 'schoenwijzer'), 'Europe/Amsterdam')))) AS laatste_21,
+  if(countIf(event = 'quiz_start' AND JSONHas(toString(properties), 'quiz') AND coalesce(toString(properties.quiz), '') = 'schoen') = 0, '', toString(toDate(toTimeZone(minIf(timestamp, event = 'quiz_start' AND JSONHas(toString(properties), 'quiz') AND coalesce(toString(properties.quiz), '') = 'schoen'), 'Europe/Amsterdam')))) AS eerste_22,
+  if(countIf(event = 'quiz_start' AND JSONHas(toString(properties), 'quiz') AND coalesce(toString(properties.quiz), '') = 'schoen') = 0, '', toString(toDate(toTimeZone(maxIf(timestamp, event = 'quiz_start' AND JSONHas(toString(properties), 'quiz') AND coalesce(toString(properties.quiz), '') = 'schoen'), 'Europe/Amsterdam')))) AS laatste_22
+FROM events
+WHERE properties.$host IN ('jouwhockeystick.nl', 'www.jouwhockeystick.nl') AND event IN ('product_card_click', 'catalog_filter', 'retailer_impression', 'retailer_click', 'offer_block_view', 'quiz_start')
 ```
 
 ### Q11 Mogelijke meetafwijkingen
