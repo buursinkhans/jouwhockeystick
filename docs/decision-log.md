@@ -4424,3 +4424,13 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Belangrijke keuzes:** De targets voor top 3 en top 10 zijn niet gewijzigd en er is geen target voor top 20; er is geen nulmeting tot de eerste run. De poort is niet versoepeld. Geen nieuwe tooling, database, events of deploys. Details: `docs/audits/zoektermen-top-posities-2026-12-07.md`.
 
 **Betrokken bestanden:** `src/seo/{queryPositions,seoConfig}.ts` en test, `scripts/weekly-insight.ts`, `.github/workflows/inzicht.yml`, `src/kpi/{insight,registry}.ts`, `social/studio/{kpi,kpi-tab,kpi-registry}.js`, `scripts/studio-browser-test.mjs`.
+
+## 2026-12-07 — fase 06: AI Management Review en actiemanagement in de Marketingstudio
+
+**Wat:** In KPI, Overzicht: pakket voor ChatGPT samenstellen (alleen vrijgegeven, geaggregeerde gegevens, preview, handmatig kopiëren), JSON-review importeren met validatie en preview, reviews en acties opslaan in de Studio-database (collecties `reviews` en `acties`), actielijst met negen statussen, evaluatievoorstel dat de eigenaar bevestigt, eerdere reviews terugleesbaar en een eenvoudig managementritme. Bestanden: `social/studio/kpi-review.js` en `kpi-review-tab.js`.
+
+**Reden:** De eigenaar wil een doorlopende managementcyclus met bestaande abonnementen (ChatGPT, Claude) zonder nieuwe tooling, AI-API, database, events, agents of deployments. Handmatige overdracht is bewust gekozen; automatisering is niet aantoonbaar eenvoudiger of goedkoper.
+
+**Belangrijke keuzes:** Reviewmodel versie 1 behouden, alleen optionele velden toegevoegd. Eén browservalidator in plaats van Zod. Eerst acties, daarna de review schrijven (geen transacties beschikbaar). De validatiepoort is niet omzeild en geen status gewijzigd. De collectie `ideeen` is niet hergebruikt. Socialmedia-informatie is niet opgenomen. De declaratie van de pagina moet bij de publicatie worden uitgebreid met `reviews` en `acties` (lezen admin, schrijven owner). Details: `docs/spec/marketing-studio-ai-management-review.md`.
+
+**Betrokken bestanden:** `social/studio/{kpi-review,kpi-review-tab,kpi-tab}.js`, `social/studio/index.html`, `src/kpi/studioReview.test.ts`, `scripts/studio-browser-test.mjs`, `docs/spec/marketing-studio-ai-management-review.md`, `docs/audits/posthog-2027-phase06-{results,handover}.md`.
