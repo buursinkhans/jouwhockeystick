@@ -4396,3 +4396,13 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Belangrijke keuze:** geen ingangsdata of meetmomenten aangenomen: productie draait nog op de build van 2026-12-05 en de meetmomenten blijven "nog niet vastgesteld". Op de dag van de livegang tonen daardoor maar twee van de acht rijen een getal (Google); dat is bedoeld.
 
 **Betrokken bestanden:** `src/kpi/{registry,snapshots,studioRegistry}.ts`, `src/affiliate/{transactions,register,previous,safeError}.ts`, `social/studio/{kpi,kpi-overview,kpi-tab}.js`, `scripts/{daily-sales,daily-metrics,weekly-insight,monthly-snapshot}.ts`, `src/kpi/queryCheck.ts`, tests, `docs/audits/posthog-2027-phase05-{results,handover}.md`.
+
+## 2026-12-07 — Ingebruikname fase 02 t/m 05: eerste echte runs
+
+**Wat:** #394 en #395 zijn gemerged (08:40 en 08:45 UTC). Productie draait nog op de build van 2026-12-05: er is op 2026-12-07 nog geen run van *Geplande publicatie* geweest (de scheduler start hem op wisselende tijden). Daarom zijn de livegang, de eerste volle meetdag, `MEASUREMENT_MOMENTS` en `COMPARISON_DEFINITION_FROM` **niet gewijzigd**. De workflows *Dagcijfers* (twee keer), *Wekelijkse analyses* en *Querycontrole* zijn gedraaid. De eerste echte run vond drie fouten in onze eigen queries, alle HTTP 400 van PostHog: `substring` met twee argumenten in de kanaaluitdrukking (organische sessies, Q01, Q02), een niet-gegroepeerde kolom in Q11, en Q10 als zeventien losse scans die HTTP 504 gaven. Gecorrigeerd in een aparte PR: `substring(…, 5, 200)`, Q11 op de alias van de dag, Q10 als één scan die alleen de eerste en laatste dag toont, en de handmatige querycontrole toont bij HTTP 400 alleen het veld `detail` van PostHog.
+
+**Reden:** een technisch geslaagde query is nog geen gevalideerde KPI; de validatiestatussen zijn niet gewijzigd. De funnels met `groupArrayIf` en lambda's, en de winkelanalyses, werden wel aanvaard.
+
+**Belangrijke keuzes:** geen telling per netwerk in het openbare log (de inhoud van het transactieregister is alleen in de privé Studio te lezen); de back-up van de private Studio staat buiten de repository; de Studio is niet gepubliceerd. Rapport: `docs/audits/posthog-2027-ingebruikname.md`.
+
+**Betrokken bestanden:** `src/kpi/{intelligence,queryCheck}.ts` en tests, `scripts/query-check.ts`, `docs/audits/posthog-2027-phase04-handover.md`, `docs/audits/posthog-2027-ingebruikname.md`.

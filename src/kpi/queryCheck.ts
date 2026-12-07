@@ -5,10 +5,11 @@
  * puts one control figure next to a known number) and is recorded in src/kpi/registry.ts by a reviewed commit.
  */
 import { safeError } from '../affiliate/safeError';
-import { FUNNELS, INTELLIGENCE_QUERIES, funnelQuery } from './intelligence';
+import { FUNNELS, INTELLIGENCE_QUERIES, OBSERVATION_LIST, funnelQuery } from './intelligence';
+import { organicQuery } from './data';
 import { SHOP_QUERIES, shopQuery } from './shopQueries';
 
-export type CheckLine = { id: string; ok: boolean; rows: number | null; ms: number; fout: string };
+export type CheckLine = { id: string; ok: boolean; rows: number | null; ms: number; fout: string; /** Q10 only: the first and last day of each observation, no counts. */ dagen?: string[] };
 export type Run = (query: string, name: string) => Promise<unknown[][]>;
 
 const shorten = (error: unknown) => safeError(error, 200);
@@ -17,9 +18,32 @@ const shorten = (error: unknown) => safeError(error, 200);
 export function allQueries(start: string, end: string, since: string): { id: string; query: string }[] {
   return [
     ...SHOP_QUERIES.map((q) => ({ id: q.id, query: shopQuery(q, since) })),
+    { id: 'ORG', query: organicQuery(start, end) },
     ...FUNNELS.map((f) => ({ id: f.id, query: funnelQuery(f, start, end) })),
     ...INTELLIGENCE_QUERIES.map((q) => ({ id: q.id, query: q.build(start, end, since) })),
   ];
+}
+
+/**
+ * PostHog describes a rejected query in a `detail` field ("Unsupported function ...", "Syntax error at ..."): text about OUR
+ * query, never data. Only for HTTP 400 and only that one field, scrubbed and cut: enough to find the fault, nothing else of the answer.
+ */
+export function postHogDetail(error: unknown): string | null {
+  const message = error instanceof Error ? error.message : '';
+  if (!/PostHog-query mislukt \(HTTP 400\)/.test(message)) return null;
+  const detail = message.match(/"detail"\s*:\s*"([^"]*)"/)?.[1];
+  return detail ? safeError(new Error(detail), 240) : null;
+}
+
+/**
+ * Q10 (first observation per event, property and value) is the one analysis whose answer is a date, not a figure: the
+ * first and the last day an event or property was seen. Those two days are what establishes a go-live and a first full
+ * day, and they say nothing about volume. The count in the last column never leaves the runner.
+ */
+export function firstSeenLines(rows: unknown[][]): string[] {
+  const day = (v: unknown) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : 'niet waargenomen');
+  const row = rows[0] ?? [];
+  return OBSERVATION_LIST.map((o, i) => `${o.event} | ${o.waarneming} | eerste dag ${day(row[2 * i])} | laatste dag ${day(row[2 * i + 1])}`);
 }
 
 /** Runs them one after the other (PostHog allows only a few at once) and never throws: a failure is a line. */
@@ -30,9 +54,10 @@ export async function runChecks(queries: readonly { id: string; query: string }[
     const begin = Date.now();
     try {
       const rows = await run(query, `querycontrole-${id}`);
-      out.push({ id, ok: true, rows: rows.length, ms: Date.now() - begin, fout: '' });
+      out.push({ id, ok: true, rows: rows.length, ms: Date.now() - begin, fout: '', ...(id === 'Q10' ? { dagen: firstSeenLines(rows) } : {}) });
     } catch (e) {
-      out.push({ id, ok: false, rows: null, ms: Date.now() - begin, fout: shorten(e) });
+      const detail = postHogDetail(e);
+      out.push({ id, ok: false, rows: null, ms: Date.now() - begin, fout: shorten(e) + (detail ? ` | PostHog: ${detail}` : '') });
     }
   }
   return out;
