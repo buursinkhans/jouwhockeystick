@@ -163,3 +163,31 @@ export const SEASON_NOTE_TRENDS =
 
 export const SEASON_NOTE =
   'Vertoningen volgen het seizoen. Tot de Trends-index is toegevoegd, is de positie de hoofdmaat en worden vertoningen niet los beoordeeld.';
+
+/**
+ * Search terms in the top 3, 10 and 20 (weekly analysis, `src/seo/queryPositions.ts`). One file, so the owner changes the numbers
+ * and the short lists here and the logic stays put. Clusters are not a keyword list: they are rules over words that
+ * already exist in this file (INTENT_WORDS) and over the catalog (brands and model names come from it).
+ */
+export const QUERY_POSITIONS = {
+  /** Bump when the meaning changes: a trend only compares weeks with the same version and the same threshold. */
+  definitie: 'zoekterm-v1',
+  /** A term needs at least this many impressions in the period to count (configurable). */
+  minImpressions: 5,
+  /** Last available days of Search Console (it runs about three days behind). */
+  windowDays: 28,
+  /** Terms without a cluster that the owner gets to review. */
+  maxReview: 25,
+  /** Weeks of history kept in the sealed file. */
+  historyWeeks: 52,
+  /** Search Console API: rows per request and the most rows read. More than this is reported as cut off, never hidden. */
+  pageSize: 25000,
+  maxRows: 100000,
+  /**
+   * Brand names that are also everyday words, places or general sports brands. They count only with a hockey context (a stick or
+   * hockey word) or together with a catalog model name. Any other catalog brand counts on its own as a hockey brand.
+   */
+  ambiguousBrands: ['adidas', 'nike', 'osaka', 'princess', 'stag', 'ritual', 'reece', 'naked', 'balling', 'korok', 'dita', 'ravi', 'yibbi', 'scoop', 'tk', 'y1', 'csign', 'jdh'],
+  /** Words in a catalog model name that say nothing about the model: left out when the model signature is made. */
+  modelStopWords: ['hockeystick', 'hockey', 'stick', 'zaalhockeystick', 'veldhockeystick', 'indoor', 'zaal', 'veld', 'junior', 'jr', 'senior', 'sr', 'kinder', 'bow', 'lowbow', 'midbow', 'probow', 'mid', 'low', 'carbon', 'composite', 'hout', 'houten', 'glasvezel', 'zwart', 'wit', 'blauw', 'rood', 'groen', 'roze', 'grijs', 'goud', 'zilver', 'oranje', 'geel', 'paars', 'lichtroze', 'voor', 'de', 'het', 'een', 'en', 'met', 'van'],
+} as const;

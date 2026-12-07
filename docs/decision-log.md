@@ -4414,3 +4414,13 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Reden:** De eerste acceptatietest liet zien dat 14, 30 en 90 dagen in de oudere kaarten stil "Deze maand" rekenden, dat "Verschil" ontwikkeling en targetrealisatie door elkaar liet lopen, en dat de poort niet gold voor KPI's zonder registerregel. Zie `docs/audits/marketing-studio-acceptatie-2026-12-07.md`.
 
 **Belangrijke keuze:** SEO-07 (CTR) staat als bestaand voor v1, net als SEO-02 en SEO-06, omdat de formule sinds KPI Performance ongewijzigd is. Dat is een voorstel aan de eigenaar, geen nieuwe controle. Geen enkele andere status is gewijzigd. De top 10 en top 3 van relevante zoektermen zijn niet gebouwd: de woordenlijst en drempel moet de eigenaar vaststellen.
+
+## 2026-12-07 — zoektermen in de top 3, 10 en 20 (definitie zoekterm-v1)
+
+**Wat:** Wekelijkse analyse uit Search Console van relevante zoektermen in de top 3, 10 en 20 (laatste 28 beschikbare dagen, minimaal 5 vertoningen, elke term één keer, cumulatief, plus positiegroepen), met eigen merk apart, clusters die niet optellen, een lijst van maximaal 25 onbekende termen ter beoordeling, dekking en afkapping, en een historie die alleen met dezelfde definitie en drempel vergelijkt. Nieuwe registerregels SEO-09, SEO-10 en SEO-11 (niet gevalideerd) en een kaart op het tabblad Traffic.
+
+**Reden:** De top 10 en top 3 stonden sinds de vorige opdracht als "nog niet gemeten". Relevantie is aangetoond via hockeywoorden, hockeymerken en catalogusmodellen; algemene merken (adidas, nike) en dubbelzinnige plaatsnamen (osaka) tellen niet zonder hockeycontext.
+
+**Belangrijke keuzes:** De targets voor top 3 en top 10 zijn niet gewijzigd en er is geen target voor top 20; er is geen nulmeting tot de eerste run. De poort is niet versoepeld. Geen nieuwe tooling, database, events of deploys. Details: `docs/audits/zoektermen-top-posities-2026-12-07.md`.
+
+**Betrokken bestanden:** `src/seo/{queryPositions,seoConfig}.ts` en test, `scripts/weekly-insight.ts`, `.github/workflows/inzicht.yml`, `src/kpi/{insight,registry}.ts`, `social/studio/{kpi,kpi-tab,kpi-registry}.js`, `scripts/studio-browser-test.mjs`.

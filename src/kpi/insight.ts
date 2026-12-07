@@ -9,6 +9,7 @@
  */
 import { z } from 'zod';
 import { classifyPages, type GooglePage, type OrganicPage, type PageRow } from '../seo/pageOpportunities';
+import { QueryPositions } from '../seo/queryPositions';
 import { trafficChannel } from './intelligence';
 
 const Cell = z.union([z.string(), z.number(), z.null()]);
@@ -38,6 +39,8 @@ export const Inzicht = z.object({
     criteria: z.record(z.string(), z.string()).optional(),
     drempels: z.record(z.string(), z.any()).optional(),
   }),
+  /** Search terms in the top 3, 10 and 20 (src/seo/queryPositions.ts); absent in files from before this analysis. */
+  zoektermen: z.union([z.object({ ok: z.literal(true), waarde: QueryPositions }), z.object({ ok: z.literal(false), reden: z.string(), historie: QueryPositions.shape.historie.optional() })]).optional(),
 });
 export type Inzicht = z.infer<typeof Inzicht>;
 

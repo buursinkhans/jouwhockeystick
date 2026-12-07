@@ -154,6 +154,28 @@ for (const [w, h] of [[1440, 900], [1024, 768]]) {
   await ctx.close();
 }
 
+// 4. Search terms in the top 3, 10 and 20 (synthetic weekly analysis): not validated, so counts sit under "Technisch"; the review list is visible.
+{
+  const zoek = { definitie: 'zoekterm-v1', drempel: 5, van: '2026-11-08', tot: '2026-12-02', gemeten: { aantal: 40, top3: 2, top10: 9, top20: 15, banden: { b1_3: 2, b4_10: 7, b11_20: 6, b21_40: 10, b41: 15 } }, eigenMerk: { aantal: 3, top3: 3, top10: 3, top20: 3, vertoningen: 120 }, clusters: [{ naam: 'sticks', label: 'Sticks', aantal: 30, top3: 2, top10: 7, top20: 12 }], nietBeoordeeld: [{ term: 'adidas', vertoningen: 90, positie: 14.2 }], dekking: { termen: 300, metDrempel: 60, vertoningenTermen: 800, vertoningenTotaal: 1000, rijen: 300, afgekapt: false }, historie: [{ tot: '2026-12-02', definitie: 'zoekterm-v1', drempel: 5, aantal: 40, top3: 2, top10: 9, top20: 15 }] };
+  const withTerms = { ...cijfers, inzicht: { ok: true, value: { versie: 1, gemaakt: '2026-12-07T05:00:00Z', periode: { start: '2026-11-08', end: '2026-12-05' }, vorige: { start: '2026-10-11', end: '2026-11-07' }, queries: {}, paginas: { ok: true, rijen: [] }, zoektermen: { ok: true, waarde: zoek } } } };
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  await page.addInitScript(stub);
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  await page.goto(base + '#kpi');
+  await page.evaluate((c) => { window.jhsCijfers = { datum: '2026-12-05', c, locked: false, kopie: '2026-12-07T06:03:59.000Z' }; window.dispatchEvent(new Event('jhs-cijfers')); }, withTerms);
+  await page.waitForSelector('#kp-bar button', { timeout: 10000 });
+  await page.click('#kp-bar button[data-tab="traffic"]');
+  const text = await page.textContent('#kp-body');
+  check(/Zoektermen in de top/.test(text) && /minimaal 5 vertoningen/.test(text) && /zoekterm-v1/.test(text), 'zoektermkaart toont bron, drempel en definitie');
+  check(/80% van alle vertoningen/.test(text) && /niet afgekapt/.test(text), 'zoektermkaart toont dekking en dat de lijst niet is afgekapt');
+  check(/niet gevalideerd/i.test(text) && /Technisch, niet gecontroleerd/.test(text), 'zoektermaantallen staan onder "technisch" zolang ze niet gevalideerd zijn');
+  check(/tellen niet op/.test(text) && /adidas/.test(text), 'clustertotalen "tellen niet op" en de onbekende termenlijst is zichtbaar');
+  const topRow = await cell(page, 'Relevante zoektermen in de top 10', 1);
+  check(topRow === '–', `de KPI-rij toont geen getal voor top 10 zolang niet gevalideerd (${topRow})`);
+  await ctx.close();
+}
+
 await browser.close();
 server.close();
 console.log(failures.length ? `\n${failures.length} controle(s) mislukt` : '\nAlle controles geslaagd');

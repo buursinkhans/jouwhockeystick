@@ -29,7 +29,7 @@
 
   const TABS = { overzicht: 'Overzicht', traffic: 'Traffic', engagement: 'Engagement', conversie: 'Conversie', omzet: 'Omzet' };
   const ROWS = {
-    traffic: ['googleKlikken', 'vertoningen', 'googleCtr', 'googlePositie', 'bezoeken', 'top10', 'top3'],
+    traffic: ['googleKlikken', 'vertoningen', 'googleCtr', 'googlePositie', 'bezoeken', 'top10', 'top3', 'top20'],
     engagement: ['vergelijker', 'wijzerStart', 'wijzerVoltooid', 'resultaatCtr'],
     conversie: ['partnerCtr', 'sessiesMetKlik', 'partnerKlikken', 'netwerkKlikken', 'verkopen', 'partnerConversie', 'affiliateConversie', 'websiteConversie'],
     omzet: ['affiliateOmzet', 'winkelomzet', 'orderwaarde', 'commissie', 'commissiePerVerkoop', 'omzetPer1000', 'epc'],
@@ -347,6 +347,37 @@
   }
   const panels = (c, tab) => (QUERY_TABS[tab] || []).map((id) => insightPanel(c, id)).join('');
 
+  /* Search terms in the top 3, 10 and 20 (weekly analysis, definition zoekterm-v1). Counts only once SEO-09..11 are validated; the unknown-term list is shown always, it is what the owner reviews. */
+  function termsCard(c) {
+    const part = c && c.inzicht;
+    const head = '<h3>Zoektermen in de top</h3><span class="sub">Bron: Search Console, per zoekterm. Alleen termen die aantoonbaar over hockey of onze producten gaan; een algemeen merk of dubbelzinnige plaatsnaam telt niet zonder hockeycontext. Elke term telt één keer; de top is cumulatief (de top 10 omvat de top 3). Het eigen merk staat apart.</span>';
+    const box = (inner) => '<div class="td-card kp-wide">' + head + inner + '</div>';
+    if (!part) return box('<span class="sub">Nog niet opgehaald: de wekelijkse analyse heeft nog niet gedraaid.</span>');
+    if (!part.ok) return box('<span class="sub">Mislukt: ' + esc(part.reden) + '</span>');
+    const z = part.value.zoektermen;
+    if (!z) return box('<span class="sub">Niet in de laatste wekelijkse run (de analyse bestond nog niet).</span>');
+    if (!z.ok) return box('<span class="sub">Mislukt in de laatste run: ' + esc(z.reden) + '</span>');
+    const w = z.waarde;
+    const shown = ['top3', 'top10', 'top20'].every((k) => O.SHOWS[K.gateOf(k)]);
+    const g = w.gemeten;
+    const cov = w.dekking;
+    const pct = cov.vertoningenTotaal ? nf1.format((cov.vertoningenTermen / cov.vertoningenTotaal) * 100) + '% van alle vertoningen' : 'totaal onbekend';
+    const info = '<span class="sub">' + esc(day(w.van)) + ' t/m ' + esc(day(w.tot)) + ' (de laatste ' + 28 + ' beschikbare dagen, Google loopt ongeveer drie dagen achter) · drempel: minimaal ' + esc(w.drempel) + ' vertoningen · definitie ' + esc(w.definitie) + '</span>' +
+      '<span class="sub">Dekking: ' + nf.format(cov.termen) + ' zoektermen gelezen (' + nf.format(cov.metDrempel) + ' boven de drempel), samen ' + esc(pct) + '. Search Console laat geanonimiseerde zoektermen weg' + (cov.afgekapt ? '; <b>let op: de lijst is afgekapt</b>' : '; de lijst is niet afgekapt') + '.</span>';
+    const history = (w.historie || []).filter((h) => h.definitie === w.definitie && h.drempel === w.drempel);
+    const trend = history.length > 1 ? '<span class="sub">Trend (alleen weken met dezelfde definitie en drempel): ' + history.slice(-8).map((h) => esc(day(h.tot)) + ' top 10: ' + nf.format(h.top10)).join(' · ') + '</span>' : '<span class="sub">Nog geen trend: er zijn minder dan twee weken met dezelfde definitie en drempel.</span>';
+    const counts = '<table class="td-table"><thead><tr><th>Groep</th><th class="n">Top 3</th><th class="n">Top 10</th><th class="n">Top 20</th><th class="n">Alle termen</th></tr></thead><tbody>' +
+      '<tr><td class="q">Relevante zoektermen</td><td class="n">' + nf.format(g.top3) + '</td><td class="n">' + nf.format(g.top10) + '</td><td class="n">' + nf.format(g.top20) + '</td><td class="n">' + nf.format(g.aantal) + '</td></tr>' +
+      '<tr><td class="q">Eigen merk (apart, niet in het totaal)</td><td class="n">' + nf.format(w.eigenMerk.top3) + '</td><td class="n">' + nf.format(w.eigenMerk.top10) + '</td><td class="n">' + nf.format(w.eigenMerk.top20) + '</td><td class="n">' + nf.format(w.eigenMerk.aantal) + '</td></tr></tbody></table>' +
+      '<table class="td-table"><thead><tr><th>Positiegroep</th><th class="n">1 t/m 3</th><th class="n">4 t/m 10</th><th class="n">11 t/m 20</th><th class="n">21 t/m 40</th><th class="n">Boven 40</th></tr></thead><tbody><tr><td class="q">Aantal zoektermen</td><td class="n">' + [g.banden.b1_3, g.banden.b4_10, g.banden.b11_20, g.banden.b21_40, g.banden.b41].map((v) => nf.format(v)).join('</td><td class="n">') + '</td></tr></tbody></table>' +
+      '<details><summary>Per cluster (een term kan in meer clusters vallen: de clustertotalen tellen niet op)</summary><table class="td-table"><thead><tr><th>Cluster</th><th class="n">Top 3</th><th class="n">Top 10</th><th class="n">Top 20</th><th class="n">Alle</th></tr></thead><tbody>' +
+      w.clusters.map((k) => '<tr><td class="q">' + esc(k.label) + '</td><td class="n">' + nf.format(k.top3) + '</td><td class="n">' + nf.format(k.top10) + '</td><td class="n">' + nf.format(k.top20) + '</td><td class="n">' + nf.format(k.aantal) + '</td></tr>').join('') + '</tbody></table></details>';
+    const gate = shown ? counts : '<details><summary>Technisch, niet gecontroleerd · SEO-09 t/m SEO-11 zijn nog niet gevalideerd</summary>' + counts + '</details><span class="sub">Deze aantallen zijn nog geen managementcijfers: controleer eerst of de herkende termen kloppen met de lijst hieronder en met Search Console.</span>';
+    const review = w.nietBeoordeeld.length ? '<details><summary>Termen die we niet herkennen en niet meetellen (' + w.nietBeoordeeld.length + ', ter beoordeling)</summary><table class="td-table"><thead><tr><th>Zoekterm</th><th class="n">Vertoningen</th><th class="n">Positie</th></tr></thead><tbody>' + w.nietBeoordeeld.map((t) => '<tr><td class="q">' + esc(t.term) + '</td><td class="n">' + nf.format(t.vertoningen) + '</td><td class="n">' + nf1.format(t.positie) + '</td></tr>').join('') + '</tbody></table><span class="sub">Hoogste vertoningen eerst, maximaal 25. Hoort een term erbij, geef hem door: dan komt hij in de herkenning (merk of model) of in de lijst van dubbelzinnige merken.</span></details>' : '<span class="sub">Geen onbekende termen boven de drempel.</span>';
+    const limits = '<span class="sub">Beperkingen: een gemiddelde positie over 28 dagen is geen dagelijkse ranking; een term met weinig vertoningen heeft een onzekere positie; het aantal hangt af van wat we als hockeyterm herkennen.</span>';
+    return box(info + gate + trend + review + limits);
+  }
+
   /* Growth chances per landing page: Google figures and, once Q01 may be shown, the organic figures, joined on path only. */
   function pagesCard(c) {
     const part = c && c.inzicht;
@@ -455,7 +486,7 @@
       h += definitions(K.PRIMARY);
     } else {
       h += kpiTable(m, p, ROWS[tab], TABS[tab]);
-      if (tab === 'traffic') h += pagesCard(f.c);
+      if (tab === 'traffic') h += termsCard(f.c) + pagesCard(f.c);
       h += panels(f.c, tab);
       if (tab === 'traffic') {
         h += '<div class="td-grid">' + groupCard('Herkomst', span, b && b.bronnen) + groupCard('Apparaat', span, b && b.apparaten) + groupCard('Eerste pagina', span, b && b.paginagroepen) + '</div>';

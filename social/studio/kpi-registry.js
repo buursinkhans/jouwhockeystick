@@ -549,6 +549,78 @@ window.JhsRegistry = {
     "voorVersie": null
    }
   },
+  "SEO-09": {
+   "id": "SEO-09",
+   "name": "Relevante zoektermen in de top 3",
+   "area": "seo-geo",
+   "source": "search-console",
+   "numerator": "Zoektermen met een gemiddelde positie van 3 of beter",
+   "denominator": "Niet van toepassing (aantal)",
+   "calculation": "Zoektermen uit Search Console over de laatste 28 beschikbare dagen met minimaal 5 vertoningen die aantoonbaar over hockey of onze producten gaan (zoekterm-v1, src/seo/queryPositions.ts); elke term telt \u00e9\u00e9n keer; cumulatief (top 10 omvat top 3); het eigen merk apart; gemiddelde positie gewogen met de vertoningen",
+   "trafficFilter": "Niet van toepassing (Google-gegevens)",
+   "period": "Wekelijks vastgelegd over de laatste 28 beschikbare dagen; een trend vergelijkt alleen weken met dezelfde definitie en drempel",
+   "since": "Eerste wekelijkse analyse na invoering",
+   "definitionVersion": "v1",
+   "updates": "wekelijks",
+   "limits": "Een gemiddelde positie over 28 dagen is geen dagelijkse ranking. Search Console laat geanonimiseerde zoektermen weg: de dekking staat bij het cijfer. Het cijfer hangt af van de lijst van herkende termen (merken en modellen uit de catalogus); termen die we niet herkennen staan ter beoordeling in de lijst en tellen niet mee.",
+   "tier": "detail",
+   "availability": "nieuwe data nodig",
+   "events": [],
+   "validatie": {
+    "state": "niet_gevalideerd",
+    "sinds": null,
+    "opmerking": "Nieuw: de zoektermanalyse draait wekelijks; de herkenning van relevante termen is nog niet inhoudelijk gecontroleerd door de eigenaar.",
+    "voorVersie": null
+   }
+  },
+  "SEO-10": {
+   "id": "SEO-10",
+   "name": "Relevante zoektermen in de top 10",
+   "area": "seo-geo",
+   "source": "search-console",
+   "numerator": "Zoektermen met een gemiddelde positie van 10 of beter",
+   "denominator": "Niet van toepassing (aantal)",
+   "calculation": "Zoektermen uit Search Console over de laatste 28 beschikbare dagen met minimaal 5 vertoningen die aantoonbaar over hockey of onze producten gaan (zoekterm-v1, src/seo/queryPositions.ts); elke term telt \u00e9\u00e9n keer; cumulatief (top 10 omvat top 3); het eigen merk apart; gemiddelde positie gewogen met de vertoningen",
+   "trafficFilter": "Niet van toepassing (Google-gegevens)",
+   "period": "Wekelijks vastgelegd over de laatste 28 beschikbare dagen; een trend vergelijkt alleen weken met dezelfde definitie en drempel",
+   "since": "Eerste wekelijkse analyse na invoering",
+   "definitionVersion": "v1",
+   "updates": "wekelijks",
+   "limits": "Een gemiddelde positie over 28 dagen is geen dagelijkse ranking. Search Console laat geanonimiseerde zoektermen weg: de dekking staat bij het cijfer. Het cijfer hangt af van de lijst van herkende termen (merken en modellen uit de catalogus); termen die we niet herkennen staan ter beoordeling in de lijst en tellen niet mee.",
+   "tier": "detail",
+   "availability": "nieuwe data nodig",
+   "events": [],
+   "validatie": {
+    "state": "niet_gevalideerd",
+    "sinds": null,
+    "opmerking": "Nieuw: zie SEO-09.",
+    "voorVersie": null
+   }
+  },
+  "SEO-11": {
+   "id": "SEO-11",
+   "name": "Relevante zoektermen in de top 20",
+   "area": "seo-geo",
+   "source": "search-console",
+   "numerator": "Zoektermen met een gemiddelde positie van 20 of beter",
+   "denominator": "Niet van toepassing (aantal)",
+   "calculation": "Zoektermen uit Search Console over de laatste 28 beschikbare dagen met minimaal 5 vertoningen die aantoonbaar over hockey of onze producten gaan (zoekterm-v1, src/seo/queryPositions.ts); elke term telt \u00e9\u00e9n keer; cumulatief (top 10 omvat top 3); het eigen merk apart; gemiddelde positie gewogen met de vertoningen",
+   "trafficFilter": "Niet van toepassing (Google-gegevens)",
+   "period": "Wekelijks vastgelegd over de laatste 28 beschikbare dagen; een trend vergelijkt alleen weken met dezelfde definitie en drempel",
+   "since": "Eerste wekelijkse analyse na invoering",
+   "definitionVersion": "v1",
+   "updates": "wekelijks",
+   "limits": "Een gemiddelde positie over 28 dagen is geen dagelijkse ranking. Search Console laat geanonimiseerde zoektermen weg: de dekking staat bij het cijfer. Het cijfer hangt af van de lijst van herkende termen (merken en modellen uit de catalogus); termen die we niet herkennen staan ter beoordeling in de lijst en tellen niet mee.",
+   "tier": "detail",
+   "availability": "nieuwe data nodig",
+   "events": [],
+   "validatie": {
+    "state": "niet_gevalideerd",
+    "sinds": null,
+    "opmerking": "Nieuw: zie SEO-09.",
+    "voorVersie": null
+   }
+  },
   "AFF-01": {
    "id": "AFF-01",
    "name": "Goedgekeurde affiliateverkopen",
@@ -821,6 +893,9 @@ window.JhsRegistry = {
   "SEO-06": "googleKlikken",
   "SEO-07": "googleCtr",
   "SEO-08": "googlePositie",
+  "SEO-09": "top3",
+  "SEO-10": "top10",
+  "SEO-11": "top20",
   "ENG-01": "vergelijker",
   "ENG-02": "wijzerStart",
   "ENG-03": "wijzerVoltooid",
