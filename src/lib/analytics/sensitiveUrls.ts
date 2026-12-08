@@ -43,6 +43,9 @@ const MAX_DEPTH = 32;
 export function cleanValue(value: unknown, depth = 0): unknown {
   if (typeof value === 'string') return withoutPrivateQuery(value);
   if (value === null || typeof value !== 'object') return value;
+  // A Date (the `timestamp` of an event) has no own entries: rebuilding it as an object turns it into `{}`,
+  // and PostHog then refuses every event with HTTP 400 (decision log 2026-12-08). It holds no text to clean.
+  if (value instanceof Date) return value;
   if (depth >= MAX_DEPTH) return null;
   if (Array.isArray(value)) return value.map((item) => cleanValue(item, depth + 1));
   return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, cleanValue(item, depth + 1)]));

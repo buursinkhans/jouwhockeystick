@@ -4498,3 +4498,15 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 - **Waarom:** de hoofdvraag is een veelgestelde vervolgvraag na het kiezen van schoenen en botst niet met een bestaande pagina.
 - **Bron:** er is geen merk- of testbron voor slijtage. Het artikel is daarom uitdrukkelijk onze eigen tip (redactioneel uitgangspunt) over wat je zelf kunt zien en voelen, en zegt dat ook.
 - **Bewust niet:** levensduur in maanden of uren, slijtagescores of merk- en modelclaims, prijzen en maten in vaste tekst, een millimeterregel, diagnose of een schoenkeuze bij pijn of blessure.
+
+## 2026-12-08 — PostHog nam geen enkel event meer aan (timestamp werd `{}`)
+
+**Aanleiding:** PostHog toonde op 2026-12-08 0 bezoekers, 0 pageviews en 0 events, terwijl Simple Analytics wel bezoekers telde.
+
+**Oorzaak (bewezen met een echte Chrome tegen de live site):** sinds `a12f2f5` (2026-12-06) maakt `before_send` de hele event schoon met `cleanValue`. De SDK geeft in dat event een `timestamp` mee die een `Date` is. `cleanValue` bouwde elk object opnieuw op, en een `Date` heeft geen eigen velden: hij werd `{}`. PostHog weigerde elke batch met HTTP 400 ("failed to hydrate events from request"). Dezelfde body met een geldige ISO-datum gaf HTTP 200. De proxy, de sleutel, de omgeving, `navigator.webdriver` en de cookieless instellingen waren in orde.
+
+**Besluit:** een `Date` blijft ongewijzigd in `cleanValue` (hij bevat geen tekst om schoon te maken). Verder niets aangepast: geen privacy-instelling, geen filterregel, geen SEO.
+
+**Gevolg:** nieuwe tests dekken de vorm van het echte event af (`timestamp` blijft een `Date`, wordt een ISO-tekst en de zoektekst blijft er toch uit). Events die tussen de eerste live build met `a12f2f5` en deze fix zijn verstuurd zijn niet binnengekomen en komen niet terug. De fix werkt pas na de eerstvolgende productiebuild (CLAUDE.md: één build per dag).
+
+**Betrokken bestanden:** `src/lib/analytics/sensitiveUrls.ts`, `src/lib/analytics/sensitiveUrls.test.ts`, `docs/decision-log.md`.

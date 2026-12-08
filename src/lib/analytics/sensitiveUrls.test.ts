@@ -97,3 +97,26 @@ describe('search text and shared answers stay out of the statistics', () => {
     expect(event.properties.$current_url).toContain(TERM);
   });
 });
+
+// Regression 2026-12-08: the SDK hands before_send an event whose `timestamp` is a Date. Rebuilt as a plain
+// object it became `{}`, PostHog answered every event with HTTP 400 and no visitor was counted.
+describe('the event still reaches PostHog intact', () => {
+  const at = new Date('2026-12-08T10:00:00.000Z');
+  const event = { uuid: 'u1', event: '$pageview', properties: { $current_url: `${SITE}/zoeken?q=${TERM}` }, timestamp: at };
+
+  it('keeps the timestamp a Date', () => {
+    const cleaned = withoutSharedAnswers(event);
+    expect(cleaned?.timestamp).toBeInstanceOf(Date);
+    expect(cleaned?.timestamp).toBe(at);
+  });
+
+  it('serialises the timestamp as an ISO string, the way PostHog expects it', () => {
+    const sent = JSON.parse(JSON.stringify(withoutSharedAnswers(event)));
+    expect(sent.timestamp).toBe('2026-12-08T10:00:00.000Z');
+    expect(sent.event).toBe('$pageview');
+  });
+
+  it('still removes the search text from the same event', () => {
+    expect(JSON.stringify(withoutSharedAnswers(event))).not.toContain(TERM);
+  });
+});
