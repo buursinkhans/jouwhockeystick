@@ -4491,3 +4491,10 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Besluit (eigenaar):** het voorstel `pdp-herontwerp.md` (2026-11-22, stickpagina: sectievolgorde, sticky balk, gedeelde maatkeuze) is niet besloten en wordt gearchiveerd in `docs/archief/`. De rij in `docs/README.md` is vervangen door een verwijzing in het archiefoverzicht. Het bestand stond eerder alleen lokaal en was nooit op main.
 
 **Betrokken bestanden:** `docs/archief/pdp-herontwerp.md`, `docs/README.md`.
+
+## 2026-12-06 — Artikel "Wanneer zijn je hockeyschoenen versleten?" (#132)
+
+- **Wat:** kennisartikel `hockeyschoenen-versleten` (publicatiedatum 2026-11-06 uit de brief), geregistreerd in `src/content/index.ts` en het thema Hockeyschoenen. De schoenpagina's linken er via `shoeArticles.ts` automatisch naartoe.
+- **Waarom:** de hoofdvraag is een veelgestelde vervolgvraag na het kiezen van schoenen en botst niet met een bestaande pagina.
+- **Bron:** er is geen merk- of testbron voor slijtage. Het artikel is daarom uitdrukkelijk onze eigen tip (redactioneel uitgangspunt) over wat je zelf kunt zien en voelen, en zegt dat ook.
+- **Bewust niet:** levensduur in maanden of uren, slijtagescores of merk- en modelclaims, prijzen en maten in vaste tekst, een millimeterregel, diagnose of een schoenkeuze bij pijn of blessure.

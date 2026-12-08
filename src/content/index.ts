@@ -14,6 +14,7 @@ import { waarKoopJeEenHockeystick } from './articles/waar-koop-je-een-hockeystic
 import { welkeHockeyschoenenHebJeNodig } from './articles/welke-hockeyschoenen-heb-je-nodig';
 import { hockeyschoenenWaterveldZandveld } from './articles/hockeyschoenen-waterveld-zandveld';
 import { hockeyschoenenKinderenMaat } from './articles/hockeyschoenen-kinderen-maat';
+import { hockeyschoenenVersleten } from './articles/hockeyschoenen-versleten';
 import { zaalhockeyschoenenOfIndoorschoenen } from './articles/zaalhockeyschoenen-of-indoorschoenen';
 
 /** Listed on /kennis in this order. */
@@ -32,6 +33,7 @@ const ALL_ARTICLES: Article[] = [
   welkeHockeyschoenenHebJeNodig,
   hockeyschoenenWaterveldZandveld,
   hockeyschoenenKinderenMaat,
+  hockeyschoenenVersleten,
   zaalhockeyschoenenOfIndoorschoenen,
 ];
 
