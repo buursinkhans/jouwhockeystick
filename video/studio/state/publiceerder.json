@@ -909,6 +909,9 @@
       "fout": null
     },
     "posts/20261210-geschiedenis-winkeltermen": {
+      "render": {
+        "gestart": "2026-12-08T04:08:40Z"
+      },
       "fout": "Dit is een Facebook-linkpost (kanaal: facebook). De Publiceerder plant die niet in; zet het kanaal in de studio na."
     },
     "videos/20261108-zaalstick-3-dingen": {
@@ -1278,7 +1281,7 @@
     "gebruikt": 36,
     "grens": 100
   },
-  "wijziging": "8794cd88-4efa-4af8-89c2-acb8b2c3bb85",
+  "wijziging": "e29315e4-02f2-47d5-8841-f843af0e39ac",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
