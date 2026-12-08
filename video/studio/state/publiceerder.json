@@ -910,9 +910,18 @@
     },
     "posts/20261210-geschiedenis-winkeltermen": {
       "render": {
-        "gestart": "2026-12-08T04:08:40Z"
+        "gestart": "2026-12-08T04:08:40Z",
+        "klaar": "2026-12-08T04:10:00Z"
       },
-      "fout": "Dit is een Facebook-linkpost (kanaal: facebook). De Publiceerder plant die niet in; zet het kanaal in de studio na."
+      "media": {
+        "slides": [
+          {
+            "name": "20261210-geschiedenis-winkeltermen-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261210-geschiedenis-winkeltermen-1.png"
+          }
+        ]
+      },
+      "fout": null
     },
     "videos/20261108-zaalstick-3-dingen": {
       "render": {
@@ -1281,7 +1290,7 @@
     "gebruikt": 36,
     "grens": 100
   },
-  "wijziging": "e29315e4-02f2-47d5-8841-f843af0e39ac",
+  "wijziging": "0aef7e81-97d4-4259-8e21-2a0493f22fed",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
