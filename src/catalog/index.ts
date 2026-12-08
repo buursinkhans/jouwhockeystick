@@ -134,6 +134,8 @@ import { ballingBalance55Probow } from './products/balling-balance-55-probow';
 import { ballingControl75Lowbow } from './products/balling-control-75-lowbow';
 import { braboOgeezLeopardBlackJuniorIndoor } from './products/brabo-ogeez-leopard-black-junior-indoor';
 import { indianMaharadjaRapidBlueIndoor } from './products/indian-maharadja-rapid-blue-indoor';
+import { indianMaharadjaAquaGlassIndoor } from './products/indian-maharadja-aqua-glass-indoor';
+import { braboOgeezNavyWhiteJuniorIndoor } from './products/brabo-ogeez-navy-white-junior-indoor';
 
 const ALL_PRODUCTS: Product[] = [
   graysJb6Composite,
@@ -254,6 +256,8 @@ const ALL_PRODUCTS: Product[] = [
   ballingControl75Lowbow,
   braboOgeezLeopardBlackJuniorIndoor,
   indianMaharadjaRapidBlueIndoor,
+  indianMaharadjaAquaGlassIndoor,
+  braboOgeezNavyWhiteJuniorIndoor,
 ];
 
 /**
