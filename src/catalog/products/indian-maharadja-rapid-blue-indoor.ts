@@ -14,6 +14,8 @@ export const indianMaharadjaRapidBlueIndoor: Product = {
   name: 'The Indian Maharadja Rapid Blue Zaalhockeystick',
   dataStatus: 'verified',
   bolProductUrl: SOURCE,
+  passaSportsProductUrl:
+    'https://www.passasports.nl/indian-maharadja-rapid-blue-hout-indoor-10261062',
   imageAlt: 'The Indian Maharadja Rapid Blue Zaalhockeystick',
   imageUrl: 'https://media.s-bol.com/vG5PmN8EpDXm/281RMkM/265x840.jpg',
   imageSourceUrl: SOURCE,
