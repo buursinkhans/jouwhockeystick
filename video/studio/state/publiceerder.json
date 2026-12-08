@@ -1091,8 +1091,7 @@
     },
     "videos/20261209-sticks-vergelijken": {
       "render": {
-        "gestart": "2026-12-06T15:25:50Z",
-        "klaar": "2026-12-06T15:29:10Z"
+        "klaar": "2026-12-08T12:08:58Z"
       },
       "media": {
         "reel": {
@@ -1120,66 +1119,13 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-youtube-cover.png"
         }
       },
-      "kanalen": {
-        "reels": {
-          "id": 456501808,
-          "uuid": "-1869074572778386434",
-          "moment": "2026-12-09T19:30:00",
-          "op": "2026-12-06T15:27:00Z"
-        },
-        "shorts": {
-          "id": 456501829,
-          "uuid": "7955046136173576487",
-          "moment": "2026-12-09T19:30:00",
-          "op": "2026-12-06T15:27:00Z"
-        },
-        "tiktok": {
-          "id": 456501843,
-          "uuid": "-3954247823385081641",
-          "moment": "2026-12-09T19:30:00",
-          "op": "2026-12-06T15:27:00Z"
-        },
-        "youtube": {
-          "id": 456501883,
-          "uuid": "-6529041513304538047",
-          "moment": "2026-12-09T17:00:00",
-          "op": "2026-12-06T15:27:00Z"
-        }
-      },
-      "fout": "Metricool heeft naast de ingeplande reel een extra concept van dezelfde reel; verwijder dat concept handmatig in Metricool."
+      "fout": null,
+      "kanalen": {}
     },
     "videos/20261216-maat-niet-op-leeftijd": {
       "render": {
-        "gestart": "2026-12-06T15:25:55Z",
-        "klaar": "2026-12-06T15:40:42Z"
+        "klaar": "2026-12-08T12:08:58Z"
       },
-      "kanalen": {
-        "reels": {
-          "id": 456517944,
-          "uuid": "-455984636328656377",
-          "moment": "2026-12-16T19:30:00",
-          "op": "2026-12-06T15:44:00Z"
-        },
-        "shorts": {
-          "id": 456517973,
-          "uuid": "-6933293717494677485",
-          "moment": "2026-12-16T19:30:00",
-          "op": "2026-12-06T15:44:00Z"
-        },
-        "tiktok": {
-          "id": 456517993,
-          "uuid": "7576544224167020469",
-          "moment": "2026-12-16T19:30:00",
-          "op": "2026-12-06T15:44:00Z"
-        },
-        "youtube": {
-          "id": 456518034,
-          "uuid": "-951242697815996272",
-          "moment": "2026-12-16T17:00:00",
-          "op": "2026-12-06T15:44:00Z"
-        }
-      },
-      "fout": "Dubbele Metricool-posts voor 16 december: er staan twee sets. Verwijder de set die niet in de stand staat, voordat ze live gaan.",
       "media": {
         "reel": {
           "name": "20261216-maat-niet-op-leeftijd-reel.mp4",
@@ -1205,7 +1151,9 @@
           "name": "20261216-maat-niet-op-leeftijd-youtube-cover.png",
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261216-maat-niet-op-leeftijd-youtube-cover.png"
         }
-      }
+      },
+      "fout": null,
+      "kanalen": {}
     },
     "videos/20261218-zaal-10-cm": {
       "render": {
@@ -1298,7 +1246,7 @@
     "gebruikt": 37,
     "grens": 100
   },
-  "wijziging": "9f42cdf4-cc87-449e-9119-9e59d6479b80",
+  "wijziging": "fe76323e-db8c-490e-8fc4-5f85f411dc3a",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
