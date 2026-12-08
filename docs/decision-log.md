@@ -4476,6 +4476,22 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Betrokken bestanden:** `src/kpi/{registry,intelligence,definitions}.ts`, `src/kpi/intelligence.test.ts`, `src/analytics-report/conversion.ts`, `social/studio/kpi-registry.js` (gegenereerd).
 
+## 2026-12-07 — handboeken op zeven partnerwinkels gezet
+
+**Aanleiding:** een audit van de agent-handboeken (AI-skillsonderzoek) vond handboeken die nog vijf of twee winkels noemden, terwijl `src/lib/retailers.ts` en CLAUDE.md er zeven kennen. De review-agent en de content-agent gebruiken die lijsten.
+
+**Wijziging:** alleen documentatie. `review-agent.md`, `content-agent.md`, `orchestrator.md`, `analytics.md` en `README.md` noemen nu alle zeven winkels (bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon, Jumbo Sports). De rij over de prijsvergelijking in `README.md` zegt niet meer "nog niet gebouwd".
+
+**Niet aangepast:** `marketing/winterplan-veldseizoen.md` (planningsdocument, noemt "vijf winkels") en `marketing/dagbericht.md` (klopt met de code: Jumbo Sports staat daar nog niet in de dagcijfers).
+
+**Betrokken bestanden:** `docs/{review-agent,content-agent,orchestrator,analytics,README,decision-log}.md`.
+
+## 2026-12-08 — pdp-herontwerp gearchiveerd
+
+**Besluit (eigenaar):** het voorstel `pdp-herontwerp.md` (2026-11-22, stickpagina: sectievolgorde, sticky balk, gedeelde maatkeuze) is niet besloten en wordt gearchiveerd in `docs/archief/`. De rij in `docs/README.md` is vervangen door een verwijzing in het archiefoverzicht. Het bestand stond eerder alleen lokaal en was nooit op main.
+
+**Betrokken bestanden:** `docs/archief/pdp-herontwerp.md`, `docs/README.md`.
+
 ## 2026-12-06 — Artikel "Wanneer zijn je hockeyschoenen versleten?" (#132)
 
 - **Wat:** kennisartikel `hockeyschoenen-versleten` (publicatiedatum 2026-11-06 uit de brief), geregistreerd in `src/content/index.ts` en het thema Hockeyschoenen. De schoenpagina's linken er via `shoeArticles.ts` automatisch naartoe.
