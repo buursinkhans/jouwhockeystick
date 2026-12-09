@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { Logo } from '@/components/brand/Logo';
 import { TrackedCompareLink } from '@/components/compare/TrackedCompareLink';
@@ -41,6 +42,13 @@ const FOOTER_COLUMNS: ReadonlyArray<{ heading: string; links: ReadonlyArray<{ hr
     ],
   },
 ];
+
+/**
+ * The badge Simple Analytics requires on its free plan (decision log 2026-12-09). The link is theirs,
+ * unchanged: they detect the badge by it. The image is an unchanged copy of their badge in our footer
+ * colours and without a visitor count, served from our own domain, so showing it requests nothing elsewhere.
+ */
+const SIMPLE_ANALYTICS_BADGE_URL = 'https://www.simpleanalytics.com?utm_source=jouwhockeystick.nl&utm_content=badge';
 
 export function Footer() {
   return (
@@ -98,9 +106,21 @@ export function Footer() {
             </nav>
           ))}
         </div>
-        <p className="mt-10 border-t border-white/15 pt-6">
-          &copy; {new Date().getFullYear()} {SITE_NAME} · We verkopen zelf niets
-        </p>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
+          <p>
+            &copy; {new Date().getFullYear()} {SITE_NAME} · We verkopen zelf niets
+          </p>
+          <a
+            href={SIMPLE_ANALYTICS_BADGE_URL}
+            referrerPolicy="origin"
+            rel="noopener"
+            target="_blank"
+            className="inline-block shrink-0"
+          >
+            {/* Fixed size (their small variant, same proportions as the file): no layout shift. */}
+            <Image src="/badges/simple-analytics.svg" width={168} height={40} alt="Simple Analytics" unoptimized />
+          </a>
+        </div>
       </div>
     </footer>
   );
