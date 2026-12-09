@@ -1290,13 +1290,13 @@
       }
     }
   },
-  "laatsteRun": "2026-12-09T05:08:45Z",
+  "laatsteRun": "2026-12-09T06:08:57Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 37,
     "grens": 100
   },
-  "wijziging": "laatsterun-050845",
+  "wijziging": "728ef0be-6c12-4ece-92f3-ae5824cb713c",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
