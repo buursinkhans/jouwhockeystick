@@ -28,4 +28,16 @@ describe('Footer', () => {
     expect(html).toContain('href="/vergelijk"');
     expect(html).toContain('href="/blog"');
   });
+
+  it('shows the Simple Analytics badge their free plan requires, from our own domain (2026-12-09)', () => {
+    const html = renderToStaticMarkup(createElement(Footer));
+    // Their link, unchanged: it is how they detect the badge.
+    expect(html).toContain('href="https://www.simpleanalytics.com?utm_source=jouwhockeystick.nl&amp;utm_content=badge"');
+    const img = html.match(/<img[^>]*alt="Simple Analytics"[^>]*>/)?.[0] ?? '';
+    expect(img).toContain('src="/badges/simple-analytics.svg"');
+    expect(img).toContain('width="168"');
+    expect(img).toContain('height="40"');
+    // Nothing is loaded from their servers.
+    expect(html).not.toContain('simpleanalyticsbadges.com');
+  });
 });

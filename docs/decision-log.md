@@ -4510,3 +4510,13 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Gevolg:** nieuwe tests dekken de vorm van het echte event af (`timestamp` blijft een `Date`, wordt een ISO-tekst en de zoektekst blijft er toch uit). Events die tussen de eerste live build met `a12f2f5` en deze fix zijn verstuurd zijn niet binnengekomen en komen niet terug. De fix werkt pas na de eerstvolgende productiebuild (CLAUDE.md: één build per dag).
 
 **Betrokken bestanden:** `src/lib/analytics/sensitiveUrls.ts`, `src/lib/analytics/sensitiveUrls.test.ts`, `docs/decision-log.md`.
+
+## 2026-12-09 — Simple Analytics-badge in de footer
+
+**Aanleiding:** het gratis abonnement van Simple Analytics vraagt een zichtbare badge in de footer, uiterlijk 22 december 2026. Zonder badge gaan dashboard, API en exports op slot (het meten loopt door). Voorwaarden gelezen op 2026-12-09: https://docs.simpleanalytics.com/free-plan-badge en https://www.simpleanalytics.com/badges.
+
+**Besluit (eigenaar):** de badge staat onderaan de footer naast de copyrightregel. Het kleinste officiële formaat (168 × 40), geen bezoekersteller, de kleuren van de footer. Het plaatje is een ongewijzigde kopie van hun badge op ons eigen domein (`public/badges/simple-analytics.svg`), dus geen extra verzoek naar derden en geen wijziging aan de CSP of de privacytekst. De link is precies de hunne; daaraan herkennen ze de badge.
+
+**Niet aangepast:** de meting van Simple Analytics en PostHog.
+
+**Betrokken bestanden:** `src/components/layout/Footer.tsx`, `Footer.test.ts`, `public/badges/simple-analytics.svg`, `docs/decision-log.md`.
