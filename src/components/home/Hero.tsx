@@ -30,7 +30,7 @@ function HeroVisual() {
 }
 
 /** Every text link in the hero looks the same (owner, 2026-12-02). */
-const LINK = 'inline-flex min-h-8 items-center font-semibold text-veld hover:underline';
+const LINK = 'inline-flex items-center font-semibold text-veld hover:underline';
 
 const BUTTON_SIZE = 'min-h-12 w-full px-7 text-base sm:w-auto';
 
@@ -68,16 +68,17 @@ export function Hero() {
           </div>
           <p className="mt-3 text-base text-inkt/80">
             Hulp nodig?{' '}
-            <HeroCtaLink ctaType="stickwijzer" href="/stickwijzer" className={LINK}>
+            <HeroCtaLink ctaType="stickwijzer" href="/stickwijzer" className={`${LINK} min-h-8`}>
               Start de stickwijzer →
             </HeroCtaLink>
           </p>
           {/* Stays in the hero: the seven partner shops are part of the offer (owner, 2026-12-01). The link comes first (owner, 2026-12-02). The names come from retailers.ts, alphabetical. */}
-          <div className="mt-6 max-w-[33rem] border-t border-rand pt-5">
-            <TrackedCompareLink placement="hero_strip" className={`${LINK} text-base`}>
+          {/* As wide as the text above and a size smaller, so it reads as a footnote of the hero (owner, 2026-12-10). */}
+          <div className="mt-5 border-t border-rand pt-4">
+            <TrackedCompareLink placement="hero_strip" className={`${LINK} min-h-6 text-[0.9375rem]`}>
               Zo vergelijken we prijzen →
             </TrackedCompareLink>
-            <p className="mt-1 text-base leading-relaxed text-inkt/80">
+            <p className="mt-1 text-[0.9375rem] leading-relaxed text-inkt/80">
               Per stick zie je bij welke van onze {shops} partnerwinkels hij te koop is, met de prijs incl. verzending. Prijzen naast elkaar van {listNames(retailerNames())}.
             </p>
           </div>

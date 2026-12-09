@@ -4520,3 +4520,15 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Niet aangepast:** de meting van Simple Analytics en PostHog.
 
 **Betrokken bestanden:** `src/components/layout/Footer.tsx`, `Footer.test.ts`, `public/badges/simple-analytics.svg`, `docs/decision-log.md`.
+
+## 2026-12-10 — Rustiger opmaak op de startpagina; geen kopje boven de titel van de stickpagina's
+
+**Aanleiding (eigenaar):** het deel onder de knoppen op de startpagina oogde rommelig (uitlijning, witruimte), en op /zaalsticks stond "zaal" drie keer bovenaan. Het kopje "Catalogus" op /sticks zei niets.
+
+**Besluit:** de tekst over de partnerwinkels blijft woord voor woord gelijk, met de link bovenaan; het blok is nu even breed als de tekst erboven en een maat kleiner. Het zaalblok is één lichtblauwe kaart, even breed als het zoekblok, met een kleinere afstand daartussen. Op /sticks en /zaalsticks is het kopje boven de titel weg; kruimelpad en titel blijven.
+
+**Witruimte (eigenaar, zelfde dag):** de secties op de startpagina gaan van 80/112 px (mobiel/desktop) naar 48/64 px boven en onder; het slotblok van 64 naar 48 px. `docs/designsysteem.md` noemde twee verschillende maten en noemt nu deze.
+
+**SEO/GEO:** paginatitels, omschrijvingen, H1, interne links en structured data zijn niet veranderd.
+
+**Betrokken bestanden:** `src/components/home/{Hero,SeasonBand,QuickFind}.tsx`, `src/components/home/{StickwijzerExplainer,MethodBand,WhyUs,FeaturedProducts,ClosingCta}.tsx`, `src/app/{sticks,zaalsticks}/page.tsx`, `docs/designsysteem.md`, `docs/decision-log.md`.

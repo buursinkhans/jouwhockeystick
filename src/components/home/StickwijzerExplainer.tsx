@@ -200,7 +200,7 @@ export function StickwijzerExplainer({
     <>
       {/* A krijt band between the white blocks (designsysteem: white base, krijt as accent surface). */}
       <div className="bg-krijt">
-        <section className="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-28">
+        <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
           <SectionHeading eyebrow="Zo werkt het" title="Van een paar antwoorden naar maximaal drie sticks">
             <p>
               De stickwijzer vergelijkt je antwoorden met alle {productCount}{' '}
@@ -257,7 +257,7 @@ export function StickwijzerExplainer({
         </section>
       </div>
 
-      <section className="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-28">
+      <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="grid items-center gap-10 rounded-3xl bg-white p-6 ring-1 ring-rand sm:p-10 lg:grid-cols-2">
           <div>
             <SectionHeading

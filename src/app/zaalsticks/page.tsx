@@ -126,7 +126,6 @@ export default async function ZaalsticksPage({
         </>
       )}
       <PageHeader
-        eyebrow="Zaalhockey"
         title={ZAAL.title}
         breadcrumbs={[
           { label: 'Home', href: '/' },

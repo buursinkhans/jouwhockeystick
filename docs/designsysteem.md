@@ -73,7 +73,7 @@ Zijmarge altijd `px-4 sm:px-6`; geen horizontaal scrollen op 360 px.
 - **Kleurtrappen:** `veld-donker` (#12378A) en `bal-donker` (#F07A0C) voor hover en ingedrukt (donkerder, nooit lichter), `mist` (#F6F8FC) als zachtste vlak (navigatie, secundaire knop).
 - **Typografie:** H1 800, −0,03 em, regelafstand 1,05; H2 750, −0,022 em, 1,15; H3/H4 1,25; lopende tekst 1,6. Koppen gebruiken de optische maat van Bricolage. Alinea's breken met `text-wrap: pretty`, koppen met `balance`.
 - **Maten:** homepage-H1 2,6 rem, vanaf `sm` 6xl; sectiekoppen op de homepage 3xl, vanaf `sm` 2,5 rem; paginakop 2,125 rem, vanaf `sm` 5xl.
-- **Ritme:** homepage-secties `py-20`, vanaf `sm` `py-28`; paginakop `pb-12`/`sm:pb-16`; footer `pt-16`/`sm:pt-20`.
+- **Ritme:** homepage-secties `py-12`, vanaf `sm` `py-16` (sinds 2026-12-10); paginakop `pb-12`/`sm:pb-16`; footer `pt-16`/`sm:pt-20`.
 - **Knoppen:** 44 px hoog, label 15 px, een lichte binnenrand bovenaan, donkerder bij hover en 1 px omlaag bij indrukken (niet bij `prefers-reduced-motion`). In de header houdt de knop een compact label, zodat alles op één regel past.
 - **Hero:** geen patroon, een vlak van krijt naar wit, een staande foto (4:5) met één bijschrift erop in plaats van losse pillen.
 - **Productkaarten en schoenkaarten:** de hele kaart is de link (de naam is over de kaart uitgerekt), de kooprij ligt erboven als eigen link. Grotere foto (176 px) die bij hover licht vergroot, de naam in 17 px, een samenvatting van twee regels en sterke punten in compacte letter onder een lijn. Onderaan staat de prijsvergelijking (`OfferCardSummary`, 2026-11-05):
@@ -95,7 +95,7 @@ Vertrouwen bouwen we met wat we kunnen aantonen, niet met wat indruk maakt.
 
 ## 6. Ritme en witruimte
 
-- Secties op de homepage: `py-16` tot `sm:py-20`. Tussen kop en inhoud `mt-10`/`mt-12`.
+- Secties op de homepage: `py-12`, vanaf `sm` `py-16`. Tussen kop en inhoud `mt-10`/`mt-12`.
 - Wissel wit en krijt af zodat secties herkenbaar zijn zonder lijnen: hero (krijt), seizoensband (wit), "Zo werkt het" (krijt), voorbeeldadvies (wit), "Waarom jouwhockeystick.nl" (krijt), uitgelichte sticks (wit), footer (veldblauw).
 - **Footer:** vier kolommen (merk en partnervermelding, Kiezen, Leren, Over ons); op een telefoon onder elkaar.
 
