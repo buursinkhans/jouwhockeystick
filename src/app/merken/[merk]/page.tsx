@@ -9,6 +9,7 @@ import { brandDescription, brandFaq, brandIntro, brandReadMore, brandTitle } fro
 import { FaqSection } from '@/components/article/FaqSection';
 import { InlineText } from '@/components/article/InlineText';
 import { BrandProfile } from '@/components/brand/BrandProfile';
+import { ShoeBrandCrossLink } from '@/components/brand/ShoeBrandCrossLink';
 import { BrandStickTable } from '@/components/brand/BrandStickTable';
 import { BrandTracking } from '@/components/brand/BrandTracking';
 import { OfferFoot } from '@/components/offers/WhereToBuy';
@@ -159,6 +160,7 @@ export default async function BrandPage({ params }: { params: Promise<{ merk: st
                 </Link>
               )}
             </p>
+            <ShoeBrandCrossLink brand={brand} className="mt-3" />
           </section>
 
           <FaqSection id="faq-kop" heading="Veelgestelde vragen" items={faq} url={url} className="mt-12 max-w-3xl" />

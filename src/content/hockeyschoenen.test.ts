@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import HockeyschoenenPage, { metadata as overviewMetadata } from '@/app/hockeyschoenen/page';
 import ShoePage, { generateMetadata, generateStaticParams } from '@/app/hockeyschoenen/[slug]/page';
-import { getShoeBrands, shoeBrandPath } from '@/catalog/shoes/brands';
+import { getIndexedShoeBrands, getShoeBrands, shoeBrandPath } from '@/catalog/shoes/brands';
 import sitemap from '@/app/sitemap';
 import { getCuratedShoes, getImportedShoes, getShoeBySlug, getShoeListings, shoePath } from '@/catalog/shoes';
 import { shoeCertainty } from '@/catalog/shoes/certainty';
@@ -164,9 +164,10 @@ describe('shoe model page', () => {
 });
 
 describe('navigation, sitemap and llms.txt', () => {
-  it('lists the overview, the brand pages and the checked models in the sitemap, not the feed models', () => {
+  it('lists the overview, the indexed brand pages and the checked models in the sitemap, not the feed models', () => {
     const urls = sitemap().map((e) => e.url);
-    for (const brand of getShoeBrands()) expect(urls, brand.slug).toContain(`${SITE_URL}${shoeBrandPath(brand.brand)}`);
+    const indexed = new Set(getIndexedShoeBrands().map((b) => b.slug));
+    for (const brand of getShoeBrands()) expect(urls.includes(`${SITE_URL}${shoeBrandPath(brand.brand)}`), brand.slug).toBe(indexed.has(brand.slug));
     expect(urls).toContain(`${SITE_URL}/hockeyschoenen`);
     for (const shoe of getCuratedShoes()) expect(urls).toContain(`${SITE_URL}${shoePath(shoe)}`);
     for (const shoe of getImportedShoes()) expect(urls).not.toContain(`${SITE_URL}${shoePath(shoe)}`);

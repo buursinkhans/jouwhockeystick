@@ -96,7 +96,6 @@ export const tkMaxiJunior: Product = {
   pointsOfAttention: {
     value: [
       'Gegevens komen van een winkel-listing op bol.com; geen modeljaar vermeld',
-      'Alleen in 35" gevonden',
     ],
     source: 'editorial-estimate',
     sourceLabel:

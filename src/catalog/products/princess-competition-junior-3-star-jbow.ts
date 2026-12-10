@@ -93,7 +93,6 @@ export const princessCompetitionJunior3StarJbow: Product = {
   pointsOfAttention: {
     value: [
       'Gegevens komen van een winkel-listing op bol.com, niet van Princess zelf; geen modeljaar vermeld',
-      'Alleen in 36" gevonden',
     ],
     source: 'editorial-estimate',
     sourceLabel:

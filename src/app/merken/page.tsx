@@ -6,6 +6,7 @@ import { brandPageOf, brandPagePath } from '@/catalog/brandPages';
 import { BRAND_PROFILES, brandAnchor } from '@/content/brands';
 import { merkenFaq } from '@/content/landingFaqs';
 import { FaqSection } from '@/components/article/FaqSection';
+import { ShoeBrandCrossLink } from '@/components/brand/ShoeBrandCrossLink';
 import { PageBody, PageHeader } from '@/components/ui/PageHeader';
 
 /** Profiles of the brands that are in the catalog now (src/catalog/stats.ts). */
@@ -247,6 +248,7 @@ export default function MerkenPage() {
                   </span>
                 )}
               </p>
+              <ShoeBrandCrossLink brand={brand.brand} className="mt-4 text-sm" />
             </Card>
           ))}
         </div>

@@ -94,7 +94,6 @@ export const adidasFabela302627: Product = {
   pointsOfAttention: {
     value: [
       'Gegevens komen van een winkel-listing op bol.com, niet van adidas zelf',
-      'Alleen in 35" gevonden',
     ],
     source: 'editorial-estimate',
     sourceLabel:

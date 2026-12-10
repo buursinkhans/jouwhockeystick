@@ -33,6 +33,8 @@ export function ShoeLineCard({ entry }: { entry: LadderEntry }) {
         {SHOE_BRAND_TEXT.categoryLabel[line.category]} · {SHOE_BRAND_TEXT.versions}: {groupVersions.join(', ')}
       </p>
       <p className="mt-1 text-sm text-inkt/80">
+        {/* This line is about every version shown; the price and button below are about one of them. */}
+        {entry.slugs.length > 1 && `${SHOE_BRAND_TEXT.allVersions}: `}
         {entry.priceRange ? `${priceRangeText(entry.priceRange)} zonder verzending` : SHOE_BRAND_TEXT.noCurrentPrice} · {SHOE_BRAND_TEXT.shops(entry.shopCount)}
       </p>
       <div className="mt-auto pt-4">
@@ -43,6 +45,7 @@ export function ShoeLineCard({ entry }: { entry: LadderEntry }) {
             item={{ productSlug: cheapest.slug, productType: 'schoen', checked: entry.checked }}
             placement="schoenencatalogus"
             offers={entry.offers}
+            otherVersionsElsewhere={entry.shopCount > entry.offers.length}
             compareHref={shoePath(cheapest)}
           />
         </ShoeSegmentProvider>

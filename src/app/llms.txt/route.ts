@@ -2,7 +2,7 @@ import { getAllArticles } from '@/content';
 import { getAllBlogPosts } from '@/content/blog';
 import { BLACK_FRIDAY } from '@/content/blackFriday';
 import { HOCKEYSCHOENEN } from '@/content/hockeyschoenen';
-import { brandFacts, catalogDeps, getShoeBrands, shoeBrandPath } from '@/catalog/shoes/brands';
+import { brandFacts, catalogDeps, getIndexedShoeBrands, shoeBrandPath } from '@/catalog/shoes/brands';
 import { brandMetaDescription, brandPageHeading } from '@/content/shoeBrands';
 import { METHODE } from '@/content/methode';
 import { ZAAL } from '@/content/zaal';
@@ -40,7 +40,7 @@ export function GET() {
     `- [Veldhockeysticks](${absoluteUrl('/sticks')}): specificaties met bron en controledatum per stick.`,
     `- [${ZAAL.title}](${absoluteUrl('/zaalsticks')}): ${ZAAL.metaDescription}`,
     `- [${HOCKEYSCHOENEN.title}](${absoluteUrl('/hockeyschoenen')}): ${HOCKEYSCHOENEN.metaDescription}`,
-    ...getShoeBrands().map(
+    ...getIndexedShoeBrands().map(
       (brand) => `- [${brandPageHeading(brand.brand)}](${absoluteUrl(shoeBrandPath(brand.brand))}): ${brandMetaDescription(brand.brand, brandFacts(brand, catalogDeps()))}`,
     ),
     `- [${BLACK_FRIDAY.title}](${absoluteUrl(BLACK_FRIDAY.path)}): ${BLACK_FRIDAY.metaDescription}`,

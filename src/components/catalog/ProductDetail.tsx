@@ -5,6 +5,7 @@ import { STICK_SEO_OVERRIDES } from '@/catalog/seoOverrides';
 import type { Product } from '@/catalog/types';
 import { isPassaSportsOnly, isSoldAtBol } from '@/catalog/shop';
 import { getOffers, isPriceFresh, lowestTotal, pricedOffers } from '@/catalog/offers';
+import { extraShopLengths } from '@/catalog/offers/shopLengths';
 import { RETAILERS } from '@/lib/retailers';
 import { euro, shopCount } from '@/content/offers';
 import { OFFER_ANCHOR, WhereToBuy } from '@/components/offers/WhereToBuy';
@@ -45,7 +46,7 @@ export function productPageMetadata(product: Product): Metadata {
   return pageMetadata({
     title: STICK_SEO_OVERRIDES[product.slug]?.title ?? (full.length > 60 ? product.name : full),
     // Built from catalog data, not the summary (decision log 2026-10-23).
-    description: productMetaDescription(product),
+    description: productMetaDescription(product, extraShopLengths(product.lengthsInches.value, getOffers(product), new Date())?.lengths),
     path: productPath(product),
     // Feed-imported sticks have template texts: kept out of Google until enriched by hand.
     noIndex: isFeedImport(product),
@@ -177,7 +178,7 @@ export function ProductDetail({ product }: { product: Product }) {
               <>
                 {/* No current shop price: the indicative price stays (CLAUDE.md, Testfase-scope). */}
                 <p className="mt-6 text-2xl font-bold lg:mt-0">
-                  €{product.priceIndicativeEur.value.toFixed(2)}
+                  {euro(product.priceIndicativeEur.value)}
                 </p>
                 <div className="mt-1">
                   <ProductNotice
@@ -229,7 +230,12 @@ export function ProductDetail({ product }: { product: Product }) {
 
           <h2 className="mt-10 text-xl font-bold">Specificaties</h2>
           <div className="mt-4">
-            <ProductSpecTable product={product} hasCurrentOffers={lowest !== null} />
+            <ProductSpecTable
+              product={product}
+              hasCurrentOffers={lowest !== null}
+              soldOut={offers.length > 0 && offers.every((o) => !o.inStock)}
+              shopLengths={extraShopLengths(product.lengthsInches.value, offers, now)}
+            />
           </div>
           {/* How sure we are, in one line under the specs (fase 8); the full list is under "Bronnen en methode". */}
           <p className="mt-3 text-sm text-lijngrijs">

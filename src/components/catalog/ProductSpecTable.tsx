@@ -13,17 +13,25 @@ import { TermHelp } from '@/components/ui/TermHelp';
 import type { ReactNode } from 'react';
 import { BowMiniFigure } from './BowMiniFigure';
 import { CarbonBar } from './CarbonBar';
+import type { ShopLengths } from '@/catalog/offers/shopLengths';
+import { nlDate } from '@/lib/dates';
 import type { TermKey } from '@/content/terms';
 
 export function ProductSpecTable({
   product,
   hasCurrentOffers = false,
+  soldOut = false,
+  shopLengths = null,
 }: {
   product: Product;
   /** "Waar te koop" on the same page shows a current shop price and stock. */
   hasCurrentOffers?: boolean;
+  /** Every shop on the page says it is out of stock. */
+  soldOut?: boolean;
+  /** Lengths a shop has in stock that the product data does not name. */
+  shopLengths?: ShopLengths | null;
 }) {
-  const rows: Array<{ label: string; value: string; sourced: SourceMeta; lengthHelp?: boolean; term?: TermKey; visual?: ReactNode }> = [
+  const rows: Array<{ label: string; value: string; sourced: SourceMeta; lengthHelp?: boolean; note?: string; term?: TermKey; visual?: ReactNode }> = [
     {
       label: 'Ervaringsniveau',
       value: EXPERIENCE_LABELS[product.experienceLevel.value],
@@ -77,13 +85,21 @@ export function ProductSpecTable({
 
   rows.push({
     label: 'Beschikbare lengtes',
-    value: product.lengthsInches.value.map((l) => `${l}"`).join(', '),
+    value: [...product.lengthsInches.value, ...(shopLengths?.lengths ?? [])]
+      .sort((a, b) => a - b)
+      .map((l) => `${l}"`)
+      .join(', '),
     sourced: product.lengthsInches,
     lengthHelp: true,
+    // The badge below is the source of the other lengths; these come from the shop feeds.
+    ...(shopLengths && {
+      note: `${shopLengths.lengths.map((l) => `${l}"`).join(', ')} op voorraad volgens ${shopLengths.shops.join(' en ')}, gelezen op ${nlDate(shopLengths.readAt)}.`,
+    }),
   });
   // With a current shop price, "Waar te koop" shows stock per shop and
   // length; the catalog's general status would only contradict it.
-  if (!hasCurrentOffers) {
+  // Sold out everywhere: the same, the older "Beschikbaar" would be wrong.
+  if (!hasCurrentOffers && !soldOut) {
     rows.push({
       label: 'Voorraadstatus',
       value: STOCK_LABELS[product.stock.value],
@@ -106,6 +122,7 @@ export function ProductSpecTable({
             <td className="py-3">
               <p>{row.value}</p>
               {row.visual}
+              {row.note && <p className="mt-1 text-sm text-inkt/80">{row.note}</p>}
               {row.term && <TermHelp terms={[row.term]} />}
               {row.lengthHelp && (
                 <p className="mt-1 text-sm text-inkt/80">

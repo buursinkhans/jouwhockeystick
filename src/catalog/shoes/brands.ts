@@ -99,6 +99,32 @@ export function groupByBrand(lines: readonly ShoeLine[]): ShoeBrand[] {
     .sort((a, b) => a.brand.localeCompare(b.brand, 'nl', { sensitivity: 'base' }));
 }
 
+/** A brand page is offered to search engines from this many models that count (owner, 2026-12-10). */
+export const MIN_INDEXED_LINES = 3;
+const OTHER_SPORT = /badminton|volleybal|handbal|squash|voetbal|futsal|basketbal/i;
+
+/** True when the name or the category source calls it a shoe for another sport and never a hockey shoe. */
+export function soldForOtherSportOnly(shoe: Pick<Shoe, 'model' | 'category'>): boolean {
+  const source = 'sourceLabel' in shoe.category ? (shoe.category.sourceLabel ?? '') : '';
+  // The shop names "PassaHockey" and "HockeyCity" say nothing about the shoe.
+  const text = `${shoe.model} ${source}`.replace(/passahockey|hockeycity/gi, '');
+  return OTHER_SPORT.test(text) && !/hockey/i.test(text);
+}
+
+/**
+ * Whether a brand page is indexed and in the sitemap. A page with only badminton or volleyball shoes, or with
+ * one or two models, stays reachable for visitors but is not offered to search engines (SEO check 2026-12-10).
+ */
+export function isShoeBrandIndexed(brand: Pick<ShoeBrand, 'lines'>, shoeOf: Deps['shoeOf']): boolean {
+  const counting = brand.lines.filter((line) =>
+    line.slugs.some((slug) => {
+      const shoe = shoeOf(slug);
+      return shoe !== undefined && !soldForOtherSportOnly(shoe);
+    }),
+  );
+  return counting.length >= MIN_INDEXED_LINES;
+}
+
 /** Field or indoor as the finder shows it: unknown is assumed field, visibly (decision log 2026-12-04). */
 export const fieldOrIndoor = (line: Pick<ShoeLine, 'category'>): TypeFilter => (line.category === 'zaal' ? 'zaal' : 'veld');
 
@@ -306,6 +332,7 @@ export const catalogLines = () => (cachedLines ??= getShoeLines());
 
 export const getShoeBrands = (): ShoeBrand[] => groupByBrand(catalogLines());
 export const getShoeBrand = (slug: string) => getShoeBrands().find((b) => b.slug === slug);
+export const getIndexedShoeBrands = () => getShoeBrands().filter((b) => isShoeBrandIndexed(b, getShoeBySlug));
 
 /** The segment and group of one model, for the shop click measurement; null when it has no price. */
 export function segmentOfShoe(slug: string, now: Date = new Date()): { segment: ShoeSegment; group: ShoeGroup } | null {

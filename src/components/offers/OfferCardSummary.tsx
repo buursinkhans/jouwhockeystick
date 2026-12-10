@@ -45,6 +45,7 @@ export function OfferCardSummary({
   offers,
   compareHref,
   indicativeEur = null,
+  otherVersionsElsewhere = false,
 }: {
   brand: string;
   productName: string;
@@ -56,6 +57,8 @@ export function OfferCardSummary({
   compareHref: string;
   /** Sticks have an indicative price; shoes do not. */
   indicativeEur?: number | null;
+  /** A shoe card shows one version; other versions of the model are sold at more shops. */
+  otherVersionsElsewhere?: boolean;
 }) {
   const now = new Date();
   const sorted = sortOffers(offers, { size: null, now });
@@ -139,7 +142,7 @@ export function OfferCardSummary({
                 <Arrow external />
               </RetailerLink>
               <p className="flex min-h-11 items-center justify-center text-sm text-lijngrijs">
-                {OFFER_TEXT.cardOnlyShop(RETAILERS[direct.retailer].label)}
+                {(otherVersionsElsewhere ? OFFER_TEXT.cardOnlyShopVersion : OFFER_TEXT.cardOnlyShop)(RETAILERS[direct.retailer].label)}
               </p>
             </>
           )}

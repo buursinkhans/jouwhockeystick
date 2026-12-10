@@ -4,7 +4,7 @@ import { getAllProducts } from '@/catalog';
 import { indexableBrandPages, brandPagePath } from '@/catalog/brandPages';
 import { indexableSeries, seriesPath } from '@/catalog/series';
 import { getCuratedShoes, getShoeListings, shoePath } from '@/catalog/shoes';
-import { getShoeBrands, shoeBrandPath } from '@/catalog/shoes/brands';
+import { getIndexedShoeBrands, shoeBrandPath } from '@/catalog/shoes/brands';
 import { lastChecked } from '@/catalog/shoes/certainty';
 import type { Product } from '@/catalog/types';
 import { getAllArticles } from '@/content';
@@ -90,7 +90,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: latest(evaluation.members.map((m) => lastVerified(m.product))),
     })),
     // The shoe brand pages (decision log 2026-12-04), dated by the newest feed read of the brand's listings.
-    ...getShoeBrands().map((brand) => {
+    ...getIndexedShoeBrands().map((brand) => {
       const read = latest(brand.lines.flatMap((l) => l.slugs).flatMap((slug) => getShoeListings(slug).map((l) => l.readAt)));
       return { url: absoluteUrl(shoeBrandPath(brand.brand)), ...(read && { lastModified: read }) };
     }),
