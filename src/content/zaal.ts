@@ -27,7 +27,7 @@ export const ZAAL_SOURCES = {
 } as const;
 
 export const ZAAL = {
-  title: 'Zaalhockeystick kiezen: zaalsticks vergeleken',
+  title: 'Zaalhockeystick kiezen en vergelijken',
   /** Search-result title (<title>), aimed at the queries in Search Console; unchanged on 2026-12-10, the H1 `title` now carries the head term too. */
   seoTitle: 'Zaalhockeystick kiezen en kopen: zaalsticks vergeleken',
   navLabel: 'Zaalsticks',
