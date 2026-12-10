@@ -46,7 +46,7 @@ export const OFFER_TEXT = {
   cardNoShop: 'nog geen partnerwinkel bekend',
   /** One shop: the line where the direct link stands on other cards, so prices stay level. */
   cardOnlyShop: (shop: string) => `Alleen bij ${shop} gevonden`,
-  /** Under a shoe card with one offer: where the shown version was found, without claiming no other shop has it. */
+  /** A shoe with one offer, on its card and in its "Waar te koop": where this version was found, without claiming no other shop has it. */
   cardShoeAtShop: (shop: string) => `Deze uitvoering gevonden bij ${shop}`,
   /** In "Waar te koop" with one shop that has a current price (2026-12-01). */
   onlyAt: (shop: string) => `Alleen bij ${shop} gevonden`,
