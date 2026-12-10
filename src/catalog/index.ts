@@ -136,6 +136,26 @@ import { braboOgeezLeopardBlackJuniorIndoor } from './products/brabo-ogeez-leopa
 import { indianMaharadjaRapidBlueIndoor } from './products/indian-maharadja-rapid-blue-indoor';
 import { indianMaharadjaAquaGlassIndoor } from './products/indian-maharadja-aqua-glass-indoor';
 import { braboOgeezNavyWhiteJuniorIndoor } from './products/brabo-ogeez-navy-white-junior-indoor';
+import { adidasEstro40Km1346 } from './products/adidas-estro-40-km1346';
+import { adidasFabela30JuniorKm1348 } from './products/adidas-fabela-30-junior-km1348';
+import { adidasIna40JuniorKm1344 } from './products/adidas-ina-40-junior-km1344';
+import { adidasRuzo6Cdh029 } from './products/adidas-ruzo-6-cdh029';
+import { adidasYoungstar30JuniorKm1352 } from './products/adidas-youngstar-30-junior-km1352';
+import { adidasYoungstar30Km1352 } from './products/adidas-youngstar-30-km1352';
+import { adidasYoungstar40JuniorKm1350 } from './products/adidas-youngstar-40-junior-km1350';
+import { braboGForceTribute3031565240020 } from './products/brabo-g-force-tribute-30-31565240020';
+import { braboGForceTribute5031565220000 } from './products/brabo-g-force-tribute-50-31565220000';
+import { braboPure20Indoor31566260000 } from './products/brabo-pure-20-indoor-31566260000';
+import { graysGt327067 } from './products/grays-gt-3-27067';
+import { graysJb427058 } from './products/grays-jb-4-27058';
+import { graysPb7Junior27062 } from './products/grays-pb-7-junior-27062';
+import { indianMaharadjaGravity70Midbow10251006 } from './products/indian-maharadja-gravity-70-midbow-10251006';
+import { indianMaharadjaSilverSword65Lowbow10261028 } from './products/indian-maharadja-silver-sword-65-lowbow-10261028';
+import { jdhX1ProbowX1pbgn } from './products/jdh-x1-probow-x1pbgn';
+import { osakaMidbowWdJuniorStk00407Hotpink } from './products/osaka-midbow-wd-junior-stk00407-hotpink';
+import { y1Adb30StAdb3026 } from './products/y1-adb-30-st-adb-30-26';
+import { y1Ah16LtdLb10StAh11026 } from './products/y1-ah16-ltd-lb-10-st-ah1-10-26';
+import { y1Jlb10StJlb1026 } from './products/y1-jlb-10-st-jlb-10-26';
 
 const ALL_PRODUCTS: Product[] = [
   graysJb6Composite,
@@ -258,6 +278,26 @@ const ALL_PRODUCTS: Product[] = [
   indianMaharadjaRapidBlueIndoor,
   indianMaharadjaAquaGlassIndoor,
   braboOgeezNavyWhiteJuniorIndoor,
+  adidasEstro40Km1346,
+  adidasFabela30JuniorKm1348,
+  adidasIna40JuniorKm1344,
+  adidasRuzo6Cdh029,
+  adidasYoungstar30JuniorKm1352,
+  adidasYoungstar30Km1352,
+  adidasYoungstar40JuniorKm1350,
+  braboGForceTribute3031565240020,
+  braboGForceTribute5031565220000,
+  braboPure20Indoor31566260000,
+  graysGt327067,
+  graysJb427058,
+  graysPb7Junior27062,
+  indianMaharadjaGravity70Midbow10251006,
+  indianMaharadjaSilverSword65Lowbow10261028,
+  jdhX1ProbowX1pbgn,
+  osakaMidbowWdJuniorStk00407Hotpink,
+  y1Adb30StAdb3026,
+  y1Ah16LtdLb10StAh11026,
+  y1Jlb10StJlb1026,
 ];
 
 /**

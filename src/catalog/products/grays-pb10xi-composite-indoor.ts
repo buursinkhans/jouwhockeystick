@@ -9,7 +9,9 @@ export const graysPb10xiCompositeIndoor: Product = {
   brand: 'Grays',
   name: 'Grays PB10Xi Composite Indoor Hockey Stick',
   dataStatus: 'verified',
-  bolNotSold: { checkedAt: '2026-10-08' },
+  // Found through the bol.com API on 2026-12-10 (same model, PB10Xi indoor); linked on the owner's instruction.
+  bolProductUrl:
+    'https://www.bol.com/nl/nl/p/grays-pb10xi-probow-senior-hockeystick-zwart-oranje-zilver/9300000304766229/',
   imageAlt: 'Grays PB10Xi Composite zaalhockeystick',
   imageUrl:
     'https://www.grays-hockey.eu/cdn/shop/files/HAJA26Composite_20Sticks_20PB10Xi_20Probow_20Indoor_20Hockey_20Stick_20Black_20_20Orange.jpg?v=1779971848&width=1024',
