@@ -4584,3 +4584,11 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Meten.** 14 dagen na livegang: dagpositie van "zaalhockeystick" en van `/zaalsticks` (nulmeting 31 tot 33 op de term, 45 tot 48 op de pagina). Overlapt met de ombouw van 2026-12-05 (zie de conversiemeting van 2026-12-18); lees cijfers vanaf de livegang apart. Alternatief was wachten tot 2026-12-17.
 
 **Betrokken bestanden:** `src/content/zaal.ts`, `src/content/zaal.test.ts`.
+
+## 2026-12-10: uitlijning van de vergelijkpagina
+
+**Aanleiding.** Op `/vergelijk` verschoven prijs en knoppen als de ene stick een regel meer had (bijvoorbeeld "Bij 4 winkels"), stonden foto's en namen niet boven hun eigen kolom in de tabel, en liepen drie sticks op een telefoon door elkaar.
+
+**Besluit.** De sticks delen hun rijen (subgrid), de knoppen staan onderaan op één lijn en vanaf tablet is de eerste kolom even breed als de labelkolom van de tabel. Drie sticks staan onder de 768 pixels onder elkaar; twee sticks blijven altijd naast elkaar. Teksten, links, volgorde en tracking zijn niet gewijzigd.
+
+**Betrokken bestanden:** `src/app/vergelijk/page.tsx`, `src/components/offers/OfferCardSummary.tsx`, `src/components/offers/WhereToBuy.tsx`.

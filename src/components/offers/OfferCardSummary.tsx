@@ -45,6 +45,7 @@ export function OfferCardSummary({
   offers,
   compareHref,
   indicativeEur = null,
+  alignActions = false,
 }: {
   brand: string;
   productName: string;
@@ -56,6 +57,8 @@ export function OfferCardSummary({
   compareHref: string;
   /** Sticks have an indicative price; shoes do not. */
   indicativeEur?: number | null;
+  /** Side by side (/vergelijk): fill the column and put the buttons at the bottom, so they line up. */
+  alignActions?: boolean;
 }) {
   const now = new Date();
   const sorted = sortOffers(offers, { size: null, now });
@@ -75,7 +78,7 @@ export function OfferCardSummary({
   const directPrice = direct ? clickPriceFor(direct, comparable, lowest !== null && direct === lowest) : {};
 
   return (
-    <div>
+    <div className={alignActions ? 'flex h-full flex-col' : undefined}>
       <p className="text-xs font-semibold tracking-[0.04em] text-lijngrijs uppercase">{label}</p>
       {lowest ? (
         <>
@@ -95,7 +98,7 @@ export function OfferCardSummary({
       )}
 
       {direct && (
-        <div className="mt-4 flex flex-col gap-1">
+        <div className={`${alignActions ? 'mt-auto pt-4' : 'mt-4'} flex flex-col gap-1`}>
           {count > 1 ? (
             <>
               <CompareLink href={compareHref} placement={placement} offerCount={count}>

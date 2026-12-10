@@ -154,9 +154,25 @@ export default async function VergelijkPage({
 
         {chosen.length >= 2 ? (
           <div className="mt-10">
-            <div className={`grid gap-4 ${chosen.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
-              {chosen.map((product) => (
-                <div key={product.slug} className="flex flex-col items-center text-center">
+            {/*
+              The sticks share their rows (subgrid), so name, price and buttons line up even when one has a
+              longer name or an extra line. From sm up the first column is as wide as the label column of
+              the table below, so every stick stands right above its own values. Three sticks don't fit next
+              to each other on a small screen, so there they stand under each other.
+            */}
+            <div
+              className={`grid ${
+                chosen.length === 3 ? 'grid-cols-1 md:grid-cols-[25%_repeat(3,minmax(0,1fr))]' : 'grid-cols-2 gap-x-3 sm:grid-cols-[25%_repeat(2,minmax(0,1fr))] sm:gap-x-0'
+              }`}
+            >
+              <div aria-hidden="true" className={`row-span-4 hidden ${chosen.length === 3 ? 'md:block' : 'sm:block'}`} />
+              {chosen.map((product, i) => (
+                <div
+                  key={product.slug}
+                  className={`row-span-4 grid grid-rows-subgrid justify-items-center text-center sm:px-3 ${
+                    chosen.length === 3 && i > 0 ? 'max-md:mt-6 max-md:border-t max-md:border-rand max-md:pt-6' : ''
+                  }`}
+                >
                   <ProductImage product={product} className="h-28 w-28 sm:h-36 sm:w-36" />
                   <p className="mt-1 text-xs font-semibold tracking-wide text-veld uppercase">{product.brand}</p>
                   <p className="mt-1 font-semibold">
@@ -165,17 +181,20 @@ export default async function VergelijkPage({
                     </Link>
                   </p>
                   <div className="mt-3 w-full">
-                    <OfferSummary product={product} placement="vergelijk" />
+                    <OfferSummary product={product} placement="vergelijk" alignActions />
                   </div>
                 </div>
               ))}
             </div>
 
             <div className="mt-8 overflow-x-auto">
-              <table className="w-full border-collapse text-left">
+              <table className="w-full border-collapse text-left sm:table-fixed">
                 <caption className="sr-only">
                   Vergelijking van {chosen.map((p) => p.name).join(', ')}; rijen met een verschil zijn gemarkeerd
                 </caption>
+                <colgroup>
+                  <col className="sm:w-1/4" />
+                </colgroup>
                 <thead className="sr-only">
                   <tr>
                     <th scope="col">Eigenschap</th>
@@ -198,7 +217,7 @@ export default async function VergelijkPage({
                           {differs && <span className="sr-only"> (verschilt)</span>}
                         </th>
                         {row.values.map((value, i) => (
-                          <td key={i} className={`py-3 pr-3 align-top ${own ? 'text-sm' : ''} ${differs ? 'font-semibold' : ''}`}>
+                          <td key={i} className={`py-3 pr-3 align-top sm:px-3 sm:text-center ${own ? 'text-sm' : ''} ${differs ? 'font-semibold' : ''}`}>
                             {value}
                           </td>
                         ))}
