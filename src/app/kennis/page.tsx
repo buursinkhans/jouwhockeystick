@@ -45,16 +45,18 @@ export default function KennisIndexPage() {
     <>
       <PageHeader
         eyebrow="Kennis & onafhankelijk advies"
+        compact
         title="Kennisbank"
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Kennisbank', href: '/kennis' },
         ]}
       >
-        <p className="text-xl font-semibold text-inkt">
+        {/* Same type and width as the intro on /sticks and /zaalsticks. */}
+        <p className="lead font-semibold">
           Alles wat je wilt weten over hockeysticks en hockeyschoenen.
         </p>
-        <div className="mt-3 max-w-3xl space-y-3 text-inkt/80">
+        <div className="mt-3 space-y-3 lead">
           <p>
             Welke hockeystick past bij jou? Wat betekent het carbonpercentage van een stick? Welke lengte en
             kromming kies je? En waar let je op bij het kopen van hockeyschoenen?
@@ -78,7 +80,7 @@ export default function KennisIndexPage() {
         </nav>
       </PageHeader>
 
-      <PageBody>
+      <PageBody compact>
         <section aria-labelledby="start-heading">
           <h2 id="start-heading" className="sr-only">
             Direct aan de slag
