@@ -27,8 +27,8 @@ export const ZAAL_SOURCES = {
 } as const;
 
 export const ZAAL = {
-  title: 'Zaalhockeysticks vergelijken',
-  /** Search-result title (<title>), aimed at the queries in Search Console; the H1 stays `title`. */
+  title: 'Zaalhockeystick kiezen: zaalsticks vergeleken',
+  /** Search-result title (<title>), aimed at the queries in Search Console; unchanged on 2026-12-10, the H1 `title` now carries the head term too. */
   seoTitle: 'Zaalhockeystick kiezen en kopen: zaalsticks vergeleken',
   navLabel: 'Zaalsticks',
   /** A quiet pointer to the shoe section (#100, decision log 2026-11-01). */
@@ -43,10 +43,10 @@ export const ZAAL = {
     'Zaalhockeystick kiezen of kopen? Kies op lengte, bow en budget, voor kind of volwassene, en vergelijk alle zaalsticks met wekelijks bijgewerkte winkelprijzen.',
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-10-05',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-10',
   /** Answers the main question within the first 80 words. */
   intro:
-    'Alle zaalhockeysticks uit onze catalogus, voor junioren en senioren. Je vergelijkt ze op lengte, kromming (bow), niveau en prijs. Met de filters zie je alleen zaalsticks in jouw maat en budget. Winkelprijzen komen van onze partnerwinkels en kunnen veranderen; de knoppen zijn partnerlinks. Twijfel je of je een aparte stick nodig hebt? Lees [kun je met een veldstick zaalhockeyen?](/kennis/veldstick-zaalhockey)',
+    'Een zaalhockeystick is gemaakt voor pushen, balcontrole en snelle acties in een kleine ruimte, binnen dezelfde maximale eisen als een veldstick. Hieronder kies je op lengte, bow en budget en zie je alle zaalsticks uit onze catalogus naast elkaar. Winkelprijzen komen van onze partnerwinkels en worden wekelijks bijgewerkt; de knoppen zijn partnerlinks. Twijfel je of je een aparte stick nodig hebt? Lees [kun je met een veldstick zaalhockeyen?](/kennis/veldstick-zaalhockey)',
   /** Under the filters. The counts come from the catalog on the page. */
   filterNotes: {
     level: (estimated: number, total: number) =>
