@@ -13,7 +13,7 @@ export function TrackedBlock({
   block,
   children,
 }: {
-  page: 'sticks' | 'zaalsticks' | 'hockeyschoenen' | 'stickpagina' | 'black-friday';
+  page: 'sticks' | 'zaalsticks' | 'hockeyschoenen' | 'stickpagina' | 'black-friday' | 'kennis';
   block: 'intro' | 'levels' | 'faq' | 'filters' | 'modellen' | 'intenties' | 'pascontrole' | 'stickwijzer' | 'routes' | 'advies' | 'winkels' | 'seizoen';
   children: ReactNode;
 }) {
