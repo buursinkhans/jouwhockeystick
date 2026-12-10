@@ -6,6 +6,9 @@
  * bol.com is not on the list: it was the only partner shop when the list was
  * made; whether it belongs here is an open choice (decision log 2026-10-29).
  * Manufacturers and rule bodies are followed normally.
+ * Temporary exception (2026-12-10): the four foreign shops cited in
+ * `hockeystick-vervangen` are not on the list while the policy is reconsidered;
+ * see docs/source-policy.md §8.
  */
 const NOFOLLOW_HOSTS = [
   'intersport.nl',
@@ -19,10 +22,6 @@ const NOFOLLOW_HOSTS = [
   'ds1.nl',
   'jumbosports.com',
   'de-hockeywinkel.nl',
-  'fieldhockeyshack.com',
-  'longstreth.com',
-  'sportsunlimitedinc.com',
-  'hockeyfactoryshop.co.uk',
 ];
 
 function isNofollowHost(href: string): boolean {

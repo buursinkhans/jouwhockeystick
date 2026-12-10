@@ -4564,8 +4564,8 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Waarom.** Geen bestaande pagina beantwoordt wanneer een stick op is; `hockeyschoenen-versleten` gaat alleen over schoenen.
 
-**Bronnen.** Field Hockey Shack (twee pagina's), Longstreth, Sports Unlimited, Hockey Factory Shop, ACM ConsuWijzer (garantie) en een redactioneel uitgangspunt. De vier winkels staan op de `nofollow`-lijst in `src/content/linkPolicy.ts`.
+**Bronnen.** Field Hockey Shack (twee pagina's), Longstreth, Sports Unlimited, Hockey Factory Shop, ACM ConsuWijzer (garantie) en een redactioneel uitgangspunt. De vier winkels krijgen een gewone bronlink: een tijdelijke uitzondering op de `nofollow`-regel (besluit eigenaar 2026-12-10, `docs/source-policy.md` §8). Een breder besluit over het linkbeleid volgt apart; de rest van de lijst is niet gewijzigd.
 
 **Bewust niet:** geen termijnen voor levensduur of garantie, Daka, Jumbo Sports en Sportloaded niet als bron, en niet het blok met drie knoppen (aparte klus).
 
-**Betrokken bestanden:** `src/content/articles/{hockeystick-vervangen,hockeystick-kinderen-en-beginners}.ts`, `src/content/{index,kennisThemes,linkPolicy}.ts`.
+**Betrokken bestanden:** `src/content/articles/{hockeystick-vervangen,hockeystick-kinderen-en-beginners}.ts`, `src/content/{index,kennisThemes,linkPolicy}.ts`, `docs/{source-policy,content-agent,review-agent}.md`.
