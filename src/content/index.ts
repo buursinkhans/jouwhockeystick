@@ -9,6 +9,7 @@ import { zaalstickVoorKinderen } from './articles/zaalstick-voor-kinderen';
 import { veldstickZaalhockey } from './articles/veldstick-zaalhockey';
 import { zaalstickBudget } from './articles/zaalstick-budget';
 import { meerCarbonHockeystickBeter } from './articles/meer-carbon-hockeystick-beter';
+import { hockeystickVervangen } from './articles/hockeystick-vervangen';
 import { watKostEenHockeystick } from './articles/wat-kost-een-hockeystick';
 import { waarKoopJeEenHockeystick } from './articles/waar-koop-je-een-hockeystick';
 import { welkeHockeyschoenenHebJeNodig } from './articles/welke-hockeyschoenen-heb-je-nodig';
@@ -28,6 +29,7 @@ const ALL_ARTICLES: Article[] = [
   lowBowVsMidBow,
   hoeKiesJeDeJuisteHockeystick,
   meerCarbonHockeystickBeter,
+  hockeystickVervangen,
   watKostEenHockeystick,
   waarKoopJeEenHockeystick,
   welkeHockeyschoenenHebJeNodig,

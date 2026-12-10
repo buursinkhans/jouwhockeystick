@@ -4557,3 +4557,15 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 ## 2026-12-10 — Schoenpagina met één winkel: dezelfde neutrale zin als op de kaart
 
 **Opdracht eigenaar.** In "Waar te koop" op een schoenpagina met één winkel staat nu "Deze uitvoering gevonden bij [winkel]", net als op de schoenkaart. Het schoenblok maakte geen exclusiviteitsclaim, maar zei ook niets over die ene winkel. De overige schoenonderdelen zijn nagekeken: geen "Alleen bij". Sticks, prijzen, links, tracking en voorraad zijn niet gewijzigd.
+
+## 2026-12-10 — Kennisartikel: wanneer moet je je hockeystick vervangen? (live 2027-01-26)
+
+**Wat.** Nieuw artikel `/kennis/hockeystick-vervangen` in het thema "Een stick kiezen", met de door de eigenaar goedgekeurde tekst, letterlijk overgenomen. Het kinderartikel krijgt één zin met een link ernaartoe; die verschijnt pas als het artikel zelf zichtbaar is, omdat een live pagina niet naar een geplande mag linken. In het carbonartikel staat niets over levensduur of slijtage, dus daar is geen link gezet.
+
+**Waarom.** Geen bestaande pagina beantwoordt wanneer een stick op is; `hockeyschoenen-versleten` gaat alleen over schoenen.
+
+**Bronnen.** Field Hockey Shack (twee pagina's), Longstreth, Sports Unlimited, Hockey Factory Shop, ACM ConsuWijzer (garantie) en een redactioneel uitgangspunt. De vier winkels staan op de `nofollow`-lijst in `src/content/linkPolicy.ts`.
+
+**Bewust niet:** geen termijnen voor levensduur of garantie, Daka, Jumbo Sports en Sportloaded niet als bron, en niet het blok met drie knoppen (aparte klus).
+
+**Betrokken bestanden:** `src/content/articles/{hockeystick-vervangen,hockeystick-kinderen-en-beginners}.ts`, `src/content/{index,kennisThemes,linkPolicy}.ts`.

@@ -18,6 +18,7 @@ export const KENNIS_THEMES: ReadonlyArray<{ id: string; heading: string; intro: 
       'hockeystick-cadeau',
       'low-bow-vs-mid-bow',
       'meer-carbon-hockeystick-beter',
+      'hockeystick-vervangen',
     ],
   },
   {

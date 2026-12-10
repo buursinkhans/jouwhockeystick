@@ -19,6 +19,10 @@ const NOFOLLOW_HOSTS = [
   'ds1.nl',
   'jumbosports.com',
   'de-hockeywinkel.nl',
+  'fieldhockeyshack.com',
+  'longstreth.com',
+  'sportsunlimitedinc.com',
+  'hockeyfactoryshop.co.uk',
 ];
 
 function isNofollowHost(href: string): boolean {
