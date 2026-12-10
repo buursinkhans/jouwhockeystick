@@ -15,7 +15,7 @@ const SHORTCUTS = [
 export function QuickFind() {
   return (
     <section aria-labelledby="quickfind-title" className="bg-white">
-      <div className="mx-auto max-w-5xl px-4 pt-6 pb-2 sm:px-6 sm:pt-8 sm:pb-4">
+      <div className="mx-auto max-w-5xl px-4 pt-4 pb-2 sm:px-6 sm:pt-6 sm:pb-4">
         <div className="card p-5 sm:p-8">
           <h2 id="quickfind-title" className="text-2xl text-inkt sm:text-3xl">
             Weet je al welk model?

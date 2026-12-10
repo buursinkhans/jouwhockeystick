@@ -11,7 +11,7 @@ export function MethodBand() {
   return (
     <section
       aria-labelledby="methode-band-heading"
-      className="mx-auto max-w-5xl px-4 pb-20 sm:px-6 sm:pb-28"
+      className="mx-auto max-w-5xl px-4 pb-12 sm:px-6 sm:pb-16"
     >
       <p className="eyebrow">{METHODE.home.eyebrow}</p>
       <h2

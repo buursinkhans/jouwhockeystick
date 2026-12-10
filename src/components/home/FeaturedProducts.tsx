@@ -5,7 +5,7 @@ import { ProductGrid } from '@/components/catalog/ProductGrid';
 export function FeaturedProducts({ products }: { products: Product[] }) {
   return (
     <section className="bg-white">
-      <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-28">
+      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">

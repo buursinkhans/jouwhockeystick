@@ -12,7 +12,7 @@ export function WhyUs() {
   const facts = getTrustFacts();
   return (
     <section aria-labelledby="waarom-heading" className="bg-krijt">
-      <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-28">
+      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
         <p className="eyebrow">Waarom jouwhockeystick.nl</p>
         <h2 id="waarom-heading" className="mt-3 max-w-3xl text-3xl text-inkt sm:text-[2.5rem]">
           Advies waarin winkelvergoedingen niet meetellen, met alles om het te controleren

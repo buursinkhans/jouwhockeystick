@@ -87,7 +87,6 @@ export default async function SticksPage({
   return (
     <>
       <PageHeader
-        eyebrow="Catalogus"
         title={VELD.title}
         breadcrumbs={[
           { label: 'Home', href: '/' },
