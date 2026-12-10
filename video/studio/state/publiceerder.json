@@ -1203,7 +1203,7 @@
           "op": "2026-12-08T12:10:19Z"
         }
       },
-      "fout": "Acht dubbele posts in Metricool voor 16 december (o.a. 456505434, 456517944); verwijder de extra exemplaren in Metricool."
+      "fout": "Dubbele Metricool-posts voor 16 december (reel, short, tiktok en youtube, meerdere keer); verwijder de extra in Metricool."
     },
     "videos/20261218-zaal-10-cm": {
       "render": {
@@ -1290,13 +1290,13 @@
       }
     }
   },
-  "laatsteRun": "2026-12-10T07:08:32Z",
+  "laatsteRun": "2026-12-10T08:08:55Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 37,
     "grens": 100
   },
-  "wijziging": "b466d40a-ffe5-4898-8232-86026847a4db",
+  "wijziging": "00c7fbb8-8736-4e3b-9b9a-3b8122dbee52",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
