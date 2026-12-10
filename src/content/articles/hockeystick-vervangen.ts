@@ -21,7 +21,7 @@ export const hockeystickVervangen: Article = {
             ['Slijtage aan de onderkant van de krul', 'Hoort bij spelen op kunstgras', 'Controleer de krul elk seizoen'],
             ['Gladde of loszittende grip', 'Minder houvast, vooral bij regen', 'Vervang de grip'],
             ['Losse einddop', 'Een los onderdeel', 'Kijk of de schacht eronder heel is en zet de dop vast'],
-            ['Rammel binnenin', 'Een losse lijmrest, of schade binnenin', 'Nieuw na een harde klap, of klinkt de stick dof als je ertegen tikt? Stop met spelen'],
+            ['Rammel binnenin', 'Een losse lijmrest, of schade binnenin', 'Begonnen na een harde klap, of klinkt de stick dof als je ertegen tikt? Stop met spelen'],
             ['Minder slagkracht of balgevoel', 'Grip, techniek of de stick zelf', 'Zoek eerst naar schade, probeer daarna een stick van hetzelfde model'],
             ['Zachte of verende plek', 'Schade aan de constructie', 'Stop met spelen'],
             ['Scheur waar je nagel achter blijft haken', 'Schade aan de constructie', 'Stop met spelen'],
@@ -40,7 +40,7 @@ export const hockeystickVervangen: Article = {
           ordered: true,
           items: [
             'Draai de stick in goed licht langzaam rond. Een kras blijft in de lak. Een scheur herken je doordat je nagel erachter blijft haken.',
-            'Kijk naar de krul: de onderkant, de platte kant en de randen. Daar raakt de stick het kunstgras het vaakst. Splinters of losse vezels bij de punt betekenen dat de stick op is.',
+            'Kijk naar de krul: de onderkant, de platte kant en de randen. Daar raakt de stick het kunstgras het vaakst. Splinters of uitstekende vezels bij de punt betekenen dat de stick op is.',
             'Ga met je duim langs de schacht en de krul. Voelt een plek zacht of verend aan, stop dan met spelen. Buig of draai een stick die mogelijk beschadigd is niet om hem te testen.',
             'Tik zacht met je knokkel langs de schacht. Klinkt een plek doffer dan de rest, kijk daar dan extra goed.',
             'Controleer of de grip nog houvast geeft en de einddop vastzit. Kijk ook naar de plek waar de stick een harde klap kreeg, en haal daar eventuele tape weg.',
@@ -183,7 +183,7 @@ export const hockeystickVervangen: Article = {
     { label: 'Sports Unlimited: Field hockey stick care', url: 'https://www.sportsunlimitedinc.com/stick-care.html' },
     { label: 'Hockey Factory Shop: Stick care and advice', url: 'https://www.hockeyfactoryshop.co.uk/stick-care-and-advice' },
     { label: 'ACM ConsuWijzer: Garantie', url: 'https://consument.acm.nl/garantie-reparatie-geld-terug/garantie' },
-    { label: 'Redactie jouwhockeystick.nl: eigen uitgangspunt voor de controlestappen, het advies bij een rammel en de onderhoudstips (geen testresultaat)' },
+    { label: 'Redactie jouwhockeystick.nl: eigen uitgangspunt voor de controlestappen, het advies bij een rammel, carbon en levensduur en de onderhoudstips (geen testresultaat)' },
   ],
   metaDescription:
     'Is je hockeystick kapot of alleen versleten? Controleer je stick in vijf stappen en zie wanneer vervangen nodig is of een nieuwe grip genoeg is.',
