@@ -1,32 +1,37 @@
 import { describe, expect, it } from 'vitest';
 import { generateMetadata } from '@/app/hockeyschoenen/merk/[merk]/page';
-import { getIndexedShoeBrands, soldForOtherSportOnly } from './brands';
-import { UNKNOWN, type Shoe } from './types';
+import { GET as llms } from '@/app/llms.txt/route';
+import sitemap from '@/app/sitemap';
+import { absoluteUrl } from '@/lib/site';
+import { INDEXED_SHOE_BRANDS, getIndexedShoeBrands, getShoeBrands, isShoeBrandIndexed, shoeBrandPath } from './brands';
 
-const shoe = (model: string, sourceLabel?: string) => ({
-  model,
-  category: sourceLabel ? ({ value: 'zaal', source: 'partner-shop', sourceLabel, lastVerifiedAt: '2026-12-09' } as Shoe['category']) : UNKNOWN,
-});
-const meta = (merk: string) => generateMetadata({ params: Promise.resolve({ merk }) });
+const APPROVED = ['adidas', 'asics', 'brabo', 'grays', 'mizuno', 'nike', 'osaka', 'the-indian-maharadja'];
 
 describe('which shoe brand pages are offered to search engines (owner, 2026-12-10)', () => {
-  it('does not count a shoe that is only sold for another sport', () => {
-    expect(soldForOtherSportOnly(shoe('Badmintonschoenen Shadow Team 2 Dames'))).toBe(true);
-    expect(soldForOtherSportOnly(shoe('Recopa 14 IN', 'Volgens de categorie van Plutosport (Voetbal > Schoenen > Zaalvoetbalschoenen).'))).toBe(true);
-    expect(soldForOtherSportOnly(shoe('Furo Court', 'Volgens PassaHockey in de productfeed.'))).toBe(false);
-    expect(soldForOtherSportOnly(shoe('Powerpitch Junior'))).toBe(false);
-    // A shop that calls it a hockey shoe wins over another sport in the same text.
-    expect(soldForOtherSportOnly(shoe('Gel Rocket', 'Categorie hockey en volleybal.'))).toBe(false);
+  it('is exactly the approved eight, and all of them have a page', () => {
+    expect([...INDEXED_SHOE_BRANDS]).toEqual(APPROVED);
+    expect(getIndexedShoeBrands().map((b) => b.slug).sort()).toEqual(APPROVED);
   });
 
-  it('keeps the hockey brands and leaves out a brand with only badminton shoes', () => {
-    const indexed = getIndexedShoeBrands().map((b) => b.slug);
-    expect(indexed).toContain('osaka');
-    expect(indexed).not.toContain('babolat');
+  it('does not depend on what the feeds deliver: a brand outside the list stays out', () => {
+    for (const slug of ['allsix', 'babolat', 'cruyff', 'hummel', 'kipsta', 'kuikma', 'puma', 'reece', 'yonex', 'nieuw-merk']) {
+      expect(isShoeBrandIndexed({ slug }), slug).toBe(false);
+    }
   });
 
-  it('sets noindex on exactly the pages that are left out', async () => {
-    expect((await meta('osaka')).robots).toBeUndefined();
-    expect((await meta('babolat')).robots).toMatchObject({ index: false, follow: true });
+  it('says the same in the metadata, the sitemap and llms.txt; every other brand page stays reachable', async () => {
+    const urls = sitemap().map((e) => e.url);
+    const text = await (await llms()).text();
+    for (const brand of getShoeBrands()) {
+      const url = absoluteUrl(shoeBrandPath(brand.brand));
+      const indexed = APPROVED.includes(brand.slug);
+      const meta = await generateMetadata({ params: Promise.resolve({ merk: brand.slug }) });
+      // A title means the page exists; robots only appears on the pages kept out of Google.
+      expect(meta.title, brand.slug).toBeTruthy();
+      if (indexed) expect(meta.robots, brand.slug).toBeUndefined();
+      else expect(meta.robots, brand.slug).toMatchObject({ index: false, follow: true });
+      expect(urls.includes(url), brand.slug).toBe(indexed);
+      expect(text.includes(`(${url})`), brand.slug).toBe(indexed);
+    }
   });
 });

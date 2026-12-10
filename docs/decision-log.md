@@ -4546,3 +4546,10 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Bewust niet:** geen extra SEO-tekst, geen wijziging aan canonicals of robots.txt, geen indexeringsverzoeken.
 
 **Betrokken bestanden:** `src/catalog/shoes/{brands,lines}.ts`, `src/catalog/offers/shopLengths.ts`, `src/catalog/metaDescription.ts`, `src/components/{brand/ShoeBrandCrossLink,catalog/ProductDetail,catalog/ProductSpecTable,offers/OfferCardSummary,shoes/ShoeLineCard}.tsx`, `src/app/{sitemap.ts,llms.txt/route.ts,merken/page.tsx,merken/[merk]/page.tsx,hockeyschoenen/merk/[merk]/page.tsx}`, zeven stickbestanden en de tests.
+
+## 2026-12-10 — Geïndexeerde schoenmerken staan vast; neutrale winkeltekst op schoenkaarten
+
+**Opdracht eigenaar (2026-12-10),** aanvulling op de SEO-controle hierboven, vóór die live ging.
+
+1. **Vaste keuze per merk, geen drempel.** De drempel van 3 modellen vervalt. Geïndexeerd (en in sitemap, `llms.txt` en de links vanaf de stickmerken) zijn: adidas, ASICS, Brabo, Grays, Mizuno, Nike, Osaka en The Indian Maharadja (`INDEXED_SHOE_BRANDS` in `src/catalog/shoes/brands.ts`). Alle andere merkpagina's zijn bereikbaar met `noindex, follow`, ook een merk dat nieuw uit een feed komt. **Waarom:** een feedupdate kon een pagina zonder besluit in of uit Google zetten. **Herzien** op hockeyrelevantie, wat de pagina biedt en zoekvraag.
+2. **Winkeltekst.** De kaart vergeleek het aantal winkels van alle uitvoeringen met het aantal aanbiedingen van de getoonde uitvoering. Een schoenkaart met één aanbieding zegt nu "Deze uitvoering gevonden bij [winkel]". "Alleen bij" kunnen we bij schoenen niet aantonen, omdat we winkels alleen op EAN koppelen. Stickkaarten en het blok "Waar te koop" zijn niet gewijzigd.

@@ -60,6 +60,21 @@ describe('OfferCardSummary', () => {
     expect(html).toContain('Alleen bij PassaHockey gevonden');
   });
 
+  it('with one shop under a shoe: says where that version was found, never that only this shop has it', () => {
+    const html = renderToStaticMarkup(
+      createElement(OfferCardSummary, {
+        brand: 'Osaka',
+        productName: 'Osaka Test',
+        item: { productSlug: 'osaka-test', productType: 'schoen', checked: false },
+        placement: 'schoenencatalogus',
+        offers: [offer({ ...PASSA })],
+        compareHref: '/hockeyschoenen/x',
+      }),
+    );
+    expect(html).toContain('Deze uitvoering gevonden bij PassaHockey');
+    expect(html).not.toContain('Alleen bij');
+  });
+
   it('says "Laagste totaalprijs: [winkel]" only with something to compare (2026-11-09, 2026-12-01)', () => {
     const label = (html: string) => (html.includes('Laagste totaalprijs:') ? 'lowest' : html.includes(`>${OFFER_TEXT.cardPrice}<`) ? 'price' : 'other');
     expect(label(render([offer({ ...PASSA })]))).toBe('price');

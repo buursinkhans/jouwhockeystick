@@ -45,7 +45,6 @@ export function ShoeLineCard({ entry }: { entry: LadderEntry }) {
             item={{ productSlug: cheapest.slug, productType: 'schoen', checked: entry.checked }}
             placement="schoenencatalogus"
             offers={entry.offers}
-            otherVersionsElsewhere={entry.shopCount > entry.offers.length}
             compareHref={shoePath(cheapest)}
           />
         </ShoeSegmentProvider>
