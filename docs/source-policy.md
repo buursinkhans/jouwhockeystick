@@ -64,3 +64,23 @@ Voor content die als bron voor AI-antwoorden moet kunnen dienen:
 - Contentwijzigingen die een productclaim raken: review door de redactieverantwoordelijke vóór publicatie.
 - Wijzigingen aan de adviesregels of scoring: vastleggen in `docs/decision-log.md` met datum, reden en `ruleSetVersion`.
 - Vragen over dealer- of promotiebeperkingen van een merk: afstemmen met de partnerwinkel vóór publicatie van gerelateerde content.
+
+---
+
+## 8. Attributen op uitgaande links
+
+Zo werkt de site nu:
+
+- **Winkelknoppen** zijn partnerlinks en krijgen `rel="sponsored"`.
+- **Bronlinks naar een winkel** in artikelen krijgen `nofollow`, voor de winkels op de lijst in `src/content/linkPolicy.ts`.
+- **Bronlinks naar merken en regelgevers** zijn gewone links.
+
+Tijdelijke uitzonderingen:
+
+| Uitzondering | Sinds |
+|---|---|
+| Field Hockey Shack, Longstreth, Sports Unlimited en Hockey Factory Shop (bronnen bij `/kennis/hockeystick-vervangen`) staan niet op de lijst en krijgen een gewone link. | 2026-12-10 |
+| bol.com staat niet op de lijst; dat is een open keuze (decision log 2026-10-29). | 2026-10-29 |
+| De bronlink bij een schoeneigenschap (`ShoeSpecTable`) krijgt altijd `nofollow`, ook als de bron een merk is. | bestaand |
+
+De eigenaar overweegt de aard van de link leidend te maken in plaats van de commerciële relatie: gewone links voor redactionele bronnen, `sponsored` voor partnerlinks en eventueel `nofollow` voor onvoldoende vertrouwde bronnen. Daarover is nog niet besloten; tot dan geldt het bovenstaande.
