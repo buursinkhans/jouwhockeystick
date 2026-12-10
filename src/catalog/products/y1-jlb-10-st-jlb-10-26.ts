@@ -25,10 +25,10 @@ export const y1Jlb10StJlb1026: Product = {
     lastVerifiedAt: CHECKED,
   },
   experienceLevel: {
-    value: 'beginner',
+    value: 'gevorderd',
     source: 'editorial-estimate',
     sourceLabel:
-      'Junior met weinig carbon (10%). Eigen inschatting.',
+      'Door de low bow geen beginnersstick, ook met weinig carbon (10%). Eigen inschatting.',
     lastVerifiedAt: CHECKED,
   },
   recommendedPositions: {

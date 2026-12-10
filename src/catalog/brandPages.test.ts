@@ -112,10 +112,10 @@ describe('the brand pages in the catalog today', () => {
     expect(brandPageOf('Osaka')?.definition.slug).toBe('osaka');
   });
 
-  it('puts Grays in three groups, Brabo in one and Princess mostly junior', () => {
+  it('puts Grays in three groups, Brabo in two and Princess mostly junior', () => {
     const byBrand = Object.fromEntries(BRAND_PAGES.map((b) => [b.slug, evaluateBrandPage(b)]));
     expect(byBrand['grays']!.groups.map((g) => g.key)).toEqual(['veld-senior', 'veld-junior', 'zaal-senior']);
-    expect(byBrand['brabo']!.groups.map((g) => g.key)).toEqual(['veld-senior']);
+    expect(byBrand['brabo']!.groups.map((g) => g.key)).toEqual(['veld-senior', 'veld-junior']);
     expect(byBrand['princess']!.groups.map((g) => g.key)).toEqual(['veld-junior']);
     expect(byBrand['princess']!.others.length).toBeGreaterThan(0);
   });
