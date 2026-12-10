@@ -37,6 +37,10 @@ export function ShoeWhereToBuy({ shoe }: { shoe: Shoe }) {
           <p className="mt-2 text-inkt/80">We kennen nog geen partnerwinkel die dit model verkoopt. Vraag ernaar bij je hockeywinkel.</p>
         ) : (
           <>
+            {/* One shop: say where this version was found, never that no other shop has it (2026-12-10). */}
+            {offers.length === 1 && offers[0] && (
+              <p className="mt-2 text-sm font-semibold text-inkt">{OFFER_TEXT.cardShoeAtShop(RETAILERS[offers[0].retailer].label)}.</p>
+            )}
             <OfferRows
               brand={shoe.brand}
               productName={name(shoe)}

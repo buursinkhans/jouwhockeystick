@@ -4553,3 +4553,7 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 1. **Vaste keuze per merk, geen drempel.** De drempel van 3 modellen vervalt. Geïndexeerd (en in sitemap, `llms.txt` en de links vanaf de stickmerken) zijn: adidas, ASICS, Brabo, Grays, Mizuno, Nike, Osaka en The Indian Maharadja (`INDEXED_SHOE_BRANDS` in `src/catalog/shoes/brands.ts`). Alle andere merkpagina's zijn bereikbaar met `noindex, follow`, ook een merk dat nieuw uit een feed komt. **Waarom:** een feedupdate kon een pagina zonder besluit in of uit Google zetten. **Herzien** op hockeyrelevantie, wat de pagina biedt en zoekvraag.
 2. **Winkeltekst.** De kaart vergeleek het aantal winkels van alle uitvoeringen met het aantal aanbiedingen van de getoonde uitvoering. Een schoenkaart met één aanbieding zegt nu "Deze uitvoering gevonden bij [winkel]". "Alleen bij" kunnen we bij schoenen niet aantonen, omdat we winkels alleen op EAN koppelen. Stickkaarten en het blok "Waar te koop" zijn niet gewijzigd.
+
+## 2026-12-10 — Schoenpagina met één winkel: dezelfde neutrale zin als op de kaart
+
+**Opdracht eigenaar.** In "Waar te koop" op een schoenpagina met één winkel staat nu "Deze uitvoering gevonden bij [winkel]", net als op de schoenkaart. Het schoenblok maakte geen exclusiviteitsclaim, maar zei ook niets over die ene winkel. De overige schoenonderdelen zijn nagekeken: geen "Alleen bij". Sticks, prijzen, links, tracking en voorraad zijn niet gewijzigd.
