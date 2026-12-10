@@ -9,8 +9,8 @@ import type { Article } from './types';
 export const KENNIS_THEMES: ReadonlyArray<{ id: string; heading: string; intro: string; slugs: readonly string[] }> = [
   {
     id: 'stick-kiezen',
-    heading: 'Een stick kiezen',
-    intro: 'Lengte, kromming en carbon: de keuzes achter een veldstick.',
+    heading: 'Hockeysticks',
+    intro: 'Alles over sticklengte, carbon, kromming en andere eigenschappen die invloed hebben op jouw spel.',
     slugs: [
       'hoe-kies-je-de-juiste-hockeystick',
       'hockeystick-lengte-tabel',
@@ -24,19 +24,19 @@ export const KENNIS_THEMES: ReadonlyArray<{ id: string; heading: string; intro: 
   {
     id: 'zaalhockey',
     heading: 'Zaalhockey',
-    intro: 'Wat een zaalstick anders maakt, voor kinderen en per budget.',
+    intro: 'Ontdek de verschillen tussen veld- en zaalhockey en waar je op moet letten bij het kiezen van je materiaal.',
     slugs: ['veldstick-zaalhockey', 'zaalstick-voor-kinderen', 'zaalstick-budget'],
   },
   {
     id: 'hockeyschoenen',
     heading: 'Hockeyschoenen',
-    intro: 'Veld of zaal, ondergrond, de juiste maat en wanneer ze versleten zijn.',
+    intro: 'Alles over grip, demping, stabiliteit en pasvorm. Ontdek welke hockeyschoenen bij jou passen.',
     slugs: ['welke-hockeyschoenen-heb-je-nodig', 'hockeyschoenen-waterveld-zandveld', 'hockeyschoenen-kinderen-maat', 'hockeyschoenen-versleten', 'zaalhockeyschoenen-of-indoorschoenen'],
   },
   {
     id: 'kopen',
-    heading: 'Kopen',
-    intro: 'Wat een stick kost, waar je koopt en waar de winkels in verschillen.',
+    heading: 'Kopen & vergelijken',
+    intro: 'Praktische tips voor het kopen en vergelijken van hockeymateriaal. Weet waar je op moet letten voordat je iets koopt.',
     slugs: ['wat-kost-een-hockeystick', 'waar-koop-je-een-hockeystick'],
   },
 ];

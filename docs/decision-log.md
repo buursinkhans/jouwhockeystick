@@ -4600,3 +4600,11 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Besluit.** De H1 (`ZAAL.title`, ook in de Article-markup en `llms.txt`) wordt "Zaalhockeystick kiezen en vergelijken". De zoekterm blijft vooraan. De paginatitel voor Google (`seoTitle`), de intro en de rest zijn niet gewijzigd. De meting uit de vorige beslissing blijft staan.
 
 **Betrokken bestanden:** `src/content/zaal.ts`, `src/content/zaal.test.ts`.
+
+## 2026-12-10: kennisbank, nieuwe introductie en twee startkaarten
+
+**Opdracht (eigenaar).** De kennisbank moet beter aansluiten bij het platform voor kiezen en vergelijken van sticks en schoenen.
+
+**Besluit.** Nieuwe subtitel en intro op `/kennis`, opgemaakt als op `/sticks`: zonder bovenregel (de gevraagde regel "Kennis & onafhankelijk advies" is na het bekijken weer geschrapt, omdat kennisbank dan drie keer onder elkaar stond); de thema's heten Hockeysticks, Zaalhockey, Hockeyschoenen en Kopen & vergelijken (zelfde id's en ankers), met nieuwe introzinnen. Boven de artikelen staan twee kaarten: het keuzeartikel en de stickwijzer (die links stonden eerst in de intro). Paginatitel "Kennisbank: hockeysticks & hockeyschoenen | JouwHockeystick.nl" (62 tekens, boven de eigen grens van 60, op verzoek letterlijk) en een nieuwe meta description. Klikken op de kaarten tellen als `catalog_block_click` met `page: 'kennis'`, `block: 'advies'`.
+
+**Betrokken bestanden:** `src/app/kennis/page.tsx`, `src/app/kennis/page.test.ts`, `src/content/kennisThemes.ts`, `src/components/catalog/TrackedBlock.tsx`, `src/lib/analytics/events.ts`.

@@ -6,13 +6,36 @@ import { absoluteUrl, pageMetadata } from '@/lib/site';
 import { FaqSection } from '@/components/article/FaqSection';
 import { kennisFaq } from '@/content/landingFaqs';
 import { nlDate } from '@/lib/dates';
+import { TrackedBlock } from '@/components/catalog/TrackedBlock';
 
-export const metadata = pageMetadata({
-  title: 'Kennisbank',
-  description:
-    'Uitleg over hockeysticks: welke hockeystick je koopt, de lengte tabel, low bow of mid bow, en sticks voor kinderen en beginners.',
-  path: '/kennis',
-});
+const SEO_TITLE = 'Kennisbank: hockeysticks & hockeyschoenen';
+
+export const metadata = {
+  ...pageMetadata({
+    title: SEO_TITLE,
+    description:
+      'Alles over hockeysticks en hockeyschoenen. Onafhankelijke uitleg over sticklengte, carbon, kromming, grip, pasvorm en het vergelijken van hockeymateriaal.',
+    path: '/kennis',
+  }),
+  // The owner's exact title, with the site name capitalised (2026-12-10).
+  title: { absolute: `${SEO_TITLE} | JouwHockeystick.nl` },
+};
+
+/** The two ways on, above the article lists. */
+const START = [
+  {
+    href: '/kennis/hoe-kies-je-de-juiste-hockeystick',
+    title: 'Welke hockeystick past bij jou?',
+    text: 'Ontdek waar je op moet letten bij het kiezen van een nieuwe stick.',
+    cta: 'Lees het keuzeadvies',
+  },
+  {
+    href: '/stickwijzer',
+    title: 'Vind jouw hockeystick',
+    text: 'Ontdek met de Stickwijzer welke sticks passen bij jouw speelstijl en niveau.',
+    cta: 'Start de Stickwijzer',
+  },
+] as const;
 
 
 export default function KennisIndexPage() {
@@ -21,31 +44,25 @@ export default function KennisIndexPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Uitleg zonder vaktaal"
+        compact
         title="Kennisbank"
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Kennisbank', href: '/kennis' },
         ]}
       >
-        <p className="lead">
-          Uitleg over de keuzes achter een hockeystick. Wil je weten hoe je alles
-          samen afweegt? Lees{' '}
-          <Link
-            href="/kennis/hoe-kies-je-de-juiste-hockeystick"
-            className="text-veld underline underline-offset-2"
-          >
-            welke hockeystick kopen?
-          </Link>{' '}
-          of doe de{' '}
-          <Link
-            href="/stickwijzer"
-            className="text-veld underline underline-offset-2"
-          >
-            stickwijzer
-          </Link>
-          .
-        </p>
+        {/* Built like the header of /sticks: breadcrumb, H1 and the intro, no eyebrow (owner, 2026-12-10). */}
+        <div className="space-y-3 lead">
+          <p>Alles wat je wilt weten over hockeysticks en hockeyschoenen.</p>
+          <p>
+            Welke hockeystick past bij jou? Wat betekent het carbonpercentage van een stick? Welke lengte en
+            kromming kies je? En waar let je op bij het kopen van hockeyschoenen?
+          </p>
+          <p>
+            In onze kennisbank vind je onafhankelijke uitleg, praktische tips en keuzeadvies. Zo begrijp je de
+            verschillen, kun je producten beter vergelijken en maak je een keuze die past bij jouw spel.
+          </p>
+        </div>
 
         <nav aria-label="Thema's" className="mt-6 flex flex-wrap gap-2">
           {groups.map((group) => (
@@ -60,13 +77,34 @@ export default function KennisIndexPage() {
         </nav>
       </PageHeader>
 
-      <PageBody>
-        {groups.map((group, index) => (
+      <PageBody compact>
+        <section aria-labelledby="start-heading">
+          <h2 id="start-heading" className="sr-only">
+            Direct aan de slag
+          </h2>
+          <TrackedBlock page="kennis" block="advies">
+            <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+              {START.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="card card-link flex h-full flex-col p-4 sm:p-5">
+                    <h3 className="text-lg leading-snug font-semibold text-inkt">{item.title}</h3>
+                    <p className="mt-1 text-sm text-inkt/80">{item.text}</p>
+                    <p className="mt-auto pt-2 text-sm font-semibold text-veld">
+                      {item.cta} <span aria-hidden="true">→</span>
+                    </p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </TrackedBlock>
+        </section>
+
+        {groups.map((group) => (
           <section
             key={group.id}
             id={group.id}
             aria-labelledby={`${group.id}-heading`}
-            className={index === 0 ? '' : 'mt-14'}
+            className="mt-10 sm:mt-12"
           >
             <h2 id={`${group.id}-heading`} className="text-2xl font-bold">
               {group.heading}

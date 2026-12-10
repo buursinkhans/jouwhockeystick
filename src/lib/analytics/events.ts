@@ -304,8 +304,11 @@ export type AnalyticsEvent =
        * landing blocks on /sticks), like home_block_click for the homepage.
        */
       name: 'catalog_block_click';
-      /** 'stickpagina' = a stick's own page (fase 9: the link to the stickwijzer). */
-      page: 'sticks' | 'zaalsticks' | 'hockeyschoenen' | 'stickpagina' | 'black-friday';
+      /**
+       * 'stickpagina' = a stick's own page (fase 9: the link to the stickwijzer). 'kennis' = the two
+       * cards on /kennis (block 'advies', 2026-12-10).
+       */
+      page: 'sticks' | 'zaalsticks' | 'hockeyschoenen' | 'stickpagina' | 'black-friday' | 'kennis';
       /**
        * 'aanbod' = the button that loads the imported PassaHockey sticks (target 'aanbod-laden');
        * 'filters', 'modellen', 'intenties' and 'pascontrole' are on /hockeyschoenen (decision log 2026-11-01).

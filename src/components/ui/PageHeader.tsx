@@ -15,18 +15,21 @@ export function PageHeader({
   eyebrow,
   breadcrumbs,
   width = 'product',
+  compact = false,
   children,
 }: {
   title: string;
   eyebrow?: string;
   breadcrumbs?: Crumb[];
   width?: keyof typeof WIDTHS;
+  /** Less room under the header, for a page whose list should show soon (with PageBody compact). */
+  compact?: boolean;
   /** Intro, meta lines and anything else above the page body. */
   children?: ReactNode;
 }) {
   return (
     <div className="border-b border-rand/70 bg-gradient-to-b from-krijt to-white">
-      <div className={`mx-auto ${WIDTHS[width]} px-4 pt-8 pb-12 sm:px-6 sm:pt-12 sm:pb-16`}>
+      <div className={`mx-auto ${WIDTHS[width]} px-4 pt-8 sm:px-6 sm:pt-12 ${compact ? 'pb-6 sm:pb-8' : 'pb-12 sm:pb-16'}`}>
         {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h1 className={`text-[2.125rem] text-inkt sm:text-5xl ${eyebrow ? 'mt-4' : ''}`}>{title}</h1>
@@ -37,6 +40,14 @@ export function PageHeader({
 }
 
 /** The page body under a PageHeader, at the same width. */
-export function PageBody({ width = 'product', children }: { width?: keyof typeof WIDTHS; children: ReactNode }) {
-  return <div className={`mx-auto ${WIDTHS[width]} px-4 pt-10 pb-14 sm:px-6`}>{children}</div>;
+export function PageBody({
+  width = 'product',
+  compact = false,
+  children,
+}: {
+  width?: keyof typeof WIDTHS;
+  compact?: boolean;
+  children: ReactNode;
+}) {
+  return <div className={`mx-auto ${WIDTHS[width]} px-4 pb-14 sm:px-6 ${compact ? 'pt-6' : 'pt-10'}`}>{children}</div>;
 }
