@@ -26,9 +26,10 @@ const jsonLdTypes = (html: string) =>
 const listed = (html: string) => [...html.slice(html.indexOf('id="alle-zaalsticks"')).matchAll(/<li[^>]*data-slug="([^"]+)"/g)].map((m) => m[1]!);
 
 describe('/zaalsticks copy', () => {
-  it('keeps the search title and has the H1 of 2026-12-04', async () => {
+  it('keeps the search title and has the H1 of 2026-12-10, with the head term', async () => {
     expect(ZAAL.seoTitle).toBe('Zaalhockeystick kiezen en kopen: zaalsticks vergeleken');
-    expect(ZAAL.title).toBe('Zaalhockeysticks vergelijken');
+    expect(ZAAL.title).toBe('Zaalhockeystick kiezen: zaalsticks vergeleken');
+    expect(ZAAL.title).toMatch(/zaalhockeystick/i);
     expect(JSON.stringify(metadata.title)).toContain(ZAAL.seoTitle);
     expect(metadata.alternates?.canonical).toMatch(/\/zaalsticks$/);
     const html = await render();
@@ -45,7 +46,8 @@ describe('/zaalsticks copy', () => {
 
   it('answers the main question in a short intro with the partner-link disclosure, without promising advice', () => {
     expect(words(ZAAL.intro).length).toBeLessThanOrEqual(80);
-    expect(ZAAL.intro.startsWith('Alle zaalhockeysticks uit onze catalogus')).toBe(true);
+    expect(ZAAL.intro.startsWith('Een zaalhockeystick is gemaakt voor')).toBe(true);
+    expect(ZAAL.intro).not.toMatch(/korter|lichter/i);
     expect(ZAAL.intro).toMatch(/partnerlinks/);
     expect(ZAAL.intro).not.toMatch(/stickwijzer/i);
     expect(ZAAL.stickwijzerNote).toMatch(/alleen advies voor veldsticks/);
@@ -92,9 +94,9 @@ describe('/zaalsticks without a filter (and without JavaScript)', () => {
     expect(html).toContain('action="/zaalsticks#alle-zaalsticks"');
     expect(html.indexOf('id="zaal-selector-heading"')).toBeLessThan(html.indexOf(ZAAL.levels.heading));
     expect([...jsonLdTypes(html)].sort()).toEqual(['Article', 'BreadcrumbList', 'FAQPage', 'ItemList']);
-    expect(ZAAL.updatedAt).toBe('2026-12-04');
-    expect(html).toContain('"dateModified":"2026-12-04"');
-    expect(html).toContain('<time dateTime="2026-12-04">04-12-2026</time>');
+    expect(ZAAL.updatedAt).toBe('2026-12-10');
+    expect(html).toContain('"dateModified":"2026-12-10"');
+    expect(html).toContain('<time dateTime="2026-12-10">10-12-2026</time>');
     expect(html).toContain(ZAAL.sizeHelp.summary);
     expect(html).toContain('href="/kennis/hockeystick-lengte-tabel"');
   });

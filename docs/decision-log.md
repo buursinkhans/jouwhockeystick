@@ -4569,3 +4569,18 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Bewust niet:** geen termijnen voor levensduur of garantie, Daka, Jumbo Sports en Sportloaded niet als bron, en niet het blok met drie knoppen (aparte klus).
 
 **Betrokken bestanden:** `src/content/articles/{hockeystick-vervangen,hockeystick-kinderen-en-beginners}.ts`, `src/content/{index,kennisThemes,linkPolicy}.ts`, `docs/{source-policy,content-agent,review-agent}.md`.
+
+## 2026-12-10 — /zaalsticks: H1 en intro sluiten aan op de zoekterm "zaalhockeystick"
+
+**Aanleiding.** Search Console-hermeting van 2026-12-10: `/zaalsticks` zakte van positie 12 (12-14 november) naar 40 tot 48 in december; "zaalhockeystick" staat aanhoudend boven 25 (31 tot 33). De daling is breed (ook lengtetabel, veldstick-zaalhockey en home), dus dit is een kleine, goedkope poging en geen oplossing voor de brede daling. Besluit eigenaar (2026-12-10): voorstel uitwerken als pull request.
+
+**Wat.**
+- **H1** (`ZAAL.title`): van "Zaalhockeysticks vergelijken" naar "Zaalhockeystick kiezen: zaalsticks vergeleken". Dit is ook de kop in de Article-markup en in `llms.txt`.
+- **Intro** (`ZAAL.intro`): opent nu met de term "zaalhockeystick" en één zin over waarvoor een zaalstick gemaakt is (pushen, balcontrole, snelle acties), binnen dezelfde maximale eisen als een veldstick. Dat staat zo ook in de uitleg verderop op de pagina. De partnerlink-vermelding, de weekprijzen en de link naar het artikel over veldsticks blijven.
+- `updatedAt` 2026-12-10 (zichtbare datum en `dateModified`).
+
+**Bewust niet.** Title en meta description (de kopterm staat er al in), de filters, de lijst, de adviesregels, de FAQ en de tracking. Niet overgenomen uit het concept: "korter en lichter gebouwd", omdat de regels voor beide sticks dezelfde maximale lengte en hetzelfde gewicht stellen.
+
+**Meten.** 14 dagen na livegang: dagpositie van "zaalhockeystick" en van `/zaalsticks` (nulmeting 31 tot 33 op de term, 45 tot 48 op de pagina). Overlapt met de ombouw van 2026-12-05 (zie de conversiemeting van 2026-12-18); lees cijfers vanaf de livegang apart. Alternatief was wachten tot 2026-12-17.
+
+**Betrokken bestanden:** `src/content/zaal.ts`, `src/content/zaal.test.ts`.
