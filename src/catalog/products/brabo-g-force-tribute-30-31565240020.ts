@@ -1,7 +1,7 @@
 import type { Product } from '../types';
 
 // Sources: PassaHockey (PassaSports) product feed, read 2026-12-09, for specs, price and stock;
-// Brand website and bol.com could not be read on 2026-12-10 (HTTP 429 and 403), so no brand or bol.com claims.
+// Brand website could not be read on 2026-12-10, so no brand claims; the bol.com link was confirmed by the owner.
 // Editorial text is our own assessment. Checked 2026-12-10.
 const CHECKED = '2026-12-10';
 const PASSA_URL =
@@ -13,6 +13,9 @@ export const braboGForceTribute3031565240020: Product = {
   name: 'Brabo G-Force Tribute 30',
   dataStatus: 'verified',
   passaSportsProductUrl: PASSA_URL,
+  // Same stick confirmed by the owner on 2026-12-10 (bol.com lists another EAN).
+  bolProductUrl:
+    'https://www.bol.com/nl/nl/p/brabo-g-force-tribute-30-black-orange-junior-hockeystick/9300000317135901/',
   imageAlt: 'Brabo G-Force Tribute 30 hockeystick',
   imageUrl: 'https://cdn.sportshop.com/catalog/product/600/600/4/0/408672_1.jpg',
   imageSourceUrl: PASSA_URL,

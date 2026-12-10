@@ -1,7 +1,7 @@
 import type { Product } from '../types';
 
 // Sources: PassaHockey (PassaSports) product feed, read 2026-12-09, for specs, price and stock;
-// Brand website and bol.com could not be read on 2026-12-10 (HTTP 429 and 403), so no brand or bol.com claims.
+// Brand website could not be read on 2026-12-10, so no brand claims; the bol.com link was confirmed by the owner.
 // Editorial text is our own assessment. Checked 2026-12-10.
 const CHECKED = '2026-12-10';
 const PASSA_URL =
@@ -13,6 +13,9 @@ export const graysJb427058: Product = {
   name: 'Grays JB 4',
   dataStatus: 'verified',
   passaSportsProductUrl: PASSA_URL,
+  // Same stick confirmed by the owner on 2026-12-10 (bol.com lists another EAN).
+  bolProductUrl:
+    'https://www.bol.com/nl/nl/p/grays-jb-4-hockeystick-roze/9300000304766083/',
   imageAlt: 'Grays JB 4 hockeystick',
   imageUrl: 'https://cdn.sportshop.com/catalog/product/600/600/4/0/402968_1.jpg',
   imageSourceUrl: PASSA_URL,
