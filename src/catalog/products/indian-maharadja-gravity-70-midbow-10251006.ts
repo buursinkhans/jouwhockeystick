@@ -1,7 +1,7 @@
 import type { Product } from '../types';
 
 // Sources: PassaHockey (PassaSports) product feed, read 2026-12-09, for specs, price and stock;
-// Brand website and bol.com could not be read on 2026-12-10 (HTTP 429 and 403), so no brand or bol.com claims.
+// Brand website could not be read on 2026-12-10, so no brand claims; the bol.com link is matched on EAN.
 // Editorial text is our own assessment. Checked 2026-12-10.
 const CHECKED = '2026-12-10';
 const PASSA_URL =
@@ -13,6 +13,9 @@ export const indianMaharadjaGravity70Midbow10251006: Product = {
   name: 'Indian Maharadja Gravity 70 MidBow',
   dataStatus: 'verified',
   passaSportsProductUrl: PASSA_URL,
+  // Same EAN (8720663575968) as in the PassaHockey feed, found through the bol.com API on 2026-12-10.
+  bolProductUrl:
+    'https://www.bol.com/nl/nl/p/the-indian-maharadja-gravity-70-midbow-hockeystick/9300000235126099/',
   imageAlt: 'Indian Maharadja Gravity 70 MidBow hockeystick',
   imageUrl: 'https://cdn.sportshop.com/catalog/product/600/600/2/1/214440_1.jpg',
   imageSourceUrl: PASSA_URL,

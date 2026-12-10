@@ -1,7 +1,7 @@
 import type { Product } from '../types';
 
 // Sources: PassaHockey (PassaSports) product feed, read 2026-12-09, for specs, price and stock;
-// Brand website and bol.com could not be read on 2026-12-10 (HTTP 429 and 403), so no brand or bol.com claims.
+// Brand website could not be read on 2026-12-10, so no brand claims; the bol.com link is matched on EAN.
 // Editorial text is our own assessment. Checked 2026-12-10.
 const CHECKED = '2026-12-10';
 const PASSA_URL =
@@ -13,6 +13,9 @@ export const braboPure20Indoor31566260000: Product = {
   name: 'Brabo Pure 20 Indoor',
   dataStatus: 'verified',
   passaSportsProductUrl: PASSA_URL,
+  // Same EAN (8717264884704) as in the PassaHockey feed, found through the bol.com API on 2026-12-10.
+  bolProductUrl:
+    'https://www.bol.com/nl/nl/p/brabo-brabo-it-pure-20-tie-dye-unisex-hockeystick-tie-dye/9300000331905564/',
   imageAlt: 'Brabo Pure 20 Indoor hockeystick',
   imageUrl: 'https://cdn.sportshop.com/catalog/product/600/600/4/0/408706_1.jpg',
   imageSourceUrl: PASSA_URL,
