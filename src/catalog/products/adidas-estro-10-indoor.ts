@@ -71,7 +71,7 @@ export const adidasEstro10Indoor: Product = {
     lastVerifiedAt: CHECKED,
   },
   summary:
-    'Een zaalstick van adidas met 10% carbon en een midi-kop, op bol.com in 36,5 inch. Kan passen bij beginnende zaalspelers.',
+    'Een zaalstick van adidas met 10% carbon en een midi-kop. Kan passen bij beginnende zaalspelers.',
   strengths: {
     value: [
       'Instapprijs voor een zaalstick met een beetje carbon',
@@ -84,7 +84,7 @@ export const adidasEstro10Indoor: Product = {
   pointsOfAttention: {
     value: [
       'Geen bow-type vermeld',
-      'Alleen 36,5 inch gevonden; de listing noemt "Kinderen" als doelgroep, wat niet bij deze lengte past',
+      'De listing op bol.com noemt "Kinderen" als doelgroep bij 36,5 inch, een lengte voor volwassenen',
     ],
     source: 'editorial-estimate',
     sourceLabel: 'Eigen inschatting op basis van de op bol.com vermelde specificaties.',

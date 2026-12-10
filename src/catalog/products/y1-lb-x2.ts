@@ -91,7 +91,7 @@ export const y1LbX2: Product = {
   pointsOfAttention: {
     value: [
       'Stijf en specialistisch: geen logische eerste stick',
-      'Alleen in 37,5 inch gevonden; levertijd volgens bol.com ruim een week',
+      'Levertijd volgens bol.com ruim een week',
     ],
     source: 'editorial-estimate',
     sourceLabel:

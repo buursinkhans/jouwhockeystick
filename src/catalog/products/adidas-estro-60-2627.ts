@@ -92,7 +92,6 @@ export const adidasEstro602627: Product = {
   },
   pointsOfAttention: {
     value: [
-      'Alleen in 37,5" gevonden; de stickwijzer adviseert voor volwassenen 36,5"',
       'Gegevens komen van een winkel-listing op bol.com, niet van adidas zelf',
     ],
     source: 'editorial-estimate',

@@ -18,6 +18,7 @@ export const SHOE_BRAND_TEXT = {
   checkedBadge: 'Gecontroleerd',
   categoryLabel: { veld: 'Veld', zaal: 'Zaal', onbekend: 'Veld (niet bevestigd)' } satisfies Record<ShoeCategory | 'onbekend', string>,
   versions: 'Versies',
+  allVersions: 'Alle uitvoeringen',
   shops: (count: number) => (count === 1 ? 'bij 1 winkel' : `bij ${count} winkels`),
   noCurrentPrice: 'Geen actuele winkelprijs',
   segmentHeading: { instap: 'Instap', midden: 'Midden', top: 'Top' } satisfies Record<ShoeSegment, string>,

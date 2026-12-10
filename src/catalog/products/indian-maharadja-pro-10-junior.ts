@@ -89,7 +89,7 @@ export const indianMaharadjaPro10Junior: Product = {
   pointsOfAttention: {
     value: [
       'Relatief duur voor een stick zonder carbon',
-      'Alleen in 35 inch gevonden; gegevens van een listing op bol.com',
+      'Gegevens komen van een listing op bol.com',
     ],
     source: 'editorial-estimate',
     sourceLabel:

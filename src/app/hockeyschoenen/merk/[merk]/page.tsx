@@ -11,6 +11,7 @@ import {
   filterQuery,
   getShoeBrand,
   getShoeBrands,
+  isShoeBrandIndexed,
   parseShoeFilters,
   shoeBrandPath,
   type FilterKey,
@@ -41,6 +42,8 @@ export async function generateMetadata({ params }: Pick<Params, 'params'>): Prom
     title: brandPageTitle(brand.brand),
     description: brandMetaDescription(brand.brand, brandFacts(brand, catalogDeps())),
     path: shoeBrandPath(brand.brand),
+    // Too few hockey shoes to stand on its own in Google (owner, 2026-12-10).
+    noIndex: !isShoeBrandIndexed(brand, catalogDeps().shoeOf),
   });
 }
 

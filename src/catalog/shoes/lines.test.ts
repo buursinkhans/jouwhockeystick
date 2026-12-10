@@ -79,3 +79,13 @@ describe('shop words in names (decision log 2026-12-04)', () => {
     expect(key('Sky Elite FF MT 4 Dames')).not.toBe(key('Sky Elite FF 4 Dames'));
   });
 });
+
+describe('colour names that split a model (SEO check 2026-12-10)', () => {
+  it('joins hyphenated colours and "Transformative Teal", and keeps hyphenated model names', () => {
+    const key = (model: string) => lineKey({ brand: 'Osaka', model });
+    for (const model of ['Furo Play Fluorescent-Lime', 'Furo Play White-Raspberry', 'Furo Play Transformative Teal']) {
+      expect(key(model), model).toBe(key('Furo Play'));
+    }
+    expect(key('Gel-Peake')).toContain('gel-peake');
+  });
+});

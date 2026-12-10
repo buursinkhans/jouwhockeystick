@@ -35,7 +35,9 @@ function lengthsText(lengths: readonly number[]): string | null {
     .join(', ')} en ${inch(sorted.at(-1) ?? 0)} inch.`;
 }
 
-export function productMetaDescription(product: Product): string {
+export function productMetaDescription(product: Product, shopLengths: readonly number[] = []): string {
+  // With the lengths shops have in stock now, so the description matches the page.
+  const allLengths = [...product.lengthsInches.value, ...shopLengths];
   const kind = getDiscipline(product) === 'zaal' ? 'Zaalstick' : 'Veldstick';
   // Bow and carbon only when they come from the brand or a shop listing: our
   // own estimate is shown (and labelled) on the page, not stated as a fact here.
@@ -69,13 +71,13 @@ export function productMetaDescription(product: Product): string {
   const closing = override?.closing ?? CLOSING;
   const parts = [
     first,
-    lengthsText(product.lengthsInches.value),
+    lengthsText(allLengths),
     closing,
   ].filter((part): part is string => part !== null);
 
   // Drop the closing sentence first (the lengths say more), then the lengths, before cutting words.
   // A page with its own closing sentence keeps it and drops the lengths instead.
-  const lengths = lengthsText(product.lengthsInches.value);
+  const lengths = lengthsText(allLengths);
   const withLengths = lengths ? [first, lengths] : [first];
   const candidates = override
     ? [parts, [first, closing], withLengths, [first]]

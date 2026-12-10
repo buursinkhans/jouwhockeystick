@@ -4532,3 +4532,17 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **SEO/GEO:** paginatitels, omschrijvingen, H1, interne links en structured data zijn niet veranderd.
 
 **Betrokken bestanden:** `src/components/home/{Hero,SeasonBand,QuickFind}.tsx`, `src/components/home/{StickwijzerExplainer,MethodBand,WhyUs,FeaturedProducts,ClosingCta}.tsx`, `src/app/{sticks,zaalsticks}/page.tsx`, `docs/designsysteem.md`, `docs/decision-log.md`.
+
+## 2026-12-10 — SEO-controle: schoenmerkpagina's, stickgegevens en een drempel voor dunne merkpagina's
+
+**Aanleiding:** Search Console meldde vijf commerciële pagina's als "gecrawld, momenteel niet geïndexeerd". Technisch waren ze in orde (200, canonical, sitemap, geen `noindex`). Wel stonden er tegenstrijdige gegevens op, kregen ze weinig interne links en was één merkpagina gevuld met badmintonschoenen.
+
+**Besluit eigenaar (2026-12-10):** alle drie de voorgestelde acties bouwen.
+
+1. **Schoenmerkpagina's.** Kleurnamen met een streepje ("White-Raspberry") en "Fluorescent" en "Transformative" tellen als kleur, zodat ze een model niet meer splitsen (Osaka van 16 naar 13 modellen; andere merken ongewijzigd). Op een kaart met meer uitvoeringen staat "Alle uitvoeringen:" bij de prijsrange en "Deze uitvoering alleen bij [winkel] gevonden" onder de knop. `/merken` en `/merken/[merk]` linken naar de schoenen van hetzelfde merk, als die pagina geïndexeerd wordt.
+2. **Stickpagina's.** Heeft een winkel een lengte op voorraad die niet in onze productgegevens staat, dan staat die in de specificaties en de metabeschrijving, met de winkel en de leesdatum. Alleen weergave: de productgegevens en de adviesengine veranderen niet. Is een stick overal uitverkocht, dan tonen we de oude "Voorraadstatus: Beschikbaar" niet meer. Teksten als "Alleen in 35 inch gevonden" zijn verwijderd. De richtprijs heeft een komma in plaats van een punt.
+3. **Drempel voor schoenmerkpagina's.** Een merkpagina wordt geïndexeerd en staat in sitemap en `llms.txt` bij minstens 3 modellen die niet uitsluitend als schoen voor een andere sport worden verkocht. Nu vallen Allsix, Babolat, Cruyff, Hummel, Kipsta, Kuikma, Puma, Reece en Yonex af (`noindex, follow`). De pagina's blijven bereikbaar; komt er aanbod bij, dan keren ze vanzelf terug. Dit vervangt voor deze pagina's "merkpagina's worden geïndexeerd" (2026-12-04).
+
+**Bewust niet:** geen extra SEO-tekst, geen wijziging aan canonicals of robots.txt, geen indexeringsverzoeken.
+
+**Betrokken bestanden:** `src/catalog/shoes/{brands,lines}.ts`, `src/catalog/offers/shopLengths.ts`, `src/catalog/metaDescription.ts`, `src/components/{brand/ShoeBrandCrossLink,catalog/ProductDetail,catalog/ProductSpecTable,offers/OfferCardSummary,shoes/ShoeLineCard}.tsx`, `src/app/{sitemap.ts,llms.txt/route.ts,merken/page.tsx,merken/[merk]/page.tsx,hockeyschoenen/merk/[merk]/page.tsx}`, zeven stickbestanden en de tests.

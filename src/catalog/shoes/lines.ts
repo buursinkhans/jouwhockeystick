@@ -23,7 +23,11 @@ const COLOURS = new Set([
   'black', 'white', 'blue', 'red', 'pink', 'yellow', 'green', 'orange', 'purple', 'grey', 'gray', 'silver', 'gold', 'brown', 'navy', 'teal', 'lime',
   'coral', 'mint', 'turquoise', 'fuchsia', 'neon', 'multicolor', 'multicolour', 'multi', 'core', 'cloud', 'midnight', 'raspberry', 'aqua',
   'marineblauw', 'neongeel', 'neongroen', 'neonpaars', 'neonroze', 'koraalroze', 'koraal', 'fluo', 'fluogeel', 'antraciet', 'lavendel', 'grijsbeige', 'korenblauw', 'zilvergrijs',
+  // Words shops put in front of a colour ("Fluorescent-Lime", "Transformative Teal"; SEO check 2026-12-10).
+  'fluorescent', 'transformative',
 ]);
+/** A colour, also two joined by a hyphen ("White-Raspberry"). "Gel-Peake" is not one: every part must be a colour. */
+const isColour = (word: string) => word.split('-').every((part) => COLOURS.has(part));
 /** Editions and closures that are the same model (owner, 2026-12-03). */
 const EDITION_AND_CLOSURE = new Set(['limited', 'edition', 'velcro', 'klittenband', 'hook', 'loop', 'strap']);
 
@@ -49,7 +53,7 @@ function parts(model: string): Parts {
   for (const t of tokens(model)) {
     if (GENDER[t.word]) gender = GENDER[t.word] ?? gender;
     else if (AGE.has(t.word)) junior = true;
-    else if (COLOURS.has(t.word) || EDITION_AND_CLOSURE.has(t.word) || NEUTRAL.has(t.word)) continue;
+    else if (isColour(t.word) || EDITION_AND_CLOSURE.has(t.word) || NEUTRAL.has(t.word)) continue;
     else core.push(t);
   }
   return { core, gender, junior };
