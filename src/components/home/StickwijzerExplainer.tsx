@@ -92,18 +92,21 @@ const ADVICE_POINTS: Array<{ icon: Icon; title: string; body: string }> = [
 function SectionHeading({
   eyebrow,
   title,
+  centered = false,
   children,
 }: {
   eyebrow: string;
   title: string;
+  /** For a heading above a full-width row, so it doesn't hang to the left with empty space beside it. */
+  centered?: boolean;
   children?: ReactNode;
 }) {
   return (
-    <div>
+    <div className={centered ? 'mx-auto max-w-3xl text-center' : undefined}>
       <p className="eyebrow">
         {eyebrow}
       </p>
-      <h2 className="mt-3 max-w-3xl text-3xl text-inkt sm:text-[2.5rem]">{title}</h2>
+      <h2 className="mt-3 max-w-3xl text-3xl text-balance text-inkt sm:text-[2.5rem]">{title}</h2>
       {children && <div className="mt-4 lead">{children}</div>}
     </div>
   );
@@ -201,7 +204,7 @@ export function StickwijzerExplainer({
       {/* A krijt band between the white blocks (designsysteem: white base, krijt as accent surface). */}
       <div className="bg-krijt">
         <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
-          <SectionHeading eyebrow="Zo werkt het" title="Van een paar antwoorden naar maximaal drie sticks">
+          <SectionHeading eyebrow="Zo werkt het" title="Van een paar antwoorden naar maximaal drie sticks" centered>
             <p>
               De stickwijzer vergelijkt je antwoorden met alle {productCount}{' '}
               veldsticks in onze catalogus. In {routeStepRange()} weet je welke
