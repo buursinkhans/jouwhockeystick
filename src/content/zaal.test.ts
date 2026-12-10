@@ -28,7 +28,7 @@ const listed = (html: string) => [...html.slice(html.indexOf('id="alle-zaalstick
 describe('/zaalsticks copy', () => {
   it('keeps the search title and has the H1 of 2026-12-10, with the head term', async () => {
     expect(ZAAL.seoTitle).toBe('Zaalhockeystick kiezen en kopen: zaalsticks vergeleken');
-    expect(ZAAL.title).toBe('Zaalhockeystick kiezen: zaalsticks vergeleken');
+    expect(ZAAL.title).toBe('Zaalhockeystick kiezen en vergelijken');
     expect(ZAAL.title).toMatch(/zaalhockeystick/i);
     expect(JSON.stringify(metadata.title)).toContain(ZAAL.seoTitle);
     expect(metadata.alternates?.canonical).toMatch(/\/zaalsticks$/);

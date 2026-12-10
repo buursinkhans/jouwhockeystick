@@ -4592,3 +4592,11 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Besluit.** De sticks delen hun rijen (subgrid), de knoppen staan onderaan op één lijn en vanaf tablet is de eerste kolom even breed als de labelkolom van de tabel. Drie sticks staan onder de 768 pixels onder elkaar; twee sticks blijven altijd naast elkaar. Teksten, links, volgorde en tracking zijn niet gewijzigd.
 
 **Betrokken bestanden:** `src/app/vergelijk/page.tsx`, `src/components/offers/OfferCardSummary.tsx`, `src/components/offers/WhereToBuy.tsx`.
+
+## 2026-12-10: H1 van /zaalsticks niet meer dubbel
+
+**Aanleiding (eigenaar).** "Zaalhockeystick kiezen: zaalsticks vergeleken" leest als twee keer hetzelfde.
+
+**Besluit.** De H1 (`ZAAL.title`, ook in de Article-markup en `llms.txt`) wordt "Zaalhockeystick kiezen en vergelijken". De zoekterm blijft vooraan. De paginatitel voor Google (`seoTitle`), de intro en de rest zijn niet gewijzigd. De meting uit de vorige beslissing blijft staan.
+
+**Betrokken bestanden:** `src/content/zaal.ts`, `src/content/zaal.test.ts`.
