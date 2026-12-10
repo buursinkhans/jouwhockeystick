@@ -174,8 +174,8 @@ export const hockeystickVervangen: Article = {
     },
   ],
   author: 'Redactie jouwhockeystick.nl',
-  publishedAt: '2027-01-26',
-  updatedAt: '2027-01-26',
+  publishedAt: '2026-12-10',
+  updatedAt: '2026-12-10',
   sources: [
     { label: 'Field Hockey Shack: Is my stick broken?', url: 'https://fieldhockeyshack.com/pages/is-my-stick-broken' },
     { label: 'Field Hockey Shack: When should I replace my stick?', url: 'https://fieldhockeyshack.com/pages/answers/when-should-i-replace-my-stick' },

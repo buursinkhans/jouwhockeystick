@@ -1,19 +1,11 @@
 import { SOFT_MAX_CARBON } from '@/advice-engine/carbon';
 import { getFieldProducts } from '@/catalog';
 import { isJuniorStick } from '@/catalog/similar';
-import { visibleItems } from '../schedule';
 import type { Article } from '../types';
 import { byPrice, formatEuro, stickListItem } from '../catalogLinks';
-import { hockeystickVervangen } from './hockeystick-vervangen';
 
 const INTERSPORT_GUIDE =
   'https://intersport.nl/blogs/hockey/waar-moet-je-op-letten-bij-de-aanschaf-van-een-hockeystick';
-
-/** A live page may not link to a scheduled one, so the sentence appears with the article itself. */
-const replaceStickSentence =
-  visibleItems([hockeystickVervangen]).length > 0
-    ? ' Is je kind uit de oude stick gegroeid, lees dan [wanneer je je hockeystick vervangt](/kennis/hockeystick-vervangen).'
-    : '';
 
 const beginnerSticks = getFieldProducts().filter(
   (product) => product.experienceLevel.value === 'beginner',
@@ -71,7 +63,7 @@ export const hockeystickKinderenEnBeginners: Article = {
       body: [
         'Bij kinderen is de lengte het allerbelangrijkst. In de [hockeystick lengte tabel](/kennis/hockeystick-lengte-tabel) zie je per lichaamslengte welke maat een goed startpunt is. Laat je dochter of zoon de stick daarna even vasthouden in een normale hockeyhouding: lukt dribbelen ontspannen, en blijft de stick dicht bij het lichaam? Top.',
         'Weet je de lengte al? Het [snelle advies](/stickwijzer?snel) vraagt alleen naar leeftijd, lengte, ervaring en budget en toont daarna sticks in de juiste maat. Zoek je een eerste indicatie op leeftijd? Die staat in de [lengtetabel](/kennis/hockeystick-lengte-tabel#leeftijd), met de lichaamslengte als uitgangspunt.',
-        `Is de juiste maat niet te krijgen, dan is één maatje korter prima. Een maat langer raden we af. Kan je kind in de winkel testen, kijk dan hoe je [een hockeystick uitprobeert](/blog/hockeystick-kopen). Op [alle veldsticks](/sticks) kies je in de filters de lengte van je kind. Geef je de stick cadeau en is je kind er niet bij, lees dan [hockeystick als cadeau](/kennis/hockeystick-cadeau).${replaceStickSentence}`,
+        'Is de juiste maat niet te krijgen, dan is één maatje korter prima. Een maat langer raden we af. Kan je kind in de winkel testen, kijk dan hoe je [een hockeystick uitprobeert](/blog/hockeystick-kopen). Op [alle veldsticks](/sticks) kies je in de filters de lengte van je kind. Geef je de stick cadeau en is je kind er niet bij, lees dan [hockeystick als cadeau](/kennis/hockeystick-cadeau). Is je kind uit de oude stick gegroeid, lees dan [wanneer je je hockeystick vervangt](/kennis/hockeystick-vervangen).',
       ],
     },
     {

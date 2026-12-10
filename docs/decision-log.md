@@ -4558,9 +4558,9 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Opdracht eigenaar.** In "Waar te koop" op een schoenpagina met één winkel staat nu "Deze uitvoering gevonden bij [winkel]", net als op de schoenkaart. Het schoenblok maakte geen exclusiviteitsclaim, maar zei ook niets over die ene winkel. De overige schoenonderdelen zijn nagekeken: geen "Alleen bij". Sticks, prijzen, links, tracking en voorraad zijn niet gewijzigd.
 
-## 2026-12-10 — Kennisartikel: wanneer moet je je hockeystick vervangen? (live 2027-01-26)
+## 2026-12-10 — Kennisartikel: wanneer moet je je hockeystick vervangen?
 
-**Wat.** Nieuw artikel `/kennis/hockeystick-vervangen` in het thema "Een stick kiezen", met de door de eigenaar goedgekeurde tekst, letterlijk overgenomen. Het kinderartikel krijgt één zin met een link ernaartoe; die verschijnt pas als het artikel zelf zichtbaar is, omdat een live pagina niet naar een geplande mag linken. In het carbonartikel staat niets over levensduur of slijtage, dus daar is geen link gezet.
+**Wat.** Nieuw artikel `/kennis/hockeystick-vervangen` in het thema "Een stick kiezen", met de door de eigenaar goedgekeurde tekst en drie kleine correcties na de broncontrole. Publicatiedatum 2026-12-10: de eigenaar besloot het direct te publiceren in plaats van op 2027-01-26. Het kinderartikel krijgt één zin met een link ernaartoe. In het carbonartikel staat niets over levensduur of slijtage, dus daar is geen link gezet.
 
 **Waarom.** Geen bestaande pagina beantwoordt wanneer een stick op is; `hockeyschoenen-versleten` gaat alleen over schoenen.
 
