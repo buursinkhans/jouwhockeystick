@@ -223,7 +223,15 @@ export function WhereToBuy({
  * and a direct link to the shop of that price (OfferCardSummary). No current
  * price: the indicative price, marked as such.
  */
-export function OfferSummary({ product, placement }: { product: Product; placement: RetailerPlacement }) {
+export function OfferSummary({
+  product,
+  placement,
+  alignActions,
+}: {
+  product: Product;
+  placement: RetailerPlacement;
+  alignActions?: boolean;
+}) {
   return (
     <OfferCardSummary
       brand={product.brand}
@@ -233,6 +241,7 @@ export function OfferSummary({ product, placement }: { product: Product; placeme
       offers={getOffers(product)}
       compareHref={compareHref(product, null)}
       indicativeEur={product.priceIndicativeEur.value}
+      alignActions={alignActions}
     />
   );
 }
