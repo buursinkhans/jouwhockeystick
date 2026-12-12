@@ -4637,6 +4637,16 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Betrokken bestanden:** `.github/workflows/social-render.yml`, `.github/workflows/technical-seo.yml`, `video/studio/social-render.mjs`.
 
+## 2026-12-12: omvangsbudget in de Kwaliteitscontrole
+
+**Aanleiding (technisch advies 2026-12-12, punt 3).** Dat de catalogus (3,2 MB code) op de artikelpagina's in de browser terechtkwam, bleek pas uit een handmatige code review.
+
+**Besluit.** Na `npm run build` draait de Kwaliteitscontrole `npm run perf:budget` (`scripts/bundle-budget.ts`, regels in `src/perf/budget.ts`). Die meet per vooraf gebouwde pagina de JavaScript die direct laadt en de HTML, en elk los JavaScript-bestand, allemaal gzip. Budget: 300 KB JavaScript en 120 KB HTML per pagina, 200 KB per los bestand. Het grootste nu: 242 KB JavaScript (`/hockeyschoenen/wijzer`) en 98 KB HTML (`/sticks`). Boven het budget faalt de controle, met een tabel in de samenvatting van de run. Getest op de stand van vóór PR #430 en #432 (commit 0c65d41): de controle faalt daar 21 keer, op 379 KB JavaScript per artikelpagina. Pagina's die alleen op aanvraag worden gebouwd, zitten niet in de meting.
+
+**Budget aanpassen** is een bewuste keuze in een PR, met reden in deze log.
+
+**Betrokken bestanden:** `src/perf/budget.ts` (+ test), `scripts/bundle-budget.ts`, `package.json`, `.github/workflows/ci.yml`.
+
 ## 2026-12-12: catalogpagina's statisch, filters via een aparte route
 
 **Aanleiding (technisch advies 2026-12-12, punt 1).** `/sticks`, `/zaalsticks`, `/hockeyschoenen` en de schoenmerkpagina's lazen de filters uit het adres en werden daardoor bij elk bezoek opnieuw op de server opgebouwd. Live gemeten op 12-12: 0,5 tot 1,3 s per verzoek (cache-status `fwd=bypass`), tegen 0,26 s voor statische pagina's. De Technical SEO-agent mat 5,4 s voor `/zaalsticks`, de pagina die in Google het hardst zakt.
