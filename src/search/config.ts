@@ -1,3 +1,4 @@
+import '@/lib/zodSetup';
 import { z } from 'zod';
 import raw from './search-config.json';
 import { searchTokens } from './tokens';
