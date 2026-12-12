@@ -8,6 +8,7 @@
  * search volumes (Search Console has impressions, Google Trends only an index)
  * and a decision to publish anything (a person approves with a label).
  */
+import '@/lib/zodSetup';
 import { z } from 'zod';
 import { LOW_CTR, NEAR_PAGE_ONE, type Period, type SearchRow } from './searchConsole';
 import { CATEGORY_WORDS, INTENT_WORDS, KEYWORD_PAGES, SEASON_NOTE, SEASON_NOTE_TRENDS, SEO_BRAND_TERMS, THRESHOLDS, type BrandTerms } from './seoConfig';

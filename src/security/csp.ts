@@ -1,9 +1,8 @@
 /**
- * Content-Security-Policy in report-only mode (security review 2026-11-13).
- * The browser enforces nothing and reports a violation in the console only
- * (no report-uri: the owner reads the console). The enforced header stays
- * `frame-ancestors 'self'` (next.config.ts) until this policy has run without
- * console reports for a while.
+ * Content-Security-Policy (security review 2026-11-13), report-only until
+ * 2026-12-12 and enforced since (next.config.ts, decision log). No report-uri:
+ * a violation shows in the browser console. Zod runs without its JIT
+ * (src/lib/zodSetup.ts), so no page needs eval.
  *
  * What the site loads, and why each source is here:
  * - Next.js: scripts and styles from the own domain, plus inline scripts and
