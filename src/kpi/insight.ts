@@ -7,6 +7,7 @@
  * The studio shows a table only when its query is validated (src/kpi/registry.ts QUERY_VALIDATION). The rows are
  * stored either way, so a validated query shows its history from the first run; the studio hides them until then.
  */
+import '@/lib/zodSetup';
 import { z } from 'zod';
 import { classifyPages, type GooglePage, type OrganicPage, type PageRow } from '../seo/pageOpportunities';
 import { QueryPositions } from '../seo/queryPositions';

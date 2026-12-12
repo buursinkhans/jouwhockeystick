@@ -25,7 +25,7 @@ De logica staat in `src/security/securityReport.ts` (met tests), het ophalen in 
 - **Dependabot** (`.github/dependabot.yml`) kijkt elke maandag of er nieuwe versies van die actions zijn en opent dan één PR, met label `beveiliging`. npm-pakketten blijven bij deze controle (`security.yml`).
 - **Content-Security-Policy** (`src/security/csp.ts`, met tests) wordt sinds 2026-12-12 afgedwongen; daarvoor stond hij van 2026-11-13 af op alleen melden. De enige melding was de eval-test van Zod; die staat uit via `src/lib/zodSetup.ts`. Er is geen report-uri: een overtreding staat in de console van de browser. Laadt de site een nieuwe externe dienst (script, verbinding, frame), zet die dan eerst in `csp.ts`, anders blokkeert de browser hem.
 
-**Hoe je de CSP-meldingen bekijkt:** open de site in Chrome, druk op F12, tab *Console*. Een overtreding begint met "[Report Only] Refused to …".
+**Hoe je de CSP-meldingen bekijkt:** open de site in Chrome, druk op F12, tab *Console*. Een overtreding begint met "Refused to …" (tot 2026-12-12, toen de policy alleen meldde, met "[Report Only]" ervoor).
 
 ## Dagcijfers versleuteld (2026-11-13 en 2026-11-14)
 

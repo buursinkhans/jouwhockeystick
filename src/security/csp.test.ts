@@ -46,11 +46,11 @@ describe('Content-Security-Policy (security review 2026-11-13, enforced 2026-12-
     expect(config).toMatch(/key: 'Content-Security-Policy',\s*value: contentSecurityPolicy\(/);
   });
 
-  it('keeps Zod without eval: every browser module with a schema imports the setup first', () => {
+  it('keeps Zod without eval: every module with a schema imports the setup first', () => {
     const zodModules = readdirSync('src', { recursive: true, encoding: 'utf8' })
       .filter((f) => /\.tsx?$/.test(f) && !/\.test\.tsx?$/.test(f))
       .map((f) => join('src', f))
-      .filter((f) => /^(src\/(search|advice-engine|shoe-advice|interest|catalog|content|sources)\/)/.test(f))
+      .filter((f) => f !== join('src', 'lib', 'zodSetup.ts'))
       .filter((f) => /from 'zod/.test(readFileSync(f, 'utf8')));
     expect(zodModules.length).toBeGreaterThan(0);
     for (const f of zodModules) {
