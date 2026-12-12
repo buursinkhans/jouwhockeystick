@@ -29,6 +29,9 @@ import { monthPeriods } from '../src/kpi/months';
 import { awinMoney, bolMoney, daisyconMoney, tradeTrackerCampaignMoney, tradeTrackerMoney, type Money } from '../src/analytics-report/salesMoney';
 import { DAKA_DAISYCON, HOCKEYCITY_TRADETRACKER, JUMBO_DAISYCON, PASSASPORTS_TRADETRACKER, PLUTOSPORT_AWIN } from '../src/lib/retailers';
 import { seal } from '../src/marketing/seal';
+import { getAllProducts } from '../src/catalog/index';
+import { getOffers } from '../src/catalog/offers/index';
+import { parseShopClicks, shopClicksQuery, shopStickScore } from '../src/affiliate/shopScore';
 import { readPrevious } from '../src/affiliate/previous';
 import { safeError } from '../src/affiliate/safeError';
 import { summaries, updateRegister, type Source } from '../src/affiliate/register';
@@ -227,6 +230,26 @@ async function main() {
     clickError = why(e);
   }
 
+  // Winkelscore (decision log 2026-12-12): the catalog as "Waar te koop" shows it, plus the site's shop clicks
+  // for all seven shops per period. Never commission; nothing here reaches the site or the advice.
+  const winkelscore = (() => {
+    try {
+      return { ok: true as const, ...shopStickScore(getAllProducts(now, { includeImported: true }), getOffers, now) };
+    } catch (e) {
+      return { ok: false as const, fout: `Catalogus: ${why(e)}` };
+    }
+  })();
+  const winkelkliks: Record<string, Record<string, number>> = {};
+  let winkelkliksFout: string | null = null;
+  try {
+    const config = readPosthogConfig();
+    for (const [key, period] of Object.entries(periods(now))) {
+      winkelkliks[key] = parseShopClicks(await hogql(config, shopClicksQuery(period), 'verkoop-winkelscore'));
+    }
+  } catch (e) {
+    winkelkliksFout = why(e);
+  }
+
   // The months (KPI Performance) travel apart, so the tab Verkoop keeps its five periods.
   const maanden = Object.keys(months).map((maand) => ({
     maand,
@@ -243,6 +266,7 @@ async function main() {
     affiliate,
     ...(previous.snapshots === undefined ? {} : { snapshots: previous.snapshots }),
     partners: split,
+    winkelscore: { ...winkelscore, kliks: winkelkliksFout ? null : winkelkliks, ...(winkelkliksFout && { kliksFout: winkelkliksFout }) },
     noot: 'Inclusief orders die de partner nog moet goedkeuren; afgewezen orders tellen niet. Daka, Jumbo Sports en Decathlon geven zelf geen kliks: bij * staan de winkelklikken die PostHog op de site telt. Die tellen niet mee in het totaal en de totale conversie, omdat netwerken anders meten. Bij Decathlon alleen het aantal verkopen (voorlopig), geen bedragen bij verkopen.',
   };
   writeFileSync(process.argv[2] ?? 'verkoop.json', `${JSON.stringify(seal(value, passphrase))}\n`);
@@ -254,6 +278,8 @@ async function main() {
       .map(([k, r]) => `${p.naam} (${k}): ${(r as { fout: string }).fout}`),
   );
   if (clickError) failed.push(`PostHog-winkelklikken: ${clickError}`);
+  if (winkelkliksFout) failed.push(`PostHog-winkelscore: ${winkelkliksFout}`);
+  if (!winkelscore.ok) failed.push(`Winkelscore: ${winkelscore.fout}`);
   failed.push(...run.fouten.map((f) => `Transactieregister ${f}`));
   for (const line of failed) process.stderr.write(`${line}\n`);
   if (failed.length) process.exitCode = 2;
