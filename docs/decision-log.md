@@ -4616,3 +4616,11 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Besluit.** De server action van de stickwijzer en de pagina van een gedeeld advies zoeken de winkelprijzen van de getoonde sticks op (`offersForAdvice`) en geven ze mee. `WhereToBuy` krijgt de aanbiedingen als verplichte prop `offers` en gebruikt alleen de sorteerregels uit `catalog/offers/sort.ts`; `OfferSummary` staat in een eigen bestand. `adviceLevel` staat los van de adviesregels in `src/advice-engine/adviceLevel.ts`. Een bundeltest bewaakt dat de catalogus en de feeds niet terugkomen in de browser. Adviesregels, scores, sortering, badge, 14-dagenregel en `ruleSetVersion` zijn ongewijzigd. Gemeten op een lokale build: `/stickwijzer` van 390 naar 249 KB gecomprimeerd (3,2 naar 0,75 MB code).
 
 **Betrokken bestanden:** `src/app/stickwijzer/actions.ts`, `src/app/stickwijzer/advies/page.tsx`, `src/catalog/offers/forAdvice.ts`, `src/catalog/offers/sort.ts`, `src/components/offers/WhereToBuy.tsx`, `src/components/offers/OfferSummary.tsx`, `src/advice-engine/adviceLevel.ts`, `src/components/stickwijzer/*`, `src/components/stickwijzer/QuizForm.bundle.test.ts`.
+
+## 2026-12-12: Beveiliging-workflow in drie jobs
+
+**Aanleiding (beveiligingscheck 2026-12-12).** `security.yml` draaide `npm update` en daarna installatie, tests en build in één job die code mocht pushen, PR's mocht openen en workflows mocht starten. Een gehackte nieuwe versie van een npm-pakket kreeg zo een schrijf-token.
+
+**Besluit.** Drie jobs, zoals bij de catalogus-agents. `check` draait de controle en het rapport met leesrechten (plus issues) op de vastgelegde versies van main. `update` draait `npm update`, `npm audit fix`, lint, typecheck, tests en build zonder schrijfrechten, zonder secrets en zonder npm-cache, en geeft alleen `package.json` en `package-lock.json` door. `pr` draait niets uit de update: hij controleert dat alleen versienummers veranderen (zelfde velden, scripts en pakketnamen) en dat elk pakket van registry.npmjs.org komt, en opent dan de PR. Een test (`src/security/securityWorkflow.test.ts`) bewaakt deze indeling.
+
+**Betrokken bestanden:** `.github/workflows/security.yml`, `src/security/securityWorkflow.test.ts`, `docs/beveiliging.md`.

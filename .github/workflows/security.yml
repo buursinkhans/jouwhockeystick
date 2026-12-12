@@ -7,6 +7,13 @@
 # typecheck, tests and build pass. Never merges; major updates stay manual.
 # Also runs a passive ZAP baseline scan of the live site (only looks).
 # See docs/beveiliging.md and scripts/security-check.ts.
+#
+# Three jobs (security review 2026-12-12): `npm update` fetches versions that
+# nobody has reviewed yet, so that code never runs next to a token that can
+# write. `check` reports with read access (plus issues), `update` installs and
+# tests the updates without any write access and hands on only package.json and
+# package-lock.json, and `pr` commits those two files without running anything
+# from them.
 name: Beveiliging
 
 on:
@@ -14,11 +21,7 @@ on:
     - cron: '29 5 * * 1' # Mondays 05:29 UTC, before the Orchestrator
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
-  issues: write
-  actions: write
+permissions: {}
 
 concurrency:
   group: beveiliging
@@ -28,12 +31,23 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write # the weekly report issue
+      pull-requests: read # is a security PR still open?
+    outputs:
+      fixable: ${{ steps.check.outputs.fixable }}
+      updates: ${{ steps.check.outputs.updates }}
+      open: ${{ steps.open.outputs.open }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
+      # The reviewed versions from the lockfile on main, nothing new.
       - run: npm ci
 
       # Passive OWASP ZAP baseline scan of the live site (security review
@@ -77,9 +91,25 @@ jobs:
           echo "open=$open" >> "$GITHUB_OUTPUT"
           if [ "$open" -gt 0 ]; then echo "Er staat nog een beveiligings-PR open; deze week geen nieuwe."; fi
 
+  update:
+    needs: check
+    if: needs.check.outputs.open == '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # New, unreviewed package versions run here: read access only, no secrets.
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.update.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
       - name: Veilige updates toepassen
         id: update
-        if: steps.open.outputs.open == '0'
         run: |
           # Within the version ranges in package.json only: no major updates.
           npm update
@@ -103,15 +133,64 @@ jobs:
           npm test
           npm run build
 
-      - name: Pull request openen
+      - name: Bestanden voor de PR klaarzetten
         if: steps.update.outputs.changed == 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/updates"
+          cp package.json package-lock.json "$RUNNER_TEMP/updates/"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.update.outputs.changed == 'true'
+        with:
+          name: updates
+          path: ${{ runner.temp }}/updates/
+          retention-days: 7
+
+  pr:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Commits two data files and opens the PR. Nothing from the update runs here:
+    # no npm, no node, no scripts from the repository.
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write # start ci.yml on the new branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: updates
+          path: ${{ runner.temp }}/updates
+      - name: Alleen versies veranderd?
+        env:
+          DIR: ${{ runner.temp }}/updates
+        run: |
+          # Exactly the two expected regular files, nothing else.
+          [ "$(cd "$DIR" && find . -mindepth 1 | LC_ALL=C sort | tr '\n' ' ')" = "./package-lock.json ./package.json " ] || { echo "::error::Onverwachte bestanden in de update."; exit 1; }
+          for f in package.json package-lock.json; do
+            [ -f "$DIR/$f" ] && [ ! -L "$DIR/$f" ] || { echo "::error::$f is geen gewoon bestand."; exit 1; }
+            jq empty "$DIR/$f" || { echo "::error::$f is geen geldige JSON."; exit 1; }
+          done
+          # package.json: only version numbers may change. Same scripts, same
+          # fields and the same package names as on main.
+          rest() { jq -S 'del(.dependencies, .devDependencies)' "$1"; }
+          names() { jq -S '[(.dependencies // {} | keys), (.devDependencies // {} | keys)]' "$1"; }
+          [ "$(rest package.json)" = "$(rest "$DIR/package.json")" ] || { echo "::error::package.json verandert meer dan versies."; exit 1; }
+          [ "$(names package.json)" = "$(names "$DIR/package.json")" ] || { echo "::error::package.json voegt pakketten toe of haalt ze weg."; exit 1; }
+          # package-lock.json: every package still comes from the public npm registry.
+          other=$(jq -r '[.packages[]?.resolved // empty | select(startswith("https://registry.npmjs.org/") | not)] | length' "$DIR/package-lock.json")
+          [ "$other" = "0" ] || { echo "::error::package-lock.json haalt $other pakket(ten) van buiten registry.npmjs.org."; exit 1; }
+          cp "$DIR/package.json" "$DIR/package-lock.json" .
+
+      - name: Pull request openen
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           trap 'echo "::error::Pull request openen mislukt bij: $BASH_COMMAND"' ERR
           branch="beveiliging/$(date -u +%Y-%m-%d-%H%M)"
           {
-            echo "Updates van de wekelijkse beveiligingscontrole. Alleen binnen de huidige versiegrenzen (geen grote versies); lint, typecheck, tests en build zijn geslaagd."
+            echo "Updates van de wekelijkse beveiligingscontrole. Alleen binnen de huidige versiegrenzen (geen grote versies); lint, typecheck, tests en build zijn geslaagd in een job zonder schrijfrechten."
             echo
             echo '```'
             git diff -- package.json
