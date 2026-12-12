@@ -16,6 +16,7 @@ import { FaqSection } from '@/components/article/FaqSection';
 import { InlineText } from '@/components/article/InlineText';
 import { SeriesSpecTable } from '@/components/compare/SeriesSpecTable';
 import { VersusTracking } from '@/components/compare/VersusTracking';
+import { getOffers } from '@/catalog/offers';
 import { WhereToBuy } from '@/components/offers/WhereToBuy';
 import { ButtonLink } from '@/components/ui/Button';
 import { PageBody, PageHeader } from '@/components/ui/PageHeader';
@@ -126,6 +127,7 @@ export default async function SeriesPage({ params }: { params: Promise<{ reeks: 
                 <WhereToBuy
                   key={m.product.slug}
                   product={m.product}
+                  offers={getOffers(m.product)}
                   placement="versus"
                   variant="full"
                   idPrefix={`waar-te-koop-${m.product.slug}`}

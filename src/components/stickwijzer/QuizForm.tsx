@@ -17,6 +17,7 @@ import type { StickUse } from '@/content/stickwijzer/stickUse';
 import { StickUseChoice, StickUseExit } from './StickUseChoice';
 import { AdviceModeChoice } from './AdviceModeChoice';
 import type { AdviceResult } from '@/advice-engine/types';
+import type { AdviceOffers } from '@/catalog/offers/sort';
 import {
   FIRST_SCREEN,
   QUICK_SCREENS,
@@ -209,6 +210,7 @@ export function QuizForm() {
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [advice, setAdvice] = useState<AdviceResult | null>(null);
+  const [adviceOffers, setAdviceOffers] = useState<AdviceOffers>({});
   const [adviceShareHref, setAdviceShareHref] = useState<string | undefined>();
   // "Nog X veldsticks passen" (UX phase 2): counted on the server, with the engine's rules.
   const [liveCount, setLiveCount] = useState<number | null>(null);
@@ -364,6 +366,7 @@ export function QuizForm() {
       return;
     }
 
+    setAdviceOffers(result.offers);
     setAdvice(result.advice);
     setAdviceShareHref(
       shareHref(
@@ -411,6 +414,7 @@ export function QuizForm() {
       <div className="max-w-3xl">
         <QuizResult
           advice={advice}
+          offers={adviceOffers}
           adviceGoal={answers.advice_goal}
           quick={quick}
           trackingAnswers={{ budgetBand: answers.budget_band, replacementReason: answers.replacement_reason }}

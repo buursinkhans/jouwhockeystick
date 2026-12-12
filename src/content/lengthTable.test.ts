@@ -7,6 +7,7 @@ import { LENGTH_GUIDE, alsoFitsInch } from '@/advice-engine/sizeAdvice';
 import { getAdvice } from '@/advice-engine/engine';
 import { buildDevelopAnswers } from '@/advice-engine/testFixtures';
 import { getAllProducts, getProductBySlug } from '@/catalog';
+import { getOffers } from '@/catalog/offers';
 import { ProductDetail } from '@/components/catalog/ProductDetail';
 import { RecommendationCard } from '@/components/stickwijzer/RecommendationCard';
 import { LENGTH_TABLE_PATH } from '@/lib/site';
@@ -129,7 +130,7 @@ describe('length table improvements (decision log 2026-10-29)', () => {
   it('links the size on an advice card with "Waarom deze maat?", and not while filling in the stickwijzer', () => {
     const advice = getAdvice(buildDevelopAnswers(), getAllProducts(new Date(), { includeImported: true }));
     const item = advice.results[0]!;
-    const html = renderToStaticMarkup(createElement(RecommendationCard, { item, route: advice.route }));
+    const html = renderToStaticMarkup(createElement(RecommendationCard, { item, route: advice.route, offers: getOffers(item.product) }));
     expect(links(html)).toBe(1);
     expect(html).toContain('Waarom deze maat?');
     for (const file of ['src/components/stickwijzer/QuizForm.tsx', 'src/content/stickwijzer/questions.ts']) {

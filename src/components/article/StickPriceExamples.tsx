@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { getFieldProducts, getIndoorProducts } from '@/catalog';
 import { comparableSticks } from '@/catalog/comparable';
 import { productPath } from '@/catalog/paths';
-import { OfferSummary } from '@/components/offers/WhereToBuy';
+import { OfferSummary } from '@/components/offers/OfferSummary';
 
 /**
  * The block `stickPrices` of an article (wave 1, 2026-11-22): one field and one

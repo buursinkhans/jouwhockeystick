@@ -18,7 +18,7 @@ import { JUMBO_OFFERS } from './jumbo';
 import { PLUTOSPORT_MATCHES } from './matches';
 import type { Offer } from './sort';
 
-export type { CardPrice, Offer, SizeStock } from './sort';
+export type { AdviceOffers, CardPrice, Offer, SizeStock } from './sort';
 export { MAX_PRICE_AGE_DAYS, cardPrice, hasLength, isComparable, isPriceFresh, lowestTotal, offerState, pricedOffers, pricedShopNames, sizeStock, sortOffers, totalPrice } from './sort';
 export type { OfferState } from './sort';
 

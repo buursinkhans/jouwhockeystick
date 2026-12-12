@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { adviceAnswersSchema } from '@/advice-engine/answers';
 import { getAdvice } from '@/advice-engine/engine';
 import { getAllProducts } from '@/catalog';
+import { offersForAdvice } from '@/catalog/offers/forAdvice';
 import { SharedAdvice } from '@/components/stickwijzer/SharedAdvice';
 import { pageMetadata } from '@/lib/site';
 import { changesSinceShared, readShare, shareHref } from '@/lib/shareAdvice';
@@ -88,6 +89,7 @@ export default async function SharedAdvicePage({
       <div className="mt-8">
         <SharedAdvice
           advice={advice}
+          offers={offersForAdvice(advice)}
           adviceGoal={parsed.data.advice_goal}
           changed={changes.length > 0}
           shareHref={shareHref(

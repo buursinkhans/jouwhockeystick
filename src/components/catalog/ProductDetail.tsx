@@ -195,7 +195,7 @@ export function ProductDetail({ product }: { product: Product }) {
               </>
             )}
 
-            <WhereToBuy product={product} placement="compare_table" variant="full" />
+            <WhereToBuy product={product} offers={offers} placement="compare_table" variant="full" />
 
             <div className="mt-6">
               <ButtonLink

@@ -20,6 +20,12 @@ export type Offer = {
   readAt: string | null;
 };
 
+/**
+ * The offers of every stick in one advice, by product slug. The server looks
+ * them up (offersForAdvice), so the feeds never ship to the browser.
+ */
+export type AdviceOffers = Readonly<Record<string, readonly Offer[]>>;
+
 /** Older prices lose their amount: only the button stays (rule 5 of the spec). */
 export const MAX_PRICE_AGE_DAYS = 14;
 

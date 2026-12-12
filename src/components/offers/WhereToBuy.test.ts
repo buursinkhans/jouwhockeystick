@@ -11,7 +11,7 @@ const products = getAllProducts(new Date(), { includeImported: true });
 const withShops = (n: number) => products.find((p) => getOffers(p).length === n);
 
 const render = (product: NonNullable<ReturnType<typeof withShops>>, variant: 'full' | 'compact') =>
-  renderToStaticMarkup(createElement(WhereToBuy, { product, placement: 'stickwijzer', variant, size: product.lengthsInches.value[0] ?? null }));
+  renderToStaticMarkup(createElement(WhereToBuy, { product, offers: getOffers(product), placement: 'stickwijzer', variant, size: product.lengthsInches.value[0] ?? null }));
 
 describe('WhereToBuy edge cases', () => {
   it('says so plainly when no partner shop sells the stick', () => {

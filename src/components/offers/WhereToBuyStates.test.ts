@@ -18,7 +18,7 @@ const withState = (state: ReturnType<typeof offerState>, extra: (offers: Offer[]
   products.find((p) => offerState(getOffers(p), now) === state && extra(getOffers(p)));
 
 const render = (product: NonNullable<ReturnType<typeof withState>>, variant: 'full' | 'compact') =>
-  renderToStaticMarkup(createElement(WhereToBuy, { product, placement: 'compare_table', variant }));
+  renderToStaticMarkup(createElement(WhereToBuy, { product, offers: getOffers(product), placement: 'compare_table', variant }));
 const rows = (html: string) => html.match(/>Bekijk prijs bij /g)?.length ?? 0;
 
 describe('"Waar te koop": the four states', () => {

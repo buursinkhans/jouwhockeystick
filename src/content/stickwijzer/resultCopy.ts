@@ -1,6 +1,6 @@
 import type { AdviceRoute, Goal } from '@/advice-engine/answers';
 import { feelFromCarbon } from '@/advice-engine/carbon';
-import { adviceLevel } from '@/advice-engine/productRules';
+import { adviceLevel } from '@/advice-engine/adviceLevel';
 import type { SizeAdvice } from '@/advice-engine/sizeAdvice';
 import type {
   AdviceReason,

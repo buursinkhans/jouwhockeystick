@@ -10,7 +10,7 @@ import { indexableSeries, seriesPath } from '@/catalog/series';
 import { seriesTitle } from '@/content/series';
 import type { Product } from '@/catalog/types';
 import { ProductImage } from '@/components/catalog/ProductImage';
-import { OfferSummary } from '@/components/offers/WhereToBuy';
+import { OfferSummary } from '@/components/offers/OfferSummary';
 import { buttonBaseClasses, buttonVariantClasses } from '@/components/ui/Button';
 
 export const metadata = pageMetadata({
