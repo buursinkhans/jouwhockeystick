@@ -64,8 +64,6 @@ export function shippingAt(shipping: number | null, shop: string): string {
   return `${what} · bij ${shop}`;
 }
 
-const MONTHS = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
-
 /** "26 okt" from 2026-10-26. */
 export function shortDate(isoDate: string): string {
   return nlDate(isoDate);
