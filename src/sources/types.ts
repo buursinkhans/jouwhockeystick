@@ -1,3 +1,4 @@
+import '@/lib/zodSetup';
 import { z } from 'zod';
 import { adviceRouteSchema } from '@/advice-engine/answers';
 

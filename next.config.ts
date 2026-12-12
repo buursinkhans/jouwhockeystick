@@ -8,19 +8,16 @@ import { contentSecurityPolicy } from './src/security/csp';
 import { filterRedirects, filterRewrites, filterVaryHeaders } from './src/lib/filterRoutes';
 
 /**
- * Security headers for every page (security check 2026-10-21). Kept
- * deliberately small so nothing breaks: no full Content-Security-Policy yet
- * (the analytics scripts and Next.js inline scripts would need a nonce
- * setup), only the frame rule, which stops other sites from showing ours in
- * a frame (clickjacking). HSTS and nosniff are already set by Netlify.
- *
- * Next to it, a full policy in report-only mode (security review 2026-11-13,
- * src/security/csp.ts): the browser only reports violations in the console.
+ * Security headers for every page. The Content-Security-Policy is enforced
+ * since 2026-12-12 (decision log): it ran in report-only mode from 2026-11-13
+ * and a check of every page type showed one report only, Zod's eval probe,
+ * which src/lib/zodSetup.ts switches off. The policy itself is in
+ * src/security/csp.ts and includes the frame rule (clickjacking). HSTS and
+ * nosniff are already set by Netlify.
  */
 const SECURITY_HEADERS = [
-  { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
   {
-    key: 'Content-Security-Policy-Report-Only',
+    key: 'Content-Security-Policy',
     value: contentSecurityPolicy({ dev: process.env.NODE_ENV === 'development' }),
   },
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },

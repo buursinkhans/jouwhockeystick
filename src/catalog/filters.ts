@@ -1,3 +1,4 @@
+import '@/lib/zodSetup';
 import { z } from 'zod';
 import { CARBON_BAND_IDS, carbonBand, inCarbonBand, type CarbonBandId } from './carbonBands';
 import { BOW_LABELS, EXPERIENCE_LABELS } from './labels';
