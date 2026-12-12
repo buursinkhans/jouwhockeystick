@@ -4687,3 +4687,17 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Na het mergen.** De Social-planner en de handboeken lezen het nieuwe ritme direct van main. De studio toont de nieuwe Cijfers na het opnieuw publiceren van `social/studio/index.html`, de sitecijfers na de eerstvolgende run van Dagcijfers.
 
 **Betrokken bestanden:** `marketing/sites/jouwhockeystick.json`, `src/marketing/{socialVisits,dailyMetrics}.ts` (+ `socialVisits.test.ts`, `contentlijn.test.ts`), `scripts/daily-metrics.ts`, `social/studio/{index.html,README.md}`, `docs/instagram.md`, `docs/video.md`, `docs/marketing/{social-planner,merkplatform,contentlijn-welke-hockeystick-kopen,dagbericht}.md`.
+
+## 2026-12-12: Pinterest klaargezet via Metricool
+
+**Besluit eigenaar (optie "Pinterest klaarzetten").** Pinterest wordt een kanaal voor de start van het veldseizoen: organisch, als zoekmachine voor de lange termijn. De keten staat klaar maar staat uit tot er een bord in de configuratie staat.
+
+**Hoe.** Elke goedgekeurde post krijgt ook een pin: `video/studio/social-pin.mjs` (zonder dependencies, met `social-pin.test.mjs`) maakt titel, beschrijving, link en beeld uit het studio-item. Beeld: de openingsslide. Link: rechtstreeks naar de pagina met `utm_source=pinterest&utm_medium=social&utm_campaign=<id>`, zodat de Marketingstudio de bezoeken per pin telt (`src/marketing/socialVisits.ts` herkent `pinterest` al). De partnervermelding staat altijd heel aan het eind. De Publiceerder plant de pin om 20:30. Video's gaan voorlopig niet naar Pinterest.
+
+**Aan- en uitzetten.** `pinterest.bord` in `marketing/sites/jouwhockeystick.json` (optioneel in het schema). Leeg is uit. Sinds 2026-12-12 aan: de eigenaar maakte het zakelijke account en het bord "Hockeystick kiezen" en koppelde Pinterest in Metricool; Metricool zet de bordnaam zelf om in het bord-id.
+
+**Wat de eigenaar doet.** Zakelijk Pinterest-account, website claimen, een bord maken, het account koppelen in Metricool, en het bord-id of de exacte bordnaam doorgeven (dan volgt een kleine PR). Stappen in `docs/instagram.md` §11.
+
+**Niet.** Geen promoted pins, geen Pinterest-tag op de site, geen pins die rechtstreeks naar een winkel linken. De studio toont Pinterest nog niet als kanaal op de kaarten; dat volgt als de keten aanstaat.
+
+**Betrokken bestanden:** `video/studio/social-pin.mjs` (+ test), `marketing/sites/jouwhockeystick.json`, `src/marketing/siteConfigSchema.ts`, `docs/marketing/publiceerder.md`, `docs/instagram.md`.

@@ -63,7 +63,7 @@ Doel: organisch groeien bij ouders van jeugdspelers, (volwassen) beginners en cl
 3. **Clubs zijn de grootste hefboom.** Clubs taggen waar het past (alleen met hun toestemming of op hun eigen openbare content), en een samenwerkingspost (*collab*) aanbieden rond de gratis clubpagina. Pas na het sein van de eigenaar, net als de club-outreach.
 4. **Gesprek:** reageer binnen een dag op elke reactie en elk bericht. Stories met een poll of vraagsticker ("welke lengte denk je dat bij 1,40 m past?"). Vragen die vaak terugkomen worden een post of een content-brief.
 5. **Vindbaarheid:** zoekwoorden in naam, bio en onderschrift (Instagram doorzoekt onderschriften), 5–10 relevante hashtags, alt-tekst bij elke slide.
-6. **Kruisbestuiving:** elke post ook op Facebook (Meta Business Suite); later dezelfde beelden op Pinterest. Op de site een "Volg ons"-link (aparte PR, op verzoek van de eigenaar).
+6. **Kruisbestuiving:** elke post ook op Facebook (Meta Business Suite) en, zodra er een bord in de configuratie staat, als pin op Pinterest (§11). Op de site een "Volg ons"-link (aparte PR, op verzoek van de eigenaar).
 7. **Community:** feedback ophalen via story-vragen en een volglijst van clubaccounts doet de community-agent; zie `docs/instagram-community.md`.
 8. **Meten:** elke maand volgers, bereik, opslagen, delen, profielbezoeken en klikken op de bio-link (UTM in PostHog). Na 4 weken een realistisch doel zetten op basis van die cijfers, geen verzonnen doelen vooraf. Wat social op de site oplevert (bezoekers, stickwijzer-starts en winkelklikken per kanaal en per post) staat in de Marketingstudio, tabblad Social, Cijfers; zie `docs/marketing/dagbericht.md`. Instagram zet zelf `utm_source=ig` op de bio-link; de rapporten tellen dat als Instagram.
 9. **Verspreiden gaat voor maken:** bij zo weinig volgers bereikt ook een goede post bijna niemand. De eigenaar reageert dagelijks een kwartier bij hockeyaccounts (zie `docs/instagram-community.md`, volglijst); samenwerkingsposts met clubs pas na het sein voor de club-outreach.
@@ -76,6 +76,14 @@ Doel: organisch groeien bij ouders van jeugdspelers, (volwassen) beginners en cl
 - **Muziek:** eigen geluid of neutrale geluiden, geen populaire hits.
 - **Niet:** de knop *Promoten* (dat is adverteren), kinderen in beeld, duetten of stitches met video's van kinderen, gesprekken in DM's, een TikTok-pixel of koppeling met de site.
 - **Evaluatie, eind januari:** sitebezoek met `utm_source=tiktok` per Reel naast dat uit Instagram (PostHog). Ongeveer gelijk of beter: de planner neemt TikTok vast mee. Minder: stoppen. Geen volgersdoel vooraf.
+
+## 11. Pinterest (klaargezet 2026-12-12, start half februari 2027)
+
+- **Waarom:** Pinterest werkt als zoekmachine. Een pin over de lengtetabel of het kiezen van een stick kan maanden bezoek opleveren, ook na het veldseizoen. Organisch, geen advertenties.
+- **Wat:** elke goedgekeurde post krijgt ook een pin. De Publiceerder maakt hem met `video/studio/social-pin.mjs`: het eerste beeld (de openingsslide), de kop als titel, het onderschrift zonder "Link in bio" als beschrijving, met de partnervermelding (§4) altijd heel en als laatste, en een directe link naar de pagina met `utm_source=pinterest&utm_medium=social&utm_campaign=<id van de post>`. Zo telt de Marketingstudio de bezoeken per pin (Social, Cijfers). De planner maakt er niets extra voor.
+- **Aan- en uitzetten:** `pinterest.bord` in `marketing/sites/jouwhockeystick.json`. Leeg betekent uit. Het bord-id of de exacte bordnaam zet de eigenaar erin via een PR, zodra het account er is.
+- **Eigenaar, eenmalig:** maak op pinterest.com een zakelijk account aan voor jouwhockeystick.nl (Instellingen → Accountbeheer → Omzetten naar zakelijk, of een nieuw zakelijk account), claim de website (Instellingen → Geclaimde accounts → Website, met de HTML-tag; die tag op de site is een aparte PR), maak een bord, bijvoorbeeld "Hockeystick kiezen", en koppel het account in Metricool (Merkinstellingen → Pinterest verbinden).
+- **Niet:** promoted pins (adverteren), een Pinterest-tag of -pixel op de site, pins van andermans beelden, of pins die rechtstreeks naar een winkel linken.
 
 ## 10. Grenzen
 
