@@ -4629,6 +4629,14 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Betrokken bestanden:** `next.config.ts`, `src/security/csp.ts`, `src/security/csp.test.ts`, `src/lib/zodSetup.ts`, modules met Zod-schema's (eerste import), `.zap/rules.tsv`, `docs/beveiliging.md`.
 
+## 2026-12-12: code uit een pull request draait zonder schrijfrechten
+
+**Aanleiding (code review 2026-12-12).** `social-render.yml` (`contents: write`) en `technical-seo.yml` (`issues: write`, `pull-requests: write`) draaiden bij een pull request de code uit die PR met een token dat kan schrijven. PR's uit een fork krijgen van GitHub al geen schrijftoken; het risico zat bij branches in de eigen repo, vóór de merge door de eigenaar.
+
+**Besluit.** Code uit een PR draait alleen nog met leesrechten. `social-render.yml` heeft twee jobs: `proof` (pull request) rendert de testpost met `RENDER_ONLY=true` en bewaart de bestanden als artefact, zonder upload naar de release; `render` (alleen handmatig gestart, door de Publiceerder) houdt `contents: write`. `technical-seo.yml` crawlt in de job `crawl` met leesrechten; de job `report` zet het rapport op de PR of in het issue, zonder checkout, en draait dus geen code uit de branch. Rapport, issue en schema blijven gelijk.
+
+**Betrokken bestanden:** `.github/workflows/social-render.yml`, `.github/workflows/technical-seo.yml`, `video/studio/social-render.mjs`.
+
 ## 2026-12-12: catalogpagina's statisch, filters via een aparte route
 
 **Aanleiding (technisch advies 2026-12-12, punt 1).** `/sticks`, `/zaalsticks`, `/hockeyschoenen` en de schoenmerkpagina's lazen de filters uit het adres en werden daardoor bij elk bezoek opnieuw op de server opgebouwd. Live gemeten op 12-12: 0,5 tot 1,3 s per verzoek (cache-status `fwd=bypass`), tegen 0,26 s voor statische pagina's. De Technical SEO-agent mat 5,4 s voor `/zaalsticks`, de pagina die in Google het hardst zakt.

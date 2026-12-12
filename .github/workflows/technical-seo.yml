@@ -1,6 +1,9 @@
 # Weekly Technical SEO check (read-only): crawls the live sitemap and its
 # internal links and writes the findings to one GitHub issue. On a pull
 # request that changes the check itself, it posts the report on the PR.
+# Code from a pull request runs with read rights only; the job that writes the
+# comment runs no repository code and only reads the report file (code review
+# 2026-12-12).
 name: Technical SEO
 
 on:
@@ -15,15 +18,19 @@ on:
 
 permissions:
   contents: read
-  issues: write
-  pull-requests: write
 
 jobs:
-  report:
+  crawl:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      outcome: ${{ steps.crawl.outcome }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
@@ -31,15 +38,37 @@ jobs:
         id: crawl
         run: npm run --silent seo:technical > report.md
         continue-on-error: true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: technical-seo-report
+          path: report.md
+          if-no-files-found: error
+          retention-days: 7
+
+  report:
+    needs: crawl
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      # No checkout: this job only places the report text; it runs no code from the branch.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: technical-seo-report
       - name: Rapport op de PR zetten
         if: github.event_name == 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh pr comment ${{ github.event.pull_request.number }} --body-file report.md
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR" --body-file report.md
       - name: Rapport in issue zetten
         if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           gh label create technical-seo --color B60205 --force
           number=$(gh issue list --label technical-seo --state open --json number --jq '.[0].number')
@@ -50,5 +79,5 @@ jobs:
             gh issue create --title "Technical SEO" --label technical-seo --body-file report.md
           fi
       - name: Mislukte controle zichtbaar maken
-        if: steps.crawl.outcome == 'failure'
+        if: needs.crawl.outputs.outcome == 'failure'
         run: exit 1
