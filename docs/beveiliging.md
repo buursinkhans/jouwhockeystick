@@ -19,6 +19,8 @@ De logica staat in `src/security/securityReport.ts` (met tests), het ophalen in 
 1. **Rapport** in het open issue met label `beveiliging` (één issue dat elke week wordt bijgewerkt). De Orchestrator leest het mee en zet echte problemen onder *Voor jou* in de weekplanning.
 2. **Pull request** (branch `beveiliging/<datum>`) als er updates zijn binnen de versiegrenzen in `package.json`: `npm update` plus `npm audit fix`, nooit met `--force`. Alleen als lint, typecheck, tests en build slagen. Staat er nog een beveiligings-PR open, dan maakt hij geen nieuwe.
 
+   Dat gebeurt in drie stappen (sinds 2026-12-12). De nieuwe versies worden geïnstalleerd en getest in een job die niets mag schrijven en geen sleutels heeft. Alleen `package.json` en `package-lock.json` gaan door naar de job die de PR opent, en die controleert eerst dat er alleen versienummers veranderen en dat elk pakket van registry.npmjs.org komt. Zo krijgt een gehackte nieuwe pakketversie nooit een token dat code kan pushen.
+
 ## Actions vastgezet, Dependabot en CSP (2026-11-13)
 
 - **Vastgezet op commit.** Elke externe action in `.github/workflows/` staat op een volledige commit-SHA, met de versie als commentaar (`uses: actions/checkout@<sha> # v5.1.0`). Een gewijzigde tag kan zo geen andere code in onze workflows brengen.

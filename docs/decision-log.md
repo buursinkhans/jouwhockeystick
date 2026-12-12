@@ -4656,3 +4656,11 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Niet gewijzigd.** `netlify.toml`, de dagelijkse build en de publicatieworkflow. De dagelijkse herbouw van een pagina is geen deploy en kost geen buildminuten.
 
 **Betrokken bestanden:** `next.config.ts`, `src/lib/filterRoutes.ts` (+ test), `src/catalog/filters.ts`, `src/app/{sticks,zaalsticks,hockeyschoenen,hockeyschoenen/merk/[merk]}/page.tsx` en hun `gefilterd/page.tsx` en `*View.tsx`, tests die de pagina's renderen.
+
+## 2026-12-12: Beveiliging-workflow in drie jobs
+
+**Aanleiding (beveiligingscheck 2026-12-12).** `security.yml` draaide `npm update` en daarna installatie, tests en build in één job die code mocht pushen, PR's mocht openen en workflows mocht starten. Een gehackte nieuwe versie van een npm-pakket kreeg zo een schrijf-token.
+
+**Besluit.** Drie jobs, zoals bij de catalogus-agents. `check` draait de controle en het rapport met leesrechten (plus issues) op de vastgelegde versies van main. `update` draait `npm update`, `npm audit fix`, lint, typecheck, tests en build zonder schrijfrechten, zonder secrets en zonder npm-cache, en geeft alleen `package.json` en `package-lock.json` door. `pr` draait niets uit de update: hij controleert dat alleen versienummers veranderen (zelfde velden, scripts en pakketnamen) en dat elk pakket van registry.npmjs.org komt, en opent dan de PR. Een test (`src/security/securityWorkflow.test.ts`) bewaakt deze indeling.
+
+**Betrokken bestanden:** `.github/workflows/security.yml`, `src/security/securityWorkflow.test.ts`, `docs/beveiliging.md`.
