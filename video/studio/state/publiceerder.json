@@ -1302,13 +1302,13 @@
       }
     }
   },
-  "laatsteRun": "2026-12-12T21:08:43Z",
+  "laatsteRun": "2026-12-12T22:08:36Z",
   "tegoed": {
     "maand": "2026-12",
-    "gebruikt": 39,
+    "gebruikt": 68,
     "grens": 100
   },
-  "wijziging": "1d163129-f592-4a98-8262-aa03ba18fcf1",
+  "wijziging": "77652f44-e205-42e5-a45f-f2916181557d",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
