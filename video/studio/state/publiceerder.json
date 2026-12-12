@@ -1210,7 +1210,7 @@
         "gestart": "2026-12-06T15:40:42Z",
         "klaar": "2026-12-06T15:43:30Z"
       },
-      "fout": "Extra YouTube-post voor 18 december (id 456518109) staat in Metricool, maar niet in de stand en niet in de studio; controleer en verwijder hem in Metricool.",
+      "fout": null,
       "media": {
         "reel": {
           "name": "20261218-zaal-10-cm-reel.mp4",
@@ -1290,13 +1290,13 @@
       }
     }
   },
-  "laatsteRun": "2026-12-12T04:08:40Z",
+  "laatsteRun": "2026-12-12T05:08:58Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 37,
     "grens": 100
   },
-  "wijziging": "run-20261212040840",
+  "wijziging": "02d1f623-6bc2-44b0-9a0c-d711e2dac1e1",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
