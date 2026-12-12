@@ -4664,3 +4664,11 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Besluit.** Drie jobs, zoals bij de catalogus-agents. `check` draait de controle en het rapport met leesrechten (plus issues) op de vastgelegde versies van main. `update` draait `npm update`, `npm audit fix`, lint, typecheck, tests en build zonder schrijfrechten, zonder secrets en zonder npm-cache, en geeft alleen `package.json` en `package-lock.json` door. `pr` draait niets uit de update: hij controleert dat alleen versienummers veranderen (zelfde velden, scripts en pakketnamen) en dat elk pakket van registry.npmjs.org komt, en opent dan de PR. Een test (`src/security/securityWorkflow.test.ts`) bewaakt deze indeling.
 
 **Betrokken bestanden:** `.github/workflows/security.yml`, `src/security/securityWorkflow.test.ts`, `docs/beveiliging.md`.
+
+## 2026-12-12: "hockeystick kopen": rollen van blog en keuzeartikel gescheiden
+
+**Aanleiding (Search Console-rapport 2026-12-12).** `/blog/hockeystick-kopen` kreeg in drie maanden 290 vertoningen (positie 58, 0 klikken), vooral op "hockeystick kopen tips" en "welke hockeystick kopen". Die laatste vraag is sinds 2026-11-14 van `/kennis/hoe-kies-je-de-juiste-hockeystick` (126 vertoningen, positie 36). Google ziet twee pagina's voor dezelfde vraag.
+
+**Besluit (eigenaar, optie A).** De kleine variant. Adressen, titels, metabeschrijvingen, canonicals en de sitemap blijven gelijk; er komt geen nieuwe pagina en geen doorverwijzing. De blog blijft over uitproberen en controleren voor je koopt. De intro eindigt nu met één zin voor wie nog moet kiezen, met een link naar het keuzeartikel (linktekst "welke hockeystick kopen?"). Gecontroleerd: alle interne links met de linktekst "welke hockeystick kopen" of "hoe kies je" wijzen al naar het keuzeartikel, en alle links naar de blog gaan over uitproberen. Een test bewaakt de nieuwe zin en de grens van 80 woorden. Meten rond 2026-12-24 in Search Console.
+
+**Betrokken bestanden:** `src/content/blogPosts/hockeystick-kopen.ts`, `src/content/buyingGuide.test.ts`.
