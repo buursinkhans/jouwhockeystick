@@ -9,6 +9,7 @@ Alle afspraken en handboeken op één plek. Begin bij `CLAUDE.md` in de root: da
 | [`spec/keuzehulp-instructie-v1.1.md`](spec/keuzehulp-instructie-v1.1.md) | De specificatie van de stickwijzer: routes, vragen, adviesregels en bronnen. **Leidend**; afwijkingen leggen we vast in de decision log. |
 | [`stickwijzer/vergelijking-v12-v13.md`](stickwijzer/vergelijking-v12-v13.md) | Vaste testprofielen, oude en nieuwe regels naast elkaar (`npm run stickwijzer:bench`). |
 | [`spec/hockeyschoenen-keuzemodel.md`](spec/hockeyschoenen-keuzemodel.md) | Het keuzemodel voor hockeyschoenen: vragen, beslisregels, productmodel, resultaatpagina en acceptatietests van de sectie `/hockeyschoenen` (issue #100). **Leidend**; afwijkingen leggen we vast in de decision log. |
+| [`winkels.md`](winkels.md) | De zeven partnerwinkels: programma's en ID's, koppelregels per winkel, feeds en bestanden. Verplaatst uit `CLAUDE.md` op 2026-12-12. |
 | [`spec/prijsvergelijking.md`](spec/prijsvergelijking.md) | Prijsvergelijking per stick: spelregels, gegevensmodel, koppelen tussen winkels en de architectuurkeuze. Besloten 2026-10-26, fase 1 gebouwd 2026-10-27. |
 | [`spec/marketing-studio-intelligence-center.md`](spec/marketing-studio-intelligence-center.md) | Ontwerp (2026-12-06) van het Intelligence Center in de Marketingstudio: architectuur, informatie-indeling, opslag en beveiliging, AI-reviewformaat en voorstel voor opdracht 05 en 06. Niets gebouwd. |
 | [`audits/posthog-2027-phase04-results.md`](audits/posthog-2027-phase04-results.md) en [`-handover.md`](audits/posthog-2027-phase04-handover.md) | PostHog-programma opdracht 04: meetgaten, KPI-register, funnels en herbruikbare queries voor ChatGPT. |
@@ -25,7 +26,7 @@ Alle afspraken en handboeken op één plek. Begin bij `CLAUDE.md` in de root: da
 | [`merkinstructie.md`](merkinstructie.md) | Logo, kleuren, typografie en tone of voice. `scripts/build-brand-assets.mjs` bouwt de logobestanden hieruit. |
 | [`designsysteem.md`](designsysteem.md) | Hoe pagina's eruitzien: kleurrollen, typeschaal, breedtes, kaarten, foto's en wat we bewust niet doen. Volgt de merkinstructie. |
 | [`business-model.md`](business-model.md) | Verdienmodel en strategie. De actuele situatie staat in sectie 5; de partnerprogramma's per winkel in sectie 5a; hockeyschoenen in sectie 5b. |
-| [`decision-log.md`](decision-log.md) | Elke wijziging aan adviesregels, catalogus of afspraken, met de reden. Nieuwste onderaan. |
+| [`decision-log.md`](decision-log.md) | Elke wijziging aan adviesregels, catalogus of afspraken, met de reden. Bevat de lopende maand, nieuwste onderaan; oudere maanden staan ongewijzigd in [`decision-log/`](decision-log/). |
 | [`beveiliging.md`](beveiliging.md) | Beveiliging: de wekelijkse controle en hoe agents met tekst van buiten omgaan. Met [`beveiliging/injectietest.md`](beveiliging/injectietest.md), een test die de eigenaar zelf uitvoert. |
 
 ## Handboeken per agent of taak
