@@ -4694,7 +4694,7 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Hoe.** Elke goedgekeurde post krijgt ook een pin: `video/studio/social-pin.mjs` (zonder dependencies, met `social-pin.test.mjs`) maakt titel, beschrijving, link en beeld uit het studio-item. Beeld: de openingsslide. Link: rechtstreeks naar de pagina met `utm_source=pinterest&utm_medium=social&utm_campaign=<id>`, zodat de Marketingstudio de bezoeken per pin telt (`src/marketing/socialVisits.ts` herkent `pinterest` al). De partnervermelding staat altijd heel aan het eind. De Publiceerder plant de pin om 20:30. Video's gaan voorlopig niet naar Pinterest.
 
-**Aan- en uitzetten.** `pinterest.bord` in `marketing/sites/jouwhockeystick.json` (optioneel in het schema). Leeg is uit.
+**Aan- en uitzetten.** `pinterest.bord` in `marketing/sites/jouwhockeystick.json` (optioneel in het schema). Leeg is uit. Sinds 2026-12-12 aan: de eigenaar maakte het zakelijke account en het bord "Hockeystick kiezen" en koppelde Pinterest in Metricool; Metricool zet de bordnaam zelf om in het bord-id.
 
 **Wat de eigenaar doet.** Zakelijk Pinterest-account, website claimen, een bord maken, het account koppelen in Metricool, en het bord-id of de exacte bordnaam doorgeven (dan volgt een kleine PR). Stappen in `docs/instagram.md` §11.
 
