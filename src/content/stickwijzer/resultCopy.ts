@@ -15,10 +15,9 @@ import type {
 } from '@/advice-engine/types';
 import { BOW_LABELS } from '@/catalog/labels';
 import type { ExperienceLevel, Product } from '@/catalog/types';
+import { formatInch } from './sizeCopy';
 
-export function formatInch(inch: number): string {
-  return `${String(inch).replace('.', ',')} inch`;
-}
+export { GROWTH_WARNING, formatInch, sizeAdviceText } from './sizeCopy';
 
 export const ROUTE_RESULT_COPY: Record<
   AdviceRoute,
@@ -76,9 +75,6 @@ export function candidateCountText(candidates: number, shown: number): string {
 
 export const SELLER_NOTE =
   'jouwhockeystick.nl verkoopt zelf geen sticks. Je koopt bij de winkel waar je naartoe klikt; die winkel is de verkoper. De winkelprijzen komen uit hun productfeeds, met de datum erbij. Zonder actuele winkelprijs zie je een richtprijs.';
-
-export const GROWTH_WARNING =
-  'Koop niet extra groot ‘op de groei’; een te lange stick kan balcontrole en houding bemoeilijken.';
 
 export const ROLE_LABELS: Record<ResultRole, string> = {
   best_match: 'Onze keuze',
@@ -371,37 +367,4 @@ export function bestModelOtherSizeText(
       ? ' Kies niet een langere maat om deze stick toch te nemen.'
       : '';
   return `De ${name} ${why}, maar die is er niet in ${formatInch(size.primaryInch)} (wel in ${lengths}).${warning} Hieronder staan de best passende sticks die er wel in de juiste maat zijn.`;
-}
-
-export function sizeAdviceText(size: SizeAdvice): string[] {
-  const lines: string[] = [];
-  if (size.alternativeInch === undefined) {
-    lines.push(
-      `Op basis van de lichaamslengte is ${formatInch(size.primaryInch)} een logische maat.`,
-    );
-  } else if (size.basis === 'borderline') {
-    lines.push(
-      `De speler zit op de grens tussen twee maten: ${formatInch(size.primaryInch)} is het uitgangspunt, ${formatInch(size.alternativeInch)} kan ook passen. Pas bij twijfel beide in de hand.`,
-    );
-  } else if (size.basis === 'neighbour') {
-    lines.push(
-      `Op basis van de lichaamslengte is ${formatInch(size.primaryInch)} een logische maat. ${formatInch(size.alternativeInch)} kan ook passen: maattabellen van merken verschillen onderling.`,
-    );
-  } else {
-    lines.push(
-      `In deze lengtegroep komen twee maten voor: ${formatInch(size.primaryInch)} is het uitgangspunt, ${formatInch(size.alternativeInch)} kan ook passen.`,
-    );
-  }
-  if (size.confidence === 'low') {
-    lines.push(
-      'De lengte is een schatting. Meet de speler na voordat je koopt.',
-    );
-  }
-  if (size.differsFromCurrentInch !== undefined) {
-    lines.push(
-      `De huidige stick (${formatInch(size.differsFromCurrentInch)}) wijkt meer dan één maat af van dit advies. Controleer de lengte voordat je kiest.`,
-    );
-  }
-  lines.push(GROWTH_WARNING);
-  return lines;
 }

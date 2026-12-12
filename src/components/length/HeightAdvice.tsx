@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { MAX_HEIGHT_CM, MIN_HEIGHT_CM, sizeAdviceFor, sizeOptions } from '@/catalog/indoorFinder';
 import { LENGTH_HELP as TEXT } from '@/content/lengthHelp';
 import { inch } from '@/content/offers';
-import { sizeAdviceText } from '@/content/stickwijzer/resultCopy';
+import { sizeAdviceText } from '@/content/stickwijzer/sizeCopy';
 import { filterQuery } from '@/catalog/filterQuery';
 import { trackEvent } from '@/lib/analytics/track';
 
