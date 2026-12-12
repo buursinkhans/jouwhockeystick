@@ -56,3 +56,17 @@ export function filterVaryHeaders(): { source: string; headers: { key: string; v
     headers: [{ key: 'Netlify-Vary', value: `query=${keys.join('|')}` }],
   }));
 }
+
+/**
+ * True for an address with a filter on one of these pages. The client-side router sees the
+ * static page behind such an address and fetches it without the query (the rewrite only
+ * happens on the server), so the filters would seem to do nothing after a click. Such a
+ * link is opened as a normal page load instead (FilterLinkNavigation, SiteSearch).
+ */
+export function needsFullNavigation(url: URL, origin: string): boolean {
+  if (url.origin !== origin) return false;
+  const page = FILTERED_PAGES.find(({ source }) =>
+    new RegExp(`^${source.replace(':merk', '[^/]+')}/?$`).test(url.pathname),
+  );
+  return page !== undefined && page.keys.some((key) => url.searchParams.has(key));
+}

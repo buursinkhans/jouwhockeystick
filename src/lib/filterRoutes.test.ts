@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CATALOG_FILTER_KEYS } from '@/catalog/filters';
-import { FILTERED_PAGES, FILTERED_SEGMENT, SHOE_FILTER_KEYS, STICK_FILTER_KEYS, filterRedirects, filterRewrites, filterVaryHeaders } from './filterRoutes';
+import { FILTERED_PAGES, FILTERED_SEGMENT, SHOE_FILTER_KEYS, STICK_FILTER_KEYS, filterRedirects, filterRewrites, filterVaryHeaders, needsFullNavigation } from './filterRoutes';
 
 // Static landing pages, dynamic filtered views (decision log 2026-12-12).
 describe('filter routes', () => {
@@ -51,5 +51,19 @@ describe('filter routes', () => {
       headers: [{ key: 'Netlify-Vary', value: 'query=wie|leeftijd|type|budget|kleur|merk' }],
     });
     expect(filterVaryHeaders().map((h) => h.source)).toEqual(FILTERED_PAGES.map((p) => p.source));
+  });
+
+  it('open a filtered catalog address as a full page load, and nothing else', () => {
+    const origin = 'https://jouwhockeystick.nl';
+    const full = (href: string) => needsFullNavigation(new URL(href, origin), origin);
+    expect(full('/hockeyschoenen?wie=dames')).toBe(true);
+    expect(full('/hockeyschoenen/merk/adidas?type=zaal')).toBe(true);
+    expect(full('/zaalsticks?lengte=36#alle-zaalsticks')).toBe(true);
+    expect(full('/sticks?pagina=2')).toBe(true);
+    expect(full('/hockeyschoenen')).toBe(false);
+    expect(full('/hockeyschoenen?utm_source=x')).toBe(false);
+    expect(full('/sticks/grays-jb6-composite?lengte=36')).toBe(false);
+    expect(full('/hockeyschoenen/wijzer?type=zaal')).toBe(false);
+    expect(full('https://example.com/sticks?lengte=36')).toBe(false);
   });
 });
