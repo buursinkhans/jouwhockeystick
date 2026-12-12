@@ -5,6 +5,8 @@ import type { Product } from '@/catalog/types';
 import type { Offer } from '@/catalog/offers/sort';
 import { RETAILERS, SHIPPING, retailerNames } from '@/lib/retailers';
 import { INTRO, VERGELIJKEN } from '@/content/vergelijken';
+import type * as CatalogModule from '@/catalog';
+import type * as OffersModule from '@/catalog/offers';
 
 // /prijsvergelijker (decision log 2026-12-01, phase 2). The page reads a made-up catalog here, so every number
 // on it has to come from data: three sticks, two shops, a known date of the last feed read.
@@ -19,9 +21,9 @@ const OFFERS: Record<string, Offer[]> = {
   c: [],
 };
 
-vi.mock('@/catalog', async (importOriginal) => ({ ...(await importOriginal<typeof import('@/catalog')>()), getAllProducts: () => FAKE }));
+vi.mock('@/catalog', async (importOriginal) => ({ ...(await importOriginal<typeof CatalogModule>()), getAllProducts: () => FAKE }));
 vi.mock('@/catalog/offers', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@/catalog/offers')>()),
+  ...(await importOriginal<typeof OffersModule>()),
   getOffers: (product: { slug: string }) => OFFERS[product.slug] ?? [],
 }));
 vi.mock('@/catalog/feedDates', () => ({ getFeedReadDates: () => ({ from: '2026-11-25', to: '2026-11-30' }) }));
