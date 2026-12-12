@@ -1006,3 +1006,16 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Grenzen.** Nieuwe koppelingen, nieuwe sticks, een andere productpagina en alle productgegevens behalve prijs, voorraad, lengte en maat blijven via de wekelijkse sync-PR gaan, die de eigenaar merget. Een bestand dat op main sinds de nacht veranderde, of waarvan de feed meer dan de helft van de koppelingen mist, blijft zoals main het heeft. Geen nieuwe secrets, geen Netlify-instelling; `netlify.toml` en `DAILY_BUILD_ONLY` ongewijzigd. De publicatieworkflow kreeg reden d op uitdrukkelijke opdracht van de eigenaar.
 
 **Betrokken bestanden:** `.github/workflows/{prijzen,publicatie}.yml`, `scripts/{prices-snapshot,prices-overlay,price-expiry}.ts`, `src/catalog/offers/{refresh,priceRefresh}.ts` (+ `refresh.test.ts`), `src/app/version.txt/route.ts`, `package.json`, `CLAUDE.md`, `docs/spec/prijsvergelijking.md`, `docs/winkels.md`.
+
+## 2026-12-12: Winkelscore per partner in de Marketingstudio
+
+**Opdracht eigenaar.** Per partnerwinkel in het marketingdashboard: aantal sticks, hoe vaak de laagste prijs, klikken en conversie waar die er is.
+
+**Hoe.** Tabblad Verkoop, kaart "Winkelscore" onder "Per partner". Per winkel: sticks met een actuele prijs, hoe vaak de winkel de badge "Laagste totaalprijs" heeft (dezelfde regel als op de site, `isStrictlyLowest`, van de sticks die ook elders een actuele prijs hebben), sticks die alleen daar een actuele prijs hebben, winkelklikken op de site (PostHog `retailer_click`, alle zeven winkels gelijk gemeten) en orders per klik (orders van het netwerk). De catalogus telt met de nachtelijke prijzen, zoals de live site. Berekening `src/affiliate/shopScore.ts` (+ test), in `scripts/daily-sales.ts`, versleuteld in `verkoop.json` zoals de rest van Verkoop.
+
+**Grenzen.** Geen commissie of commissiepercentage in code of tekst. Alleen voor de eigenaar; geen cijfer stuurt sortering, badge, winkelkeuze of adviesscore.
+
+**Na het mergen.** De cijfers komen met de eerstvolgende run van Dagcijfers; de kaart verschijnt na het opnieuw publiceren van `social/studio/index.html`.
+
+**Betrokken bestanden:** `src/affiliate/shopScore.ts` (+ test), `scripts/daily-sales.ts`, `.github/workflows/dagcijfers.yml`, `social/studio/{index.html,README.md}`, `docs/marketing/dagbericht.md`.
+
