@@ -170,12 +170,23 @@ const host = (url: string) => {
 /** A file where the feed lost more than this share of main's couplings is left as main has it. */
 export const MAX_DROP_SHARE = 0.5;
 
+/**
+ * A price that moved more than this share against main's waits for the weekly sync PR, where the owner
+ * sees it (review 2026-12-12): a feed error or a tampered branch never goes live unseen. A real sale of
+ * that size simply shows a week later.
+ */
+export const MAX_PRICE_CHANGE_SHARE = 0.5;
+
+/** Whether a fresh price is close enough to main's to go live without a review. */
+export const plausiblePrice = (main: number, fresh: number) => Math.abs(fresh - main) <= main * MAX_PRICE_CHANGE_SHARE;
+
 /** One shoe listing: fresh price, stock, sizes and date; the page may move to another colour on the same shop. */
 function mergeListing(main: unknown, fresh: unknown): unknown {
   const m = listingFields.safeParse(main);
   const f = listingFields.safeParse(fresh);
   if (!m.success || !f.success) return main;
   if (f.data.shop !== m.data.shop || host(f.data.url) !== host(m.data.url) || f.data.readAt < m.data.readAt) return main;
+  if (!plausiblePrice(m.data.priceEur, f.data.priceEur)) return main;
   const { url, priceEur, inStock, sizes: all, sizesInStock, readAt } = f.data;
   return { ...(main as Dict), url, priceEur, inStock, sizes: all, sizesInStock, readAt };
 }
@@ -193,7 +204,7 @@ function mergeMap(kind: 'stick' | 'listing' | 'price' | 'lengths', main: Dict, f
       continue;
     }
     if (kind === 'price') {
-      if (price.safeParse(next).success) value[key] = next;
+      if (price.safeParse(next).success && typeof old === 'number' && plausiblePrice(old, next as number)) value[key] = next;
       else dropped += 1;
       continue;
     }
@@ -205,7 +216,7 @@ function mergeMap(kind: 'stick' | 'listing' | 'price' | 'lengths', main: Dict, f
     // A stick shares the file's read date: without a fresh price on the same page it goes, as the weekly sync would.
     const m = stickFields.safeParse(old);
     const f = stickFields.safeParse(next);
-    if (m.success && f.success && f.data.productUrl === m.data.productUrl) {
+    if (m.success && f.success && f.data.productUrl === m.data.productUrl && plausiblePrice(m.data.priceEur, f.data.priceEur)) {
       const merged: Dict = { ...(old as Dict), priceEur: f.data.priceEur };
       delete merged.lengths;
       if (f.data.lengths) merged.lengths = f.data.lengths;
@@ -236,7 +247,7 @@ function mergeProduct(main: unknown, fresh: unknown): unknown {
   const b = f.data;
   if (!a.feedImport || !b.feedImport || a.feedImport.feed !== b.feedImport.feed || b.feedImport.importedAt < a.feedImport.importedAt) return main;
   if (a.slug !== b.slug || SHOP_URL_FIELDS.some((field) => a[field] !== b[field])) return main;
-  if (b.priceIndicativeEur.source !== 'partner-shop') return main;
+  if (b.priceIndicativeEur.source !== 'partner-shop' || !plausiblePrice(a.priceIndicativeEur.value, b.priceIndicativeEur.value)) return main;
   // The raw objects, not zod's output, so the key order (and the file) stays as the generator wrote it.
   const raw = fresh as Dict;
   const merged: Dict = {

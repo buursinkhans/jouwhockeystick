@@ -99,6 +99,14 @@ describe('mergeFile, shop offers', () => {
     expect(outcome.reason).toContain('3 van 4');
   });
 
+  it('holds a price that moved more than half for the weekly PR', () => {
+    const jump = { ...fresh, sticks: { ...fresh.sticks, a: stick('https://www.daka.nl/p/a', 10) }, shoes: { s: listing('https://www.daka.nl/p/s-rood', 500, '2026-12-12') } };
+    const value = mergeFile(offersFile, mainSource, entry({ OFFERS: jump })).values?.OFFERS as typeof main;
+    // A stick shares the file date, so it goes until the PR; a listing keeps main's price with its own old date.
+    expect(value.sticks).not.toHaveProperty('a');
+    expect(value.shoes.s).toEqual(main.shoes.s);
+  });
+
   it('refuses prices that are not a plain positive amount', () => {
     const outcome = mergeFile(offersFile, mainSource, entry({ OFFERS: { ...fresh, sticks: { ...fresh.sticks, a: stick('https://www.daka.nl/p/a', -5) } } }));
     expect((outcome.values?.OFFERS as typeof main).sticks).not.toHaveProperty('a');
@@ -122,16 +130,22 @@ describe('mergeFile, sticks from a feed import', () => {
       ...first,
       name: 'Andere naam',
       feedImport: { ...first.feedImport, importedAt: '2099-01-01' },
-      priceIndicativeEur: { ...first.priceIndicativeEur, value: 12.34 },
+      priceIndicativeEur: { ...first.priceIndicativeEur, value: first.priceIndicativeEur.value * 0.9 },
     };
     const outcome = mergeFile(file, text, { basis: gitBlobId(text), waarden: { DAKA_PRODUCTS: [fresh], DAKA_IMPORT_DATE: '2099-01-01' } });
     const merged = (outcome.values?.DAKA_PRODUCTS as (typeof first)[])[0]!;
-    expect(merged.priceIndicativeEur.value).toBe(12.34);
+    expect(merged.priceIndicativeEur.value).toBeCloseTo(first.priceIndicativeEur.value * 0.9);
     expect(merged.feedImport.importedAt).toBe('2099-01-01');
     expect(merged.name).toBe(first.name);
     expect(outcome.values?.DAKA_IMPORT_DATE).toBe('2099-01-01');
     // Sticks without fresh data keep their own date and age out by themselves.
     expect((outcome.values?.DAKA_PRODUCTS as unknown[]).length).toBe(products.length);
+  });
+
+  it('keeps a stick whose price moved more than half', () => {
+    const fresh = { ...first, feedImport: { ...first.feedImport, importedAt: '2099-01-01' }, priceIndicativeEur: { ...first.priceIndicativeEur, value: first.priceIndicativeEur.value * 3 } };
+    const outcome = mergeFile(file, text, { basis: gitBlobId(text), waarden: { DAKA_PRODUCTS: [fresh] } });
+    expect((outcome.values?.DAKA_PRODUCTS as unknown[])[0]).toEqual(first);
   });
 
   it('keeps a stick whose shop page changed', () => {
