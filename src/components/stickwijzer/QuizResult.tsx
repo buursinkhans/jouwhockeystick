@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ADVICE_MODE_TEXT } from '@/content/stickwijzer/quick';
 import type { AdviceAnswers } from '@/advice-engine/answers';
 import type { AdviceResult } from '@/advice-engine/types';
+import type { AdviceOffers } from '@/catalog/offers/sort';
 import {
   ADVICE_DISCLAIMER,
   bestModelOtherSizeText,
@@ -65,6 +66,7 @@ function Feedback({ onFeedback }: { onFeedback: (helpful: boolean) => void }) {
 
 export function QuizResult({
   advice,
+  offers,
   adviceGoal,
   headingRef,
   onEdit,
@@ -76,6 +78,8 @@ export function QuizResult({
   trackingAnswers,
 }: {
   advice: AdviceResult;
+  /** The shops of every stick in the advice, by slug; looked up on the server. */
+  offers: AdviceOffers;
   adviceGoal: AdviceAnswers['advice_goal'] | undefined;
   headingRef: RefObject<HTMLHeadingElement | null>;
   onEdit: () => void;
@@ -200,7 +204,7 @@ export function QuizResult({
                 )}
                 <AdviceClick.Provider value={adviceClickContext(item, index + 1, advice.route, trackingAnswers)}>
                   <AdviceProductClick page="stickwijzer" slug={item.product.slug} brand={item.product.brand} type="stick" checked={!item.product.feedImport} role={item.role} rank={index + 1} productHref={productPath(item.product)}>
-                    <RecommendationCard item={item} route={advice.route} />
+                    <RecommendationCard item={item} route={advice.route} offers={offers[item.product.slug] ?? []} />
                   </AdviceProductClick>
                 </AdviceClick.Provider>
               </div>
@@ -280,7 +284,7 @@ export function QuizResult({
                     value={adviceClickContext(item, advice.results.length + index + 1, advice.route, trackingAnswers)}
                   >
                     <AdviceProductClick page="stickwijzer" slug={item.product.slug} brand={item.product.brand} type="stick" checked={!item.product.feedImport} role={item.role} rank={advice.results.length + index + 1} productHref={productPath(item.product)}>
-                      <RecommendationCard item={item} route={advice.route} />
+                      <RecommendationCard item={item} route={advice.route} offers={offers[item.product.slug] ?? []} />
                     </AdviceProductClick>
                   </AdviceClick.Provider>
                 ))}

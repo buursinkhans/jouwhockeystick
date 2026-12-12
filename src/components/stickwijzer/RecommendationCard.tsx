@@ -2,10 +2,10 @@ import { productPath } from '@/catalog/paths';
 import Link from 'next/link';
 import { LENGTH_TABLE_PATH } from '@/lib/site';
 import { isPassaSportsOnly, isSoldAtBol } from '@/catalog/shop';
-import { getOffers, lowestTotal } from '@/catalog/offers';
+import { lowestTotal, type Offer } from '@/catalog/offers/sort';
 import { WhereToBuy } from '@/components/offers/WhereToBuy';
 import type { AdviceRoute } from '@/advice-engine/answers';
-import { adviceLevel } from '@/advice-engine/productRules';
+import { adviceLevel } from '@/advice-engine/adviceLevel';
 import { TermHelp } from '@/components/ui/TermHelp';
 import { BowMiniFigure } from '@/components/catalog/BowMiniFigure';
 import { CarbonBar } from '@/components/catalog/CarbonBar';
@@ -140,15 +140,17 @@ function ReasonList({
 export function RecommendationCard({
   item,
   route,
+  offers,
 }: {
   item: AdviceResultItem;
   route: AdviceRoute;
+  /** This stick's offers, looked up on the server (offersForAdvice). */
+  offers: readonly Offer[];
 }) {
   const { product } = item;
   const modelYear = getModelYear(product);
   const carbon = product.carbonPercentage?.value;
   const sources = buildProductSourceRecords(product);
-  const offers = getOffers(product);
   const lowest = lowestTotal(offers, { size: item.sizeInch, now: new Date() });
   const verdict = verdictLine(product, item.sizeInch);
 
@@ -298,6 +300,7 @@ export function RecommendationCard({
       <div className="mt-6">
         <WhereToBuy
           product={product}
+          offers={offers}
           placement="stickwijzer"
           variant="compact"
           size={item.sizeInch}

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getOffers, isPriceFresh, offerState, pricedOffers, sizeStock, type Offer } from '@/catalog/offers';
+import { isPriceFresh, offerState, pricedOffers, sizeStock, type Offer } from '@/catalog/offers/sort';
 import { productPath } from '@/catalog/paths';
 import type { Product } from '@/catalog/types';
 import { RETAILERS, type RetailerPlacement } from '@/lib/retailers';
@@ -9,7 +9,6 @@ import { PARTNER_LINK_LABEL, PARTNER_LINK_URL } from '@/content/partnerLinks';
 import { TrackedCompareLink } from '@/components/compare/TrackedCompareLink';
 import { OfferBlockView } from './OfferBlockView';
 import { OfferRows } from './OfferRows';
-import { OfferCardSummary } from './OfferCardSummary';
 
 /** Rows in the stickwijzer before the link to all shops; the stick page shows every shop (2026-11-05). */
 const ADVICE_ROWS = 2;
@@ -23,7 +22,7 @@ export const OFFER_ANCHOR = 'waar-te-koop';
  * sticky right column, and the jump scrolled the page to halfway the specs.
  * The top shows photo, name, price and the shops on every screen.
  */
-const compareHref = (product: Product, size: number | null) =>
+export const compareHref = (product: Product, size: number | null) =>
   `${productPath(product)}${size !== null ? `?maat=${size}` : ''}`;
 
 /** "Op prijs incl. verzending · gelezen op 27 okt" (one shop: no sort note). */
@@ -104,6 +103,7 @@ function sizeChoices(product: Product, offers: readonly Offer[]): number[] {
  */
 export function WhereToBuy({
   product,
+  offers,
   placement,
   variant,
   size = null,
@@ -112,6 +112,12 @@ export function WhereToBuy({
   headingLevel = 2,
 }: {
   product: Product;
+  /**
+   * The stick's offers (getOffers), looked up by the caller: on a server page
+   * directly, in the stickwijzer by the server action, so this block never
+   * imports the feeds and stays light in the browser (code review 2026-12-12).
+   */
+  offers: readonly Offer[];
   placement: RetailerPlacement;
   variant: 'full' | 'compact';
   /** The advised length; the compact version sorts on it. */
@@ -126,7 +132,6 @@ export function WhereToBuy({
   headingLevel?: 2 | 3;
 }) {
   const now = new Date();
-  const offers = getOffers(product);
   const pricedCount = offers.filter((o) => isPriceFresh(o, now)).length;
 
   if (variant === 'compact') {
@@ -214,34 +219,5 @@ export function WhereToBuy({
         )}
       </OfferBlockView>
     </section>
-  );
-}
-
-/**
- * Under every stick card (catalog, compare page, indoor selector): the lowest
- * current total, the number of shops, "Bekijk maten en prijzen" to the stick page
- * and a direct link to the shop of that price (OfferCardSummary). No current
- * price: the indicative price, marked as such.
- */
-export function OfferSummary({
-  product,
-  placement,
-  alignActions,
-}: {
-  product: Product;
-  placement: RetailerPlacement;
-  alignActions?: boolean;
-}) {
-  return (
-    <OfferCardSummary
-      brand={product.brand}
-      productName={product.name}
-      item={{ productSlug: product.slug, productType: 'stick', checked: product.feedImport === undefined }}
-      placement={placement}
-      offers={getOffers(product)}
-      compareHref={compareHref(product, null)}
-      indicativeEur={product.priceIndicativeEur.value}
-      alignActions={alignActions}
-    />
   );
 }

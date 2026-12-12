@@ -14,9 +14,11 @@ import { countFittingSticks } from '@/advice-engine/liveCount';
 import { z } from 'zod';
 import { getAdvice } from '@/advice-engine/engine';
 import type { AdviceResult } from '@/advice-engine/types';
+import type { AdviceOffers } from '@/catalog/offers/sort';
+import { offersForAdvice } from '@/catalog/offers/forAdvice';
 
 export type GetAdviceActionResult =
-  | { status: 'success'; advice: AdviceResult }
+  | { status: 'success'; advice: AdviceResult; offers: AdviceOffers }
   | { status: 'error'; message: string; invalidQuestionIds: string[] };
 
 /** The answers the live count reads; anything else is ignored. */
@@ -61,7 +63,8 @@ export async function getAdviceAction(
       : '',
   });
 
-  return { status: 'success', advice };
+  // The shops are looked up here too, so the feeds stay on the server (code review 2026-12-12).
+  return { status: 'success', advice, offers: offersForAdvice(advice) };
 }
 
 /**

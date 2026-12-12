@@ -1,7 +1,7 @@
 import { productPath } from '@/catalog/paths';
 import Link from 'next/link';
 import type { Product } from '@/catalog/types';
-import { OfferSummary } from '@/components/offers/WhereToBuy';
+import { OfferSummary } from '@/components/offers/OfferSummary';
 import { ProductImage } from './ProductImage';
 import { ProductProsAndCons } from './ProductProsAndCons';
 import { ProductFacts } from './ProductFacts';
