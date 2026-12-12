@@ -33,6 +33,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Welke dag?
+        id: day
+        run: echo "wednesday=$([ "$(date -u +%u)" = 3 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       # The same steps, in the same order, as passa-sync.yml (each later shop skips what an
       # earlier one imported). Every step may fail on its own: its files then stay as on main
@@ -50,7 +53,11 @@ jobs:
         env:
           AWIN_PLUTOSPORT_FEED_URL: ${{ secrets.AWIN_PLUTOSPORT_FEED_URL }}
         run: npm run --silent shoes:import -- "$RUNNER_TEMP/shoes.md"
+      # HockeyCity and Jumbo Sports: their product pages are read one a second, so only on Wednesday (and by hand),
+      # as often as the weekly sync did when the owner allowed it (decision log 2026-11-03 and 2026-12-01). On the
+      # other nights their files stay as on main and the build keeps those prices.
       - name: HockeyCity
+        if: github.event_name == 'workflow_dispatch' || steps.day.outputs.wednesday == 'true'
         continue-on-error: true
         run: npm run --silent hockeycity:feed -- "$RUNNER_TEMP/hockeycity.md" --write
       - name: Daka
@@ -62,8 +69,8 @@ jobs:
         env:
           ODYSSEY_FEED_URL: ${{ secrets.ODYSSEY_FEED_URL }}
         run: npm run --silent decathlon:feed -- "$RUNNER_TEMP/decathlon.md" --write
-      # Reads the shop's product pages one a second for lengths and shoe sizes.
       - name: Jumbo Sports
+        if: github.event_name == 'workflow_dispatch' || steps.day.outputs.wednesday == 'true'
         continue-on-error: true
         run: npm run --silent jumbo:feed -- "$RUNNER_TEMP/jumbosports.md" --write
       - name: bol.com
