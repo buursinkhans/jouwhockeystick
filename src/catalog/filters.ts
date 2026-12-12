@@ -83,6 +83,9 @@ export function parseCatalogFilters(
   };
 }
 
+/** The query keys the stick filters read (src/lib/filterRoutes.ts routes them to the dynamic view). */
+export const CATALOG_FILTER_KEYS = Object.keys(filterSchema.shape);
+
 /** True when the address has no filter field at all (not even an empty "Alle ..."): the form has not been used. */
 export const isUntouched = (params: Record<string, string | string[] | undefined>) =>
   Object.keys(filterSchema.shape).every((key) => params[key] === undefined);

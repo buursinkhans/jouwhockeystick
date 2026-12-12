@@ -4646,3 +4646,13 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Budget aanpassen** is een bewuste keuze in een PR, met reden in deze log.
 
 **Betrokken bestanden:** `src/perf/budget.ts` (+ test), `scripts/bundle-budget.ts`, `package.json`, `.github/workflows/ci.yml`.
+
+## 2026-12-12: catalogpagina's statisch, filters via een aparte route
+
+**Aanleiding (technisch advies 2026-12-12, punt 1).** `/sticks`, `/zaalsticks`, `/hockeyschoenen` en de schoenmerkpagina's lazen de filters uit het adres en werden daardoor bij elk bezoek opnieuw op de server opgebouwd. Live gemeten op 12-12: 0,5 tot 1,3 s per verzoek (cache-status `fwd=bypass`), tegen 0,26 s voor statische pagina's. De Technical SEO-agent mat 5,4 s voor `/zaalsticks`, de pagina die in Google het hardst zakt.
+
+**Besluit.** Zonder filter in het adres is elke pagina statisch: gebouwd bij de deploy, elke dag opnieuw (`revalidate` 1 dag, zoals de homepage) en geserveerd vanuit de CDN. Met een filter stuurt een rewrite (`beforeFiles`, `src/lib/filterRoutes.ts`) hetzelfde adres naar de dynamische route `…/gefilterd`, die dezelfde weergave met de filters toont. Het adres in de browser en voor Google blijft gelijk, de canonical ook. Een direct bezoek aan `…/gefilterd` gaat met een 308 naar het openbare adres. Omdat de CDN van Netlify de querystring standaard niet in de cachesleutel neemt (de preview toonde bij elke keuze de pagina zonder filter), krijgen deze pagina's `Netlify-Vary: query=<filtersleutels>`: één kopie per filterkeuze, en `utm_*` deelt de gewone kopie. Verder ziet de router in de browser achter een filteradres de statische pagina en haalt die zonder de query op. Een klik op een filterlink (`FilterLinkNavigation` in de layout) en een gekozen zoekresultaat openen zo'n adres daarom als gewone paginalading (`needsFullNavigation`); het filterformulier deed dat al. Andere parameters (zoals `utm_source`) krijgen de statische pagina. De inhoud van de pagina's is ongewijzigd: de code staat nu in `SticksView.tsx`, `ZaalsticksView.tsx`, `HockeyschoenenView.tsx` en `ShoeBrandView.tsx`. Een test bewaakt dat de lijst met filtersleutels gelijk loopt met de filters.
+
+**Niet gewijzigd.** `netlify.toml`, de dagelijkse build en de publicatieworkflow. De dagelijkse herbouw van een pagina is geen deploy en kost geen buildminuten.
+
+**Betrokken bestanden:** `next.config.ts`, `src/lib/filterRoutes.ts` (+ test), `src/catalog/filters.ts`, `src/app/{sticks,zaalsticks,hockeyschoenen,hockeyschoenen/merk/[merk]}/page.tsx` en hun `gefilterd/page.tsx` en `*View.tsx`, tests die de pagina's renderen.

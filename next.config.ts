@@ -5,6 +5,7 @@ import {
   POSTHOG_PROXY_PATH,
 } from './src/lib/analytics/posthog';
 import { contentSecurityPolicy } from './src/security/csp';
+import { filterRedirects, filterRewrites, filterVaryHeaders } from './src/lib/filterRoutes';
 
 /**
  * Security headers for every page. The Content-Security-Policy is enforced
@@ -39,23 +40,28 @@ const nextConfig: NextConfig = {
   // they are, so PostHog still gets the visitor's IP from X-Forwarded-For,
   // which its cookieless mode needs to count unique visitors per day.
   async rewrites() {
-    return [
-      {
-        source: `${POSTHOG_PROXY_PATH}/static/:path*`,
-        destination: `${POSTHOG_ASSETS_ORIGIN}/static/:path*`,
-      },
-      {
-        source: `${POSTHOG_PROXY_PATH}/array/:path*`,
-        destination: `${POSTHOG_ASSETS_ORIGIN}/array/:path*`,
-      },
-      {
-        source: `${POSTHOG_PROXY_PATH}/:path*`,
-        destination: `${POSTHOG_INGEST_ORIGIN}/:path*`,
-      },
-    ];
+    return {
+      // Before the pages: a catalog address with a filter goes to its dynamic
+      // view; without one, the static page answers (src/lib/filterRoutes.ts).
+      beforeFiles: filterRewrites(),
+      afterFiles: [
+        {
+          source: `${POSTHOG_PROXY_PATH}/static/:path*`,
+          destination: `${POSTHOG_ASSETS_ORIGIN}/static/:path*`,
+        },
+        {
+          source: `${POSTHOG_PROXY_PATH}/array/:path*`,
+          destination: `${POSTHOG_ASSETS_ORIGIN}/array/:path*`,
+        },
+        {
+          source: `${POSTHOG_PROXY_PATH}/:path*`,
+          destination: `${POSTHOG_INGEST_ORIGIN}/:path*`,
+        },
+      ],
+    };
   },
   async headers() {
-    return [{ source: '/:path*', headers: SECURITY_HEADERS }];
+    return [{ source: '/:path*', headers: SECURITY_HEADERS }, ...filterVaryHeaders()];
   },
   images: {
     // Instagram post images (see src/lib/instagram.ts), served through the
@@ -67,6 +73,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...filterRedirects(),
       // What Next.js did by itself before skipTrailingSlashRedirect: one URL
       // per page, "/kennis/" → "/kennis". Not for the PostHog proxy path.
       {

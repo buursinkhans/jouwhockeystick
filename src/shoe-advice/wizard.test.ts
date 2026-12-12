@@ -135,7 +135,7 @@ describe('the outcome page', () => {
     const urls = sitemap().map((e) => e.url);
     expect(urls).toContain(`${SITE_URL}/hockeyschoenen/wijzer`);
     expect(urls).not.toContain(`${SITE_URL}${SHOE_SHARE_PATH}`);
-    expect(readFileSync('src/app/hockeyschoenen/page.tsx', 'utf8')).toContain('href="/hockeyschoenen/wijzer"');
+    expect(readFileSync('src/app/hockeyschoenen/HockeyschoenenView.tsx', 'utf8')).toContain('href="/hockeyschoenen/wijzer"');
   });
 });
 

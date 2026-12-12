@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { getImportedShoes, shoePath } from '@/catalog/shoes';
 import { getShoeBrands, shoeBrandPath } from '@/catalog/shoes/brands';
 import { generateMetadata as modelMetadata } from '@/app/hockeyschoenen/[slug]/page';
-import ShoeBrandPage, { dynamicParams, generateMetadata, generateStaticParams } from './page';
+import ShoeBrandPage from './ShoeBrandView';
+import { dynamicParams, generateMetadata, generateStaticParams } from './page';
 
 // Brand pages (decision log 2026-12-04).
 const render = async (merk: string, query: Record<string, string> = {}) =>
