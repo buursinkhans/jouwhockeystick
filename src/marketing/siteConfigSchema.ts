@@ -94,6 +94,8 @@ export const siteConfigSchema = z
     ritme: z.object({ posts: z.number().int().min(0), videos: z.number().int().min(0), postdagen: z.array(weekday), videodagen: z.array(weekday) }),
     tijden: z.record(z.string(), time),
     metricool: z.object({ merk: z.string().regex(/^\d+$/), tijdzone: z.string(), maandlimiet: z.number().int().positive() }),
+    /** Pinterest via Metricool (owner decision 2026-12-12): the board's numeric id or exact name; empty = off (video/studio/social-pin.mjs). */
+    pinterest: z.object({ bord: z.string().max(120) }).optional(),
     pijlers: z.array(z.object({ id, naam: z.string() })).min(1),
     series: z.array(z.object({ id, naam: z.string(), label: z.string().optional() })),
     partnerlinkZin: z.string().min(10),
