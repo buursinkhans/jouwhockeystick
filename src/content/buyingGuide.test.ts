@@ -141,6 +141,10 @@ describe('No second page for "welke hockeystick kopen" (2026-11-14)', () => {
     const text = JSON.stringify(blogPost.sections);
     expect(text).toContain('](/kennis/hoe-kies-je-de-juiste-hockeystick)');
     expect(text).toContain('](/stickwijzer)');
+    // Owner's decision 2026-12-12: the intro ends with one sentence that sends
+    // readers who still have to choose to the guide; still within 80 words.
+    expect(blogPost.intro).toContain('](/kennis/hoe-kies-je-de-juiste-hockeystick)');
+    expect(plainText(blogPost.intro).split(/\s+/).length).toBeLessThanOrEqual(80);
     // The choosing sections went to the guide.
     for (const gone of ['Carbon en kromming', 'Wat betekent bow', 'Begin bij jouw spel']) {
       expect(blogPost.sections.map((s) => s.heading).join(' ')).not.toContain(gone);
