@@ -10,7 +10,7 @@ De zoekvraag "welke hockeystick kopen" stond bij de nulmeting op 10 vertoningen,
 
 | Onderdeel | Keuze |
 |---|---|
-| Plek in het ritme | De post van dinsdag en de video van woensdag: 1 post en 1 video per week, binnen 2 posts en 2 video's (besluit eigenaar 2026-11-15). Er komen geen extra Metricool-posts bij. |
+| Plek in het ritme | De post van dinsdag en de video van woensdag: 1 post en 1 video per week, binnen 1 post en 3 video's (besluit eigenaar 2026-11-15, ritme 2026-12-12). Er komen geen extra Metricool-posts bij. |
 | Indeling | Een contentlijn boven de vier pijlers. Elk subthema hangt aan één pijler (besluit eigenaar 2026-11-15). |
 | Methode | De Jouwhockeystick-methode zoals de site die uitlegt: speler, stick, maat (`src/content/methode.ts`). De volgorde uit de masterprompt (maat, ontwikkelfase, speelstijl, materiaal, budget) staat onder de drie delen: ontwikkelfase, speelstijl en budget vallen onder speler, materiaal en stickgevoel onder stick, en de lengte is maat. |
 | Seizoen | Startwaarden per omgeving (zaal, veld, algemeen), zie de tabel hieronder. |
@@ -113,5 +113,5 @@ Met de huidige aantallen zegt een week weinig. Conclusies per subthema pas vanaf
 ## Open punten
 
 - **17 november staat nog niet in Metricool.** `20261117-low-of-mid-bow` is op 13 november goedgekeurd, maar Metricool heeft er op 15 november geen post voor en er staat geen fout bij. Kijk in de studio of de statusregel oranje is, en zo nodig in de log van `social-render.yml`.
-- **Metricool-tegoed.** Het ritme blijft 2 posts en 2 video's, ongeveer 8 Metricool-posts per week. Het gratis plan houdt op bij 20 per maand.
+- **Metricool-tegoed.** Sinds 2026-12-12 is het ritme 1 post en 3 video's, ongeveer 13 Metricool-posts per week (een video gaat naar Reels, Shorts en TikTok, op woensdag ook YouTube). Het betaalde plan heeft geen vaste grens; onze eigen grens is 100 per maand (`src/marketing/metricoolBudget.ts`).
 - **Een nieuwe zaalpagina** geeft de lijn in de winter meer ruimte (zie hierboven).

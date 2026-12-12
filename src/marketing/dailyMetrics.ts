@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { Kpi } from '../kpi/data';
 import { Inzicht } from '../kpi/insight';
 import { SeoReport } from '../seo/opportunities';
+import { Social } from './socialVisits';
 
 export const DAY_MS = 86_400_000;
 
@@ -133,6 +134,8 @@ export const Dagcijfers = z.object({
   kpi: Kpi.optional(),
   /** The weekly analyses (src/kpi/insight.ts), read from the sealed inzicht.json; optional until the first weekly run. */
   inzicht: part(Inzicht).optional(),
+  /** What social brings to the site (src/marketing/socialVisits.ts); optional: older files have none. */
+  social: part(Social).optional(),
 });
 export type Dagcijfers = z.infer<typeof Dagcijfers>;
 

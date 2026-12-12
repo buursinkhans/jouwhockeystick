@@ -47,7 +47,7 @@ Feedback van de eigenaar volg je binnen deze regels. Feedback die ertegen ingaat
 
 ## 7. Planning
 
-- **Ritme:** 2 posts en 2 video's per week, rond 19:30 (besluit eigenaar 2026-11-10; `ritme` in `marketing/sites/jouwhockeystick.json`). **Dinsdag = Kiezen of Bewaren**, om en om (lengte, bow, budget, beginners; of een tabel, checklist of veelgemaakte fouten: posts die mensen opslaan en delen). **Donderdag = Zaal** van oktober t/m februari, daarbuiten **Veld**. Video's op **woensdag** (kennis) en **vrijdag** (lijstje of algemene hockey); zie `docs/video.md` §7.
+- **Ritme:** 1 post en 3 video's per week, rond 19:30 (besluit eigenaar 2026-12-12, was 2 en 2; `ritme` in `marketing/sites/jouwhockeystick.json`). Reels bereiken de meeste mensen die ons nog niet volgen, dus video's gaan voor. **Dinsdag = post, Kiezen of Bewaren**, om en om (lengte, bow, budget, beginners; of een tabel, checklist of veelgemaakte fouten: posts die mensen opslaan en delen). Video's op **woensdag** (kennis), **donderdag** (**Zaal** van oktober t/m februari, daarbuiten **Veld**) en **vrijdag** (lijstje of algemene hockey); zie `docs/video.md` §7.
 - **Contentlijn "Welke hockeystick kopen?":** de dinsdagpost en de woensdagvideo horen bij deze lijn, met een subthema per week (`docs/marketing/merkplatform.md`, "Contentlijnen"). De lijn telt binnen het ritme, niet erbovenop.
 - **Twee weken vooruit:** elke vrijdag vult de Social-planner de lege dagen van de komende 14 dagen, posts en video's. Bestaande posts blijven staan.
 - **Kwartaalplan:** de planner houdt een plan van 3 maanden bij, per week een thema en focus, afgestemd op het seizoen (zaal vóór december, Sinterklaas en kerst als cadeaumoment, start veldseizoen in maart). Ontbreekt een pagina voor een thema, dan staat dat in het plan als idee voor een content-brief; er komt dan geen post over.
@@ -59,13 +59,14 @@ Feedback van de eigenaar volg je binnen deze regels. Feedback die ertegen ingaat
 Doel: organisch groeien bij ouders van jeugdspelers, (volwassen) beginners en clubs. Geen advertenties.
 
 1. **Posts die mensen opslaan en delen** (lengtetabel, checklists, fouten) zijn de motor: die bereiken mensen die ons nog niet volgen. Elke week minstens één.
-2. **Reels** bereiken het meest buiten de eigen volgers. Begin klein: een schermopname van de stickwijzer (30 seconden) of een slide-carrousel als korte video. Hooguit één per week naast de posts.
+2. **Reels** bereiken het meest buiten de eigen volgers (Metricool, 12 november t/m 11 december 2026: gemiddeld ongeveer 110 weergaven per Reel, feedposts veel minder). Daarom drie video's en één post per week (besluit eigenaar 2026-12-12).
 3. **Clubs zijn de grootste hefboom.** Clubs taggen waar het past (alleen met hun toestemming of op hun eigen openbare content), en een samenwerkingspost (*collab*) aanbieden rond de gratis clubpagina. Pas na het sein van de eigenaar, net als de club-outreach.
 4. **Gesprek:** reageer binnen een dag op elke reactie en elk bericht. Stories met een poll of vraagsticker ("welke lengte denk je dat bij 1,40 m past?"). Vragen die vaak terugkomen worden een post of een content-brief.
 5. **Vindbaarheid:** zoekwoorden in naam, bio en onderschrift (Instagram doorzoekt onderschriften), 5–10 relevante hashtags, alt-tekst bij elke slide.
 6. **Kruisbestuiving:** elke post ook op Facebook (Meta Business Suite); later dezelfde beelden op Pinterest. Op de site een "Volg ons"-link (aparte PR, op verzoek van de eigenaar).
 7. **Community:** feedback ophalen via story-vragen en een volglijst van clubaccounts doet de community-agent; zie `docs/instagram-community.md`.
-8. **Meten:** elke maand volgers, bereik, opslagen, delen, profielbezoeken en klikken op de bio-link (UTM in PostHog). Na 4 weken een realistisch doel zetten op basis van die cijfers, geen verzonnen doelen vooraf.
+8. **Meten:** elke maand volgers, bereik, opslagen, delen, profielbezoeken en klikken op de bio-link (UTM in PostHog). Na 4 weken een realistisch doel zetten op basis van die cijfers, geen verzonnen doelen vooraf. Wat social op de site oplevert (bezoekers, stickwijzer-starts en winkelklikken per kanaal en per post) staat in de Marketingstudio, tabblad Social, Cijfers; zie `docs/marketing/dagbericht.md`. Instagram zet zelf `utm_source=ig` op de bio-link; de rapporten tellen dat als Instagram.
+9. **Verspreiden gaat voor maken:** bij zo weinig volgers bereikt ook een goede post bijna niemand. De eigenaar reageert dagelijks een kwartier bij hockeyaccounts (zie `docs/instagram-community.md`, volglijst); samenwerkingsposts met clubs pas na het sein voor de club-outreach.
 
 ## 9. TikTok (test tot eind januari 2027)
 
