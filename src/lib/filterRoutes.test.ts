@@ -1,0 +1,46 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { CATALOG_FILTER_KEYS } from '@/catalog/filters';
+import { FILTERED_PAGES, FILTERED_SEGMENT, SHOE_FILTER_KEYS, STICK_FILTER_KEYS, filterRedirects, filterRewrites } from './filterRoutes';
+
+// Static landing pages, dynamic filtered views (decision log 2026-12-12).
+describe('filter routes', () => {
+  it('route every stick filter key and the page number', () => {
+    expect([...STICK_FILTER_KEYS].sort()).toEqual([...CATALOG_FILTER_KEYS, 'pagina'].sort());
+  });
+
+  it('route every key the shoe choices read', () => {
+    const source = readFileSync('src/catalog/shoes/brands.ts', 'utf8');
+    const parser = source.slice(source.indexOf('export function parseShoeFilters'), source.indexOf('/** The query string of a set of choices'));
+    const read = [...parser.matchAll(/one\('([a-z]+)'\)/g)].map((m) => m[1]);
+    expect([...SHOE_FILTER_KEYS].sort()).toEqual([...new Set(read)].sort());
+  });
+
+  it('send any one filter key to the dynamic view under the same page', () => {
+    const rewrites = filterRewrites();
+    expect(rewrites).toContainEqual({ source: '/zaalsticks', has: [{ type: 'query', key: 'lengte' }], destination: `/zaalsticks/${FILTERED_SEGMENT}` });
+    expect(rewrites).toContainEqual({ source: '/hockeyschoenen/merk/:merk', has: [{ type: 'query', key: 'type' }], destination: `/hockeyschoenen/merk/:merk/${FILTERED_SEGMENT}` });
+    expect(rewrites.every((r) => r.has.length === 1)).toBe(true);
+    expect(rewrites).toHaveLength(FILTERED_PAGES.reduce((n, p) => n + p.keys.length, 0));
+  });
+
+  it('have a static page without searchParams and a filtered page for each source', () => {
+    for (const { source } of FILTERED_PAGES) {
+      const dir = `src/app${source.replace(':merk', '[merk]')}`;
+      const page = readFileSync(`${dir}/page.tsx`, 'utf8');
+      expect(page, dir).toContain('export const revalidate = 86400;');
+      expect(page, dir).not.toMatch(/searchParams\s*}/);
+      expect(existsSync(`${dir}/${FILTERED_SEGMENT}/page.tsx`), dir).toBe(true);
+    }
+  });
+
+  it('are wired into next.config.ts before the pages', () => {
+    const config = readFileSync('next.config.ts', 'utf8');
+    expect(config).toContain('beforeFiles: filterRewrites()');
+    expect(config).toContain('...filterRedirects()');
+  });
+
+  it('send a direct visit to the internal address to the public page', () => {
+    expect(filterRedirects()).toContainEqual({ source: `/sticks/${FILTERED_SEGMENT}`, destination: '/sticks', permanent: true });
+  });
+});
