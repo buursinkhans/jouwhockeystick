@@ -1296,7 +1296,7 @@
     "gebruikt": 37,
     "grens": 100
   },
-  "wijziging": "7a23e0d5-94e1-4a89-b92f-42f787953a88",
+  "wijziging": "ee87284f-500e-4b9d-a98b-d61f64de49c3",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2070,63 +2070,52 @@
     }
   },
   "onderzoek": {
-    "week": 49,
-    "issue": 360,
+    "week": 50,
+    "issue": 431,
     "voorstellen": [
+      {
+        "id": "brabo-ogeez-junior-indoor",
+        "onderwerp": "Brabo O'Geez junior zaalstick in de catalogus",
+        "pagina": "/sticks/brabo-ogeez-pink-aqua-junior-indoor",
+        "vorm": "beeld",
+        "serie": "nieuw",
+        "punten": 4,
+        "redenen": [
+          "Er is vraag: stickpagina 31 vertoningen, was 0 (Search Console #11).",
+          "Het past nu: Zaalseizoen.",
+          "Er is een pagina: /sticks/brabo-ogeez-pink-aqua-junior-indoor.",
+          "De pagina had nog geen post.",
+          "Nieuw in de catalogus: hooguit één per week, de planner kiest."
+        ]
+      },
       {
         "id": "grays-6i-dynabow-indoor",
         "onderwerp": "Grays 6i Dynabow Indoor in de catalogus",
         "pagina": "/sticks/grays-6i-dynabow-indoor",
         "vorm": "beeld",
-        "serie": "zaal",
+        "serie": "nieuw",
         "punten": 4,
         "redenen": [
           "Er is vraag: 'grays zaalstick' 19 vertoningen op positie 8,9; pagina 66 vertoningen, was 3 (Search Console #11).",
           "Het past nu: Zaalseizoen.",
           "Er is een pagina: /sticks/grays-6i-dynabow-indoor.",
-          "De pagina had nog geen post."
+          "De pagina had nog geen post.",
+          "Nieuw in de catalogus: hooguit één per week, de planner kiest."
         ]
       },
       {
-        "id": "hockeyschoenen-kiezen",
-        "onderwerp": "Hockeyschoenen kiezen: begin bij veld of zaal en de pasvorm",
-        "pagina": "/kennis/welke-hockeyschoenen-heb-je-nodig",
-        "vorm": "carrousel",
-        "serie": null,
+        "id": "grays-jb3xi-jumbow-indoor",
+        "onderwerp": "Grays JB3Xi Jumbow Indoor in de catalogus",
+        "pagina": "/sticks/grays-jb3xi-jumbow-indoor",
+        "vorm": "beeld",
+        "serie": "nieuw",
         "punten": 4,
         "redenen": [
-          "Er is vraag: 'hoe kies je hockeyschoenen' 9 vertoningen (nieuw zoekwoord) (Search Console #11).",
-          "Het past nu: Kerst.",
-          "Er is een pagina: /kennis/welke-hockeyschoenen-heb-je-nodig.",
-          "De pagina had nog geen post."
-        ]
-      },
-      {
-        "id": "stickmaat-stickwijzer",
-        "onderwerp": "Jouw stickmaat in twee minuten met de stickwijzer",
-        "pagina": "/stickwijzer",
-        "vorm": "video",
-        "serie": "maatje",
-        "punten": 4,
-        "redenen": [
-          "Er is vraag: 'kies je een hockeystick voor een lind van 105cm onder 40 euro': 1 vertoning, was 0 (Bing-rapport 2026-W48).",
-          "Het past nu: Kerst.",
-          "Er is een pagina: /stickwijzer.",
-          "De pagina had nog geen post."
-        ]
-      },
-      {
-        "id": "maattabel-voor-je-club",
-        "onderwerp": "Maattabel voor je club: stickmaat per lichaamslengte",
-        "pagina": "/clubs",
-        "vorm": "carrousel",
-        "serie": "maatje",
-        "punten": 4,
-        "redenen": [
-          "Er is vraag: 'hockeystick maat kind' 32 en 'hockeystick maat tabel' 29 vertoningen voor /clubs (nieuwe zoekwoorden) (Search Console #11).",
-          "Het past nu: Kerst.",
-          "Er is een pagina: /clubs.",
-          "De pagina had nog geen post."
+          "Er is vraag: stickpagina 60 vertoningen, was 11 (Search Console #11).",
+          "Het past nu: Zaalseizoen.",
+          "Er is een pagina: /sticks/grays-jb3xi-jumbow-indoor.",
+          "De pagina had nog geen post.",
+          "Nieuw in de catalogus: hooguit één per week, de planner kiest."
         ]
       },
       {
@@ -2134,31 +2123,29 @@
         "onderwerp": "Scoop Indoor Mid Bow 20% carbon in de catalogus",
         "pagina": "/sticks/scoop-indoor-mid-bow-20-carbon",
         "vorm": "beeld",
-        "serie": "zaal",
+        "serie": "nieuw",
         "punten": 4,
         "redenen": [
-          "Er is vraag: stickpagina 50 vertoningen, was 2, en 3 kliks (Search Console #11).",
+          "Er is vraag: stickpagina 60 vertoningen, was 6, en 3 kliks (Search Console #11).",
           "Het past nu: Zaalseizoen.",
           "Er is een pagina: /sticks/scoop-indoor-mid-bow-20-carbon.",
-          "De pagina had nog geen post."
+          "De pagina had nog geen post.",
+          "Nieuw in de catalogus: hooguit één per week, de planner kiest."
         ]
       },
       {
-        "id": "stick-als-kerstcadeau",
-        "onderwerp": "Stick als kerstcadeau: eerst de maat",
-        "pagina": "/kennis/hockeystick-cadeau",
+        "id": "zaalstick-zelfde-lengte",
+        "onderwerp": "Veldstick of zaalstick: is de lengte hetzelfde?",
+        "pagina": "/kennis/veldstick-zaalhockey",
         "vorm": "carrousel",
-        "serie": null,
+        "serie": "zaal",
         "punten": 4,
         "redenen": [
-          "Er is vraag: 'hockeystick maat kind' 18 vertoningen op de cadeaupagina (nieuw zoekwoord) (Search Console #11).",
-          "Het past nu: Kerst.",
-          "Er is een pagina: /kennis/hockeystick-cadeau.",
-          "De pagina had nog geen post.",
-          "Contentlijn Welke hockeystick kopen, subthema Kinderen (stap speler): had de laatste 14 dagen geen item; nieuwe invalshoek: de cadeaupagina, die nog geen post had. Voor de dinsdagpost van 22 december."
-        ],
-        "contentlijn": "welke-hockeystick-kopen",
-        "subthema": "kinderen"
+          "Er is vraag: 'is zaalhockeystick zelfde lengte': 1 vertoning, was 0 (Bing-rapport 2026-W49).",
+          "Het past nu: Zaalseizoen.",
+          "Er is een pagina: /kennis/veldstick-zaalhockey.",
+          "De pagina had 6 weken geen post."
+        ]
       },
       {
         "id": "zaalhockeyschoenen",
@@ -2168,62 +2155,81 @@
         "serie": "zaal",
         "punten": 4,
         "redenen": [
-          "Er is vraag: 'zaalhockeyschoenen' 25 vertoningen (nieuw zoekwoord); /hockeyschoenen 8 weergaven, was 0 (Conversie-rapport #54) (Search Console #11).",
+          "Er is vraag: winkelkliks vanaf schoenpagina's 4, was 2 (Conversie-rapport #54).",
           "Het past nu: Zaalseizoen.",
           "Er is een pagina: /hockeyschoenen.",
           "De pagina had nog geen post."
         ]
       },
       {
-        "id": "lengtetabel-junior",
-        "onderwerp": "De lengtetabel: welke maat past bij welke lichaamslengte",
-        "pagina": "/kennis/hockeystick-lengte-tabel",
-        "vorm": "beeld",
-        "serie": "maatje",
-        "punten": 3,
+        "id": "zaalstick-budget-verschil",
+        "onderwerp": "Zaalstick op budget: waar zit het verschil",
+        "pagina": "/kennis/zaalstick-budget",
+        "vorm": "carrousel",
+        "serie": "zaal",
+        "punten": 4,
         "redenen": [
-          "Er is vraag: lengtetabel 10 weergaven, was 2 (Conversie-rapport #54).",
-          "Het past nu: Kerst.",
-          "Er is een pagina: /kennis/hockeystick-lengte-tabel.",
-          "Let op: de pagina had op 25 november een post; pas vanaf 6 januari weer aan de beurt."
-        ]
+          "Er is vraag: 'verschil veldhockey zaalhockey stick' 9 vertoningen; pagina 3 weergaven, was 1 (Conversie-rapport #54) (Search Console #11).",
+          "Het past nu: Zaalseizoen.",
+          "Er is een pagina: /kennis/zaalstick-budget.",
+          "De pagina had 6 weken geen post.",
+          "Contentlijn Welke hockeystick kopen, subthema Budget (stap speler), omgeving zaal: nieuwe invalshoek, want het laatste budget-item (2 december) ging over veldsticks op /kennis/wat-kost-een-hockeystick. Voor de dinsdagpost van 5 januari."
+        ],
+        "contentlijn": "welke-hockeystick-kopen",
+        "subthema": "budget"
       },
       {
-        "id": "eerste-stick-kind",
-        "onderwerp": "Eerste stick voor je kind: waar let je op",
-        "pagina": "/kennis/hockeystick-kinderen-en-beginners",
+        "id": "zaalstick-kind-letten",
+        "onderwerp": "Zaalstick voor een kind: waar let je op",
+        "pagina": "/kennis/zaalstick-voor-kinderen",
         "vorm": "carrousel",
+        "serie": "zaal",
+        "punten": 4,
+        "redenen": [
+          "Er is vraag: 'zaalstick' 32 vertoningen op positie 9,4 en 'zaalhockey stick kind' 11 vertoningen op positie 8,1 (Search Console #11).",
+          "Het past nu: Zaalseizoen.",
+          "Er is een pagina: /kennis/zaalstick-voor-kinderen.",
+          "De pagina had 6 weken geen post.",
+          "Contentlijn Welke hockeystick kopen, subthema Kinderen (stap speler), omgeving zaal: de laatste 14 dagen geen item. Nieuwe invalshoek: de zoekvraag 'zaalstick' voor kinderen; de pagina had sinds 26 november geen post."
+        ],
+        "contentlijn": "welke-hockeystick-kopen",
+        "subthema": "kinderen"
+      },
+      {
+        "id": "eerste-stick-kind-6",
+        "onderwerp": "Eerste stick voor een kind van 6",
+        "pagina": "/kennis/hockeystick-kinderen-en-beginners",
+        "vorm": "video",
         "serie": "eerste-stick",
         "punten": 3,
         "redenen": [
-          "Er is vraag: 'hockey strick beginnen kind welke merken' 12 vertoningen op positie 5,0 (Search Console #11).",
-          "Het past nu: Kerst.",
+          "Er is vraag: 'hockeystick kopen kind 6 jaar beginner maat': 1 vertoning, was 0 (Bing-rapport 2026-W49).",
           "Er is een pagina: /kennis/hockeystick-kinderen-en-beginners.",
-          "Let op: de pagina had op 20 november een video; pas vanaf 1 januari weer aan de beurt."
+          "De pagina had 6 weken geen post."
         ]
       },
       {
-        "id": "carbon-procent-test",
-        "onderwerp": "Hoeveel procent carbon heb je nodig (test hooktype: A vraag op wo 16 dec, B getal op wo 23 dec, 19:30)",
+        "id": "carbon-zaal-test",
+        "onderwerp": "Hoeveel carbon heb je nodig in de zaal?",
         "pagina": "/kennis/meer-carbon-hockeystick-beter",
         "vorm": "video",
         "serie": null,
         "punten": 3,
         "redenen": [
-          "Er is vraag: 'hoevvel procent carbon is fijn in een stic': 1 vertoning, was 0; ook 'hoe geven hockeymerken aan hoeveel carbon er in een stick zit': 1, was 0 (Bing-rapport 2026-W48).",
+          "Er is vraag: 'hoeveel carbon hockeystick': 1 vertoning, was 0; 'is 70% carbon in een zaalstick veel': 1 vertoning, was 0 (Bing-rapport 2026-W49).",
           "Er is een pagina: /kennis/meer-carbon-hockeystick-beter.",
           "De pagina had nog geen post.",
-          "Contentlijn Welke hockeystick kopen, subthema Carbon (stap stick): laatste item 18 november over de zaal; nieuwe invalshoek: veld en de vraag naar het percentage.",
-          "Gepaarde test: zelfde onderwerp, dag en tijd, alleen het hooktype anders (gecontroleerd met marketing:research paar)."
+          "Contentlijn Welke hockeystick kopen, subthema Carbon (stap stick): de laatste 14 dagen geen item. Nieuwe invalshoek: de eigen carbonpagina had nog nooit een post (de video van 18 november ging naar /kennis/zaalstick-voor-kinderen). Voor de woensdagvideo's van 30 december en 6 januari.",
+          "Testvoorstel (hooktype): hetzelfde onderwerp twee keer, op woensdag 30 december om 19:30 met een vraag-hook en op woensdag 6 januari om 19:30 met een getal-hook. Alleen de hook verschilt; het paar is eerlijk volgens de controle."
         ],
         "contentlijn": "welke-hockeystick-kopen",
         "subthema": "carbon",
         "paar": {
           "vraag": "hook",
           "a": {
-            "id": "carbon-procent-a",
-            "onderwerp": "Hoeveel procent carbon heb je nodig",
-            "datum": "2026-12-16",
+            "id": "carbon-zaal-a",
+            "onderwerp": "Hoeveel carbon heb je nodig in de zaal?",
+            "datum": "2026-12-30",
             "tijd": "19:30",
             "labels": {
               "hook": "vraag",
@@ -2236,9 +2242,9 @@
             }
           },
           "b": {
-            "id": "carbon-procent-b",
-            "onderwerp": "Hoeveel procent carbon heb je nodig",
-            "datum": "2026-12-23",
+            "id": "carbon-zaal-b",
+            "onderwerp": "Hoeveel carbon heb je nodig in de zaal?",
+            "datum": "2027-01-06",
             "tijd": "19:30",
             "labels": {
               "hook": "getal",
@@ -2257,6 +2263,10 @@
       {
         "id": "dag=wo",
         "week": 49
+      },
+      {
+        "id": "soort=kennis",
+        "week": 50
       }
     ],
     "test": null,
