@@ -16,7 +16,7 @@ export const hockeystickKopen: Article = {
   title: 'Een hockeystick uitproberen voor je koopt: de test in vijf stappen',
   seoTitle: 'Hockeystick uitproberen voor je koopt: test in 5 stappen',
   intro:
-    'Of een stick bij je past, merk je pas als je hem in je handen hebt. Probeer daarom voor je koopt de acties die je in een wedstrijd het vaakst maakt: aannemen, dribbelen, passen, je favoriete actie en iets wat je lastig vindt. Koop je online, controleer dan de maat met een stick in je handen en kijk vooraf hoe retourneren gaat.',
+    'Of een stick bij je past, merk je pas als je hem in je handen hebt. Probeer daarom voor je koopt de acties die je in een wedstrijd het vaakst maakt: aannemen, dribbelen, passen, je favoriete actie en iets wat je lastig vindt. Koop je online, controleer dan de maat met een stick in je handen en kijk vooraf hoe retourneren gaat. Weet je nog niet welke stick? Lees dan eerst [welke hockeystick kopen?](/kennis/hoe-kies-je-de-juiste-hockeystick)',
   sections: [
     {
       heading: 'Wat doe je vóór je gaat uitproberen?',
@@ -102,7 +102,7 @@ export const hockeystickKopen: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-10-06',
-  updatedAt: '2026-11-26',
+  updatedAt: '2026-12-12',
   sources: [
     {
       label: 'Intersport: Waar moet je op letten bij de aanschaf van een hockeystick',
