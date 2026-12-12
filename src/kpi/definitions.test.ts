@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   ADVICE_PRODUCT_SHOWN_EVENT,
@@ -59,7 +59,10 @@ describe('commercial KPI definitions (decision log 2026-12-06)', () => {
   });
 
   it('puts the date of the new definition in the decision log, so the two cannot drift apart', () => {
-    const log = readFileSync('docs/decision-log.md', 'utf8');
+    // The current month plus the monthly archive (docs/decision-log/).
+    const log = ['docs/decision-log.md', ...readdirSync('docs/decision-log').map((f) => `docs/decision-log/${f}`)]
+      .map((file) => readFileSync(file, 'utf8'))
+      .join('\n');
     expect(log).toContain(COMPARISON_DEFINITION_FROM);
   });
 
