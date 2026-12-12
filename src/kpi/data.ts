@@ -11,6 +11,7 @@
  * Every session falls on one day, so the daily counts can be added up to any
  * period, and every ratio is computed from those totals.
  */
+import '@/lib/zodSetup';
 import { z } from 'zod';
 import { sourceLabel } from '../analytics-report/conversion';
 import { LIVE_HOSTS, LIVE_VISITORS } from '../analytics-report/hogql';

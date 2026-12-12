@@ -1,3 +1,4 @@
+import '@/lib/zodSetup';
 import { z } from 'zod';
 import { brandSchema } from '@/catalog/types';
 import { suggestRoute } from './route';

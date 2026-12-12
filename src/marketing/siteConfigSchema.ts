@@ -4,6 +4,7 @@
  * file without Zod (siteConfig.ts), because it also runs in a cloud session
  * where npm is not reachable.
  */
+import '@/lib/zodSetup';
 import { z } from 'zod';
 
 const hex = z.string().regex(/^#[0-9A-Fa-f]{6}$/);

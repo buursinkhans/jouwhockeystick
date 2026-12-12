@@ -4617,6 +4617,18 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Betrokken bestanden:** `src/app/stickwijzer/actions.ts`, `src/app/stickwijzer/advies/page.tsx`, `src/catalog/offers/forAdvice.ts`, `src/catalog/offers/sort.ts`, `src/components/offers/WhereToBuy.tsx`, `src/components/offers/OfferSummary.tsx`, `src/advice-engine/adviceLevel.ts`, `src/components/stickwijzer/*`, `src/components/stickwijzer/QuizForm.bundle.test.ts`.
 
+## 2026-12-12: Content-Security-Policy afgedwongen
+
+**Aanleiding (technisch advies 2026-12-12, punt 5).** De volledige CSP stond sinds 2026-11-13 op alleen melden.
+
+**Controle.** Live (ingebouwde browser) en op een lokale productiebuild met Playwright op `/`, `/stickwijzer`, `/sticks`, `/zaalsticks`, `/hockeyschoenen`, `/hockeyschoenen/wijzer`, `/interesse`, `/kennis`, een kennisartikel, `/vergelijk`, `/zoeken`, `/prijsvergelijker` en een stickpagina. De enige melding op elke pagina was `script-src` eval uit Zod 4: Zod test met `new Function('')` of het snelle parsers mag bouwen.
+
+**Besluit.** Zod draait zonder JIT (`config({ jitless: true })` in `src/lib/zodSetup.ts`, als eerste import in elke module met een schema die in de browser kan komen; een test bewaakt dat). Daarna nul meldingen op dezelfde pagina's, ook met de policy afgedwongen. `next.config.ts` zet nu `Content-Security-Policy` met de volledige policy (inclusief `frame-ancestors 'self'`); de report-only-header is weg. Policy zelf ongewijzigd: `unsafe-inline` blijft (Next.js zonder nonce), PostHog via `/p8k`, Simple Analytics, afbeeldingen van elk https-adres. ZAP-regels 10038 en 10055 blijven op IGNORE met bijgewerkte reden.
+
+**Risico.** Een nieuwe externe dienst die niet in `csp.ts` staat, wordt voortaan geblokkeerd. Controleer op de Netlify-preview de stickwijzer, het interesseformulier en de zoekbalk.
+
+**Betrokken bestanden:** `next.config.ts`, `src/security/csp.ts`, `src/security/csp.test.ts`, `src/lib/zodSetup.ts`, modules met Zod-schema's (eerste import), `.zap/rules.tsv`, `docs/beveiliging.md`.
+
 ## 2026-12-12: code uit een pull request draait zonder schrijfrechten
 
 **Aanleiding (code review 2026-12-12).** `social-render.yml` (`contents: write`) en `technical-seo.yml` (`issues: write`, `pull-requests: write`) draaiden bij een pull request de code uit die PR met een token dat kan schrijven. PR's uit een fork krijgen van GitHub al geen schrijftoken; het risico zat bij branches in de eigen repo, vóór de merge door de eigenaar.
