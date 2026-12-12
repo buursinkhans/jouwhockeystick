@@ -1,3 +1,4 @@
+import '@/lib/zodSetup';
 import { z } from 'zod';
 import { CARBON_BAND_IDS, carbonBand, inCarbonBand, type CarbonBandId } from './carbonBands';
 import { BOW_LABELS, EXPERIENCE_LABELS } from './labels';
@@ -81,6 +82,9 @@ export function parseCatalogFilters(
     ...(parsed.budget !== undefined && { budget: parsed.budget }),
   };
 }
+
+/** The query keys the stick filters read (src/lib/filterRoutes.ts routes them to the dynamic view). */
+export const CATALOG_FILTER_KEYS = Object.keys(filterSchema.shape);
 
 /** True when the address has no filter field at all (not even an empty "Alle ..."): the form has not been used. */
 export const isUntouched = (params: Record<string, string | string[] | undefined>) =>

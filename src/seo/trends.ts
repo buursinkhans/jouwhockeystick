@@ -13,6 +13,7 @@
  * - two exports are only comparable through a term that is in both (the anchor,
  *   `hockeystick`); themes of small terms are compared on their pattern, not their size.
  */
+import '@/lib/zodSetup';
 import { z } from 'zod';
 
 /** The anchor of the reference export (owner decision 2026-11-25). */

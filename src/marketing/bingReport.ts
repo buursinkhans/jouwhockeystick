@@ -7,6 +7,7 @@
  * Markdown. Pure: no clock and no network inside. Missing data is shown as
  * "ontbreekt", never as zero.
  */
+import '@/lib/zodSetup';
 import { z } from 'zod';
 
 /** Microsoft JSON date: "/Date(1399100400000)/" or "/Date(1399100400000-0700)/". The number is UTC milliseconds. */

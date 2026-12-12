@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import HockeyschoenenPage, { metadata as overviewMetadata } from '@/app/hockeyschoenen/page';
+import HockeyschoenenPage, { metadata as overviewMetadata } from '@/app/hockeyschoenen/HockeyschoenenView';
 import ShoePage, { generateMetadata, generateStaticParams } from '@/app/hockeyschoenen/[slug]/page';
 import { getIndexedShoeBrands, getShoeBrands, shoeBrandPath } from '@/catalog/shoes/brands';
 import sitemap from '@/app/sitemap';

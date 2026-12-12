@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import SticksPage, { generateMetadata } from '@/app/sticks/page';
+import SticksPage, { generateMetadata } from '@/app/sticks/SticksView';
 import sitemap from '@/app/sitemap';
 import { getFieldProducts } from '@/catalog';
 import { FEED_READ_DATES, getFeedReadDates } from '@/catalog/feedDates';

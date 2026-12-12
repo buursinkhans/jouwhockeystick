@@ -1,4 +1,4 @@
-10038	IGNORE	(Content Security Policy (CSP) Header Not Set / Report-Only: geaccepteerd zolang de volledige CSP alleen meldt; zie next.config.ts en docs/beveiliging.md)
-10055	IGNORE	(CSP-instellingen zoals unsafe-inline: geaccepteerd zolang de CSP report-only is; Next.js zet inline scripts zonder nonce)
+10038	IGNORE	(Content Security Policy (CSP) Header Not Set: de CSP wordt sinds 2026-12-12 afgedwongen; blijft op IGNORE voor bestanden zonder headers zoals robots.txt; zie docs/beveiliging.md)
+10055	IGNORE	(CSP-instellingen zoals unsafe-inline: geaccepteerd; Next.js zet inline scripts zonder nonce en een nonce maakt elke pagina dynamisch)
 10109	IGNORE	(Modern Web Application: alleen informatie, geen risico)
 10049	IGNORE	(Storable and Cacheable Content: alleen informatie; caching regelt Netlify)

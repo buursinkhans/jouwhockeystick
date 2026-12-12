@@ -1,3 +1,4 @@
+import '@/lib/zodSetup';
 import { z } from 'zod';
 import { CATEGORY_WORDS, INTENT_WORDS, QUERY_POSITIONS } from './seoConfig';
 import { classifyBrand, normalizeQuery } from './opportunities';

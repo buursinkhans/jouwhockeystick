@@ -28,3 +28,5 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # Size budget per page and chunk (src/perf/budget.ts, decision log 2026-12-12).
+      - run: npm run perf:budget

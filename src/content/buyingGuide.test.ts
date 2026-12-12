@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import ArticlePage, { generateMetadata as articleMetadata } from '@/app/kennis/[slug]/page';
-import SticksPage, { generateMetadata as sticksMetadata } from '@/app/sticks/page';
+import SticksPage, { generateMetadata as sticksMetadata } from '@/app/sticks/SticksView';
 import { getFieldProducts } from '@/catalog';
 import { plainText } from '@/components/article/inlineMarkup';
 import { BUDGET_BANDS, budgetRows, hoeKiesJeDeJuisteHockeystick as article } from './articles/hoe-kies-je-de-juiste-hockeystick';

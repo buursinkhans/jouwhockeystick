@@ -28,6 +28,7 @@
     "studio:registry": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/build-studio-registry.ts",
     "metrics:daily": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/daily-metrics.ts",
     "seo:bing": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/bing-webmaster-report.ts",
+    "perf:budget": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/bundle-budget.ts",
     "seo:technical": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/technical-seo.ts",
     "content:schedule": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/content-schedule.ts",
     "catalog:gaps": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/catalog-gaps.ts",

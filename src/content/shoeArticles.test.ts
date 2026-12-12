@@ -1,8 +1,8 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import HockeyschoenenPage from '@/app/hockeyschoenen/page';
-import ZaalsticksPage from '@/app/zaalsticks/page';
+import HockeyschoenenPage from '@/app/hockeyschoenen/HockeyschoenenView';
+import ZaalsticksPage from '@/app/zaalsticks/ZaalsticksView';
 import { ShoeArticleLinks } from '@/components/shoes/ShoeArticleLinks';
 import { getAllArticles } from './index';
 import { hockeystickLengteTabel } from './articles/hockeystick-lengte-tabel';
