@@ -20,7 +20,9 @@ on:
         type: boolean
         default: false
   # The proof run of fase 0: renders the fixture post as a test, so the chain is shown
-  # before the merge. Only for changes to the renderer itself.
+  # before the merge. Only for changes to the renderer itself. Code from a pull request
+  # runs with read rights only: it renders and keeps the files as a workflow artifact,
+  # and uploads nothing to the release (code review 2026-12-12).
   pull_request:
     paths:
       - 'video/studio/slideart.js'
@@ -29,7 +31,7 @@ on:
       - '.github/workflows/social-render.yml'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   # One upload at a time: two runs must not replace each other's files halfway.
@@ -37,10 +39,51 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  render:
-    # A pull request from a fork gets no write token; only this repo's own branches run.
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+  proof:
+    # Pull request: render the fixture only, with a read-only token.
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Playwright, Chromium, ffmpeg en Zod
+        working-directory: video/studio
+        timeout-minutes: 10
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.48.2 ffmpeg-static@5.2.0 zod@4.6.7
+          npx playwright install --with-deps chromium
+          FF="$(node -e "console.log(require('ffmpeg-static'))")"
+          echo "FFMPEG_PATH=$FF" >> "$GITHUB_ENV"
+      - name: Tests
+        run: node --test video/studio/*.test.mjs
+      - name: Renderen (zonder upload)
+        timeout-minutes: 15
+        env:
+          TEST: 'true'
+          RENDER_ONLY: 'true'
+        run: |
+          export ITEM_B64="$(base64 -w0 video/studio/fixtures/test-post.json)"
+          node video/studio/social-render.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: social-render-proef
+          path: social-render-out
+          if-no-files-found: error
+          retention-days: 14
+
+  render:
+    # Only a manual start (the Publiceerder) gets the write token for the release.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -65,13 +108,8 @@ jobs:
           INPUT_TEST: ${{ inputs.test }}
         # The item is data: it goes in through the environment and a file, never into the shell.
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            base64 -w0 video/studio/fixtures/test-post.json > "$RUNNER_TEMP/item.b64"
-            echo "test=true" >> "$GITHUB_OUTPUT"
-          else
-            printf '%s' "$INPUT_ITEM" > "$RUNNER_TEMP/item.b64"
-            echo "test=$INPUT_TEST" >> "$GITHUB_OUTPUT"
-          fi
+          printf '%s' "$INPUT_ITEM" > "$RUNNER_TEMP/item.b64"
+          echo "test=$INPUT_TEST" >> "$GITHUB_OUTPUT"
       - name: Renderen en uploaden
         timeout-minutes: 15
         env:
