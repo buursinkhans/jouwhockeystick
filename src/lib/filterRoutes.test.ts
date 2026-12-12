@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CATALOG_FILTER_KEYS } from '@/catalog/filters';
-import { FILTERED_PAGES, FILTERED_SEGMENT, SHOE_FILTER_KEYS, STICK_FILTER_KEYS, filterRedirects, filterRewrites } from './filterRoutes';
+import { FILTERED_PAGES, FILTERED_SEGMENT, SHOE_FILTER_KEYS, STICK_FILTER_KEYS, filterRedirects, filterRewrites, filterVaryHeaders } from './filterRoutes';
 
 // Static landing pages, dynamic filtered views (decision log 2026-12-12).
 describe('filter routes', () => {
@@ -38,9 +38,18 @@ describe('filter routes', () => {
     const config = readFileSync('next.config.ts', 'utf8');
     expect(config).toContain('beforeFiles: filterRewrites()');
     expect(config).toContain('...filterRedirects()');
+    expect(config).toContain('...filterVaryHeaders()');
   });
 
   it('send a direct visit to the internal address to the public page', () => {
     expect(filterRedirects()).toContainEqual({ source: `/sticks/${FILTERED_SEGMENT}`, destination: '/sticks', permanent: true });
+  });
+
+  it('make the CDN keep a cached copy per filter choice (Netlify-Vary), not per tracking parameter', () => {
+    expect(filterVaryHeaders()).toContainEqual({
+      source: '/hockeyschoenen',
+      headers: [{ key: 'Netlify-Vary', value: 'query=wie|leeftijd|type|budget|kleur|merk' }],
+    });
+    expect(filterVaryHeaders().map((h) => h.source)).toEqual(FILTERED_PAGES.map((p) => p.source));
   });
 });

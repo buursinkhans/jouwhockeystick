@@ -5,7 +5,7 @@ import {
   POSTHOG_PROXY_PATH,
 } from './src/lib/analytics/posthog';
 import { contentSecurityPolicy } from './src/security/csp';
-import { filterRedirects, filterRewrites } from './src/lib/filterRoutes';
+import { filterRedirects, filterRewrites, filterVaryHeaders } from './src/lib/filterRoutes';
 
 /**
  * Security headers for every page (security check 2026-10-21). Kept
@@ -64,7 +64,7 @@ const nextConfig: NextConfig = {
     };
   },
   async headers() {
-    return [{ source: '/:path*', headers: SECURITY_HEADERS }];
+    return [{ source: '/:path*', headers: SECURITY_HEADERS }, ...filterVaryHeaders()];
   },
   images: {
     // Instagram post images (see src/lib/instagram.ts), served through the

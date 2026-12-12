@@ -43,3 +43,16 @@ export function filterRewrites(): FilterRewrite[] {
 export function filterRedirects(): { source: string; destination: string; permanent: true }[] {
   return FILTERED_PAGES.map(({ source }) => ({ source: `${source}/${FILTERED_SEGMENT}`, destination: source, permanent: true }));
 }
+
+/**
+ * Netlify's CDN leaves the query string out of its cache key unless a response says otherwise
+ * (Netlify-Vary). Without this, the cached static page would also answer `?wie=heren`: the
+ * filters would seem to do nothing. Only the filter keys count, so `utm_source` and the like
+ * still share the one cached page.
+ */
+export function filterVaryHeaders(): { source: string; headers: { key: string; value: string }[] }[] {
+  return FILTERED_PAGES.map(({ source, keys }) => ({
+    source,
+    headers: [{ key: 'Netlify-Vary', value: `query=${keys.join('|')}` }],
+  }));
+}
