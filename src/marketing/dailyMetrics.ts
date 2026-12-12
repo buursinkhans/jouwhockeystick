@@ -2,6 +2,7 @@
 // PostHog, Search Console and Bing and hands the rows to these functions; the
 // result is one JSON file that the routine "Dagbericht" reads
 // (docs/marketing/dagbericht.md). Counts only: no persons, no amounts.
+import '@/lib/zodSetup';
 import { z } from 'zod';
 import { Kpi } from '../kpi/data';
 import { Inzicht } from '../kpi/insight';

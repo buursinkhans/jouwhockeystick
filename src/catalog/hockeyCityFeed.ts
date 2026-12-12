@@ -9,6 +9,7 @@
  * for most brands and are linked on EAN only (CLAUDE.md, Hockeyschoenen). Pure
  * functions; downloading and reporting live in scripts/hockeycity-feed.ts.
  */
+import '@/lib/zodSetup';
 import { z } from 'zod';
 import { isHockeyCityProductPage } from '@/lib/retailers';
 import { parseRecord } from './passaFeed';

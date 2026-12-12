@@ -1,3 +1,4 @@
+import '@/lib/zodSetup';
 import { z } from 'zod';
 import { CARBON_BAND_IDS } from '@/catalog/carbonBands';
 import { bowProfileSchema } from '@/catalog/types';

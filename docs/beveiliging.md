@@ -25,9 +25,9 @@ De logica staat in `src/security/securityReport.ts` (met tests), het ophalen in 
 
 - **Vastgezet op commit.** Elke externe action in `.github/workflows/` staat op een volledige commit-SHA, met de versie als commentaar (`uses: actions/checkout@<sha> # v5.1.0`). Een gewijzigde tag kan zo geen andere code in onze workflows brengen.
 - **Dependabot** (`.github/dependabot.yml`) kijkt elke maandag of er nieuwe versies van die actions zijn en opent dan één PR, met label `beveiliging`. npm-pakketten blijven bij deze controle (`security.yml`).
-- **Content-Security-Policy-Report-Only** staat naast de bestaande `frame-ancestors`-regel (`src/security/csp.ts`, met tests). De browser blokkeert niets en meldt een overtreding alleen in de console. Er is geen report-uri. Zie je een week lang geen meldingen op de belangrijkste pagina's, dan kan de policy echt aan; dat is een aparte stap.
+- **Content-Security-Policy** (`src/security/csp.ts`, met tests) wordt sinds 2026-12-12 afgedwongen; daarvoor stond hij van 2026-11-13 af op alleen melden. De enige melding was de eval-test van Zod; die staat uit via `src/lib/zodSetup.ts`. Er is geen report-uri: een overtreding staat in de console van de browser. Laadt de site een nieuwe externe dienst (script, verbinding, frame), zet die dan eerst in `csp.ts`, anders blokkeert de browser hem.
 
-**Hoe je de CSP-meldingen bekijkt:** open de site in Chrome, druk op F12, tab *Console*. Een overtreding begint met "[Report Only] Refused to …".
+**Hoe je de CSP-meldingen bekijkt:** open de site in Chrome, druk op F12, tab *Console*. Een overtreding begint met "Refused to …" (tot 2026-12-12, toen de policy alleen meldde, met "[Report Only]" ervoor).
 
 ## Dagcijfers versleuteld (2026-11-13 en 2026-11-14)
 

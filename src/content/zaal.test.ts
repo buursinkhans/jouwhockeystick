@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import ZaalsticksPage, { metadata } from '@/app/zaalsticks/page';
+import ZaalsticksPage, { metadata } from '@/app/zaalsticks/ZaalsticksView';
 import { MAX_DESCRIPTION_LENGTH } from '@/lib/site';
 import { getIndoorProducts, isFeedImport } from '@/catalog';
 import { productPath } from '@/catalog/paths';

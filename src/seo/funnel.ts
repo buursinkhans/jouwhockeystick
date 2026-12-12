@@ -8,6 +8,7 @@
  * runs the query. PostHog here is cookieless: a visitor is only known within one day, so the funnel
  * is "visited from Google and clicked to a shop on the same day". A shop click is not an order.
  */
+import '@/lib/zodSetup';
 import { z } from 'zod';
 import type { Period } from './searchConsole';
 

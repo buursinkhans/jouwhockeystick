@@ -7,6 +7,7 @@
  * Every match is a proposal: only 'zeker' may go to the site, and only after
  * the owner has seen it.
  */
+import '@/lib/zodSetup';
 import { z } from 'zod';
 import type { CsvRow } from '@/lib/csv';
 import { extractBow, graysFamily } from './feedImport';

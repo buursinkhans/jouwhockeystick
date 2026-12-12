@@ -4617,6 +4617,46 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Betrokken bestanden:** `src/app/stickwijzer/actions.ts`, `src/app/stickwijzer/advies/page.tsx`, `src/catalog/offers/forAdvice.ts`, `src/catalog/offers/sort.ts`, `src/components/offers/WhereToBuy.tsx`, `src/components/offers/OfferSummary.tsx`, `src/advice-engine/adviceLevel.ts`, `src/components/stickwijzer/*`, `src/components/stickwijzer/QuizForm.bundle.test.ts`.
 
+## 2026-12-12: Content-Security-Policy afgedwongen
+
+**Aanleiding (technisch advies 2026-12-12, punt 5).** De volledige CSP stond sinds 2026-11-13 op alleen melden.
+
+**Controle.** Live (ingebouwde browser) en op een lokale productiebuild met Playwright op `/`, `/stickwijzer`, `/sticks`, `/zaalsticks`, `/hockeyschoenen`, `/hockeyschoenen/wijzer`, `/interesse`, `/kennis`, een kennisartikel, `/vergelijk`, `/zoeken`, `/prijsvergelijker` en een stickpagina. De enige melding op elke pagina was `script-src` eval uit Zod 4: Zod test met `new Function('')` of het snelle parsers mag bouwen.
+
+**Besluit.** Zod draait zonder JIT (`config({ jitless: true })` in `src/lib/zodSetup.ts`, als eerste import in elke module met een schema die in de browser kan komen; een test bewaakt dat). Daarna nul meldingen op dezelfde pagina's, ook met de policy afgedwongen. `next.config.ts` zet nu `Content-Security-Policy` met de volledige policy (inclusief `frame-ancestors 'self'`); de report-only-header is weg. Policy zelf ongewijzigd: `unsafe-inline` blijft (Next.js zonder nonce), PostHog via `/p8k`, Simple Analytics, afbeeldingen van elk https-adres. ZAP-regels 10038 en 10055 blijven op IGNORE met bijgewerkte reden.
+
+**Risico.** Een nieuwe externe dienst die niet in `csp.ts` staat, wordt voortaan geblokkeerd. Controleer op de Netlify-preview de stickwijzer, het interesseformulier en de zoekbalk.
+
+**Betrokken bestanden:** `next.config.ts`, `src/security/csp.ts`, `src/security/csp.test.ts`, `src/lib/zodSetup.ts`, modules met Zod-schema's (eerste import), `.zap/rules.tsv`, `docs/beveiliging.md`.
+
+## 2026-12-12: code uit een pull request draait zonder schrijfrechten
+
+**Aanleiding (code review 2026-12-12).** `social-render.yml` (`contents: write`) en `technical-seo.yml` (`issues: write`, `pull-requests: write`) draaiden bij een pull request de code uit die PR met een token dat kan schrijven. PR's uit een fork krijgen van GitHub al geen schrijftoken; het risico zat bij branches in de eigen repo, vóór de merge door de eigenaar.
+
+**Besluit.** Code uit een PR draait alleen nog met leesrechten. `social-render.yml` heeft twee jobs: `proof` (pull request) rendert de testpost met `RENDER_ONLY=true` en bewaart de bestanden als artefact, zonder upload naar de release; `render` (alleen handmatig gestart, door de Publiceerder) houdt `contents: write`. `technical-seo.yml` crawlt in de job `crawl` met leesrechten; de job `report` zet het rapport op de PR of in het issue, zonder checkout, en draait dus geen code uit de branch. Rapport, issue en schema blijven gelijk.
+
+**Betrokken bestanden:** `.github/workflows/social-render.yml`, `.github/workflows/technical-seo.yml`, `video/studio/social-render.mjs`.
+
+## 2026-12-12: omvangsbudget in de Kwaliteitscontrole
+
+**Aanleiding (technisch advies 2026-12-12, punt 3).** Dat de catalogus (3,2 MB code) op de artikelpagina's in de browser terechtkwam, bleek pas uit een handmatige code review.
+
+**Besluit.** Na `npm run build` draait de Kwaliteitscontrole `npm run perf:budget` (`scripts/bundle-budget.ts`, regels in `src/perf/budget.ts`). Die meet per vooraf gebouwde pagina de JavaScript die direct laadt en de HTML, en elk los JavaScript-bestand, allemaal gzip. Budget: 300 KB JavaScript en 120 KB HTML per pagina, 200 KB per los bestand. Het grootste nu: 242 KB JavaScript (`/hockeyschoenen/wijzer`) en 98 KB HTML (`/sticks`). Boven het budget faalt de controle, met een tabel in de samenvatting van de run. Getest op de stand van vóór PR #430 en #432 (commit 0c65d41): de controle faalt daar 21 keer, op 379 KB JavaScript per artikelpagina. Pagina's die alleen op aanvraag worden gebouwd, zitten niet in de meting.
+
+**Budget aanpassen** is een bewuste keuze in een PR, met reden in deze log.
+
+**Betrokken bestanden:** `src/perf/budget.ts` (+ test), `scripts/bundle-budget.ts`, `package.json`, `.github/workflows/ci.yml`.
+
+## 2026-12-12: catalogpagina's statisch, filters via een aparte route
+
+**Aanleiding (technisch advies 2026-12-12, punt 1).** `/sticks`, `/zaalsticks`, `/hockeyschoenen` en de schoenmerkpagina's lazen de filters uit het adres en werden daardoor bij elk bezoek opnieuw op de server opgebouwd. Live gemeten op 12-12: 0,5 tot 1,3 s per verzoek (cache-status `fwd=bypass`), tegen 0,26 s voor statische pagina's. De Technical SEO-agent mat 5,4 s voor `/zaalsticks`, de pagina die in Google het hardst zakt.
+
+**Besluit.** Zonder filter in het adres is elke pagina statisch: gebouwd bij de deploy, elke dag opnieuw (`revalidate` 1 dag, zoals de homepage) en geserveerd vanuit de CDN. Met een filter stuurt een rewrite (`beforeFiles`, `src/lib/filterRoutes.ts`) hetzelfde adres naar de dynamische route `…/gefilterd`, die dezelfde weergave met de filters toont. Het adres in de browser en voor Google blijft gelijk, de canonical ook. Een direct bezoek aan `…/gefilterd` gaat met een 308 naar het openbare adres. Omdat de CDN van Netlify de querystring standaard niet in de cachesleutel neemt (de preview toonde bij elke keuze de pagina zonder filter), krijgen deze pagina's `Netlify-Vary: query=<filtersleutels>`: één kopie per filterkeuze, en `utm_*` deelt de gewone kopie. Verder ziet de router in de browser achter een filteradres de statische pagina en haalt die zonder de query op. Een klik op een filterlink (`FilterLinkNavigation` in de layout) en een gekozen zoekresultaat openen zo'n adres daarom als gewone paginalading (`needsFullNavigation`); het filterformulier deed dat al. Andere parameters (zoals `utm_source`) krijgen de statische pagina. De inhoud van de pagina's is ongewijzigd: de code staat nu in `SticksView.tsx`, `ZaalsticksView.tsx`, `HockeyschoenenView.tsx` en `ShoeBrandView.tsx`. Een test bewaakt dat de lijst met filtersleutels gelijk loopt met de filters.
+
+**Niet gewijzigd.** `netlify.toml`, de dagelijkse build en de publicatieworkflow. De dagelijkse herbouw van een pagina is geen deploy en kost geen buildminuten.
+
+**Betrokken bestanden:** `next.config.ts`, `src/lib/filterRoutes.ts` (+ test), `src/catalog/filters.ts`, `src/app/{sticks,zaalsticks,hockeyschoenen,hockeyschoenen/merk/[merk]}/page.tsx` en hun `gefilterd/page.tsx` en `*View.tsx`, tests die de pagina's renderen.
+
 ## 2026-12-12: Beveiliging-workflow in drie jobs
 
 **Aanleiding (beveiligingscheck 2026-12-12).** `security.yml` draaide `npm update` en daarna installatie, tests en build in één job die code mocht pushen, PR's mocht openen en workflows mocht starten. Een gehackte nieuwe versie van een npm-pakket kreeg zo een schrijf-token.

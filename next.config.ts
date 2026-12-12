@@ -5,21 +5,19 @@ import {
   POSTHOG_PROXY_PATH,
 } from './src/lib/analytics/posthog';
 import { contentSecurityPolicy } from './src/security/csp';
+import { filterRedirects, filterRewrites, filterVaryHeaders } from './src/lib/filterRoutes';
 
 /**
- * Security headers for every page (security check 2026-10-21). Kept
- * deliberately small so nothing breaks: no full Content-Security-Policy yet
- * (the analytics scripts and Next.js inline scripts would need a nonce
- * setup), only the frame rule, which stops other sites from showing ours in
- * a frame (clickjacking). HSTS and nosniff are already set by Netlify.
- *
- * Next to it, a full policy in report-only mode (security review 2026-11-13,
- * src/security/csp.ts): the browser only reports violations in the console.
+ * Security headers for every page. The Content-Security-Policy is enforced
+ * since 2026-12-12 (decision log): it ran in report-only mode from 2026-11-13
+ * and a check of every page type showed one report only, Zod's eval probe,
+ * which src/lib/zodSetup.ts switches off. The policy itself is in
+ * src/security/csp.ts and includes the frame rule (clickjacking). HSTS and
+ * nosniff are already set by Netlify.
  */
 const SECURITY_HEADERS = [
-  { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
   {
-    key: 'Content-Security-Policy-Report-Only',
+    key: 'Content-Security-Policy',
     value: contentSecurityPolicy({ dev: process.env.NODE_ENV === 'development' }),
   },
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
@@ -42,23 +40,28 @@ const nextConfig: NextConfig = {
   // they are, so PostHog still gets the visitor's IP from X-Forwarded-For,
   // which its cookieless mode needs to count unique visitors per day.
   async rewrites() {
-    return [
-      {
-        source: `${POSTHOG_PROXY_PATH}/static/:path*`,
-        destination: `${POSTHOG_ASSETS_ORIGIN}/static/:path*`,
-      },
-      {
-        source: `${POSTHOG_PROXY_PATH}/array/:path*`,
-        destination: `${POSTHOG_ASSETS_ORIGIN}/array/:path*`,
-      },
-      {
-        source: `${POSTHOG_PROXY_PATH}/:path*`,
-        destination: `${POSTHOG_INGEST_ORIGIN}/:path*`,
-      },
-    ];
+    return {
+      // Before the pages: a catalog address with a filter goes to its dynamic
+      // view; without one, the static page answers (src/lib/filterRoutes.ts).
+      beforeFiles: filterRewrites(),
+      afterFiles: [
+        {
+          source: `${POSTHOG_PROXY_PATH}/static/:path*`,
+          destination: `${POSTHOG_ASSETS_ORIGIN}/static/:path*`,
+        },
+        {
+          source: `${POSTHOG_PROXY_PATH}/array/:path*`,
+          destination: `${POSTHOG_ASSETS_ORIGIN}/array/:path*`,
+        },
+        {
+          source: `${POSTHOG_PROXY_PATH}/:path*`,
+          destination: `${POSTHOG_INGEST_ORIGIN}/:path*`,
+        },
+      ],
+    };
   },
   async headers() {
-    return [{ source: '/:path*', headers: SECURITY_HEADERS }];
+    return [{ source: '/:path*', headers: SECURITY_HEADERS }, ...filterVaryHeaders()];
   },
   images: {
     // Instagram post images (see src/lib/instagram.ts), served through the
@@ -70,6 +73,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...filterRedirects(),
       // What Next.js did by itself before skipTrailingSlashRedirect: one URL
       // per page, "/kennis/" → "/kennis". Not for the PostHog proxy path.
       {

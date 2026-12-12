@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { needsFullNavigation } from '@/lib/filterRoutes';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { freshnessNow } from '@/catalog/offers/sort';
@@ -195,7 +196,10 @@ export function SiteSearch() {
         return;
       }
       choose(option);
-      router.push(option.href);
+      // A filtered catalog address needs a real page load (src/lib/filterRoutes.ts).
+      const url = new URL(option.href, window.location.href);
+      if (needsFullNavigation(url, window.location.origin)) window.location.assign(url.href);
+      else router.push(option.href);
     },
     [choose, router],
   );

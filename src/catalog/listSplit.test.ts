@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import SticksPage from '@/app/sticks/page';
-import ZaalsticksPage from '@/app/zaalsticks/page';
+import SticksPage from '@/app/sticks/SticksView';
+import ZaalsticksPage from '@/app/zaalsticks/ZaalsticksView';
 import { getFieldProducts, getIndoorProducts, isFeedImport } from './index';
 import { productPath } from './paths';
 
