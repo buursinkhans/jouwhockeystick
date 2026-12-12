@@ -69,7 +69,7 @@ Een contentlijn is een koopvraag die het hele jaar terugkomt. Ze staat boven de 
 
 ### Welke hockeystick kopen?
 
-- **Plek in het ritme:** de post van dinsdag en de video van woensdag (1 post en 1 video per week, binnen 2 posts en 2 video's; besluit eigenaar 2026-11-15). De donderdag blijft vrij voor een ondersteunende post als er een eigen invalshoek is.
+- **Plek in het ritme:** de post van dinsdag en de video van woensdag (1 post en 1 video per week, binnen 1 post en 3 video's; besluit eigenaar 2026-11-15, ritme 2026-12-12). De donderdag- en vrijdagvideo blijven vrij voor een eigen invalshoek.
 - **Methode:** de Jouwhockeystick-methode, in haar eigen volgorde: speler (niveau, speelwensen en budget), stick (bow-profiel en stickgevoel), maat (de lengte als harde voorwaarde). Elk subthema noemt de stap waar het bij hoort.
 - **Vaste boodschap:** duurder, meer carbon of een bekend merk is niet vanzelf een betere keuze. De stick moet passen bij de speler.
 - **Subthema's:** sticklengte, beginners, kinderen, carbon, kromming, speelstijl, budget, vergelijken, veld versus zaal. Elk heeft een centrale vraag en een of meer live pagina's.

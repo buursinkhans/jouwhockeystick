@@ -31,7 +31,7 @@ describe('content line in the site configuration', () => {
   it('takes slots of the existing rhythm and adds none (decision 2026-11-15)', () => {
     expect(config.ritme.postdagen).toContain(line.slots.post);
     expect(config.ritme.videodagen).toContain(line.slots.video);
-    expect(config.ritme).toEqual({ posts: 2, videos: 2, postdagen: ['di', 'do'], videodagen: ['wo', 'vr'] });
+    expect(config.ritme).toEqual({ posts: 1, videos: 3, postdagen: ['di'], videodagen: ['wo', 'do', 'vr'] });
   });
 
   it('follows the Jouwhockeystick-methode: speler, stick, maat', () => {

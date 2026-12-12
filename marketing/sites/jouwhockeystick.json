@@ -14,7 +14,7 @@
   },
   "noordster": { "naam": "Stickwijzer-starts uit social", "event": "quiz_start" },
   "kanalen": ["instagram", "facebook", "youtube", "tiktok"],
-  "ritme": { "posts": 2, "videos": 2, "postdagen": ["di", "do"], "videodagen": ["wo", "vr"] },
+  "ritme": { "posts": 1, "videos": 3, "postdagen": ["di"], "videodagen": ["wo", "do", "vr"] },
   "tijden": { "insta": "19:30", "reels": "19:30", "shorts": "19:30", "tiktok": "19:30", "youtube": "17:00" },
   "metricool": { "merk": "7987234", "tijdzone": "Europe/Amsterdam", "maandlimiet": 20 },
   "pijlers": [

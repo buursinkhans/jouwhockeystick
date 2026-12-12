@@ -56,7 +56,7 @@ describe('dagcijfers met een SEO-deel', () => {
   it('het dagelijkse script laat een probleem met het SEO-deel nooit de run mislukken', () => {
     const script = readFileSync('scripts/daily-metrics.ts', 'utf8');
     expect(script).toContain('SEO_BESTAND');
-    expect(script).toMatch(/const failed = \(\['posthog', 'google', 'bing', 'conversie'\] as const\)/);
+    expect(script).toMatch(/const failed = \(\['posthog', 'google', 'bing', 'conversie', 'social'\] as const\)/);
   });
 
   it('de workflow haalt het versleutelde bestand op en zet het alleen op de bestaande plek', () => {

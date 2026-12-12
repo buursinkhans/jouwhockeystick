@@ -53,6 +53,7 @@ import {
   type SearchDay,
 } from '../src/marketing/dailyMetrics';
 import { seal, unseal, type Sealed } from '../src/marketing/seal';
+import { parseSocial, SOCIAL_DAYS, socialQuery } from '../src/marketing/socialVisits';
 import { loadSiteConfig } from '../src/marketing/siteConfig';
 import { getToken, readServiceAccount } from '../src/seo/googleAuth';
 import { SeoReport } from '../src/seo/opportunities';
@@ -326,6 +327,20 @@ function inzicht(key: string): Dagcijfers['inzicht'] {
   }
 }
 
+/**
+ * The tab Social, Cijfers: visitors from social per day, network and campaign, with stickwijzer starts and
+ * shop clicks (src/marketing/socialVisits.ts). Its own source: when it fails the other figures still go through.
+ */
+async function social(yesterday: string): Promise<NonNullable<Dagcijfers['social']>> {
+  try {
+    const first = shift(yesterday, -(SOCIAL_DAYS - 1));
+    const rows = await hogql(readPosthogConfig(), socialQuery(first, yesterday, LIVE_VISITORS), 'dagcijfers-social');
+    return { ok: true, value: parseSocial(rows, dateRange(first, yesterday)) };
+  } catch (e) {
+    return { ok: false, reden: `Social: ${why(e)}` };
+  }
+}
+
 /** KPI Performance: the whole series is read again every run, so no history is stored (src/kpi/data.ts). */
 async function kpiSessions(tot: string): Promise<Kpi['sessies']> {
   try {
@@ -409,6 +424,7 @@ async function main() {
     google: await google(today),
     bing: await bing(),
     conversie: await conversie(shift(today, -1)),
+    social: await social(shift(today, -1)),
   };
   out.kpi = {
     versie: 1,
@@ -430,7 +446,7 @@ async function main() {
   Dagcijfers.parse(out);
   const file = { ...dagcijfersMeta(out, shift(today, -1)), versleuteld: seal(out, passphrase) };
   writeFileSync(process.argv[2] ?? 'dagcijfers.json', `${JSON.stringify(file)}\n`);
-  const failed = (['posthog', 'google', 'bing', 'conversie'] as const).filter((k) => out[k] && !out[k].ok);
+  const failed = (['posthog', 'google', 'bing', 'conversie', 'social'] as const).filter((k) => out[k] && !out[k].ok);
   for (const k of failed) {
     const p = out[k];
     if (p && !p.ok) process.stderr.write(`${p.reden}\n`);

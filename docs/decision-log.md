@@ -4664,3 +4664,18 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Besluit.** Drie jobs, zoals bij de catalogus-agents. `check` draait de controle en het rapport met leesrechten (plus issues) op de vastgelegde versies van main. `update` draait `npm update`, `npm audit fix`, lint, typecheck, tests en build zonder schrijfrechten, zonder secrets en zonder npm-cache, en geeft alleen `package.json` en `package-lock.json` door. `pr` draait niets uit de update: hij controleert dat alleen versienummers veranderen (zelfde velden, scripts en pakketnamen) en dat elk pakket van registry.npmjs.org komt, en opent dan de PR. Een test (`src/security/securityWorkflow.test.ts`) bewaakt deze indeling.
 
 **Betrokken bestanden:** `.github/workflows/security.yml`, `src/security/securityWorkflow.test.ts`, `docs/beveiliging.md`.
+
+## 2026-12-12: social-ritme 1 post en 3 video's, en wat social oplevert in de Marketingstudio
+
+**Aanleiding.** Advies aan de eigenaar over social en de Marketingstudio. Metricool, 12 november t/m 11 december 2026: Instagram van 13 naar 15 volgers, ongeveer 26 posts en Reels, Reels gemiddeld zo'n 110 weergaven en feedposts veel minder, opslaan en delen vrijwel nul. Facebook: 0 volgers, wel ongeveer 1.000 weergaven. PostHog: 7 bezoekers-dagen uit social in 28 dagen (met het bezoekersfilter). De studio mat social tot nu toe alleen op likes en reacties.
+
+**Besluit eigenaar (optie "Lichte upgrade").**
+- **Ritme:** 1 post (dinsdag, Kiezen of Bewaren) en 3 video's (woensdag kennis met YouTube-video, donderdag zaal of veld, vrijdag lijstje of algemene hockey). Was 2 posts en 2 video's (2026-11-10). De contentlijn houdt de dinsdagpost en de woensdagvideo. Ongeveer 13 Metricool-posts per week, binnen de eigen grens van 100 per maand.
+- **Studio, Social, Cijfers:** accountcijfers uit Metricool (alleen lezen) en een nieuw deel `social` in de versleutelde dagcijfers: bezoekers uit social, stickwijzer-starts en winkelklikken per dag, kanaal en campagne. Per post alleen waar de link het id van het item draagt (YouTube); Instagram, Facebook en TikTok tellen per kanaal via de link in bio.
+- **Geen aparte bio-UTM:** Instagram zet zelf `utm_source=ig` op de bio-link en de rapporten tellen dat al als Instagram (`UTM_SOURCE_ALIASES`).
+
+**Niet gedaan.** Geen nieuw tabblad, geen nieuwe capability of databaseregel, geen Pinterest (staat op later), geen winnaar per hooktype (te weinig weergaven om iets te zeggen).
+
+**Na het mergen.** De Social-planner en de handboeken lezen het nieuwe ritme direct van main. De studio toont de nieuwe Cijfers na het opnieuw publiceren van `social/studio/index.html`, de sitecijfers na de eerstvolgende run van Dagcijfers.
+
+**Betrokken bestanden:** `marketing/sites/jouwhockeystick.json`, `src/marketing/{socialVisits,dailyMetrics}.ts` (+ `socialVisits.test.ts`, `contentlijn.test.ts`), `scripts/daily-metrics.ts`, `social/studio/{index.html,README.md}`, `docs/instagram.md`, `docs/video.md`, `docs/marketing/{social-planner,merkplatform,contentlijn-welke-hockeystick-kopen,dagbericht}.md`.

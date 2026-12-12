@@ -25,7 +25,7 @@ Social:
 
 - Bovenaan staat één statusregel: groen als alles loopt, oranje als iets wacht, met de knop die het oplost.
 - Daaronder staan de komende 14 dagen als kaarten. Elke kaart heeft een voorbeeld en de knoppen Goedkeuren en Aanpassen; na goedkeuren staat op dezelfde plek Intrekken.
-- Drie tabs: Te keuren (met Alles goedkeuren), Kalender (iets laten maken op een lege dag) en Cijfers.
+- Drie tabs: Te keuren (met Alles goedkeuren), Kalender (iets laten maken op een lege dag) en Cijfers. Cijfers toont sinds 2026-12-12 de accounts (volgers en bereik uit Metricool), wat social op de site oplevert (bezoekers, stickwijzer-starts en winkelklikken per kanaal en per post, uit het deel `social` van de dagcijfers) en de planning; zie [dagbericht.md](../../docs/marketing/dagbericht.md).
 - Goedkeuren schrijft alleen `metricoolAkkoord: {op, v: 2}` en start de Publiceerder ([publiceerder.md](../../docs/marketing/publiceerder.md)).
 - Aanpassen wordt een opdracht `herschrijven` of `video_herschrijven` voor de Social-planner.
 - De voorbeelden tekent de pagina zelf met `video/studio/slideart.js` en `videoart.js`, dezelfde code als de workflow `social-render.yml`. Een artifact mag geen beelden van GitHub laden.

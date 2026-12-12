@@ -61,6 +61,17 @@ Het tabblad **Conversie** toont de laatste 7 dagen (Amsterdamse dagen, tot en me
 - **Wat het niet laat zien:** welke zoekopdrachten niets opleveren (de getypte tekst wordt niet vastgelegd) en bestellingen via zoeken (de netwerken splitsen per plek, niet per bron).
 - **Zichtbaar na de eerstvolgende run** van Dagcijfers (04:17 Amsterdam, winter). Eerder staat er "Nog geen conversiecijfers".
 
+## Van social naar de site (tabblad Social, Cijfers, sinds 2026-12-12)
+
+Het subtabblad **Cijfers** onder Social laat zien wat social op de site oplevert, naast de accountcijfers en de planning (besluit eigenaar 2026-12-12).
+
+- **Accounts:** volgers Instagram (met de groei in 14 dagen), bereik Instagram en weergaven Facebook (laatste 7 dagen tegen de 7 ervoor) en volgers Facebook. De pagina leest ze zelf uit Metricool via de koppeling van de eigenaar, alleen lezen (`getAnalyticsDataByMetrics`, al toegestaan voor Reacties).
+- **Van social naar de site:** bezoekers van wie het eerste bezoek van de dag uit social kwam (Instagram, Facebook, YouTube, TikTok, Pinterest), hoeveel van hen die dag de stickwijzer startten en hun winkelklikken. Laatste 7 dagen tegen de 7 ervoor, plus per kanaal en per campagne over 28 dagen.
+- **Per post:** een campagne (`utm_campaign`) of inhoud (`utm_content`) die gelijk is aan het id van een post of video in de studio, krijgt de titel van dat item. YouTube-links dragen dat id al (social-planner.md). Instagram, Facebook en TikTok gaan via de link in bio; Instagram zet daar zelf `utm_source=ig&utm_content=link_in_bio` op. Die tellen dus per kanaal, niet per post.
+- **Bron:** `scripts/daily-metrics.ts` (functie `social`) voegt een deel `social` toe aan dezelfde versleutelde `dagcijfers.json`; de rekenregels staan in `src/marketing/socialVisits.ts` (met test). Een eigen bron: mislukt het, dan gaan de andere cijfers door. Utm-waarden worden ingekort tot a-z, 0-9, - en _; alleen tellingen, geen personen.
+- **Niets nieuws voor de geplande taak** en geen nieuwe databaseregel of capability. Zichtbaar na de eerstvolgende run van Dagcijfers en na het opnieuw publiceren van `index.html`.
+- **Let op kleine aantallen:** in de 28 dagen tot 11 december 2026 waren het 7 bezoekers-dagen uit social. Lees het als richting.
+
 ## SEO (tabblad in de Marketingstudio, sinds 2026-11-25)
 
 Het tabblad **SEO** toont het maandelijkse SEO-kansenrapport: Search Console voor Nederland, de laatste 28 verwerkte dagen tegen de 28 ervoor, met per kans een actiecode (A tot en met F), de pagina, de zoekopdracht, de reden in woorden, prioriteit en zekerheid, een lijst "dit doen we bewust niet", de merkwoorden apart en het effect van uitgevoerde aanbevelingen na 28 dagen. Ontwerp: `docs/seo-market-intelligence-plan.md`.
