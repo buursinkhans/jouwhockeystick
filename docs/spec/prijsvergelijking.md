@@ -83,6 +83,17 @@ De feed-agent schrijft de aanbiedingen dagelijks naar een apart databestand (bij
 - **Nadeel 1:** prijsdata gaat live zonder PR. Dat wijkt af van de afspraak "elke wijziging via een PR" en vraagt een expliciet besluit van de eigenaar.
 - **Nadeel 2:** de agent heeft een Netlify-sleutel nodig (GitHub-secret) en schrijft naar de productieomgeving. Productieconfiguratie: alleen op expliciete opdracht.
 
+### Optie D — Nachtelijke prijzen op een databranch, meeliften op de dagelijkse build (gekozen 2026-12-12)
+
+Aanleiding: met optie A hangen alle winkelprijzen aan de wekelijkse merge. Twee weken niet mergen en de bedragen verdwijnen (regel 5). De eigenaar koos op 2026-12-12 voor "meeliften + vangnet":
+
+- **Elke nacht** (workflow *Prijzen verversen*, `.github/workflows/prijzen.yml`, 01:47 UTC) lezen dezelfde feedscripts als de wekelijkse sync alle zeven winkels op main. Het resultaat gaat als data (`prijzen.json`) naar de branch `prijzen`, niet naar main. Geen PR, geen merge.
+- **De productiebuild** past die data toe vóór `next build` (`scripts/prices-overlay.ts`, npm `prebuild`, alleen bij `CONTEXT=production` op Netlify). De regels staan in `src/catalog/offers/refresh.ts`: alleen prijs, voorraad, lengtes, maten en leesdatum van koppelingen die main al heeft. Een nieuwe koppeling, een nieuwe stick of een andere productpagina wacht op de wekelijkse sync-PR. Een bestand dat op main sinds de nacht veranderde, of waarvan de feed ineens meer dan de helft van de koppelingen mist, blijft zoals main het heeft. Bij elke fout bouwt de site gewoon met de prijzen van main.
+- **Live gaan** de verse prijzen met de dagelijkse build die er toch al is (*Geplande publicatie*). Alleen als de prijzen op de live site 10 dagen oud zijn en er nieuwere klaarstaan, start de publicatie zelf een build (reden d). `version.txt` regel 3 noemt de nacht van de live prijzen.
+- **Extra credits:** 0 tot ongeveer 45 per maand (hooguit drie vangnet-builds; in november en december werd op ongeveer twee van de drie dagen al gebouwd).
+- **Geen nieuwe secrets of Netlify-instellingen:** de repo is openbaar, de build leest de branch via raw.githubusercontent.com. De feedsecrets zijn dezelfde als die van de sync.
+- **Ongewijzigd:** de 14-dagenregel, sorteren op totaalprijs, de partnervermelding, de Odyssey-feed als enige bron voor Decathlon, en de wekelijkse sync-PR voor nieuwe koppelingen en sticks.
+
 ### Optie C — Prijzen in de browser laden (afgeraden)
 
 Het blok haalt de prijzen pas in de browser op. Goedkoop en actueel, maar de prijzen staan dan niet in de server-HTML. Dat strijdt met CLAUDE.md (GEO/SEO: belangrijke inhoud server-rendered) en kost juist de vindbaarheid op "[model] prijs".
