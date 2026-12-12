@@ -4616,3 +4616,11 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Besluit.** De server action van de stickwijzer en de pagina van een gedeeld advies zoeken de winkelprijzen van de getoonde sticks op (`offersForAdvice`) en geven ze mee. `WhereToBuy` krijgt de aanbiedingen als verplichte prop `offers` en gebruikt alleen de sorteerregels uit `catalog/offers/sort.ts`; `OfferSummary` staat in een eigen bestand. `adviceLevel` staat los van de adviesregels in `src/advice-engine/adviceLevel.ts`. Een bundeltest bewaakt dat de catalogus en de feeds niet terugkomen in de browser. Adviesregels, scores, sortering, badge, 14-dagenregel en `ruleSetVersion` zijn ongewijzigd. Gemeten op een lokale build: `/stickwijzer` van 390 naar 249 KB gecomprimeerd (3,2 naar 0,75 MB code).
 
 **Betrokken bestanden:** `src/app/stickwijzer/actions.ts`, `src/app/stickwijzer/advies/page.tsx`, `src/catalog/offers/forAdvice.ts`, `src/catalog/offers/sort.ts`, `src/components/offers/WhereToBuy.tsx`, `src/components/offers/OfferSummary.tsx`, `src/advice-engine/adviceLevel.ts`, `src/components/stickwijzer/*`, `src/components/stickwijzer/QuizForm.bundle.test.ts`.
+
+## 2026-12-12: code uit een pull request draait zonder schrijfrechten
+
+**Aanleiding (code review 2026-12-12).** `social-render.yml` (`contents: write`) en `technical-seo.yml` (`issues: write`, `pull-requests: write`) draaiden bij een pull request de code uit die PR met een token dat kan schrijven. PR's uit een fork krijgen van GitHub al geen schrijftoken; het risico zat bij branches in de eigen repo, vóór de merge door de eigenaar.
+
+**Besluit.** Code uit een PR draait alleen nog met leesrechten. `social-render.yml` heeft twee jobs: `proof` (pull request) rendert de testpost met `RENDER_ONLY=true` en bewaart de bestanden als artefact, zonder upload naar de release; `render` (alleen handmatig gestart, door de Publiceerder) houdt `contents: write`. `technical-seo.yml` crawlt in de job `crawl` met leesrechten; de job `report` zet het rapport op de PR of in het issue, zonder checkout, en draait dus geen code uit de branch. Rapport, issue en schema blijven gelijk.
+
+**Betrokken bestanden:** `.github/workflows/social-render.yml`, `.github/workflows/technical-seo.yml`, `video/studio/social-render.mjs`.

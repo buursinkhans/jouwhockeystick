@@ -6,6 +6,8 @@
 //   ITEM_B64   base64 of the item's JSON (a post with slides, or a video with scenes)
 //   TEST       "true": file names get the prefix "test-"
 //   GH_TOKEN   the workflow's GITHUB_TOKEN, for the gh CLI
+//   RENDER_ONLY "true": render into ./social-render-out and stop; no release, no token
+//              needed (the proof run on a pull request, which gets read rights only)
 // Output: social-render-result.json and a summary in $GITHUB_STEP_SUMMARY.
 //
 // Needs Playwright (Chromium); videos also ffmpeg (FFMPEG_PATH), as render.mjs.
@@ -117,6 +119,19 @@ async function main() {
   console.log(`${item.kind} ${item.id}: ${names.length} bestanden${test ? ' (test)' : ''}`);
   const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'social-'));
   const local = await renderItem(item, names, outDir);
+
+  if (process.env.RENDER_ONLY === 'true') {
+    // Proof run: the files must exist; nothing leaves the runner except the workflow artifact.
+    const out = path.join(process.cwd(), 'social-render-out');
+    fs.mkdirSync(out, { recursive: true });
+    for (const n of names) {
+      const file = local.get(n.name);
+      if (!file || !fs.existsSync(file)) throw new Error(`Niet gemaakt: ${n.name}`);
+      fs.copyFileSync(file, path.join(out, n.name));
+    }
+    console.log(`Alleen gerenderd (${names.length} bestanden in social-render-out); niets geüpload.`);
+    return;
+  }
 
   ensureRelease();
   const assets = releaseAssets();
