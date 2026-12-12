@@ -1296,7 +1296,7 @@
     "gebruikt": 37,
     "grens": 100
   },
-  "wijziging": "76235744-000c-48af-8fc6-e80715979797",
+  "wijziging": "7a23e0d5-94e1-4a89-b92f-42f787953a88",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -1848,6 +1848,224 @@
         "dag": "wo"
       },
       "waarde": 6,
+      "gedeeld": 0
+    },
+    "insta/1191844933249027604": {
+      "id": "1191844933249027604",
+      "kanaal": "insta",
+      "datum": "2026-11-30",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/kennis/veldstick-zaalhockey",
+        "markt": "NL",
+        "dag": "ma",
+        "tijd": "19:30"
+      },
+      "waarde": 9,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "fb/433430094": {
+      "id": "433430094",
+      "kanaal": "fb",
+      "datum": "2026-11-30",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/kennis/veldstick-zaalhockey",
+        "markt": "NL",
+        "dag": "ma",
+        "tijd": "19:30"
+      },
+      "waarde": 0,
+      "gedeeld": 0
+    },
+    "insta/-5324752117399535049": {
+      "id": "-5324752117399535049",
+      "kanaal": "insta",
+      "datum": "2026-12-01",
+      "labels": {
+        "vorm": "carrousel",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "di",
+        "tijd": "19:30"
+      },
+      "waarde": 8,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "fb/433428082": {
+      "id": "433428082",
+      "kanaal": "fb",
+      "datum": "2026-12-01",
+      "labels": {
+        "vorm": "carrousel",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "di",
+        "tijd": "19:30"
+      },
+      "waarde": 0,
+      "gedeeld": 0
+    },
+    "insta/-9083972300789561567": {
+      "id": "-9083972300789561567",
+      "kanaal": "insta",
+      "datum": "2026-12-03",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "do",
+        "tijd": "19:30"
+      },
+      "waarde": 8,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "fb/444702025": {
+      "id": "444702025",
+      "kanaal": "fb",
+      "datum": "2026-12-03",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "do",
+        "tijd": "19:30"
+      },
+      "waarde": 0,
+      "gedeeld": 0
+    },
+    "reels/-3765608390043350676": {
+      "id": "-3765608390043350676",
+      "kanaal": "reels",
+      "datum": "2026-11-27",
+      "labels": {
+        "hook": "getal",
+        "soort": "hockey",
+        "vorm": "video",
+        "pagina": "/kennis/veldstick-zaalhockey",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": 226,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "shorts/5097022932725417546": {
+      "id": "5097022932725417546",
+      "kanaal": "shorts",
+      "datum": "2026-11-27",
+      "labels": {
+        "hook": "getal",
+        "soort": "hockey",
+        "vorm": "video",
+        "pagina": "/kennis/veldstick-zaalhockey",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": 31,
+      "gedeeld": 0
+    },
+    "reels/-7758903325360632843": {
+      "id": "-7758903325360632843",
+      "kanaal": "reels",
+      "datum": "2026-12-02",
+      "labels": {
+        "hook": "mythe",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/wat-kost-een-hockeystick",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": 73,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "shorts/1133896540088255870": {
+      "id": "1133896540088255870",
+      "kanaal": "shorts",
+      "datum": "2026-12-02",
+      "labels": {
+        "hook": "mythe",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/wat-kost-een-hockeystick",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": 5,
+      "gedeeld": 0
+    },
+    "youtube/1808888438263202772": {
+      "id": "1808888438263202772",
+      "kanaal": "youtube",
+      "datum": "2026-12-02",
+      "labels": {
+        "hook": "mythe",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/wat-kost-een-hockeystick",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "17:00"
+      },
+      "waarde": 2,
+      "gedeeld": 0
+    },
+    "reels/7262308406210481265": {
+      "id": "7262308406210481265",
+      "kanaal": "reels",
+      "datum": "2026-12-04",
+      "labels": {
+        "hook": "getal",
+        "soort": "lijst",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": 87,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "shorts/4980608745431976373": {
+      "id": "4980608745431976373",
+      "kanaal": "shorts",
+      "datum": "2026-12-04",
+      "labels": {
+        "hook": "getal",
+        "soort": "lijst",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": 41,
+      "gedeeld": 0
+    },
+    "youtube/-5038835550795578182": {
+      "id": "-5038835550795578182",
+      "kanaal": "youtube",
+      "datum": "2026-11-25",
+      "labels": {
+        "hook": "vergelijking",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/hoe-kies-je-de-juiste-hockeystick",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "17:00"
+      },
+      "waarde": 1,
       "gedeeld": 0
     }
   },
