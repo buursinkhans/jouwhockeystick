@@ -4616,3 +4616,13 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Besluit.** De server action van de stickwijzer en de pagina van een gedeeld advies zoeken de winkelprijzen van de getoonde sticks op (`offersForAdvice`) en geven ze mee. `WhereToBuy` krijgt de aanbiedingen als verplichte prop `offers` en gebruikt alleen de sorteerregels uit `catalog/offers/sort.ts`; `OfferSummary` staat in een eigen bestand. `adviceLevel` staat los van de adviesregels in `src/advice-engine/adviceLevel.ts`. Een bundeltest bewaakt dat de catalogus en de feeds niet terugkomen in de browser. Adviesregels, scores, sortering, badge, 14-dagenregel en `ruleSetVersion` zijn ongewijzigd. Gemeten op een lokale build: `/stickwijzer` van 390 naar 249 KB gecomprimeerd (3,2 naar 0,75 MB code).
 
 **Betrokken bestanden:** `src/app/stickwijzer/actions.ts`, `src/app/stickwijzer/advies/page.tsx`, `src/catalog/offers/forAdvice.ts`, `src/catalog/offers/sort.ts`, `src/components/offers/WhereToBuy.tsx`, `src/components/offers/OfferSummary.tsx`, `src/advice-engine/adviceLevel.ts`, `src/components/stickwijzer/*`, `src/components/stickwijzer/QuizForm.bundle.test.ts`.
+
+## 2026-12-12: omvangsbudget in de Kwaliteitscontrole
+
+**Aanleiding (technisch advies 2026-12-12, punt 3).** Dat de catalogus (3,2 MB code) op de artikelpagina's in de browser terechtkwam, bleek pas uit een handmatige code review.
+
+**Besluit.** Na `npm run build` draait de Kwaliteitscontrole `npm run perf:budget` (`scripts/bundle-budget.ts`, regels in `src/perf/budget.ts`). Die meet per vooraf gebouwde pagina de JavaScript die direct laadt en de HTML, en elk los JavaScript-bestand, allemaal gzip. Budget: 300 KB JavaScript en 120 KB HTML per pagina, 200 KB per los bestand. Het grootste nu: 242 KB JavaScript (`/hockeyschoenen/wijzer`) en 98 KB HTML (`/sticks`). Boven het budget faalt de controle, met een tabel in de samenvatting van de run. Getest op de stand van vóór PR #430 en #432 (commit 0c65d41): de controle faalt daar 21 keer, op 379 KB JavaScript per artikelpagina. Pagina's die alleen op aanvraag worden gebouwd, zitten niet in de meting.
+
+**Budget aanpassen** is een bewuste keuze in een PR, met reden in deze log.
+
+**Betrokken bestanden:** `src/perf/budget.ts` (+ test), `scripts/bundle-budget.ts`, `package.json`, `.github/workflows/ci.yml`.
