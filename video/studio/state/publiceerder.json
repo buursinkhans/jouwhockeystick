@@ -1330,6 +1330,12 @@
           "uuid": "-2152954518369320500",
           "moment": "2026-12-25T19:30:00",
           "op": "2026-12-13T13:02:57Z"
+        },
+        "shorts": {
+          "bezig": "2026-12-13T13:09:06Z"
+        },
+        "tiktok": {
+          "bezig": "2026-12-13T13:09:06Z"
         }
       },
       "fout": "YouTube-short en TikTok zijn nog niet ingepland; de volgende run probeert ze opnieuw."
@@ -1388,7 +1394,7 @@
     "gebruikt": 39,
     "grens": 100
   },
-  "wijziging": "c20ce290-2e7e-4f1b-ba7a-1084f0854604",
+  "wijziging": "48bde7c1-e6fa-4c7c-b1ce-daeabfc9a8ad",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
