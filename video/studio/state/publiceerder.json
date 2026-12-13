@@ -1304,7 +1304,7 @@
     "videos/20261225-drie-stickmythes": {
       "render": {
         "gestart": "2026-12-13T12:59:12Z",
-        "klaar": "2026-12-13T13:01:22Z"
+        "klaar": "2026-12-13T13:02:00Z"
       },
       "media": {
         "reel": {
@@ -1324,6 +1324,17 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261225-drie-stickmythes-short-cover.png"
         }
       },
+      "kanalen": {
+        "reels": {
+          "bezig": "2026-12-13T13:02:27Z"
+        },
+        "shorts": {
+          "bezig": "2026-12-13T13:02:27Z"
+        },
+        "tiktok": {
+          "bezig": "2026-12-13T13:02:27Z"
+        }
+      },
       "fout": null
     },
     "posts/20261224-zaalschoen-non-marking": {
@@ -1340,7 +1351,7 @@
     "gebruikt": 39,
     "grens": 100
   },
-  "wijziging": "c461cc37-fbee-44a3-b34a-05032f409ba0",
+  "wijziging": "93a98478-3706-4f3a-ab2b-ca733ebf15e3",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
