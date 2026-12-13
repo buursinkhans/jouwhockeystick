@@ -1,0 +1,104 @@
+# Nightly price refresh (decision log 2026-12-12, owner's choice "meeliften + vangnet"):
+# reads the seven shop feeds on main, exactly like the weekly PassaHockey-sync, and stores
+# only the prices, stock, lengths and sizes for couplings main already has, as data
+# (prijzen.json) on the branch `prijzen`. Nothing goes to main and no PR is opened. The
+# production build applies it (scripts/prices-overlay.ts, npm "prebuild"); the daily
+# publication only starts an extra build when the live prices reach 10 days
+# (reason d in publicatie.yml). New couplings and new sticks still come through the weekly
+# sync PR. Same secrets as passa-sync.yml; no new ones.
+name: Prijzen verversen
+
+on:
+  schedule:
+    - cron: '47 1 * * *' # daily 01:47 UTC = 02:47/03:47 Dutch time, before the publication at 04:03 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prijzen
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Welke dag?
+        id: day
+        run: echo "wednesday=$([ "$(date -u +%u)" = 3 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      # The same steps, in the same order, as passa-sync.yml (each later shop skips what an
+      # earlier one imported). Every step may fail on its own: its files then stay as on main
+      # and the build keeps main's prices for that shop.
+      - name: PassaHockey
+        continue-on-error: true
+        run: npm run --silent passa:import -- "$RUNNER_TEMP/import.md"
+      - name: Plutosport
+        continue-on-error: true
+        env:
+          AWIN_PLUTOSPORT_FEED_URL: ${{ secrets.AWIN_PLUTOSPORT_FEED_URL }}
+        run: npm run --silent plutosport:feed -- "$RUNNER_TEMP/pluto.md" --write-matches --write-import
+      - name: Hockeyschoenen
+        continue-on-error: true
+        env:
+          AWIN_PLUTOSPORT_FEED_URL: ${{ secrets.AWIN_PLUTOSPORT_FEED_URL }}
+        run: npm run --silent shoes:import -- "$RUNNER_TEMP/shoes.md"
+      # HockeyCity and Jumbo Sports: their product pages are read one a second, so only on Wednesday (and by hand),
+      # as often as the weekly sync did when the owner allowed it (decision log 2026-11-03 and 2026-12-01). On the
+      # other nights their files stay as on main and the build keeps those prices.
+      - name: HockeyCity
+        if: github.event_name == 'workflow_dispatch' || steps.day.outputs.wednesday == 'true'
+        continue-on-error: true
+        run: npm run --silent hockeycity:feed -- "$RUNNER_TEMP/hockeycity.md" --write
+      - name: Daka
+        continue-on-error: true
+        run: npm run --silent daka:feed -- "$RUNNER_TEMP/daka.md" --write
+      # The Odyssey feed stays the only source for Decathlon (contract); the URL holds a signature and is never printed.
+      - name: Decathlon
+        continue-on-error: true
+        env:
+          ODYSSEY_FEED_URL: ${{ secrets.ODYSSEY_FEED_URL }}
+        run: npm run --silent decathlon:feed -- "$RUNNER_TEMP/decathlon.md" --write
+      - name: Jumbo Sports
+        if: github.event_name == 'workflow_dispatch' || steps.day.outputs.wednesday == 'true'
+        continue-on-error: true
+        run: npm run --silent jumbo:feed -- "$RUNNER_TEMP/jumbosports.md" --write
+      - name: bol.com
+        continue-on-error: true
+        env:
+          BOL_CLIENT_ID: ${{ secrets.BOL_CLIENT_ID }}
+          BOL_CLIENT_SECRET: ${{ secrets.BOL_CLIENT_SECRET }}
+        run: npm run --silent bol:prices -- "$RUNNER_TEMP/bol-prices.md"
+
+      - name: Prijzen vastleggen
+        id: snapshot
+        run: |
+          npm run --silent prices:snapshot -- "$RUNNER_TEMP/prijzen.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          files=$(node -e 'console.log(Object.keys(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).bestanden).length)' "$RUNNER_TEMP/prijzen.json")
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+
+      # One commit on an orphan branch, replaced every night: the branch holds data only, never code.
+      - name: Naar de branch prijzen
+        if: steps.snapshot.outputs.files != '0'
+        run: |
+          git config user.name "Prijzen verversen"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan prijzen-nieuw
+          git rm -rfq --cached .
+          mkdir -p "$RUNNER_TEMP/branch"
+          cp "$RUNNER_TEMP/prijzen.json" "$RUNNER_TEMP/branch/prijzen.json"
+          printf '%s\n' '# Prijzen' '' 'Alleen data: de verse winkelprijzen van de nacht, geschreven door de workflow Prijzen verversen.' 'Wordt elke nacht vervangen. Zie src/catalog/offers/refresh.ts op main.' > "$RUNNER_TEMP/branch/README.md"
+          git --work-tree="$RUNNER_TEMP/branch" add prijzen.json README.md
+          git --work-tree="$RUNNER_TEMP/branch" commit -qm "Prijzen van $(TZ=Europe/Amsterdam date +%F)"
+          git push -q --force origin prijzen-nieuw:prijzen
+          echo "Branch prijzen bijgewerkt." >> "$GITHUB_STEP_SUMMARY"
