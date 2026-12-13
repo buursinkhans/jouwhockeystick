@@ -1303,7 +1303,26 @@
     },
     "videos/20261225-drie-stickmythes": {
       "render": {
-        "gestart": "2026-12-13T12:59:12Z"
+        "gestart": "2026-12-13T12:59:12Z",
+        "klaar": "2026-12-13T13:01:22Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261225-drie-stickmythes-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261225-drie-stickmythes-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261225-drie-stickmythes-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261225-drie-stickmythes-reel-cover.png"
+        },
+        "short": {
+          "name": "20261225-drie-stickmythes-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261225-drie-stickmythes-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261225-drie-stickmythes-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261225-drie-stickmythes-short-cover.png"
+        }
       },
       "fout": null
     },
@@ -1321,7 +1340,7 @@
     "gebruikt": 39,
     "grens": 100
   },
-  "wijziging": "2e35a2a2-6028-469a-85ee-b8ec5ff7b454",
+  "wijziging": "c461cc37-fbee-44a3-b34a-05032f409ba0",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
