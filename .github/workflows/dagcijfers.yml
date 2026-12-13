@@ -52,6 +52,13 @@ jobs:
           if git fetch -q origin social-state && git show origin/social-state:video/studio/state/inzicht.json > "$RUNNER_TEMP/inzicht.json" 2>/dev/null; then
             echo "INZICHT_BESTAND=$RUNNER_TEMP/inzicht.json" >> "$GITHUB_ENV"
           fi
+      - name: Markt & Trends ophalen (versleuteld)
+        # The monthly Markt & Trends file (markt-trends.yml) sits sealed on social-state; the daily script opens it and
+        # seals only the report again inside the daily figures (tab SEO and KPI Overzicht). No file yet: nothing is added.
+        run: |
+          if git fetch -q origin social-state && git show origin/social-state:video/studio/state/markt.json > "$RUNNER_TEMP/markt.json" 2>/dev/null; then
+            echo "MARKT_BESTAND=$RUNNER_TEMP/markt.json" >> "$GITHUB_ENV"
+          fi
       - name: Cijfers ophalen
         env:
           POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}

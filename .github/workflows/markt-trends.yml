@@ -1,0 +1,100 @@
+# Monthly Markt & Trends analysis (docs/markt-trends.md). Fetches Google Trends for the Netherlands through
+# SerpApi (free plan; without the secret SERPAPI_API_KEY it falls back to the hand-made CSV exports), combines
+# it with Search Console, PostHog and the catalogue, and writes ONE sealed file (video/studio/state/markt.json,
+# sealed with VERKOOP_SLEUTEL) to the branch social-state. The daily figures carry the report to the
+# Marketingstudio (tab SEO, part Markt & Trends, and KPI Overzicht).
+#
+# Budget (owner, 2026-12-13): at most 200 requests a month, retries and manual runs included; about 23 per
+# complete run. The script counts every attempt, skips a run whose month is already complete, and never
+# upgrades a plan. The repository and its logs are public: the log holds one status line with request
+# counts, never a Trends value, a Search Console figure or a search text.
+#
+# Runs on the 5th of the month (Search Console then covers the month before), or by hand.
+name: Markt & Trends
+
+on:
+  schedule:
+    - cron: '41 6 5 * *'
+  workflow_dispatch:
+    inputs:
+      opnieuw:
+        description: "Opnieuw ophalen, ook als deze maand al volledig is? (kost budget)"
+        required: false
+        default: "nee"
+        type: choice
+        options: ["nee", "ja"]
+
+permissions:
+  contents: write
+
+concurrency:
+  # Shares the branch with the daily figures and the other sealed reports; never two runs at once.
+  group: social-state
+  cancel-in-progress: false
+
+jobs:
+  markt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Vorige stand ophalen (versleuteld)
+        # Holds the request budget of this month, the run log and the last valid dataset.
+        run: |
+          if git fetch -q origin social-state && git show origin/social-state:video/studio/state/markt.json > "$RUNNER_TEMP/markt-vorige.json" 2>/dev/null; then
+            echo "previous=$RUNNER_TEMP/markt-vorige.json" >> "$GITHUB_ENV"
+          else
+            echo "Geen vorig bestand: het budget en de historie beginnen nu."
+          fi
+      - name: Analyse maken
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          VERKOOP_SLEUTEL: ${{ secrets.VERKOOP_SLEUTEL }}
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+          POSTHOG_PERSONAL_API_KEY: ${{ secrets.POSTHOG_PERSONAL_API_KEY }}
+          POSTHOG_PROJECT_ID: ${{ vars.POSTHOG_PROJECT_ID }}
+          MARKT_AANLEIDING: ${{ github.event_name == 'workflow_dispatch' && 'hand' || 'schema' }}
+          MARKT_OPNIEUW: ${{ inputs.opnieuw }}
+          MARKT_STATUS_BESTAND: ${{ runner.temp }}/markt-status.txt
+        # No shell tracing (set -x): the script prints one status line, nothing else.
+        run: npm run --silent markt:trends -- "$RUNNER_TEMP/markt.json" ${previous:+"$previous"}
+      - name: Alleen versleuteld?
+        # Last check before the public branch: metadata without figures and one sealed part.
+        run: |
+          node -e '
+            const f = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+            const allowed = ["versie", "gemaakt", "maand", "versleuteld"];
+            const extra = Object.keys(f).filter((k) => !allowed.includes(k));
+            if (extra.length || !f.versleuteld || f.versleuteld.alg !== "PBKDF2-SHA256/AES-256-GCM") {
+              console.error("markt.json is niet (alleen) versleuteld; niet opgeslagen."); process.exit(1);
+            }' "$RUNNER_TEMP/markt.json"
+      - name: Op social-state zetten
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin social-state; then git checkout -q -B social-state origin/social-state; else git checkout -q -b social-state; fi
+          mkdir -p video/studio/state
+          for attempt in 1 2 3; do
+            cp "$RUNNER_TEMP/markt.json" video/studio/state/markt.json
+            git add video/studio/state/markt.json
+            git diff --cached --quiet && { echo "Geen wijziging."; break; }
+            git commit -q -m "Markt & Trends $(date -u +%Y-%m)"
+            git push -q origin social-state && break
+            git fetch -q origin social-state && git reset -q --hard origin/social-state
+            [ "$attempt" -eq 3 ] && { echo "Schrijven lukte niet na 3 pogingen." >&2; exit 1; }
+          done
+      - name: Mislukt?
+        # Stored first (so the attempts are booked and the last valid dataset stays), then shown as a failed run.
+        run: |
+          if [ "$(cat "$RUNNER_TEMP/markt-status.txt" 2>/dev/null)" = "mislukt" ]; then
+            echo "::error::De ophaalrun is mislukt. De Studio toont de laatste geldige dataset met een waarschuwing."
+            exit 1
+          fi

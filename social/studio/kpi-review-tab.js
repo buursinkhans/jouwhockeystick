@@ -76,6 +76,7 @@
       zoek: { z, toont: zoekToont },
       pagina: paginas ? { rijen: paginas.rijen, periode: insight.periode, toont: !!O.SHOWS[queryState('GP')] } : null,
       analyses, nietVrijgegeven, kwaliteit, reviews, actions: visible(),
+      markt: f && f.c && f.c.markt && f.c.markt.ok ? f.c.markt.value : null,
     };
   }
   function makePacket() {

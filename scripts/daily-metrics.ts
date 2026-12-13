@@ -57,6 +57,7 @@ import { parseSocial, SOCIAL_DAYS, socialQuery } from '../src/marketing/socialVi
 import { loadSiteConfig } from '../src/marketing/siteConfig';
 import { getToken, readServiceAccount } from '../src/seo/googleAuth';
 import { SeoReport } from '../src/seo/opportunities';
+import { MarktRapport } from '../src/market/report';
 
 const TZ = 'Europe/Amsterdam';
 const GSC_API = 'https://searchconsole.googleapis.com/webmasters/v3/sites';
@@ -328,6 +329,25 @@ function inzicht(key: string): Dagcijfers['inzicht'] {
 }
 
 /**
+ * Markt & Trends (scripts/market-trends.ts, monthly): the sealed file holds the run memory and the report; only the
+ * report goes into the daily figures. No file (before the first run) means no part; a failure never fails the daily run.
+ */
+function markt(key: string): Dagcijfers['markt'] {
+  const path = process.env.MARKT_BESTAND;
+  if (!path || !existsSync(path)) return undefined;
+  try {
+    const file = JSON.parse(readFileSync(path, 'utf8')) as { versleuteld?: Sealed };
+    if (!file.versleuteld) return { ok: false, reden: 'Markt & Trends: het bestand heeft geen versleuteld deel.' };
+    const payload = unseal(file.versleuteld, key) as { rapport?: unknown };
+    if (payload.rapport === null || payload.rapport === undefined) return { ok: false, reden: 'Markt & Trends: nog geen rapport (de eerste run had geen gegevens).' };
+    const parsed = MarktRapport.safeParse(payload.rapport);
+    return parsed.success ? { ok: true, value: parsed.data } : { ok: false, reden: 'Markt & Trends: het bestand heeft een onverwachte vorm.' };
+  } catch {
+    return { ok: false, reden: 'Markt & Trends: het bestand kon niet worden geopend (andere sleutel of beschadigd).' };
+  }
+}
+
+/**
  * The tab Social, Cijfers: visitors from social per day, network and campaign, with stickwijzer starts and
  * shop clicks (src/marketing/socialVisits.ts). Its own source: when it fails the other figures still go through.
  */
@@ -443,6 +463,8 @@ async function main() {
   if (seoPart) out.seo = seoPart;
   const inzichtPart = inzicht(passphrase);
   if (inzichtPart) out.inzicht = inzichtPart;
+  const marktPart = markt(passphrase);
+  if (marktPart) out.markt = marktPart;
   Dagcijfers.parse(out);
   const file = { ...dagcijfersMeta(out, shift(today, -1)), versleuteld: seal(out, passphrase) };
   writeFileSync(process.argv[2] ?? 'dagcijfers.json', `${JSON.stringify(file)}\n`);

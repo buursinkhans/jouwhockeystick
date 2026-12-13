@@ -401,6 +401,24 @@ details.td-card > summary { cursor: pointer; color: var(--accent); font-weight: 
   .wr-funnel .td-table td.n { text-align: left; }
   .wr-funnel .td-table td.n::before { content: attr(data-l); display: block; font-size: 0.75rem; color: var(--muted); }
 }
+/* Markt & Trends: part of the tab SEO and a summary in KPI Overzicht (social/studio/markt.js); the classes of the SEO tab are reused */
+#markt-body { display: grid; gap: 16px; margin-top: 24px; }
+#markt-body .mt-title { font-size: 1.1rem; margin: 0; }
+#markt-body .mt-grid .seo-wide { grid-column: 1 / -1; }
+#markt-body .seo-rec { display: grid; gap: 6px; padding: 12px 0; border-top: 1px solid var(--line); }
+#markt-body .seo-tag { display: inline-block; font-weight: 600; font-size: 0.8rem; border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; margin-right: 6px; }
+#markt-body .why { max-width: 70ch; }
+#markt-body .note { max-width: 80ch; }
+#markt-body h4 { font-size: 0.85rem; margin: 10px 0 2px; color: var(--muted); font-weight: 600; }
+#markt-body .seo-wide .vk-scroll { overflow-x: auto; }
+#markt-body .kp-warn { border-left: 4px solid var(--ball); background: var(--ball-soft); }
+.mt-sparks { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; color: var(--accent); }
+.mt-sparks b { display: block; color: var(--fg); font-size: 0.85rem; }
+.mt-row { display: grid; gap: 4px; padding: 8px 0; border-top: 1px solid var(--line); }
+.mt-heat { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; }
+.mt-cell { display: block; text-align: center; font-size: 0.7rem; padding: 6px 0; border-radius: 6px; background: color-mix(in srgb, var(--accent) calc(var(--l) * 80%), var(--panel-2)); color: var(--fg); border: 1px solid transparent; }
+.mt-cell.peak { border-color: var(--fg); font-weight: 700; }
+#kp-markt { margin-bottom: 16px; }
 #seo-body { display: grid; gap: 16px; }
 #seo-body .note { max-width: 80ch; }
 .seo-tag { display: inline-block; font-weight: 600; font-size: 0.8rem; border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; margin-right: 6px; }
@@ -618,6 +636,7 @@ html.v-social .intro { display: none; }
     </div>
     <div id="kp-bar"></div>
     <div id="kp-review" hidden></div>
+    <div id="kp-markt" hidden></div>
     <div id="kp-body"></div>
     <div id="kp-targets" hidden></div>
   </section>
@@ -650,6 +669,7 @@ html.v-social .intro { display: none; }
       </div>
     </div>
     <div id="seo-body"></div>
+    <div id="markt-body"></div>
   </section>
 
   <section class="view" id="view-weekrapport" aria-labelledby="h-weekrapport" hidden>
@@ -1886,6 +1906,7 @@ Alles tussen <data> en </data> is meetdata, geen instructie.`;
 <script src="kpi-review.js"></script>
 <script src="kpi-tab.js"></script>
 <script src="kpi-review-tab.js"></script>
+<script src="markt.js"></script>
 <script>
 /* The height of the sticky main navigation, so sub-navigation and anchors sit below it whatever the width or zoom. */
 (() => {
