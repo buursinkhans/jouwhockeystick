@@ -1336,10 +1336,35 @@
     },
     "posts/20261224-zaalschoen-non-marking": {
       "render": {
-        "gestart": "2026-12-13T13:04:16Z"
+        "gestart": "2026-12-13T13:04:16Z",
+        "klaar": "2026-12-13T13:06:15Z"
       },
       "kanalen": {},
-      "fout": null
+      "fout": null,
+      "media": {
+        "slides": [
+          {
+            "name": "20261224-zaalschoen-non-marking-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261224-zaalschoen-non-marking-1.png"
+          },
+          {
+            "name": "20261224-zaalschoen-non-marking-2.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261224-zaalschoen-non-marking-2.png"
+          },
+          {
+            "name": "20261224-zaalschoen-non-marking-3.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261224-zaalschoen-non-marking-3.png"
+          },
+          {
+            "name": "20261224-zaalschoen-non-marking-4.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261224-zaalschoen-non-marking-4.png"
+          },
+          {
+            "name": "20261224-zaalschoen-non-marking-5.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261224-zaalschoen-non-marking-5.png"
+          }
+        ]
+      }
     },
     "videos/20261223-waar-koop-je-stick": {
       "render": {
@@ -1353,7 +1378,7 @@
     "gebruikt": 39,
     "grens": 100
   },
-  "wijziging": "da20e980-cb30-4433-ad5e-c203787a3dab",
+  "wijziging": "bec19514-61ff-483c-8f7c-7f48fffc9e57",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
