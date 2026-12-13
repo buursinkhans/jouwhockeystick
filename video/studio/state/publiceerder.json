@@ -1331,14 +1331,14 @@
           "moment": "2026-12-25T19:30:00",
           "op": "2026-12-13T13:02:57Z"
         },
-        "shorts": {
-          "id": 466215456,
-          "uuid": "-8143729865813245925",
+        "tiktok": {
+          "id": 466215940,
+          "uuid": "-710908067023270167",
           "moment": "2026-12-25T19:30:00",
-          "op": "2026-12-13T13:09:42Z"
+          "op": "2026-12-13T13:10:13Z"
         }
       },
-      "fout": "YouTube-short en TikTok zijn nog niet ingepland; de volgende run probeert ze opnieuw."
+      "fout": null
     },
     "posts/20261224-zaalschoen-non-marking": {
       "render": {
@@ -1391,13 +1391,13 @@
       }
     }
   },
-  "laatsteRun": "2026-12-13T13:09:54Z",
+  "laatsteRun": "2026-12-13T13:10:13Z",
   "tegoed": {
     "maand": "2026-12",
-    "gebruikt": 42,
+    "gebruikt": 44,
     "grens": 100
   },
-  "wijziging": "5d13815b-68e9-40dc-b213-54f8c7f95995",
+  "wijziging": "4014a3f6-34c5-42ae-986d-eb2061e8c724",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
