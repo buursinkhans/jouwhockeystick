@@ -1019,3 +1019,9 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Betrokken bestanden:** `src/affiliate/shopScore.ts` (+ test), `scripts/daily-sales.ts`, `.github/workflows/dagcijfers.yml`, `social/studio/{index.html,README.md}`, `docs/marketing/dagbericht.md`.
 
+
+## 2026-12-13: Pinterest in Cijfers en het Weekrapport
+
+**Besluit eigenaar (opdracht in de thread).** Pinterest staat nu ook in de Marketingstudio (tabblad Cijfers, blok Accounts) en in het Weekrapport. Bron: Metricool (netwerk `pinterest`, velden PIEV01 vertoningen, PIEV06 uitgaande klikken, PIEV07 bewaard, PIEV09 volgers), alleen lezen. Bezoek uit Pinterest naar de site stond al in "Van social naar de site".
+
+**Afbakening.** In het Weekrapport staat Pinterest als contextregel onder de trechter en telt niet mee in Bereik of in het gemiddelde van 4 weken: het kanaal bestaat sinds 2026-12-12 en meet vertoningen, geen bereik. Geen nieuw tabblad, geen nieuwe databron, geen wijziging aan `WeekNumbers`.
