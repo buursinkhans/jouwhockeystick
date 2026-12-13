@@ -11,6 +11,9 @@
  *   kpi <weken.json>                  per market: the KPIs of the last week and the comparison with the 4 weeks before
  *   lijn <lijn-id> <van> <weken> <geschiedenis.json> <paginas.json>
  *                                     a content line: per slot the sub-theme, page and reasons; existing items stay (contentlijn.ts)
+ *   markt <signalen.json> <vandaag> <paginas.json>
+ *                                     what the planner may do with the Markt & Trends signals (src/market/socialSignals.ts);
+ *                                     a missing, expired or malformed file gives {geldig:false, reden}
  */
 import { readFileSync } from 'node:fs';
 import { pairProblem } from '../src/marketing/abtest';
@@ -21,6 +24,7 @@ import { kpis, weekComparison, type WeekNumbers } from '../src/marketing/kpi';
 import { lessons, type Result } from '../src/marketing/learning';
 import { rankIdeas, type IdeaFacts } from '../src/marketing/research';
 import { buildIssueBody, parseTicks } from '../src/marketing/voorstellenIssue';
+import { plannerHints } from '../src/market/socialSignals';
 
 const [cmd, a, b, c] = process.argv.slice(2);
 const json = (file: string | undefined) => JSON.parse(readFileSync(file ?? '', 'utf8')) as unknown;
@@ -73,8 +77,17 @@ try {
     const line = contentLine(config, a);
     const plan = planLine(line, b!, Number(weken), json(hist) as LineItem[], json(pages) as string[]);
     console.log(JSON.stringify({ lijn: line.id, utm_campaign: lineUtm(line, 'x').utm_campaign, plan }, null, 2));
+  } else if (cmd === 'markt') {
+    if (!a || !day.test(b ?? '') || !c) throw new Error('Gebruik: markt <signalen.json> <JJJJ-MM-DD> <paginas.json>');
+    let input: unknown = null;
+    try {
+      input = json(a);
+    } catch {
+      // A missing or unreadable file is an answer, not an error: the planner then plans without the signal.
+    }
+    console.log(JSON.stringify(input === null ? { geldig: false, reden: 'Geen signaalbestand gevonden; plan zonder marktsignaal.' } : plannerHints(input, b!, json(c) as string[]), null, 2));
   } else {
-    throw new Error('Gebruik: kalender | score | lessen | paar | issue | vinkjes | kpi | lijn');
+    throw new Error('Gebruik: kalender | score | lessen | paar | issue | vinkjes | kpi | lijn | markt');
   }
 } catch (e) {
   console.error(e instanceof Error ? e.message : String(e));

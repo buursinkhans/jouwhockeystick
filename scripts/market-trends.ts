@@ -12,6 +12,7 @@
 // optional GSC_SERVICE_ACCOUNT_JSON, GSC_SITE_URL, POSTHOG_PERSONAL_API_KEY, POSTHOG_PROJECT_ID,
 // MARKT_AANLEIDING (schema|hand), MARKT_OPNIEUW=ja (fetch again although this month is complete; budget still applies).
 // MARKT_STATUS_BESTAND: a file that receives the run status (one word), so the workflow can fail after storing.
+// MARKT_SOCIAL_BESTAND: a file that receives the PUBLIC signals for the Social-planner (words and dates, no figure; src/market/socialSignals.ts).
 // Exit code 0: written (also after a failed fetch: the attempts must be booked). 1: nothing written. 3: VERKOOP_SLEUTEL missing.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { getAllProducts } from '../src/catalog';
@@ -23,6 +24,7 @@ import { addMonths } from '../src/market/analysis';
 import { configFingerprint, flattenTerms, KeywordConfig, requestGroups, type AssortmentKey } from '../src/market/config';
 import { GoogleTrendsOfficialProvider, groupsFromExports, SerpApiProvider, type TrendsProvider } from '../src/market/provider';
 import { fetchPlanned } from '../src/market/run';
+import { buildSocialSignals } from '../src/market/socialSignals';
 import { buildReport, clusterMatcher, MarktRapport, statusLine } from '../src/market/report';
 import type { GscFigures, OwnCluster } from '../src/market/signals';
 import { analysisMonth, ANALYSIS_VERSION, type Dataset, emptyState, MarketState, mergeDataset, planRun, recordRun, type RunRecord } from '../src/market/state';
@@ -244,6 +246,14 @@ async function main(): Promise<number> {
   const file: StoredFile = { versie: 1, gemaakt: new Date().toISOString(), maand: month, versleuteld: seal({ state, rapport } satisfies Payload, key) };
   writeFileSync(outPath, `${JSON.stringify(file)}\n`);
   say(statusLine(run, state.verbruik[today.slice(0, 7)] ?? 0, config.budget.maandLimiet));
+  // The planner's signals: public, so only words and dates (checked by the schema and again by the workflow).
+  if (process.env.MARKT_SOCIAL_BESTAND && rapport) {
+    try {
+      writeFileSync(process.env.MARKT_SOCIAL_BESTAND, `${JSON.stringify(buildSocialSignals(rapport, config), null, 2)}\n`);
+    } catch {
+      fail('De signalen voor de Social-planner konden niet worden gemaakt; het vorige bestand blijft staan.');
+    }
+  }
   // The file is always written (so the requests are booked); the workflow fails afterwards on "mislukt".
   if (process.env.MARKT_STATUS_BESTAND) writeFileSync(process.env.MARKT_STATUS_BESTAND, run.status);
   return 0;

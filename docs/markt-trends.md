@@ -113,6 +113,25 @@ Het advies in de Studio is een eerste, regelgebaseerd voorstel (geen AI, geen be
 
 De managementreview met ChatGPT blijft de plek voor het definitieve advies. De prompt vraagt het Trends-deel te combineren met de KPI's tot één review en over alle bronnen samen hoogstens drie acties te geven, of niets te wijzigen. Goedkeuring, het formaat van de JSON-import en de validatiepoort zijn niet gewijzigd. Een review kan het Trends-deel niet terug de Studio in schrijven: het schema weigert elk extra veld. Eerdere acties en hun uitkomsten staan al in het pakket en voorkomen dubbele aanbevelingen.
 
+## Gebruik in de socialposts
+
+Besluit eigenaar 2026-12-13. De Social-planner (een cloudtaak zonder sleutel) kan het versleutelde rapport niet openen. De maandelijkse workflow maakt daarom naast het rapport één **openbaar signaalbestand zonder cijfers**: `video/studio/state/markt-social.json` op de branch `social-state` (schema en regels: `src/market/socialSignals.ts`). De eigenaar vindt het goed dat dit bestand openbaar is.
+
+**Wat erin staat.** Alleen woorden en data:
+
+- per thema (zaal, veld, junior, stickadvies, schoenen) een richting (stijgend, stabiel, dalend) met betrouwbaarheid middel of hoog, en de live pagina's van dat thema. De richting komt uit de jaarvergelijking van de laatste 90 dagen van de leesbare termen; bij minder dan twee leesbare termen of tegenstrijdige termen is er geen signaal;
+- seizoensgolven van stickadvies en schoenen met het voorbereidingsvenster (8 tot 4 weken ervoor);
+- zoekvraag zonder landingspagina, alleen termen uit onze eigen zoekwoordenlijst (nooit een ruwe gerelateerde zoekopdracht);
+- geldig tot: 45 dagen na het rapport. Daarna negeert de planner het en zegt dat.
+
+**Wat er nooit in staat.** Een cijfer (de workflow en een test blokkeren elk cijfer behalve datums), Search Console- of PostHog-gegevens, merken en merktermen, de acht situaties van de eigen prestaties.
+
+**Wat de planner ermee doet.** Bij het vullen van lege dagen en in het kwartaalplan kiest hij bij gelijk passende pagina's de pagina van een stijgend thema of een golf in voorbereiding, en zet in `focus` één zin zonder cijfers. De contentlijn, nieuw gepubliceerde pagina's en aangevinkte voorstellen gaan eerst; ritme, zes-wekenregel en partnervermelding blijven. Het signaal komt **nooit in de tekst** van een post of video: geen trend, geen "veel gezocht", geen cijfer, geen merkkeuze.
+
+**Controleren.** De planner draait `npm run marketing:research -- markt <signalen.json> <datum> <paginas.json>`. In zijn slotbericht staat of het signaal gold en waar het de doorslag gaf; dat zie je in het resultaat van de opdracht "plannen".
+
+**Terugdraaien.** Verwijder in `docs/marketing/social-planner.md` stap 0d en de regel MARKTSIGNAAL, of verwijder het bestand van `social-state`: zonder bestand plant de planner zoals voorheen.
+
 ## Wat waar staat
 
 | Wat | Waar |
@@ -122,6 +141,7 @@ De managementreview met ChatGPT blijft de plek voor het definitieve advies. De p
 | Maandscript | `scripts/market-trends.ts` (`npm run markt:trends`) |
 | Workflow | `.github/workflows/markt-trends.yml` |
 | Opslag | `video/studio/state/markt.json` op de branch `social-state`, **versleuteld** |
+| Signalen voor de Social-planner | `src/market/socialSignals.ts`, `video/studio/state/markt-social.json` op `social-state` (openbaar, zonder cijfers) |
 | Studio | `social/studio/markt.js` (SEO en KPI Overzicht), pakketdeel in `social/studio/kpi-review.js` |
 | Handmatige terugval | `npm run trends:import` en `docs/seo-trends-import.md` (ongewijzigd) |
 
