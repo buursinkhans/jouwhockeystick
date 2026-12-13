@@ -1326,16 +1326,13 @@
       },
       "kanalen": {
         "reels": {
-          "bezig": "2026-12-13T13:02:27Z"
-        },
-        "shorts": {
-          "bezig": "2026-12-13T13:02:27Z"
-        },
-        "tiktok": {
-          "bezig": "2026-12-13T13:02:27Z"
+          "id": 466209871,
+          "uuid": "-2152954518369320500",
+          "moment": "2026-12-25T19:30:00",
+          "op": "2026-12-13T13:02:57Z"
         }
       },
-      "fout": null
+      "fout": "YouTube-short en TikTok zijn nog niet ingepland; de volgende run probeert ze opnieuw."
     },
     "posts/20261224-zaalschoen-non-marking": {
       "render": {
@@ -1351,7 +1348,7 @@
     "gebruikt": 39,
     "grens": 100
   },
-  "wijziging": "93a98478-3706-4f3a-ab2b-ca733ebf15e3",
+  "wijziging": "e3617855-a6f5-4b0b-9054-8d75c3abb249",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
