@@ -1326,19 +1326,13 @@
       },
       "kanalen": {
         "reels": {
-          "id": 466209871,
+          "id": 466215065,
           "uuid": "-2152954518369320500",
           "moment": "2026-12-25T19:30:00",
-          "op": "2026-12-13T13:02:57Z"
-        },
-        "shorts": {
-          "bezig": "2026-12-13T13:09:06Z"
-        },
-        "tiktok": {
-          "bezig": "2026-12-13T13:09:06Z"
+          "op": "2026-12-13T13:09:17Z"
         }
       },
-      "fout": "YouTube-short en TikTok zijn nog niet ingepland; de volgende run probeert ze opnieuw."
+      "fout": "YouTube-short en TikTok zijn nog niet ingepland (Metricool weigerde de aanvraag); de volgende run probeert ze opnieuw."
     },
     "posts/20261224-zaalschoen-non-marking": {
       "render": {
@@ -1391,13 +1385,13 @@
       }
     }
   },
-  "laatsteRun": "2026-12-13T12:08:42Z",
+  "laatsteRun": "2026-12-13T13:09:17Z",
   "tegoed": {
     "maand": "2026-12",
-    "gebruikt": 39,
+    "gebruikt": 40,
     "grens": 100
   },
-  "wijziging": "2a7971dc-0702-469a-b670-662b3a2801e1",
+  "wijziging": "b7893938-1c15-4c88-9ce2-6a2c41aacc24",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
