@@ -14,14 +14,14 @@ describe('Studio: cijfers uit bestand', () => {
   it('neemt het bestand als het nieuwer is dan de database', () => {
     const docs = b.dagDocs([{ datum: '2026-12-10', gemaakt: '2026-12-11T00:00:00Z', cijfers: {} }], file('2026-12-13', '2026-12-13T17:00:00Z'))
     expect(docs.map((d) => d.datum)).toEqual(['2026-12-13', '2026-12-10'])
-    expect(docs[0].uitBestand).toBe(true)
+    expect(docs[0]?.uitBestand).toBe(true)
   })
   it('houdt het bericht van dezelfde dag en neemt alleen de cijfers over', () => {
     const docs = b.dagDocs([{ datum: '2026-12-13', gemaakt: '2026-12-13T05:00:00Z', bericht: { betekenis: 'b' }, cijfers: {} }], file('2026-12-13', '2026-12-13T17:00:00Z'))
     expect(docs).toHaveLength(1)
-    expect(docs[0].bericht).toEqual({ betekenis: 'b' })
-    expect((docs[0].cijfers as { dag: string }).dag).toBe('2026-12-13')
-    expect(docs[0].uitBestand).toBe(false)
+    expect(docs[0]?.bericht).toEqual({ betekenis: 'b' })
+    expect((docs[0]?.cijfers as { dag: string }).dag).toBe('2026-12-13')
+    expect(docs[0]?.uitBestand).toBe(false)
   })
   it('laat de database staan als die nieuwer is of het bestand ontbreekt of kapot is', () => {
     const db = [{ datum: '2026-12-13', gemaakt: '2026-12-13T18:00:00Z' }]
