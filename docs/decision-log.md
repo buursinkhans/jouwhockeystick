@@ -1057,3 +1057,11 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Grenzen.** Geen cijfers in het bestand (test en workflowcontrole), geen eigen Search Console- of PostHog-gegevens, geen merken. Het signaal komt nooit in de tekst van een post of video. De contentlijn, nieuwe pagina's en aangevinkte voorstellen gaan vóór; ritme, zes-wekenregel, partnervermelding en redactiecontrole blijven. Verouderd (45 dagen) of onleesbaar: genegeerd.
 
 **Betrokken bestanden:** `src/market/socialSignals.ts` (+ test), `scripts/market-trends.ts`, `scripts/marketing-research.ts`, `.github/workflows/markt-trends.yml`, `docs/marketing/social-planner.md`, `docs/instagram.md`, `docs/markt-trends.md`.
+
+## 2026-12-13: Marktsignaal sneller bruikbaar (drempels)
+
+**Aanleiding.** Het eerste signaalbestand was leeg: geen richting per thema, geen golf. Veel specifieke termen zijn klein of spreken elkaar tegen, en één afwijkende term maakte een thema onleesbaar.
+
+**Besluit (eigenaar: "ja, doe dat").** De regel voor een richting per thema is verruimd: één leesbare term (middel of hoog) is genoeg, bij meer termen minstens tweederde dezelfde kant op. Zaal en veld lezen ook `zaalhockey` en `veldhockey` mee. Een thema zonder richting krijgt een reden in woorden in het bestand (`geenSignaal`). Kosten: geen extra aanvragen (23 van 200 deze maand). De zoekwoordenlijst blijft ongewijzigd tot de reden per thema bekend is; een extra groep kost 1 aanvraag per maand.
+
+**Betrokken bestanden:** `src/market/socialSignals.ts` (+ test), `docs/markt-trends.md`.
