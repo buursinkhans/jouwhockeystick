@@ -1047,3 +1047,13 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Gevolg.** Een dag die alleen uit een bestand komt heeft geen Noor-bericht (dat schrijft alleen naar een bestaand databasedocument). Elke publicatie maakt een nieuwe versie van de pagina. Of de pagina haar eigen bestanden kan ophalen is na de eerste publicatie te zien in de Studio; lukt dat niet, dan valt alles terug op de database.
 
 **Betrokken bestanden:** `social/studio/bestand.js`, `social/studio/index.html`, `docs/marketing/dagbericht.md`, `social/studio/README.md`, `src/marketing/studioBestand.test.ts`.
+
+## 2026-12-13: Markt & Trends als input voor de socialposts
+
+**Aanleiding.** De eigenaar wil de maandelijkse Markt & Trends gebruiken bij het opstellen van de posts (Instagram, Facebook, Pinterest). Het rapport is versleuteld en alleen de Studio in de browser van de eigenaar opent het; de Social-planner is een cloudtaak zonder sleutel.
+
+**Besluit (eigenaar).** De maandelijkse workflow maakt naast het versleutelde rapport een klein openbaar signaalbestand (`video/studio/state/markt-social.json` op `social-state`) met alleen woorden en data: richting per thema, voorbereidingsvensters, zoekvraag zonder pagina. De eigenaar vindt openbaar goed. De planner leest het in stap 0d en gebruikt het alleen voor de keuze van live pagina en moment bij lege dagen en in het kwartaalplan.
+
+**Grenzen.** Geen cijfers in het bestand (test en workflowcontrole), geen eigen Search Console- of PostHog-gegevens, geen merken. Het signaal komt nooit in de tekst van een post of video. De contentlijn, nieuwe pagina's en aangevinkte voorstellen gaan vóór; ritme, zes-wekenregel, partnervermelding en redactiecontrole blijven. Verouderd (45 dagen) of onleesbaar: genegeerd.
+
+**Betrokken bestanden:** `src/market/socialSignals.ts` (+ test), `scripts/market-trends.ts`, `scripts/marketing-research.ts`, `.github/workflows/markt-trends.yml`, `docs/marketing/social-planner.md`, `docs/instagram.md`, `docs/markt-trends.md`.

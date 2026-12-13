@@ -9,6 +9,10 @@
 # upgrades a plan. The repository and its logs are public: the log holds one status line with request
 # counts, never a Trends value, a Search Console figure or a search text.
 #
+# Next to the sealed file the run writes ONE public file for the Social-planner, markt-social.json: words and dates
+# only (a direction per theme, seasonal preparation windows, demand without a page), no figure, no brand, nothing
+# from Search Console or PostHog (src/market/socialSignals.ts). The planner is a cloud routine without the key.
+#
 # Runs on the 5th of the month (Search Console then covers the month before), or by hand.
 name: Markt & Trends
 
@@ -64,6 +68,7 @@ jobs:
           MARKT_AANLEIDING: ${{ github.event_name == 'workflow_dispatch' && 'hand' || 'schema' }}
           MARKT_OPNIEUW: ${{ inputs.opnieuw }}
           MARKT_STATUS_BESTAND: ${{ runner.temp }}/markt-status.txt
+          MARKT_SOCIAL_BESTAND: ${{ runner.temp }}/markt-social.json
         # No shell tracing (set -x): the script prints one status line, nothing else.
         run: npm run --silent markt:trends -- "$RUNNER_TEMP/markt.json" ${previous:+"$previous"}
       - name: Alleen versleuteld?
@@ -76,6 +81,15 @@ jobs:
             if (extra.length || !f.versleuteld || f.versleuteld.alg !== "PBKDF2-SHA256/AES-256-GCM") {
               console.error("markt.json is niet (alleen) versleuteld; niet opgeslagen."); process.exit(1);
             }' "$RUNNER_TEMP/markt.json"
+      - name: Signalen voor de planner openbaar? Alleen woorden en data
+        # The one public file: after removing dates, times and the schema version no digit may be left. If one is, the
+        # file is dropped (not stored), but the run goes on: the sealed file must still book the requests.
+        run: |
+          [ -f "$RUNNER_TEMP/markt-social.json" ] || { echo "Geen signaalbestand (rapport ontbrak): het vorige blijft staan."; exit 0; }
+          node -e '
+            const t = require("fs").readFileSync(process.argv[1], "utf8");
+            const rest = t.replace(/\d{4}-\d{2}-\d{2}T[\d:.]+Z/g, "").replace(/\d{4}-\d{2}(-\d{2})?/g, "").replace(/"versie": 1/, "");
+            if (/\d/.test(rest)) { process.exit(1); }' "$RUNNER_TEMP/markt-social.json" || { rm -f "$RUNNER_TEMP/markt-social.json"; echo "::warning::markt-social.json bevatte een cijfer en is niet opgeslagen; de planner houdt het vorige signaal."; }
       - name: Op social-state zetten
         run: |
           git config user.name "github-actions[bot]"
@@ -85,6 +99,10 @@ jobs:
           for attempt in 1 2 3; do
             cp "$RUNNER_TEMP/markt.json" video/studio/state/markt.json
             git add video/studio/state/markt.json
+            if [ -f "$RUNNER_TEMP/markt-social.json" ]; then
+              cp "$RUNNER_TEMP/markt-social.json" video/studio/state/markt-social.json
+              git add video/studio/state/markt-social.json
+            fi
             git diff --cached --quiet && { echo "Geen wijziging."; break; }
             git commit -q -m "Markt & Trends $(date -u +%Y-%m)"
             git push -q origin social-state && break
