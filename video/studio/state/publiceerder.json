@@ -1393,8 +1393,9 @@
     },
     "videos/20261223-waar-koop-je-stick": {
       "render": {
-        "gestart": "2026-12-13T13:02:58Z"
-      }
+        "gestart": "2026-12-13T14:09:16Z"
+      },
+      "fout": null
     }
   },
   "laatsteRun": "2026-12-13T13:10:13Z",
@@ -1403,7 +1404,7 @@
     "gebruikt": 44,
     "grens": 100
   },
-  "wijziging": "70b68a42-5bbf-4679-8d89-30604750f0fd",
+  "wijziging": "1fab1131-0e30-4c0a-9872-a1019cb6d898",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
