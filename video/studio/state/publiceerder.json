@@ -1393,7 +1393,34 @@
     },
     "videos/20261223-waar-koop-je-stick": {
       "render": {
-        "gestart": "2026-12-13T14:09:16Z"
+        "gestart": "2026-12-13T14:09:16Z",
+        "klaar": "2026-12-13T14:11:53Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261223-waar-koop-je-stick-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261223-waar-koop-je-stick-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261223-waar-koop-je-stick-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261223-waar-koop-je-stick-reel-cover.png"
+        },
+        "short": {
+          "name": "20261223-waar-koop-je-stick-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261223-waar-koop-je-stick-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261223-waar-koop-je-stick-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261223-waar-koop-je-stick-short-cover.png"
+        },
+        "uitleg": {
+          "name": "20261223-waar-koop-je-stick-youtube.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261223-waar-koop-je-stick-youtube.mp4"
+        },
+        "uitlegCover": {
+          "name": "20261223-waar-koop-je-stick-youtube-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261223-waar-koop-je-stick-youtube-cover.png"
+        }
       },
       "fout": null
     }
@@ -1404,7 +1431,7 @@
     "gebruikt": 44,
     "grens": 100
   },
-  "wijziging": "1fab1131-0e30-4c0a-9872-a1019cb6d898",
+  "wijziging": "e7625453-59c9-4ecd-8a6f-f7f0b6afc139",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
