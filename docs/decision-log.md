@@ -1037,3 +1037,13 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Besluit eigenaar (opdracht in de thread).** Pinterest staat nu ook in de Marketingstudio (tabblad Cijfers, blok Accounts) en in het Weekrapport. Bron: Metricool (netwerk `pinterest`, velden PIEV01 vertoningen, PIEV06 uitgaande klikken, PIEV07 bewaard, PIEV09 volgers), alleen lezen. Bezoek uit Pinterest naar de site stond al in "Van social naar de site".
 
 **Afbakening.** In het Weekrapport staat Pinterest als contextregel onder de trechter en telt niet mee in Bereik of in het gemiddelde van 4 weken: het kanaal bestaat sinds 2026-12-12 en meet vertoningen, geen bereik. Geen nieuw tabblad, geen nieuwe databron, geen wijziging aan `WeekNumbers`.
+
+## 2026-12-13: Studio leest de dagcijfers uit een bestand
+
+**Aanleiding.** Sinds de verhuizing naar dit project heeft de taak Dagbericht geen schrijfroute vanuit een bestand (`file_path`) naar de Studio-database meer. De taak stopte terecht (versleutelde tekst met de hand overtypen is te riskant) en de Studio bleef op de cijfers van 10 december staan: Markt & Trends, Pinterest en Winkelscore bleven leeg.
+
+**Besluit (keuze eigenaar op keuzekaart).** De taak publiceert `dagcijfers.json` en `verkoop.json` ongewijzigd als bestanden van de Studio (`publish_files`, modus `patch`, bytes via schijf). `social/studio/bestand.js` leest ze en gebruikt ze als ze nieuwer zijn dan de databasekopie; het bericht van Noor blijft in de database. De bestanden blijven versleuteld, de sleutel blijft in de browser van de eigenaar.
+
+**Gevolg.** Een dag die alleen uit een bestand komt heeft geen Noor-bericht (dat schrijft alleen naar een bestaand databasedocument). Elke publicatie maakt een nieuwe versie van de pagina. Of de pagina haar eigen bestanden kan ophalen is na de eerste publicatie te zien in de Studio; lukt dat niet, dan valt alles terug op de database.
+
+**Betrokken bestanden:** `social/studio/bestand.js`, `social/studio/index.html`, `docs/marketing/dagbericht.md`, `social/studio/README.md`, `src/marketing/studioBestand.test.ts`.
