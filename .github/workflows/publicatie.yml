@@ -10,9 +10,13 @@
 #      14-day limit since (MAX_PRICE_AGE_DAYS in src/catalog/offers/sort.ts),
 #      so the static pages drop its amount; safety net: the live build is
 #      older than 14 days or its date is unknown (scripts/price-expiry.ts);
+#   d. the branch `prijzen` has newer shop prices than the live site and the
+#      live prices are 10 days old or more (decision log 2026-12-12, owner's
+#      choice "meeliften + vangnet"): fresh prices otherwise only ride along
+#      with a build that happens anyway (src/catalog/offers/refresh.ts);
 #   or it was started by hand with "forceer".
 # The live commit and build date come from https://jouwhockeystick.nl/version.txt
-# (line 1 commit, line 2 build date). After a build it starts IndexNow for the
+# (line 1 commit, line 2 build date, line 3 the night of its shop prices). After a build it starts IndexNow for the
 # pages that changed since the previous live commit. Also keeps one issue
 # with the publication schedule up to date.
 name: Geplande publicatie
@@ -53,17 +57,29 @@ jobs:
       # 2026-11-01 and no scheduled article would have gone live.
       - run: npm ci
 
+      # The nightly prices (workflow Prijzen verversen) as the next build would apply them, in
+      # this checkout only, so reason c looks at the prices the next build shows. Never fails.
+      - name: Verse prijzen klaarzetten
+        id: prices
+        run: |
+          out=$(npm run --silent prices:overlay || true)
+          printf '%s\n' "$out" | grep -v '^datum=' || true
+          echo "datum=$(printf '%s\n' "$out" | sed -n 's/^datum=//p' | tail -1)" >> "$GITHUB_OUTPUT"
+
       - name: Live versie lezen
         id: live
         run: |
           body=$(curl -fsS --max-time 20 https://jouwhockeystick.nl/version.txt || true)
           sha=$(printf '%s\n' "$body" | sed -n 1p | tr -d '[:space:]')
           built=$(printf '%s\n' "$body" | sed -n 2p | tr -d '[:space:]')
+          prices=$(printf '%s\n' "$body" | sed -n 3p | tr -d '[:space:]')
+          case "$prices" in [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;; *) prices='';; esac
           case "$sha" in *[!0-9a-f]* | '') sha='';; esac
           if ! date -d "$built" +%s >/dev/null 2>&1; then built=''; fi
           echo "Live commit: ${sha:-onbekend}; live gebouwd: ${built:-onbekend}"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "built=$built" >> "$GITHUB_OUTPUT"
+          echo "prices=$prices" >> "$GITHUB_OUTPUT"
 
       - name: Laatste live-build bepalen
         id: since
@@ -103,6 +119,8 @@ jobs:
           DUE: ${{ steps.plan.outputs.due }}
           LIVE_SHA: ${{ steps.live.outputs.sha }}
           BUILT: ${{ steps.live.outputs.built }}
+          LIVE_PRICES: ${{ steps.live.outputs.prices }}
+          FRESH_PRICES: ${{ steps.prices.outputs.datum }}
           FORCE: ${{ inputs.forceer || false }}
         run: |
           head=$(git rev-parse HEAD)
@@ -124,19 +142,26 @@ jobs:
             fi
           fi
           # c: a price on the live pages has expired since the build (or the safety net).
-          expiry=$(npm run --silent price:expiry -- "$BUILT")
+          # d: newer prices are ready and the live ones are 10 days old or more.
+          expiry=$(npm run --silent price:expiry -- "$BUILT" "$LIVE_PRICES" "$FRESH_PRICES")
           expiry_reason=$(printf '%s\n' "$expiry" | sed -n 2p)
           if [ "$(printf '%s\n' "$expiry" | sed -n 1p)" = "build=true" ]; then
             reasons+=("c: $expiry_reason")
           else
             echo "Prijzen: $expiry_reason."
           fi
+          refresh_reason=$(printf '%s\n' "$expiry" | sed -n 4p)
+          if [ "$(printf '%s\n' "$expiry" | sed -n 3p)" = "refresh=true" ]; then
+            reasons+=("d: $refresh_reason")
+          else
+            echo "Verse prijzen: $refresh_reason."
+          fi
           today=$(TZ=Europe/Amsterdam date +%F)
           if [ "${#reasons[@]}" -gt 0 ]; then
             line="$today: bouwen. Reden: $(IFS=';'; echo "${reasons[*]}" | sed 's/;/; /g')."
             echo "build=true" >> "$GITHUB_OUTPUT"
           else
-            line="$today: niet gebouwd. Geen geplande content, live is gelijk aan main of het verschil raakt de site niet, en geen prijs verlopen sinds de live build."
+            line="$today: niet gebouwd. Geen geplande content, live is gelijk aan main of het verschil raakt de site niet, geen prijs verlopen sinds de live build en de live prijzen zijn nog geen 10 dagen oud."
             echo "build=false" >> "$GITHUB_OUTPUT"
           fi
           echo "$line"

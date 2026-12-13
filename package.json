@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/prices-overlay.ts --if-production",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -34,6 +35,8 @@
     "catalog:gaps": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/catalog-gaps.ts",
     "analytics:report": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/conversion-report.ts",
     "market:scan": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/market-scan.ts",
+    "prices:snapshot": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/prices-snapshot.ts",
+    "prices:overlay": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/prices-overlay.ts",
     "price:expiry": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/price-expiry.ts",
     "marketing:check": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/marketing-check.ts",
     "marketing:budget": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/metricool-budget.ts",

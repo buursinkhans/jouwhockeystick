@@ -86,6 +86,10 @@ jobs:
           if git fetch -q origin social-state && git show origin/social-state:video/studio/state/verkoop.json > "$RUNNER_TEMP/vorig-verkoop.json" 2>/dev/null; then
             echo "VORIG_VERKOOP=$RUNNER_TEMP/vorig-verkoop.json" >> "$GITHUB_ENV"
           fi
+      # The Winkelscore counts the sticks per shop as the live site shows them: the nightly prices from the
+      # branch prijzen, applied in this checkout only (decision log 2026-12-12). Never fails the run.
+      - name: Verse prijzen voor de winkelscore
+        run: npm run --silent prices:overlay || true
       - name: Verkoop ophalen (versleuteld)
         # Amounts per partner, sealed with VERKOOP_SLEUTEL before they leave this step
         # (docs/marketing/dagbericht.md, Verkoop). Without the key: nothing is written.
@@ -110,6 +114,10 @@ jobs:
           sales=$?
           echo "sales=$sales" >> "$GITHUB_ENV"
           [ "$sales" -eq 0 ] || [ "$sales" -eq 2 ] || [ "$sales" -eq 3 ]
+      # Back to main's files before switching to social-state, so the checkout there never meets local changes.
+      - name: Prijzen terugzetten
+        if: always()
+        run: git checkout -q -- src
       - name: Maandsnapshots bijwerken (versleuteld)
         # Month snapshots of the management KPIs, sealed inside verkoop.json. Calls no API; names no value.
         env:

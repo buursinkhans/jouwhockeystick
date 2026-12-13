@@ -994,3 +994,28 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Besluit (akkoord eigenaar 2026-12-12).** `docs/decision-log.md` bevat de lopende maand; september, oktober en november staan ongewijzigd in `docs/decision-log/2026-09.md`, `2026-10.md` en `2026-11.md`. Aan het begin van een maand gaat de vorige maand naar het archief. De details per partnerwinkel (programma's, ID's, klikadressen, koppelregels en bestanden) staan ongewijzigd in `docs/winkels.md`; CLAUDE.md houdt de regels in het kort en verwijst ernaar. Geen enkele regel is veranderd. De KPI-test die een datum in de decision log zoekt, leest nu ook het archief.
 
 **Betrokken bestanden:** `CLAUDE.md`, `docs/winkels.md`, `docs/decision-log.md`, `docs/decision-log/`, `docs/README.md`, `src/kpi/definitions.test.ts`.
+
+## 2026-12-12: winkelprijzen elke nacht verversen zonder merge (meeliften + vangnet)
+
+**Aanleiding.** Alle winkelprijzen hingen aan de wekelijkse merge van de PassaHockey-sync. Twee weken niet mergen betekende dat de bedragen verdwenen (14-dagenregel).
+
+**Besluit eigenaar (optie "Meeliften + vangnet", 2026-12-12).** Prijzen, voorraad, lengtes en maten van bestaande koppelingen worden elke nacht ververst en gaan live zonder PR. De verse prijzen rijden mee met de dagelijkse build die er toch al is; alleen als de live prijzen 10 dagen oud zijn en er nieuwere klaarstaan, start de publicatie een eigen build (reden d). Afgewezen: elke nacht een eigen build (tot ongeveer 450 credits per maand).
+
+**Hoe.** Workflow *Prijzen verversen* (`.github/workflows/prijzen.yml`) draait de feedscripts op main en zet de uitkomst als data op de branch `prijzen` (`scripts/prices-snapshot.ts`). De productiebuild past die toe met de regels in `src/catalog/offers/refresh.ts` (`scripts/prices-overlay.ts`, npm `prebuild`). `version.txt` krijgt regel 3: de nacht van de live prijzen. Zie `docs/spec/prijsvergelijking.md` §4, optie D.
+
+**Grenzen.** Nieuwe koppelingen, nieuwe sticks, een andere productpagina en alle productgegevens behalve prijs, voorraad, lengte en maat blijven via de wekelijkse sync-PR gaan, die de eigenaar merget. Een bestand dat op main sinds de nacht veranderde, of waarvan de feed meer dan de helft van de koppelingen mist, blijft zoals main het heeft. HockeyCity en Jumbo Sports, waarvan we productpagina's lezen, ververst de nachtrun alleen op woensdag, zoals de wekelijkse sync. Een prijs die meer dan 50% afwijkt van die op main gaat niet zonder PR live (`MAX_PRICE_CHANGE_SHARE`): een stick zonder eigen datum verliest dan tot de sync-PR zijn bedrag bij die winkel, een stick of schoen met eigen datum houdt de prijs van main. Geen nieuwe secrets, geen Netlify-instelling; `netlify.toml` en `DAILY_BUILD_ONLY` ongewijzigd. De publicatieworkflow kreeg reden d op uitdrukkelijke opdracht van de eigenaar.
+
+**Betrokken bestanden:** `.github/workflows/{prijzen,publicatie}.yml`, `scripts/{prices-snapshot,prices-overlay,price-expiry}.ts`, `src/catalog/offers/{refresh,priceRefresh}.ts` (+ `refresh.test.ts`), `src/app/version.txt/route.ts`, `package.json`, `CLAUDE.md`, `docs/spec/prijsvergelijking.md`, `docs/winkels.md`.
+
+## 2026-12-12: Winkelscore per partner in de Marketingstudio
+
+**Opdracht eigenaar.** Per partnerwinkel in het marketingdashboard: aantal sticks, hoe vaak de laagste prijs, klikken en conversie waar die er is.
+
+**Hoe.** Tabblad Verkoop, kaart "Winkelscore" onder "Per partner". Per winkel: sticks met een actuele prijs, hoe vaak de winkel de badge "Laagste totaalprijs" heeft (dezelfde regel als op de site, `isStrictlyLowest`, van de sticks die ook elders een actuele prijs hebben), sticks die alleen daar een actuele prijs hebben, winkelklikken op de site (PostHog `retailer_click`, alle zeven winkels gelijk gemeten) en orders per klik (orders van het netwerk). De catalogus telt met de nachtelijke prijzen, zoals de live site. Berekening `src/affiliate/shopScore.ts` (+ test), in `scripts/daily-sales.ts`, versleuteld in `verkoop.json` zoals de rest van Verkoop.
+
+**Grenzen.** Geen commissie of commissiepercentage in code of tekst. Alleen voor de eigenaar; geen cijfer stuurt sortering, badge, winkelkeuze of adviesscore.
+
+**Na het mergen.** De cijfers komen met de eerstvolgende run van Dagcijfers; de kaart verschijnt na het opnieuw publiceren van `social/studio/index.html`.
+
+**Betrokken bestanden:** `src/affiliate/shopScore.ts` (+ test), `scripts/daily-sales.ts`, `.github/workflows/dagcijfers.yml`, `social/studio/{index.html,README.md}`, `docs/marketing/dagbericht.md`.
+
