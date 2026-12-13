@@ -12,8 +12,9 @@ Geen doelen vooraf. Het rapport laat zien wat er gebeurde, per markt (NL en, zod
 |---|---|---|---|
 | Noordster | Stickwijzer-starts uit social (`noordster` in de configuratie) | Conversie-rapport, "Stickwijzer-starts uit social" | `quiz_start` in een bezoek dat binnenkwam met `utm_medium=social`, per week |
 | Trechter | Bereik | Metricool | Som over Instagram, Facebook, YouTube en TikTok, posts die die week verschenen |
+| Trechter (context) | Pinterest: vertoningen, klikken naar de site (uitgaande klikken), bewaard en volgers | Metricool, netwerk `pinterest`, velden PIEV01, PIEV06, PIEV07, PIEV09 | Som over de week, naast de week ervoor. Pinterest telt niet mee in Bereik en in het gemiddelde van 4 weken, want er is nog geen geschiedenis (kanaal sinds 2026-12-12); het staat op één regel onder de trechter |
 | Trechter | Bewaard en gedeeld per 1.000 bereik | Metricool | (bewaard of gedeeld) ÷ bereik × 1.000 |
-| Trechter | Sitebezoek via social | Conversie-rapport, "Waar bezoekers vandaan komen" | De bronnen `utm:instagram`, `utm:facebook`, `utm:youtube` en `utm:tiktok` samen |
+| Trechter | Sitebezoek via social | Conversie-rapport, "Waar bezoekers vandaan komen" | De bronnen `utm:instagram`, `utm:facebook`, `utm:youtube`, `utm:tiktok` en `utm:pinterest` samen |
 | Trechter | Winkelkliks en bestellingen | Conversie- en Verkooprapport | Alleen aantallen, nooit bedragen: de repo is openbaar |
 | Leren | Kijkers die blijven, per hooktype | Metricool (video's) | Gemiddeld deel van de video dat kijkers zien, per `hook`-label, met het aantal video's |
 | Gezondheid | Gepland tegenover het ritme | Studio | Items van de week tegenover `ritme` in de configuratie |
@@ -37,6 +38,7 @@ STAP 1 — Cijfers van de vorige week, per actieve markt in `marketing/sites/<si
 - Metricool: getAnalyticsDataByMetrics per netwerk voor de week.
 - Studio: posts en video's van de week; de stand: `node video/studio/social-state.mjs get`.
 - Contentlijnen (geen KPI van `WeekNumbers`, wel sectie 5 in STAP 3): de tabel "Bezoeken uit social per campagne" in het Conversie-rapport; de studio-items met `contentlijn` en hun Metricool-cijfers; en uit het open issue met label `search-console` de regel van de zoekvraag "welke hockeystick kopen" en van de hubpagina (`hub` van de lijn). Staat de zoekvraag er niet in, dan noem je haar als ontbrekend.
+- Pinterest (context, geen KPI): getAnalyticsDataByMetrics met PIEV01 (vertoningen), PIEV06 (uitgaande klikken), PIEV07 (bewaard) en PIEV09 (volgers) voor de week en de week ervoor. Zijn er nog geen pins gepubliceerd of geeft Metricool niets, noem het dan als ontbrekend.
 - Bing-rapport (context bij SEO en AI-verkeer, geen KPI): het issue "Bing-rapport <week>" met label `bing` (`gh api "repos/$R/issues?labels=bing&state=open&per_page=1"`). Noem in het rapport onder Trechter, op één regel, de kliks en vertoningen uit Bing naast de week ervoor, en de zoekvragen die groeien. Citaties in Copilot staan niet in de API; noem ze niet.
 
 STAP 2 — Vorige weken: lees de laatste 4 issues met label `marketing` en titel "Weekrapport …" (`gh api "repos/$R/issues?labels=marketing&state=all&per_page=10"`). Elk bevat onderaan een blok `<!-- weekcijfers [...] -->` met hun `WeekNumbers`. Zet die en de nieuwe in /tmp/weken.json en draai `npm run --silent marketing:research -- kpi /tmp/weken.json`.
@@ -47,6 +49,7 @@ STAP 3 — Issue "Weekrapport <week>", label `marketing`, met per markt:
 3. Leren: kijkers die blijven per hooktype (alleen hooktypes met video's die week).
 4. Gezondheid: gepland tegenover ritme, tegoed, fouten, tijd tot goedkeuring.
    Onder de trechter staat de Bing-regel uit STAP 1 als context; die telt niet mee in de vergelijking met 4 weken.
+   Ook de Pinterest-regel (vertoningen, klikken naar de site, bewaard, volgers; deze week en de week ervoor) staat als context onder de trechter en telt niet mee in de vergelijking met 4 weken. Pinterest meet organisch bereik als vertoningen, niet als bereik; tel het daarom nooit op bij het Bereik van Instagram, Facebook, YouTube en TikTok.
 5. Contentlijnen, per lijn in `contentlijnen`: een tabel per subthema (items, bereik, bewaard, bezoeken, starts, vergelijker, winkelkliks; ontbreekt een cijfer, dan staat er "ontbreekt"), en daaronder in korte zinnen: welke onderwerpen bereik opleverden, welke bezoekers, welke tot stickwijzer-starts leidden, welke naar de vergelijker brachten, welke onvoldoende presteerden, en welke een vervolg met een nieuwe invalshoek verdienen. Daarna, apart, de Search Console-regel van de hoofdvraag: "welke hockeystick kopen" met vertoningen, klikken en gemiddelde positie (nulmeting: 10 vertoningen, 0 klikken, positie 54,5), en de hubpagina van de lijn. Schrijf er niet bij dat social een verandering in positie veroorzaakte. Met minder dan 5 items per subthema trek je geen conclusie; dan zeg je dat.
 6. Drie inzichten, drie acties en hooguit één beslissing voor de eigenaar, in gewone taal, zonder conclusies die de cijfers niet dragen.
 
