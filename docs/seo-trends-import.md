@@ -66,7 +66,7 @@ De gegevens staan in `data/trends/` (één JSON-bestand per export) en worden me
 - Een patroon uit 4 jaar mist ontwikkelingen die nieuw zijn (een merk dat opkomt, een weekend met slecht weer).
 - De maand van de export loopt nog en telt niet mee. De waarde 100 van een lopende maand kan scheef zijn.
 - `hockeystick` omvat ook ijshockey en niet-koopintentie (bijvoorbeeld een Sinterklaasknutsel). Het patroon is dus een gemengd patroon.
-- Er is geen Trends-API: die is een alpha voor een beperkt aantal testers (zie het plan, A.6). Er is bewust geen onofficiële koppeling.
+- De officiële Trends-API is een alpha voor een beperkt aantal testers (zie het plan, A.6). Sinds 2026-12-13 haalt een maandelijkse workflow de gegevens via SerpApi op ([`markt-trends.md`](markt-trends.md)); de handmatige import hier blijft de terugvaloptie en voedt het seizoensdeel van het SEO-kansenrapport.
 
 ## Beheer
 

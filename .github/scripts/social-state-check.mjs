@@ -19,7 +19,7 @@ export function problems(name, json) {
       ...plain.map((key) => `leesbaar veld "${key}"`),
     ];
   }
-  if (name === 'seo.json' || name === 'inzicht.json') {
+  if (name === 'seo.json' || name === 'inzicht.json' || name === 'markt.json') {
     // The monthly SEO report and the weekly analyses: metadata plus one sealed part, nothing readable (opdracht 05).
     const allowed = ['versie', 'gemaakt', 'maand', 'regelset', 'versleuteld'];
     return [
@@ -34,7 +34,7 @@ export function problems(name, json) {
 export function check(folder) {
   const found = [];
   if (!existsSync(join(folder, 'dagcijfers.json'))) found.push('dagcijfers.json: ontbreekt');
-  for (const name of ['dagcijfers.json', 'dagcijfers-detail.json', 'verkoop.json', 'seo.json', 'inzicht.json']) {
+  for (const name of ['dagcijfers.json', 'dagcijfers-detail.json', 'verkoop.json', 'seo.json', 'inzicht.json', 'markt.json']) {
     const path = join(folder, name);
     if (!existsSync(path)) continue;
     let json;

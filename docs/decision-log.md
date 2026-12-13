@@ -994,3 +994,15 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Besluit (akkoord eigenaar 2026-12-12).** `docs/decision-log.md` bevat de lopende maand; september, oktober en november staan ongewijzigd in `docs/decision-log/2026-09.md`, `2026-10.md` en `2026-11.md`. Aan het begin van een maand gaat de vorige maand naar het archief. De details per partnerwinkel (programma's, ID's, klikadressen, koppelregels en bestanden) staan ongewijzigd in `docs/winkels.md`; CLAUDE.md houdt de regels in het kort en verwijst ernaar. Geen enkele regel is veranderd. De KPI-test die een datum in de decision log zoekt, leest nu ook het archief.
 
 **Betrokken bestanden:** `CLAUDE.md`, `docs/winkels.md`, `docs/decision-log.md`, `docs/decision-log/`, `docs/README.md`, `src/kpi/definitions.test.ts`.
+
+## 2026-12-13: Markt & Trends met SerpApi (maandelijkse Google Trends-analyse)
+
+**Aanleiding.** Opdracht van de eigenaar: een volledig automatische maandelijkse Google Trends-analyse in de Marketingstudio, met zo veel mogelijk hergebruik van Studio, KPI's, managementreview en validatiepoort.
+
+**Besluit.** Het besluit van 2026-11-25 (geen onofficiële Trends-koppeling) vervalt voor dit doel. SerpApi Google Trends API wordt de bron, zolang de gratis versie (250 zoekopdrachten per maand, gecontroleerd 2026-12-13) volstaat. Eigen plafond: 200 verzoeken per maand, nieuwe pogingen en handmatige runs inbegrepen. Geen automatische upgrade, geen betaalde AI. Een run kost 23 verzoeken (15 groepen van maximaal 5 zoekwoorden plus 8 gerelateerde zoekopdrachten). Kosten: €0.
+
+**Hoe.** Een providerlaag (`src/market/provider.ts`) met SerpApi, een stub voor de officiële Google Trends API en een CSV-terugval. Resultaten staan versleuteld in één bestand op `social-state` (zelfde patroon als de dagcijfers) en worden in de Studio onder SEO en op het KPI-overzicht getoond. De managementreview krijgt het onderdeel `marktEnTrends` in hetzelfde analysepakket; het importschema en de validatiepoort zijn ongewijzigd. Voorstellen voor nieuwe zoekwoorden komen nooit automatisch in de monitoring. De sleutel staat alleen als GitHub-secret `SERPAPI_API_KEY`.
+
+**Privacy.** Marktgegevens en budgetstand blijven privé (versleuteld, niet in de repository, build of logs). Scripts printen één statusregel zonder cijfers.
+
+**Betrokken bestanden:** `src/market/`, `scripts/market-trends.ts`, `data/markt-trends/zoekwoorden.json`, `.github/workflows/markt-trends.yml`, `social/studio/markt.js`, `docs/markt-trends.md`.

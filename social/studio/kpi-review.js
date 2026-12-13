@@ -436,6 +436,35 @@
    *   reviews, actions
    * }
    */
+  /*
+   * The Markt & Trends part of the package (src/market/report.ts, the `markt` part of the daily figures). It holds relative
+   * Trends indices and our own aggregated Search Console figures per cluster, never a search text of a visitor, an identifier or
+   * a secret. `report` is the validated report or null (no run yet, a failed run without data, or the figures are locked).
+   */
+  function marketPacket(report) {
+    if (!report) return { beschikbaar: false, reden: 'Nog geen Markt & Trends-rapport (de maandelijkse run heeft nog geen gegevens).' };
+    const cmp = (c) => (c ? { verandering: c.verhouding, richting: c.richting, betrouwbaarheid: c.betrouwbaarheid, termen: c.termen } : null);
+    const run = report.run;
+    return {
+      beschikbaar: true,
+      analyseMaand: report.analyseMaand,
+      soortGegevens: 'Google Trends: relatieve zoekinteresse (0 tot 100 binnen één aanvraag). Geen zoekvolume, geen omzetpotentieel, geen marktaandeel. Een verandering is een verhouding (1,10 = +10%).',
+      bron: { provider: run.provider, naam: run.bronNaam, status: run.status, laatsteSucces: run.laatsteSucces, volledigheid: run.volledigheid, overgenomenUitEerdereRun: run.overgenomen, waarschuwingen: run.waarschuwingen.slice(0, 5).map((w) => short(w, 200)) },
+      api: { aanvragenDezeMaand: run.verbruiktDezeMaand, maandLimiet: run.maandLimiet, kostenEurPerMaand: report.kosten.eurPerMaand },
+      clusters: report.clusters.map((c) => ({
+        id: c.id, naam: c.naam, leesbareTermen: c.leesbareTermen, termen: c.termen,
+        maandOpMaand: cmp(c.maand), maandZonderSeizoen: cmp(c.maandZonderSeizoen), laatste90Dagen: cmp(c.dagen90), jaarOpJaarMaand: cmp(c.jaar), laatste90DagenJaarOpJaar: cmp(c.dagen90Jaar),
+        seizoen: { piekmaanden: c.seizoen.piekmaanden, jarenHistorie: c.seizoen.jaren, volgendeGolf: c.seizoen.volgendeGolf, verwachtingKomende3Maanden: c.seizoen.verwachting },
+      })),
+      eigenPrestaties: report.eigen ? { periode: report.eigen.periode, clusters: report.eigen.clusters, opmerking: short(report.eigen.opmerking, 300) } : { beschikbaar: false, reden: 'Search Console niet gelezen in deze run.' },
+      signalen: report.signalen.slice(0, 12).map((s) => ({ code: s.code, cluster: s.cluster, term: s.term, titel: s.titel, feiten: s.feiten.map((f) => short(f, 240)), interpretatie: short(s.interpretatie, 300), betrouwbaarheid: s.betrouwbaarheid })),
+      regelgebaseerdAdvies: { acties: report.advies.acties.map((a) => ({ prioriteit: a.prioriteit, titel: a.titel, aanleiding: short(a.aanleiding, 240), actie: short(a.actie, 300), verwachteImpact: a.verwachteImpact, inspanning: a.inspanning, betrouwbaarheid: a.betrouwbaarheid, succesindicator: short(a.succesindicator, 200), kpiId: a.kpiId, evaluatieDatum: a.evaluatieDatum })), nietsWijzigen: report.advies.nietsWijzigen },
+      nieuweZoekwoordkansen: report.voorstellen.slice(0, 10).map((p) => ({ zoekopdracht: p.query, soort: p.soort, doorbraak: p.doorbraak, past: p.cluster })),
+      datakwaliteit: { termenGevolgd: report.kwaliteit.termenTotaal, leesbaar: report.kwaliteit.leesbaar, teKleinOfOnregelmatig: report.kwaliteit.teKlein, groteTermVerdrinktKleine: report.kwaliteit.verdronken, mogelijkeIncidenteleDieptepieken: report.kwaliteit.pieken, opmerkingen: report.kwaliteit.opmerkingen },
+      let_op: 'Behandel signalen als mogelijke verklaringen, niet als bewezen oorzaken. Trek geen conclusie waar de betrouwbaarheid "onvoldoende data" is. De regelgebaseerde acties zijn een startpunt: neem ze alleen over als ze in jouw totaalafweging (maximaal drie acties over alle bronnen) bij de hoogste prioriteit horen, en adviseer niets te wijzigen als de aanleiding te zwak is.',
+    };
+  }
+
   function buildPacket(input) {
     const i = input;
     const rows = i.rows || [];
@@ -488,6 +517,7 @@
       seoGeo: seo,
       analyses: { vrijgegeven: i.analyses || [], nietVrijgegeven: i.nietVrijgegeven || [], opmerking: 'Wekelijkse analyses hebben een eigen meetperiode (zie per analyse). Associaties zijn geen bewezen causaliteit.' },
       financieel: { opmerking: 'Alleen de vrijgegeven affiliate-KPI\'s hierboven. Geen individuele transacties. Goedgekeurd is niet uitbetaald. Een ontbrekende waarde is onbekend, nooit nul.' },
+      marktEnTrends: marketPacket(i.markt || null),
       social: { beschikbaar: false, reden: 'Nog geen gestandaardiseerde, betrouwbare socialmediagegevens in de Studio; niet opgenomen.' },
       datakwaliteit: {
         nietVrijgegevenKpis: rows.filter((r) => r.waarde === null || r.waarde === undefined).map((r) => ({ kpiId: r.id, status: r.state })),
@@ -550,6 +580,7 @@
     '- Controleer waar mogelijk de gegevens onafhankelijk met PostHog (alleen als je daar zelf toegang toe hebt) en beoordeel de brongegevens kritisch.',
     '- Wekelijkse analyses hebben een eigen meetperiode; presenteer ze niet alsof ze de reviewperiode dekken.',
     '- Scheid feiten (aantoonbaar uit vrijgegeven gegevens) van hypotheses (mogelijke verklaringen). Associaties zijn geen bewezen oorzaak. Houd rekening met seizoen (veld en zaal), kleine aantallen en gewijzigde definities en benoem ze.',
+    '- Het pakket bevat ook marktEnTrends (Google Trends, relatieve index, geen zoekvolume) naast onze eigen Search Console-cijfers. Combineer het met de KPI\'s tot één review, niet een tweede. Noem bij elke conclusie uit marktEnTrends de betrouwbaarheid, trek geen conclusie bij "onvoldoende data" en behandel signalen als mogelijke verklaringen. Geef over alle bronnen samen hoogstens drie acties; adviseer expliciet niets te wijzigen als de aanleiding te zwak is.',
     '- Neem eerdere reviews en acties mee (eerdereReviews). Herhaal geen aanbeveling die is afgewezen, uitgesteld of loopt, tenzij er nieuwe feiten zijn. Beoordeel elke actie in teEvalueren in previousActionsReview.',
     '- Stel hoogstens drie nieuwe prioriteitsacties voor. Weeg impact, inspanning, kosten en meetbaarheid. Adviseer geen onnodige nieuwe tooling. Wijzig nooit de rangschikking van winkels op basis van commissie.',
     '- Leg bij elke aanbeveling uit waarom die belangrijk is, welk probleem ze oplost, welke feiten haar ondersteunen, wat nog hypothese is, welke KPI beweegt, hoe succes wordt gemeten en wanneer evaluatie zinvol is (velden why, successMeasure, evaluateWhen en bij acties reason, expectedImpact, expectedResult, evaluateOn).',
@@ -564,7 +595,7 @@
   const API = {
     SCHEMA_VERSION, MAX_BYTES, TYPES, EFFORT, COST, CONFIDENCE, CATEGORIES, RISK_TYPES, OUTCOMES, OUTCOME_TEXT, STATUSES, STATUS_TEXT, TRANSITIONS, OPEN_STATUSES, EVAL,
     validateReview, commitImport, visibleActions, actionsFromReview, findDuplicates, moveAction, baselineFrom, evaluateAction, schedule, buildPacket, scanForLeaks,
-    EXAMPLE_REVIEW, MANAGEMENT_PROMPT, addDays,
+    EXAMPLE_REVIEW, MANAGEMENT_PROMPT, addDays, marketPacket,
   };
   if (typeof window !== 'undefined') window.JhsReview = API;
 })();

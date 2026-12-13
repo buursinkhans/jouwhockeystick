@@ -1,0 +1,86 @@
+{
+  "versie": "zoekwoorden-2026-12-13",
+  "toelichting": "Zoekwoorden voor de maandelijkse Markt & Trends-analyse (docs/markt-trends.md). Elke groep is één Trends-aanvraag van hoogstens vijf termen: alleen termen binnen dezelfde groep staan op dezelfde schaal. Zet termen van ongeveer gelijke grootte bij elkaar. Een term met pagina null heeft bewust nog geen landingspagina. Wijzigen kan zonder de code aan te passen; een test controleert de vorm en of elke pagina bestaat.",
+  "instellingen": {
+    "regio": "NL",
+    "zoektype": "web",
+    "categorie": 0,
+    "taal": "nl",
+    "periode": "today 5-y"
+  },
+  "budget": {
+    "maandLimiet": 200,
+    "perRunMaximum": 40
+  },
+  "referentieGroep": "referentie",
+  "clusters": [
+    {
+      "id": "algemeen",
+      "naam": "Algemeen en commercieel",
+      "aanbod": "sticks",
+      "paginas": ["/sticks", "/kennis/hoe-kies-je-de-juiste-hockeystick", "/kennis/waar-koop-je-een-hockeystick", "/kennis/wat-kost-een-hockeystick", "/prijsvergelijker", "/vergelijk"],
+      "groepen": [
+        { "id": "referentie", "termen": [{ "term": "hockeystick" }, { "term": "hockeysticks" }, { "term": "hockeyschoenen", "cluster": "schoenen" }, { "term": "zaalhockey", "cluster": "seizoen" }, { "term": "veldhockey", "cluster": "seizoen" }] },
+        { "id": "kopen", "termen": [{ "term": "hockeystick kopen" }, { "term": "hockeysticks kopen" }, { "term": "beste hockeystick" }, { "term": "hockeystick aanbieding" }, { "term": "hockeystick sale" }] },
+        { "id": "prijs", "termen": [{ "term": "hockeystick vergelijken", "pagina": "/vergelijk" }, { "term": "hockeystick prijs", "pagina": "/kennis/wat-kost-een-hockeystick" }, { "term": "goedkope hockeystick", "pagina": "/kennis/wat-kost-een-hockeystick" }, { "term": "hockeystick tweedehands", "pagina": null }, { "term": "hockeystick cadeau", "pagina": "/kennis/hockeystick-cadeau" }] }
+      ]
+    },
+    {
+      "id": "advies",
+      "naam": "Stickadvies",
+      "aanbod": "sticks",
+      "paginas": ["/stickwijzer", "/kennis/hockeystick-lengte-tabel", "/kennis/hockeystick-kinderen-en-beginners", "/kennis/meer-carbon-hockeystick-beter", "/kennis/low-bow-vs-mid-bow", "/kennis/hockeystick-vervangen"],
+      "groepen": [
+        { "id": "maat", "termen": [{ "term": "hockeystick maat", "pagina": "/kennis/hockeystick-lengte-tabel" }, { "term": "hockeystick lengte", "pagina": "/kennis/hockeystick-lengte-tabel" }, { "term": "hockeystick kind", "pagina": "/kennis/hockeystick-kinderen-en-beginners" }, { "term": "hockeystick junior", "pagina": "/kennis/hockeystick-kinderen-en-beginners" }, { "term": "hockeystick maattabel", "pagina": "/kennis/hockeystick-lengte-tabel" }] },
+        { "id": "techniek", "termen": [{ "term": "carbon hockeystick", "pagina": "/kennis/meer-carbon-hockeystick-beter" }, { "term": "hockeystick carbon percentage", "pagina": "/kennis/meer-carbon-hockeystick-beter" }, { "term": "hockeystick kromming", "pagina": "/kennis/low-bow-vs-mid-bow" }, { "term": "welke hockeystick", "pagina": "/stickwijzer" }, { "term": "hockeystick vervangen", "pagina": "/kennis/hockeystick-vervangen" }] },
+        { "id": "keuze", "termen": [{ "term": "low bow hockeystick", "pagina": "/kennis/low-bow-vs-mid-bow" }, { "term": "mid bow hockeystick", "pagina": "/kennis/low-bow-vs-mid-bow" }, { "term": "hockeystick beginner", "pagina": "/kennis/hockeystick-kinderen-en-beginners" }, { "term": "welke maat hockeystick", "pagina": "/kennis/hockeystick-lengte-tabel" }, { "term": "hockeystick gewicht", "pagina": null }] }
+      ]
+    },
+    {
+      "id": "categorieen",
+      "naam": "Productcategorieën",
+      "aanbod": "sticks",
+      "paginas": ["/sticks", "/zaalsticks"],
+      "groepen": [
+        { "id": "veld", "termen": [{ "term": "veldhockeystick", "pagina": "/sticks", "aanbod": "sticks-veld" }, { "term": "veldhockeysticks", "pagina": "/sticks", "aanbod": "sticks-veld" }, { "term": "veldstick", "pagina": "/sticks", "aanbod": "sticks-veld" }, { "term": "veldsticks", "pagina": "/sticks", "aanbod": "sticks-veld" }, { "term": "hockeystick senior", "pagina": "/sticks" }] },
+        { "id": "zaal", "termen": [{ "term": "zaalhockeystick", "pagina": "/zaalsticks", "aanbod": "sticks-zaal" }, { "term": "zaalhockeysticks", "pagina": "/zaalsticks", "aanbod": "sticks-zaal" }, { "term": "zaalstick", "pagina": "/zaalsticks", "aanbod": "sticks-zaal" }, { "term": "zaalsticks", "pagina": "/zaalsticks", "aanbod": "sticks-zaal" }, { "term": "indoor hockeystick", "pagina": "/zaalsticks", "aanbod": "sticks-zaal" }] },
+        { "id": "junior", "termen": [{ "term": "juniorstick", "pagina": "/kennis/hockeystick-kinderen-en-beginners", "aanbod": "sticks-junior" }, { "term": "junior hockeystick", "pagina": "/kennis/hockeystick-kinderen-en-beginners", "aanbod": "sticks-junior" }, { "term": "hockeystick kinderen", "pagina": "/kennis/hockeystick-kinderen-en-beginners", "aanbod": "sticks-junior" }, { "term": "zaalstick kind", "pagina": "/kennis/zaalstick-voor-kinderen", "aanbod": "sticks-zaal" }, { "term": "hockeysticks volwassenen", "pagina": "/sticks" }] }
+      ]
+    },
+    {
+      "id": "schoenen",
+      "naam": "Hockeyschoenen",
+      "aanbod": "schoenen",
+      "paginas": ["/hockeyschoenen", "/hockeyschoenen/wijzer", "/kennis/welke-hockeyschoenen-heb-je-nodig", "/kennis/hockeyschoenen-kinderen-maat", "/kennis/zaalhockeyschoenen-of-indoorschoenen"],
+      "groepen": [
+        { "id": "schoenen-doelgroep", "termen": [{ "term": "hockeyschoenen dames" }, { "term": "hockeyschoenen heren" }, { "term": "hockeyschoenen kinderen", "pagina": "/kennis/hockeyschoenen-kinderen-maat", "aanbod": "schoenen-junior" }, { "term": "hockeyschoenen junior", "pagina": "/kennis/hockeyschoenen-kinderen-maat", "aanbod": "schoenen-junior" }, { "term": "hockeyschoenen kind", "pagina": "/kennis/hockeyschoenen-kinderen-maat", "aanbod": "schoenen-junior" }] },
+        { "id": "schoenen-keuze", "termen": [{ "term": "beste hockeyschoenen", "pagina": "/kennis/welke-hockeyschoenen-heb-je-nodig" }, { "term": "zaalhockeyschoenen", "pagina": "/kennis/zaalhockeyschoenen-of-indoorschoenen", "aanbod": "schoenen-zaal" }, { "term": "hockeyschoenen aanbieding" }, { "term": "zaalschoenen hockey", "pagina": "/kennis/zaalhockeyschoenen-of-indoorschoenen", "aanbod": "schoenen-zaal" }, { "term": "hockeyschoenen sale" }] }
+      ]
+    },
+    {
+      "id": "merken",
+      "naam": "Merken",
+      "aanbod": "sticks",
+      "paginas": ["/merken"],
+      "groepen": [
+        { "id": "stickmerken-groot", "termen": [{ "term": "indian maharadja", "merk": "The Indian Maharadja" }, { "term": "adidas hockeystick", "merk": "adidas" }, { "term": "osaka hockeystick", "merk": "Osaka" }, { "term": "grays hockeystick", "merk": "Grays" }, { "term": "brabo hockeystick", "merk": "Brabo" }] },
+        { "id": "stickmerken-klein", "termen": [{ "term": "dita hockeystick", "merk": "Dita" }, { "term": "jdh hockeystick", "merk": "JDH" }, { "term": "princess hockeystick", "merk": "Princess" }, { "term": "ritual hockeystick", "merk": "Ritual" }, { "term": "tk hockeystick", "merk": "TK" }] },
+        { "id": "schoenmerken", "termen": [{ "term": "hockeyschoenen adidas", "merk": "adidas", "aanbod": "schoenen" }, { "term": "hockeyschoenen asics", "merk": "ASICS", "aanbod": "schoenen" }, { "term": "hockeyschoenen grays", "merk": "Grays", "aanbod": "schoenen" }, { "term": "hockeyschoenen osaka", "merk": "Osaka", "aanbod": "schoenen" }, { "term": "hockeyschoenen brabo", "merk": "Brabo", "aanbod": "schoenen" }] }
+      ]
+    },
+    {
+      "id": "seizoen",
+      "naam": "Seizoen en markt",
+      "aanbod": null,
+      "paginas": ["/zaalsticks", "/kennis/veldstick-zaalhockey"],
+      "groepen": [
+        { "id": "seizoen", "termen": [{ "term": "hockeyseizoen", "pagina": null }, { "term": "zaalhockey seizoen", "pagina": "/zaalsticks" }, { "term": "hockey lid worden", "pagina": null }, { "term": "hockeyclub", "pagina": null }, { "term": "hockeytas", "pagina": null }] }
+      ]
+    }
+  ],
+  "gerelateerd": {
+    "termen": ["hockeystick", "hockeyschoenen", "zaalhockeystick", "hockeystick kind", "hockeystick maat", "carbon hockeystick", "veldhockey", "zaalhockey"],
+    "maxPerRun": 8
+  },
+  "matchVolgorde": ["schoenen", "merken", "categorieen", "advies", "seizoen", "algemeen"]
+}
