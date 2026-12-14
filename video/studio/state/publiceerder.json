@@ -1451,13 +1451,13 @@
       "fout": null
     }
   },
-  "laatsteRun": "2026-12-14T04:07:00Z",
+  "laatsteRun": "2026-12-14T05:09:27Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 48,
     "grens": 100
   },
-  "wijziging": "publiceerder-2026-12-14-0507",
+  "wijziging": "025e9d42-277d-4a2e-8599-1e86469adc3f",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
