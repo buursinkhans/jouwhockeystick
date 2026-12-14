@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { canStart, currentQuestion, pairProblem, testLabel, type TestPost } from './abtest';
 import { loadSiteConfig } from './siteConfig';
-import { indexOf, lessons, median, ripe, type Result } from './learning';
+import { controleer, indexOf, lessons, median, ripe, uitsluiting, type Result } from './learning';
 import { rankIdeas, scoreIdea, type IdeaFacts } from './research';
 
 const config = loadSiteConfig('jouwhockeystick');
@@ -53,7 +53,7 @@ describe('scoreIdea', () => {
 });
 
 describe('learning', () => {
-  const r = (id: string, datum: string, waarde: number, labels = {}, kanaal = 'instagram'): Result => ({ id, kanaal, datum, waarde, labels });
+  const r = (id: string, datum: string, waarde: number | null, labels = {}, kanaal = 'instagram'): Result => ({ id, kanaal, datum, waarde, labels });
   const base = [r('b1', '2026-09-01', 100), r('b2', '2026-09-08', 100), r('b3', '2026-09-15', 100), r('b4', '2026-09-22', 100)];
 
   it('takes the median', () => {
@@ -82,6 +82,43 @@ describe('learning', () => {
     const ls = lessons(posts, '2026-10-30');
     expect(ls.map((l) => l.id)).toEqual(['hook=vraag']);
     expect(ls[0]!.tekst).toMatch(/^Hooktype "vraag" doet het \d+% beter dan gewoonlijk, over 5 posts\.$/);
+  });
+});
+
+describe('learning from incomplete measurements', () => {
+  const r = (id: string, datum: string, waarde: number | null, o: Partial<Result> = {}): Result => ({ id, kanaal: 'instagram', datum, waarde, labels: {}, ...o });
+
+  it('keeps missing, partial and unconfirmed-zero results out, and a measured zero in', () => {
+    expect(uitsluiting(r('a', '2026-10-01', 120))).toBeNull();
+    expect(uitsluiting(r('a', '2026-10-01', null))).toBe('waarde-ontbreekt');
+    expect(uitsluiting(r('a', '2026-10-01', 0))).toBe('onbevestigde-nul');
+    expect(uitsluiting(r('a', '2026-10-01', 0, { meting: 'gemeten' }))).toBeNull();
+    expect(uitsluiting(r('a', '2026-10-01', 50, { meting: 'onvolledig' }))).toBe('onvolledig');
+    expect(uitsluiting(r('a', '2026-10-01', 50, { meting: 'ontbreekt' }))).toBe('ontbreekt-gemarkeerd');
+    expect(uitsluiting(r('a', '2026-13-01', 50))).toBe('datum-ongeldig');
+  });
+
+  it('does not let an unconfirmed zero or a missing value pull the baseline down', () => {
+    const base = [r('b1', '2026-09-01', 100), r('b2', '2026-09-08', 100), r('b3', '2026-09-15', 100), r('b4', '2026-09-22', 0), r('b5', '2026-09-23', null)];
+    expect(indexOf(r('n', '2026-10-01', 150), base)).toBe(1.5);
+    expect(indexOf(r('n', '2026-10-01', null), base)).toBeNull();
+  });
+
+  it('keeps partial measurements next to a missing main value', () => {
+    const post = r('p', '2026-10-01', null, { bewaard: 12, gedeeld: 3 });
+    expect(post.bewaard).toBe(12);
+    expect(uitsluiting(post)).toBe('waarde-ontbreekt');
+  });
+
+  it('reports the stored results before they feed a lesson', () => {
+    const list = [r('a', '2026-10-01', 100), r('b', '2026-10-02', 0), r('c', '2026-10-03', null), r('d', '2026-10-04', 80, { meting: 'onvolledig' }), r('a', '2026-10-01', 100)];
+    expect(controleer(list)).toEqual({ totaal: 5, telt: 2, uitgesloten: { 'waarde-ontbreekt': 1, 'ontbreekt-gemarkeerd': 0, onvolledig: 1, 'onbevestigde-nul': 1, 'datum-ongeldig': 0 }, dubbel: 1 });
+  });
+
+  it('calls a lesson a signal, never a validated insight', () => {
+    const base = [r('b1', '2026-09-01', 100), r('b2', '2026-09-08', 100), r('b3', '2026-09-15', 100)];
+    const posts = [...base, ...['10-01', '10-03', '10-05', '10-07', '10-09'].map((d, i) => r(`v${i}`, `2026-${d}`, 140, { labels: { hook: 'vraag' } }))];
+    expect(lessons(posts, '2026-10-30').every((l) => l.niveau === 'signaal')).toBe(true);
   });
 });
 

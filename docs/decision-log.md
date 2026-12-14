@@ -1105,3 +1105,13 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Besluit.** `create-result` toegevoegd aan de CLI. Een bekende uuid die in Metricool een concept is (en geen proef), geeft nu "onzeker": een concept gaat niet vanzelf online. De tests starten de echte CLI en controleren dat elk commando uit `docs/marketing/publiceerder.md` bestaat. De gesplitste Facebook- en Instagram-posts zijn bewust en blijven; de waarschuwingen daarover in de stand horen bij het werkpakket synchronisatie.
 
 **Betrokken bestanden:** `video/studio/social-guard.mjs` (+ test), `docs/decision-log.md`.
+
+## 2026-12-14: Meetbetrouwbaarheid: gemeten nul, ontbrekend, onvolledig en niet van toepassing
+
+**Aanleiding.** Het goedgekeurde standaardinzicht zegt: onderscheid gemeten nul van ontbrekende data. Het Weekrapport zette een ontbrekend cijfer nog op 0 en de Onderzoeker kende geen regel voor een post zonder bereik. Een nul die eigenlijk ontbreekt geeft een schijndaling en drukt de mediaan waarmee lessen rekenen.
+
+**Besluit (eigenaar, 2026-12-14, hoge prioriteit).** `WeekNumbers` kent `null` voor ontbrekend en `meetstatus` (`onvolledig`, `nvt`); `kpis` en `weekComparison` geven per cijfer een `status` en nemen alleen gemeten weken mee in het gemiddelde. Een onvolledige week wordt getoond en niet vergeleken. `Result` in `learning.ts` kent `waarde: null` en `meting`; een nul telt alleen met `meting: "gemeten"`. Oudere resultaten met een nul zijn onbevestigd en blijven uit de basislijn en de lessen; `marketing:research -- controle` laat zien hoeveel dat er zijn. Deelmetingen (`bewaard`, `gedeeld`, `blijven`) blijven bewaard. Vijf posts per variant en 20% verschil blijven een signaleringsgrens: een les heet `niveau: "signaal"` en is geen gevalideerd inzicht.
+
+**Grenzen.** Oude weekrapporten waarin een ontbrekend cijfer 0 werd, zijn niet meer te herkennen; zulke nullen blijven in oude weekcijfers staan. Het KPI-dashboard is een claude.ai-pagina buiten deze repo en moet nulls en `status` kunnen tonen (zie het Weekrapport, Dashboard, punt 5). De opdrachtwijzigingen in `weekrapport.md` en `onderzoeker.md` gelden voor de routines zodra deze PR op `main` staat.
+
+**Betrokken bestanden:** `src/marketing/kpi.ts`, `src/marketing/learning.ts`, `src/marketing/voorstellenIssue.ts`, `scripts/marketing-research.ts`, `docs/marketing/weekrapport.md`, `docs/marketing/onderzoeker.md` (+ tests).

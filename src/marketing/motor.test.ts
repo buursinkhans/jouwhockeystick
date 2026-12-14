@@ -92,7 +92,35 @@ describe('KPIs', () => {
     expect(compareToAverage(12, [8, 10, 12, 10])).toEqual({ waarde: 12, gemiddelde4: 10, verschilPct: 20 });
     expect(compareToAverage(5, [])).toEqual({ waarde: 5, gemiddelde4: null, verschilPct: null });
     const cmp = weekComparison([kpis(w({ noordsterSocial: 10 })), kpis(w({ noordsterSocial: 6 })), kpis(w())], config.noordster.naam);
-    expect(cmp['Stickwijzer-starts uit social']).toEqual({ waarde: 12, gemiddelde4: 8, verschilPct: 50 });
+    expect(cmp['Stickwijzer-starts uit social']).toEqual({ waarde: 12, gemiddelde4: 8, verschilPct: 50, status: 'gemeten' });
+  });
+
+  it('keeps a missing figure apart from a measured zero', () => {
+    const missing = kpis(w({ bereik: null, bewaard: 5 }));
+    expect(missing.trechter.bereik).toBeNull();
+    expect(missing.status.bereik).toBe('ontbreekt');
+    expect(missing.status.bewaardPer1000).toBe('ontbreekt');
+    // A measured zero stays a zero and a measured status.
+    const zero = kpis(w({ winkelkliks: 0 }));
+    expect(zero.trechter.winkelkliks).toBe(0);
+    expect(zero.status.winkelkliks).toBe('gemeten');
+  });
+
+  it('leaves missing, partial and not-applicable weeks out of the average and the comparison', () => {
+    const weeks = [
+      kpis(w({ noordsterSocial: 10 })),
+      kpis(w({ noordsterSocial: null })), // missing: not 0
+      kpis(w({ noordsterSocial: 3, meetstatus: { noordsterSocial: 'onvolledig' } })), // partial week
+      kpis(w({ noordsterSocial: null, meetstatus: { noordsterSocial: 'nvt' } })),
+      kpis(w({ noordsterSocial: 12 })),
+    ];
+    const cmp = weekComparison(weeks, config.noordster.naam)['Stickwijzer-starts uit social']!;
+    expect(cmp).toEqual({ waarde: 12, gemiddelde4: 10, verschilPct: 20, status: 'gemeten' });
+  });
+
+  it('shows a partial current week without comparing it', () => {
+    const weeks = [kpis(w({ noordsterSocial: 10 })), kpis(w({ noordsterSocial: 4, meetstatus: { noordsterSocial: 'onvolledig' } }))];
+    expect(weekComparison(weeks, config.noordster.naam)['Stickwijzer-starts uit social']).toEqual({ waarde: 4, gemiddelde4: 10, verschilPct: null, status: 'onvolledig' });
   });
 
   it('shows the social starts in the Conversie report, without the rest of the traffic', () => {

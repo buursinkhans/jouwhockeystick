@@ -21,7 +21,7 @@ import { contentLine, lineUtm, planLine, type LineItem } from '../src/marketing/
 import { momentsOn, pushOn } from '../src/marketing/calendar';
 import { loadSiteConfig, market } from '../src/marketing/siteConfig';
 import { kpis, weekComparison, type WeekNumbers } from '../src/marketing/kpi';
-import { lessons, type Result } from '../src/marketing/learning';
+import { controleer, lessons, type Result } from '../src/marketing/learning';
 import { rankIdeas, type IdeaFacts } from '../src/marketing/research';
 import { buildIssueBody, parseTicks } from '../src/marketing/voorstellenIssue';
 import { plannerHints } from '../src/market/socialSignals';
@@ -55,6 +55,9 @@ try {
   } else if (cmd === 'lessen') {
     if (!day.test(b ?? '')) throw new Error('Gebruik: lessen <resultaten.json> <JJJJ-MM-DD>');
     console.log(JSON.stringify(lessons(json(a) as Result[], b!), null, 2));
+  } else if (cmd === 'controle') {
+    // Run before `lessen`: how many stored results count, and why the others do not (missing, partial, unconfirmed zero).
+    console.log(JSON.stringify(controleer(json(a) as Result[]), null, 2));
   } else if (cmd === 'paar') {
     const p = json(a) as { vraag: Parameters<typeof pairProblem>[0]; a: Parameters<typeof pairProblem>[1]; b: Parameters<typeof pairProblem>[2] };
     const problem = pairProblem(p.vraag, p.a, p.b);
@@ -87,7 +90,7 @@ try {
     }
     console.log(JSON.stringify(input === null ? { geldig: false, reden: 'Geen signaalbestand gevonden; plan zonder marktsignaal.' } : plannerHints(input, b!, json(c) as string[]), null, 2));
   } else {
-    throw new Error('Gebruik: kalender | score | lessen | paar | issue | vinkjes | kpi | lijn | markt');
+    throw new Error('Gebruik: kalender | score | lessen | controle | paar | issue | vinkjes | kpi | lijn | markt');
   }
 } catch (e) {
   console.error(e instanceof Error ? e.message : String(e));
