@@ -76,8 +76,8 @@ const toegepastSchema = z
     status: z.enum(STATUS_TOEPASSING),
     /** Channels this entry covers; absent = every channel the item goes to. */
     kanalen: z.array(z.string()).optional(),
-    /** What was done, concretely. */
-    hoe: sentence(25),
+    /** What was done, concretely. Required unless the instruction is not applicable. */
+    hoe: sentence(25).optional(),
     /** Where it shows in the item: paths such as `slides[2].kop`, `scenes[1]`, `onderschrift`. */
     waar: z.array(z.string().min(1)).default([]),
     /** Not applicable: the reason. Then `waar` stays empty. */
@@ -85,7 +85,8 @@ const toegepastSchema = z
     /** Checked in the rendered item, by whom and when. Only with status `gecontroleerd`. */
     gecontroleerd: z.object({ door: z.enum(['mens', 'render']), op: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }).optional(),
   })
-  .strict();
+  .strict()
+  .refine((t) => Boolean(t.nvt) || Boolean(t.hoe), { message: 'beschrijf wat er veranderde (hoe) of geef een reden (nvt)', path: ['hoe'] });
 
 export const leerpoortSchema = z
   .object({
@@ -222,10 +223,10 @@ export function controleer(
     if (t.status === 'gecontroleerd' && !t.gecontroleerd) add('P0', 'controle-ontbreekt', `Instructie ${t.h}: gecontroleerd, maar niet door wie en wanneer.`);
     if (t.status !== 'gecontroleerd' && t.gecontroleerd) add('P1', 'controle-zonder-status', `Instructie ${t.h}: controlegegevens bij status ${t.status}.`);
     const spec = instructies.find((i) => i.h === t.h);
-    if (spec && t.hoe.includes(spec.tekst)) add('P1', 'hoe-herhaalt-instructie', `Instructie ${t.h}: beschrijf wat je deed in deze uiting, niet de instructie zelf.`);
+    if (spec && t.hoe?.includes(spec.tekst)) add('P1', 'hoe-herhaalt-instructie', `Instructie ${t.h}: beschrijf wat je deed in deze uiting, niet de instructie zelf.`);
   }
   // Ticking behaviour: the same text for several instructions says nothing about the item.
-  const hoes = gate.toegepast.filter((t) => !t.nvt).map((t) => t.hoe.trim().toLowerCase());
+  const hoes = gate.toegepast.filter((t) => !t.nvt).map((t) => (t.hoe ?? '').trim().toLowerCase());
   if (new Set(hoes).size < hoes.length) add('P1', 'dezelfde-toelichting', 'Meerdere instructies hebben dezelfde toelichting; beschrijf per instructie wat er veranderde.');
   const selectedCount = new Set(perKanaal.flatMap((p) => p.sel.map((i) => i.h))).size;
   const nvtCount = gate.toegepast.filter((t) => t.nvt).length;
