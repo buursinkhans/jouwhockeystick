@@ -1344,7 +1344,7 @@
           "op": "2026-12-13T13:09:40Z"
         }
       },
-      "fout": "Reel 25 december staat in Metricool onder id 466215065, niet onder 466209871 uit de stand; controleer of er maar één reel staat."
+      "fout": null
     },
     "posts/20261224-zaalschoen-non-marking": {
       "render": {
@@ -1451,13 +1451,13 @@
       "fout": null
     }
   },
-  "laatsteRun": "2026-12-14T14:09:40Z",
+  "laatsteRun": "2026-12-14T15:08:59Z",
   "tegoed": {
     "maand": "2026-12",
-    "gebruikt": 48,
+    "gebruikt": 47,
     "grens": 100
   },
-  "wijziging": "2551fd41-9abb-4ed4-a77b-8b204000ab03",
+  "wijziging": "851d58c6-47e3-4515-9dc2-0c262bece28f",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
