@@ -1086,3 +1086,32 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Betrokken bestanden:** `src/marketing/optimalisatie.ts` (+ test), `docs/beveiliging.md`.
 
+## 2026-12-14: Publiceerder: structureel geen dubbele posts meer (voorstel, wacht op akkoord eigenaar)
+
+**Aanleiding.** Op 6 december liepen minstens drie Publiceerder-runs tegelijk (zes goedkeuringen binnen 90 seconden). De beveiliging was een momentopname ("bestaat al" in Metricool) en een "bezig"-markering die pas na de patch-workflow (tot 3 minuten) zichtbaar is. Een run schreef het hele itemrecord terug, waarbij de laatste schrijfactie won. Het eigen maandmaximum (100) telde alleen posts met een uuid en liep achter.
+
+**Besluit (PR, nog niet gemerged).** Alleen bestaande infrastructuur: `social-state.mjs` en `social-state.yml` (die al één wijziging tegelijk toepast), plus een nieuw script zonder afhankelijkheden, `video/studio/social-guard.mjs`. Geen nieuwe database, dienst, dashboard of agent.
+- **Slot.** `social-state.mjs slot take <run-id>`: een lease in de stand, 30 minuten na de laatste geaccepteerde wijziging. De workflow past wijzigingen in volgorde toe, dus precies één run krijgt het slot; de rest stopt. Een wijziging van een run zonder slot wordt geweigerd (fencing), ook van een run die te laat wakker wordt na een time-out.
+- **Idempotentie.** Een wijziging-id wordt één keer verwerkt; opnieuw verzenden van hetzelfde bestand verandert niets. Een kanaal met een uuid raakt dat nooit kwijt aan een latere schrijfactie, en media blijft behouden.
+- **Beslissing in code.** `social-guard.mjs decide` bepaalt per kanaal: klaar, adopteer, herstel, dubbel, te-laat, wacht, onzeker, tegoed-op of plan-in. Vóór het aanmaken: slot, markering "bezig" (met run-id en moment), de kalender opnieuw lezen en opnieuw beslissen. Na het aanmaken: `social-guard.mjs after` telt de posts voor datum, netwerk en tekst; meer dan één is een duplicaat dat wordt gemeld, nooit verwijderd.
+- **Herstel.** Een post die wel in Metricool staat maar niet in de stand (afgebroken run) wordt overgenomen. Een oude "bezig" zonder post in Metricool blijft "onzeker": er wordt niets aangemaakt (de regel van de eigenaar blijft). Een ingetrokken post die niet in de kalender wordt gevonden, wordt ook nooit opnieuw aangemaakt.
+- **Maandmaximum.** De telling neemt ook mee: kanalen met alleen een id (oudere records), kanalen die nog "bezig" zijn (jonger dan 24 uur, met moment) en wat de run zelf al aanmaakte (`run` in de invoer van `metricool-budget.ts`). Dat kan een post dubbel tellen; te hoog is de veilige kant van een grens.
+
+**Aanscherping na onafhankelijke review (2026-12-14, eigenaar).**
+- Een ingetrokken post krijgt `ingetrokken` (moment). Alleen een post die wij introkken, en die de eigenaar daarna opnieuw goedkeurde, wordt weer aangezet. Een concept in Metricool dat niet van ons is (of waarvan het intrekmoment ontbreekt) wordt nooit aangezet.
+- Na een time-out of onduidelijk antwoord van Metricool blijft de markering "bezig" staan (`social-guard.mjs create-result`); alleen een duidelijke afwijzing haalt haar weg.
+- Een uuid in de stand die niet in Metricool staat telt niet als ingepland: bij een toekomstig moment is het "onzeker", na het moment wordt aangenomen dat de post is geplaatst (getScheduledPosts toont alleen nog niet geplaatste posts).
+- `slot check` vlak vóór elke schrijfactie naar Metricool (minstens 10 minuten over). Wijzigingen van `items`, `laatsteRun` en `tegoed` zonder houder worden geweigerd; resultaten en onderzoek van andere agents blijven zonder slot mogelijk.
+- Matching houdt rekening met het posttype (Short tegenover lange video, Reel tegenover carrouselpost); bij gelijke posts geldt de oudste als bestaande. Een afwijkende tekst of een ander aantal beelden wordt gemeld, niet aangepast.
+
+**Grenzen.** De routine zelf is een geplande taak die `docs/marketing/publiceerder.md` van `main` leest; de wijziging werkt dus pas na het mergen en is te herstellen door de PR terug te draaien. De slot-bewaking werkt alleen als de run de stappen volgt. Productiegegevens zijn niet aangeraakt.
+
+**Betrokken bestanden:** `video/studio/social-state.mjs`, `video/studio/social-guard.mjs` (+ tests), `scripts/metricool-budget.ts`, `src/marketing/metricoolBudget.test.ts`, `docs/marketing/publiceerder.md`.
+
+## 2026-12-14: Hotfix Publiceerder: `create-result` en concept met bekende uuid
+
+**Aanleiding.** Onafhankelijke controle van PR 453: het commando `create-result` stond in de instructie maar ontbrak in de CLI van `social-guard.mjs`, en een bekende uuid die in Metricool als concept staat werd als bevestigd ingepland gezien.
+
+**Besluit.** `create-result` toegevoegd aan de CLI. Een bekende uuid die in Metricool een concept is (en geen proef), geeft nu "onzeker": een concept gaat niet vanzelf online. De tests starten de echte CLI en controleren dat elk commando uit `docs/marketing/publiceerder.md` bestaat. De gesplitste Facebook- en Instagram-posts zijn bewust en blijven; de waarschuwingen daarover in de stand horen bij het werkpakket synchronisatie.
+
+**Betrokken bestanden:** `video/studio/social-guard.mjs` (+ test), `docs/decision-log.md`.
