@@ -90,7 +90,7 @@ jobs:
           gh label create weekplanning --color 5319E7 --description "Weekplanning van de orchestrator" --force
           gh label create voorstel --color FBCA04 --description "Wacht op goedkeuring van de eigenaar" --force
           gh label create content-brief --color 1D76DB --description "Opdracht voor de content-agent" --force
-      - uses: anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df # v1.0.294
+      - uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
         env:
           GH_TOKEN: ${{ github.token }}
         with:
