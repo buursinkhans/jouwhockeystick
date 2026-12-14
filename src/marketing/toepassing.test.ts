@@ -56,7 +56,7 @@ describe('controleer (Learning Gate)', () => {
     ...extra,
   });
   const entry = (h: string, o: Record<string, unknown> = {}): Record<string, unknown> => ({ h, status: 'toegepast', hoe: `Concreet verwerkt in deze uiting voor ${h.slice(0, 4)}`, waar: ['scenes[0].kop'], ...o });
-  const all = (o: Record<string, unknown> = {}): Record<string, unknown>[] => [entry(H.alle, { waar: ['scenes[0]'] }), entry(H.data, { nvt: 'De uiting bevat geen cijfers of effectclaim', waar: [] }), entry(H.beeld, { waar: ['scenes[2].knop'], hoe: 'Eén knop in het slot, de tweede oproep is vervallen' }), entry(H.tabel, { waar: ['scenes[1]'], hoe: 'Tabelscene met drie bronfeiten uit de kennispagina' })].map((e) => ({ ...e, ...o }));
+  const all = (o: Record<string, unknown> = {}): Record<string, unknown>[] => [entry(H.alle, { waar: ['scenes[0]'] }), { h: H.data, status: 'toegepast', nvt: 'De uiting bevat geen cijfers of effectclaim', waar: [] }, entry(H.beeld, { waar: ['scenes[2].knop'], hoe: 'Eén knop in het slot, de tweede oproep is vervallen' }), entry(H.tabel, { waar: ['scenes[1]'], hoe: 'Tabelscene met drie bronfeiten uit de kennispagina' })].map((e) => ({ ...e, ...o }));
   const opts: { kanalen: string[]; formaat: string } = { kanalen: ['instagram', 'tiktok'], formaat: 'video' };
   const rules = (item: Record<string, unknown>, o = opts, i: readonly Instructie[] = instructies) => controleer(item, i, o).findings.map((f) => f.rule);
 
@@ -139,6 +139,11 @@ describe('controleer (Learning Gate)', () => {
     const conflict = { signalen: [{ soort: 'tegenstrijdig', tekst: 'Twee instructies sluiten elkaar hier uit' }] };
     expect(blocking(controleer({ ...base, leerpoort: gate(all(), conflict) }, instructies, { ...opts, fase: 'goedkeuring' }).findings).map((f) => f.rule)).toContain('tegenstrijdige-kennis');
     expect(rules({ ...base, leerpoort: gate(all(), { standaard: 'nieuwe regel' }) })).toContain('leerpoort-ongeldig');
+  });
+
+  it('needs either a description of what changed or a reason why not', () => {
+    const noHow = all().map((e) => (e.h === H.alle ? { h: e.h, status: 'toegepast', waar: ['scenes[0]'] } : e));
+    expect(rules({ ...base, leerpoort: gate(noHow) })).toContain('leerpoort-ongeldig');
   });
 
   it('allows operational feedback and a hypothesis without a new permanent rule', () => {
