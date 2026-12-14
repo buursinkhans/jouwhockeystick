@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { test } from 'node:test';
 import { afterCreate, channelsFor, createResult, decide, findMatches, fingerprint, joinFouten, verschillen } from './social-guard.mjs';
 import { applyPatch, emptyState, plannedPosts, SLOT_MINUTES } from './social-state.mjs';
@@ -265,4 +269,51 @@ test('media and text versions: a different number of images or a changed text is
   assert.deepEqual(verschillen(m[0], { text: base + ' Nieuw slot.', mediaCount: 4 }), ['media']);
   const res = decide({ kanaal: { id: 'm1', uuid: 'u1', moment: MOMENT }, matches: m, moment: MOMENT, nu: NU, verwacht: { text: base, mediaCount: 4 } });
   assert.deepEqual(res, { actie: 'klaar', bevestigd: true, waarschuwing: ['tekst', 'media'] });
+});
+
+// ---- The real CLI, as the Publiceerder calls it ----
+const CLI = path.join(path.dirname(new URL(import.meta.url).pathname), 'social-guard.mjs');
+function cli(cmd, input, ...flags) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guard-'));
+  const file = path.join(dir, 'in.json');
+  fs.writeFileSync(file, JSON.stringify(input));
+  const r = spawnSync(process.execPath, [CLI, cmd, file, ...flags], { encoding: 'utf8' });
+  fs.rmSync(dir, { recursive: true });
+  return { status: r.status, out: r.stdout.trim() ? JSON.parse(r.stdout) : null, err: r.stderr };
+}
+
+test('CLI create-result: every outcome the instruction relies on', () => {
+  assert.deepEqual(cli('create-result', { response: { id: 5 } }).out, { uitkomst: 'gelukt' });
+  assert.deepEqual(cli('create-result', { error: { status: 422 } }).out, { uitkomst: 'afgewezen' });
+  assert.deepEqual(cli('create-result', { error: { timedOut: true } }).out, { uitkomst: 'onzeker' });
+  assert.equal(cli('create-result', { error: { status: 503 } }).status, 0);
+});
+
+test('CLI: every command named in publiceerder.md exists and an unknown one fails', () => {
+  const doc = fs.readFileSync(new URL('../../docs/marketing/publiceerder.md', import.meta.url), 'utf8');
+  const used = [...new Set([...doc.matchAll(/social-guard\.mjs (\S+)/g)].map((m) => m[1]))];
+  assert.ok(used.length >= 4, 'the instruction uses decide, after, channels and create-result');
+  for (const cmd of used) {
+    const r = cli(cmd, {});
+    assert.ok(!/Gebruik:/.test(r.err), `${cmd} is not handled by the CLI`);
+  }
+  assert.equal(cli('onzin', {}).status, 1);
+});
+
+test('CLI decide and after: the same answers as the functions', () => {
+  const kanaal = { id: 'm1', uuid: 'u1', moment: MOMENT };
+  assert.deepEqual(cli('decide', { kanaal, scheduled: [post()], uuid: 'u1', ...want, moment: MOMENT, nu: NU }).out, { actie: 'klaar', bevestigd: true });
+  const na = cli('after', { scheduled: [post(), post({ id: 'm2', uuid: 'u2' })], uuid: 'u2', ...want });
+  assert.equal(na.status, 4);
+  assert.equal(na.out.reden, 'dubbel');
+});
+
+test('a known uuid that is a concept in Metricool is not confirmed as planned (only a proef is a concept by design)', () => {
+  const kanaal = { id: 'm1', uuid: 'u1', moment: MOMENT };
+  const m = findMatches([post({ draft: true })], want);
+  const res = decide({ kanaal, matches: m, moment: MOMENT, nu: NU });
+  assert.equal(res.actie, 'onzeker');
+  assert.match(res.reden, /concept/);
+  assert.equal(decide({ kanaal, matches: m, moment: MOMENT, nu: NU, test: true }).actie, 'klaar');
+  assert.equal(cli('decide', { kanaal, scheduled: [post({ draft: true })], uuid: 'u1', ...want, moment: MOMENT, nu: NU }).out.actie, 'onzeker');
 });
