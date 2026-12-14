@@ -17,6 +17,19 @@ describe('usedInMonth', () => {
   });
 });
 
+describe('usedInMonth: posts the calendar does not show yet', () => {
+  it('counts a post that is only "bezig", has only an id, or was made in this run, once each', () => {
+    const scheduled = [{ uuid: 'a', moment: '2026-12-16T19:30:00' }];
+    const studio = [
+      { uuid: 'a', moment: '2026-12-16T19:30:00' },
+      { uuid: 'id:77', moment: '2026-12-17T19:30:00' },
+      { uuid: 'bezig:posts/x:insta', moment: '2026-12-18T19:30:00' },
+    ];
+    const run = [{ uuid: 'b', moment: '2026-12-19T19:30:00' }];
+    expect(usedInMonth('2026-12', scheduled, studio, run)).toBe(4);
+  });
+});
+
 describe('budgetFor', () => {
   it('allows posts below the limit and says how many are left', () => {
     expect(budgetFor('2026-11', 18)).toEqual({ ok: true, used: 18, limit: METRICOOL_MONTHLY_LIMIT, left: METRICOOL_MONTHLY_LIMIT - 18 });
