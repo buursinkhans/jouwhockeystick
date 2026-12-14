@@ -1344,7 +1344,7 @@
           "op": "2026-12-13T13:09:40Z"
         }
       },
-      "fout": null
+      "fout": "Dubbele Metricool-post voor 25 december (uuid -3174080751641804321, fb-reel); verwijder de extra in Metricool."
     },
     "posts/20261224-zaalschoen-non-marking": {
       "render": {
@@ -1457,7 +1457,7 @@
     "gebruikt": 55,
     "grens": 100
   },
-  "wijziging": "52d6d23b-1541-4730-8e21-2308234fc86d",
+  "wijziging": "a590ef0c-ff2b-42e8-bc74-f4f6f158f339",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
