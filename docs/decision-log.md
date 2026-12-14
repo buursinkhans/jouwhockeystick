@@ -1086,3 +1086,11 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Betrokken bestanden:** `src/marketing/optimalisatie.ts` (+ test), `docs/beveiliging.md`.
 
+
+## 2026-12-14: Vier vrijgegeven optimalisatie-instructies overgenomen
+
+**Besluit (eigenaar, 2026-12-14).** De eigenaar heeft in `marketing-motor` (PR 5) vier instructies vrijgegeven door te mergen. `docs/marketing/optimalisatie.md` bevat nu die vier regels, byte voor byte de gegenereerde export (hash van het bestand `4d307c46...ecf01` in de voettekst). De openbare controle (`src/marketing/optimalisatie.test.ts`) keurt opbouw, hashes en scope-tags goed.
+
+**Grenzen.** Geen routine of prompt is gewijzigd en geen routine gebruikt het bestand al. Het bestand wijzigen kan alleen via een nieuwe export uit `marketing-motor`.
+
+**Betrokken bestanden:** `docs/marketing/optimalisatie.md`, `docs/marketing/README.md`.
