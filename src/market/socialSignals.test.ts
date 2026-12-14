@@ -36,15 +36,26 @@ describe('market signals for the Social-planner', () => {
     expect(zaal?.paginas).toContain('/zaalsticks');
     expect(veld?.richting).toBe('dalend');
   });
-  it('gives no direction when terms contradict each other or fewer than two are readable', () => {
+  it('says in words why a theme has no direction: contradiction or nothing readable', () => {
     const r = report();
-    const zaalTerms = new Set(['zaalhockeystick', 'zaalhockeysticks', 'zaalstick', 'zaalsticks', 'indoor hockeystick', 'zaalstick kind']);
-    const [first, ...rest] = r.termen.filter((t) => zaalTerms.has(t.term));
-    const mixed: MarktRapport = { ...r, termen: r.termen.map((t) => (t === first ? { ...t, dagen90Jaar: { ...t.dagen90Jaar, richting: 'daalt', betrouwbaarheid: 'hoog' } } : t)) };
-    expect(rest.length).toBeGreaterThan(1);
-    expect(buildSocialSignals(mixed, config).themas.find((t) => t.thema === 'zaal')).toBeUndefined();
+    const zaalTerms = new Set(['zaalhockeystick', 'zaalhockeysticks', 'zaalstick', 'zaalsticks', 'indoor hockeystick', 'zaalstick kind', 'zaalhockey']);
+    const zaal = r.termen.filter((t) => zaalTerms.has(t.term));
+    expect(zaal.length).toBeGreaterThan(3);
+    const half = new Set(zaal.slice(0, Math.floor(zaal.length / 2)).map((t) => t.term));
+    const mixed: MarktRapport = { ...r, termen: r.termen.map((t) => (half.has(t.term) ? { ...t, dagen90Jaar: { ...t.dagen90Jaar, richting: 'daalt', betrouwbaarheid: 'hoog' } } : zaalTerms.has(t.term) ? { ...t, dagen90Jaar: { ...t.dagen90Jaar, richting: 'stijgt', betrouwbaarheid: 'hoog' } } : t)) };
+    const a = buildSocialSignals(mixed, config);
+    expect(a.themas.find((t) => t.thema === 'zaal')).toBeUndefined();
+    expect(a.geenSignaal).toContainEqual({ thema: 'zaal', reden: 'termen spreken elkaar tegen' });
     const none: MarktRapport = { ...r, termen: r.termen.map((t) => (zaalTerms.has(t.term) ? { ...t, dagen90Jaar: { ...t.dagen90Jaar, betrouwbaarheid: 'laag' } } : t)) };
-    expect(buildSocialSignals(none, config).themas.find((t) => t.thema === 'zaal')).toBeUndefined();
+    expect(buildSocialSignals(none, config).geenSignaal).toContainEqual({ thema: 'zaal', reden: 'te weinig leesbare termen' });
+  });
+  it('accepts one readable term (at most middel) and a two-thirds majority, and counts the broad zaalhockey term', () => {
+    const r = report();
+    const only = (keep: string): MarktRapport => ({ ...r, termen: r.termen.map((t) => (/zaal|indoor/.test(t.term) && t.term !== keep ? { ...t, dagen90Jaar: { ...t.dagen90Jaar, betrouwbaarheid: 'laag' } } : t)) });
+    const one = buildSocialSignals(only('zaalhockey'), config).themas.find((t) => t.thema === 'zaal');
+    expect(one).toMatchObject({ richting: 'stijgend', betrouwbaarheid: 'middel' });
+    const major: MarktRapport = { ...r, termen: r.termen.map((t) => (t.term === 'zaalstick' ? { ...t, dagen90Jaar: { ...t.dagen90Jaar, richting: 'daalt', betrouwbaarheid: 'hoog' } } : t)) };
+    expect(buildSocialSignals(major, config).themas.find((t) => t.thema === 'zaal')?.richting).toBe('stijgend');
   });
   it('leaves brands out completely, in themes, waves and ideas', () => {
     const signals = buildSocialSignals(report(), config);
