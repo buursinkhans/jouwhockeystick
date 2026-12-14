@@ -24,6 +24,7 @@ export const VALID_DAYS = 45;
 /** A seasonal wave counts from three years of history. */
 export const MIN_SEASON_YEARS = 3;
 
+export const NO_SIGNAL_REASONS = ['te weinig leesbare termen', 'termen spreken elkaar tegen'] as const;
 const Direction = z.enum(['stijgend', 'stabiel', 'dalend']);
 const Date10 = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const Path = z.string().regex(/^\/[a-z0-9/-]*$/);
@@ -36,6 +37,8 @@ export const SocialSignals = z
     analyseMaand: z.string().regex(/^\d{4}-\d{2}$/),
     geldigTot: Date10,
     bron: z.string(),
+    /** Themes without a direction, with the reason in words (no figures), so an empty file can be explained. */
+    geenSignaal: z.array(z.object({ thema: z.enum(SOCIAL_THEMES), reden: z.enum(NO_SIGNAL_REASONS) }).strict()),
     themas: z.array(z.object({ thema: z.enum(SOCIAL_THEMES), richting: Direction, betrouwbaarheid: z.enum(['middel', 'hoog']), paginas: z.array(Path) }).strict()),
     golven: z.array(z.object({ thema: z.enum(SOCIAL_THEMES), maand: z.string().regex(/^\d{4}-\d{2}$/), voorbereidenVanaf: Date10, voorbereidenTot: Date10, paginas: z.array(Path) }).strict()),
     ideeen: z.array(z.object({ onderwerp: z.string().max(60), betrouwbaarheid: z.enum(['middel', 'hoog']) }).strict()),
@@ -51,8 +54,10 @@ const DIRECTION = { stijgt: 'stijgend', stabiel: 'stabiel', daalt: 'dalend' } as
 /** Which terms belong to a theme: by assortment key or by cluster. */
 function themeTerms(): Record<SocialTheme, (t: ReturnType<typeof flattenTerms>[number]) => boolean> {
   return {
-    zaal: (t) => t.aanbod === 'sticks-zaal',
-    veld: (t) => t.aanbod === 'sticks-veld',
+    // The broad seasonal terms (zaalhockey, veldhockey) are in the reference group, so they cost no extra request and,
+    // unlike the specific stick terms, are usually large enough to read.
+    zaal: (t) => t.aanbod === 'sticks-zaal' || t.term === 'zaalhockey',
+    veld: (t) => t.aanbod === 'sticks-veld' || t.term === 'veldhockey',
     junior: (t) => t.aanbod === 'sticks-junior',
     advies: (t) => t.cluster === 'advies',
     schoenen: (t) => t.cluster === 'schoenen',
@@ -61,16 +66,16 @@ function themeTerms(): Record<SocialTheme, (t: ReturnType<typeof flattenTerms>[n
 
 /**
  * The direction of a theme: from the year-on-year change of the last 90 days of its readable terms (middel or hoog).
- * At least two terms must be readable, and the terms must not contradict each other; otherwise no signal.
+ * One readable term is enough (then at most "middel"); with more, at least two thirds must agree, otherwise the
+ * terms contradict each other and there is no signal.
  */
-function direction(terms: readonly { richting: string; betrouwbaarheid: string }[]): { richting: z.infer<typeof Direction>; betrouwbaarheid: Reliable } | null {
+function direction(terms: readonly { richting: string; betrouwbaarheid: string }[]): { richting: z.infer<typeof Direction>; betrouwbaarheid: Reliable } | { reden: (typeof NO_SIGNAL_REASONS)[number] } {
   const readable = terms.filter((t) => reliable(t.betrouwbaarheid) && t.richting in DIRECTION);
-  if (readable.length < 2) return null;
-  const up = readable.filter((t) => t.richting === 'stijgt').length;
-  const down = readable.filter((t) => t.richting === 'daalt').length;
-  if (up > 0 && down > 0) return null;
-  const richting = up > 0 ? 'stijgend' : down > 0 ? 'dalend' : 'stabiel';
-  return { richting, betrouwbaarheid: readable.every((t) => t.betrouwbaarheid === 'hoog') ? 'hoog' : 'middel' };
+  if (readable.length < 1) return { reden: 'te weinig leesbare termen' };
+  const count = (r: string) => readable.filter((t) => t.richting === r).length;
+  const best = (['stijgt', 'stabiel', 'daalt'] as const).map((r) => ({ r, n: count(r) })).sort((a, b) => b.n - a.n)[0]!;
+  if (best.n * 3 < readable.length * 2) return { reden: 'termen spreken elkaar tegen' };
+  return { richting: DIRECTION[best.r], betrouwbaarheid: readable.length >= 2 && readable.every((t) => t.betrouwbaarheid === 'hoog') ? 'hoog' : 'middel' };
 }
 
 const addDays = (date: string, n: number) => new Date(Date.parse(`${date}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
@@ -81,10 +86,12 @@ export function buildSocialSignals(report: MarktRapport, config: KeywordConfig):
   const matchers = themeTerms();
   const metrics = new Map(report.termen.map((t) => [t.term, t]));
   const themas: SocialSignals['themas'] = [];
+  const geenSignaal: SocialSignals['geenSignaal'] = [];
   for (const thema of SOCIAL_THEMES) {
     const own = flat.filter(matchers[thema]);
     const dir = direction(own.flatMap((t) => { const m = metrics.get(t.term); return m ? [{ richting: m.dagen90Jaar.richting, betrouwbaarheid: m.dagen90Jaar.betrouwbaarheid }] : []; }));
-    if (dir) themas.push({ thema, ...dir, paginas: uniq(own.flatMap((t) => t.paginas)) });
+    if ('reden' in dir) geenSignaal.push({ thema, reden: dir.reden });
+    else themas.push({ thema, ...dir, paginas: uniq(own.flatMap((t) => t.paginas)) });
   }
 
   // Seasonal waves: only for clusters that are a theme themselves (advies, schoenen) and have at least three years of
@@ -115,6 +122,7 @@ export function buildSocialSignals(report: MarktRapport, config: KeywordConfig):
     analyseMaand: report.analyseMaand,
     geldigTot: addDays(report.gemaakt.slice(0, 10), VALID_DAYS),
     bron: 'Google Trends (Nederland, relatieve index), maandelijkse analyse Markt & Trends. Alleen woorden en data, geen cijfers.',
+    geenSignaal,
     themas,
     golven,
     ideeen,

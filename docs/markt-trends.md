@@ -119,7 +119,7 @@ Besluit eigenaar 2026-12-13. De Social-planner (een cloudtaak zonder sleutel) ka
 
 **Wat erin staat.** Alleen woorden en data:
 
-- per thema (zaal, veld, junior, stickadvies, schoenen) een richting (stijgend, stabiel, dalend) met betrouwbaarheid middel of hoog, en de live pagina's van dat thema. De richting komt uit de jaarvergelijking van de laatste 90 dagen van de leesbare termen; bij minder dan twee leesbare termen of tegenstrijdige termen is er geen signaal;
+- per thema (zaal, veld, junior, stickadvies, schoenen) een richting (stijgend, stabiel, dalend) met betrouwbaarheid middel of hoog, en de live pagina's van dat thema. De richting komt uit de jaarvergelijking van de laatste 90 dagen van de leesbare termen (middel of hoog). Eén leesbare term is genoeg (dan hooguit "middel"); bij meer termen moet minstens tweederde dezelfde kant op wijzen. Voor zaal en veld telt ook de brede term `zaalhockey` of `veldhockey` mee, omdat die in de referentiegroep zit (geen extra aanvraag) en vaak groot genoeg is om te lezen. Zonder richting staat het thema onder `geenSignaal`, met de reden in woorden ("te weinig leesbare termen" of "termen spreken elkaar tegen"), zodat een leeg bestand te verklaren is;
 - seizoensgolven van stickadvies en schoenen met het voorbereidingsvenster (8 tot 4 weken ervoor);
 - zoekvraag zonder landingspagina, alleen termen uit onze eigen zoekwoordenlijst (nooit een ruwe gerelateerde zoekopdracht);
 - geldig tot: 45 dagen na het rapport. Daarna negeert de planner het en zegt dat.

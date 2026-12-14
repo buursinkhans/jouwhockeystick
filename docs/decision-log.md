@@ -1058,6 +1058,14 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Betrokken bestanden:** `src/market/socialSignals.ts` (+ test), `scripts/market-trends.ts`, `scripts/marketing-research.ts`, `.github/workflows/markt-trends.yml`, `docs/marketing/social-planner.md`, `docs/instagram.md`, `docs/markt-trends.md`.
 
+## 2026-12-13: Marktsignaal sneller bruikbaar (drempels)
+
+**Aanleiding.** Het eerste signaalbestand was leeg: geen richting per thema, geen golf. Veel specifieke termen zijn klein of spreken elkaar tegen, en één afwijkende term maakte een thema onleesbaar.
+
+**Besluit (eigenaar: "ja, doe dat").** De regel voor een richting per thema is verruimd: één leesbare term (middel of hoog) is genoeg, bij meer termen minstens tweederde dezelfde kant op. Zaal en veld lezen ook `zaalhockey` en `veldhockey` mee. Een thema zonder richting krijgt een reden in woorden in het bestand (`geenSignaal`). Kosten: geen extra aanvragen (23 van 200 deze maand). De zoekwoordenlijst blijft ongewijzigd tot de reden per thema bekend is; een extra groep kost 1 aanvraag per maand.
+
+**Betrokken bestanden:** `src/market/socialSignals.ts` (+ test), `docs/markt-trends.md`.
+
 ## 2026-12-14: Openbare kant van de kennisomgeving: een exportbestand met een integriteitscontrole
 
 **Aanleiding.** De marketingroutines draaien in een cloudsessie en lezen alleen deze openbare repo. Vertrouwelijke marketingkennis staat in de privérepo `marketing-motor` (PR 3 daar). Een routine kan die privérepo zelf koppelen en het is niet bewezen dat zijn token alleen kan lezen; toegang weigeren is dus geen slot.
@@ -1067,4 +1075,3 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Grenzen.** De controles zijn extra lagen en geen garantie tegen informatielekken. Geen routine, prompt of workflow is gewijzigd en er zijn geen rechten toegevoegd. Of en wanneer een routine het bestand gebruikt, is een apart besluit van de eigenaar.
 
 **Betrokken bestanden:** `docs/marketing/optimalisatie.md`, `src/marketing/optimalisatie.ts` (+ test), `docs/beveiliging.md`, `docs/marketing/README.md`.
-
