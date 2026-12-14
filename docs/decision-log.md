@@ -1075,3 +1075,14 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Grenzen.** De controles zijn extra lagen en geen garantie tegen informatielekken. Geen routine, prompt of workflow is gewijzigd en er zijn geen rechten toegevoegd. Of en wanneer een routine het bestand gebruikt, is een apart besluit van de eigenaar.
 
 **Betrokken bestanden:** `docs/marketing/optimalisatie.md`, `src/marketing/optimalisatie.ts` (+ test), `docs/beveiliging.md`, `docs/marketing/README.md`.
+
+## 2026-12-14: Scope-tag verplicht in de openbare controle van de optimalisatie-instructies
+
+**Aanleiding.** Een instructie mag alleen gebruikt worden voor het merk, kanaal en formaat waarvoor ze is vrijgegeven. De export uit `marketing-motor` zet daarom die scope vooraan elke regel. De openbare controle eiste dat nog niet.
+
+**Besluit (eigenaar, 2026-12-14).** `src/marketing/optimalisatie.test.ts` en `src/marketing/optimalisatie.ts` eisen voor elke regel een geldige tag `[merk | kanalen | formaten]`. Een ontbrekende of ongeldige tag, `alle` gecombineerd met een genoemde waarde, een dubbele waarde en de scope van een ander concept (Helder Nalaten, het boek) falen; die laatste hoort niet in deze openbare repo. De term "4P" mag in de tekst staan. Het bestand zelf blijft nu leeg: de vier goedgekeurde regels komen in een aparte PR nadat de eigenaar de vrijgave-PR in `marketing-motor` heeft gemerged.
+
+**Grenzen.** Een extra laag en geen garantie. Geen routine of prompt is gewijzigd en geen routine gebruikt het bestand.
+
+**Betrokken bestanden:** `src/marketing/optimalisatie.ts` (+ test), `docs/beveiliging.md`.
+
