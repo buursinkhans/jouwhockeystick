@@ -1131,3 +1131,11 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Grenzen.** De controle bewijst dekking per kanaal, een bestaande verwijzing en een paar mechanische regels, niet de creatieve kwaliteit. Controleerbare productdata, aantallen en bronfeiten mogen in een uiting met bron; verzonnen getallen en prestatieclaims niet. Uitingen zonder Learning Gate worden niet geblokkeerd. Geen routine of opdracht is in deze PR gewijzigd en geen routine gebruikt de code.
 
 **Betrokken bestanden:** `src/marketing/toepassing.ts` (+ test), `scripts/marketing-research.ts`, `docs/marketing/toepassing.md`, `docs/marketing/README.md`.
+
+## 2026-12-14: Social-planner en Content-agent lezen de vrijgegeven instructies (PR C)
+
+**Besluit (eigenaar, 2026-12-14).** De opdracht van de Social-planner (`social-planner.md`) krijgt stap 0e (instructies selecteren uit `docs/marketing/optimalisatie.md`), de regel LEARNING GATE (veld `leerpoort`, status `toegepast` maar nooit `gecontroleerd`) en een controle met `marketing:research -- toepassing` bij de redactiecontrole. Het handboek van de Content-agent krijgt §6: de regels met een passende scope-tag toepassen en in de PR-beschrijving vermelden, zonder npm-commando's (beveiligingsreview 2026-11-13). Routines lezen alleen het openbare exportbestand; een test bewaakt dat geen opdracht naar de privérepo of een privé-id verwijst.
+
+**Grenzen.** Een wijziging in deze opdrachten gaat voor de routines gelden zodra ze op `main` staat: mergen is akkoord. De Publiceerder, Onderzoeker en het Weekrapport zijn in deze PR niet inhoudelijk gewijzigd. In een verse kloon moet `npm ci --ignore-scripts` eerst draaien (15 seconden); de opdracht zegt dat.
+
+**Betrokken bestanden:** `docs/marketing/social-planner.md`, `docs/content-agent.md`, `src/marketing/opdrachten.test.ts`.
