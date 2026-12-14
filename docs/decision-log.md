@@ -1123,3 +1123,11 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Grenzen.** Geen routine of prompt is gewijzigd en geen routine gebruikt het bestand al. Het bestand wijzigen kan alleen via een nieuwe export uit `marketing-motor`.
 
 **Betrokken bestanden:** `docs/marketing/optimalisatie.md`, `docs/marketing/README.md`.
+
+## 2026-12-14: Kennis zelfstandig toepassen: selectie, Learning Gate en controles (PR A)
+
+**Besluit (eigenaar, 2026-12-14).** Leren is het optimaliseren van volgende uitingen. Er zijn drie soorten kennis: operationele feedback (zelfstandig te verwerken), experimentele kennis (hypotheses, nooit vrijgegeven) en permanente kennis (alleen de vrijgegeven export). Nieuwe permanente standaarden, strategische wijzigingen en publicaties blijven bij de eigenaar. `src/marketing/toepassing.ts` selecteert instructies op merk, kanaal en formaat en toetst de Learning Gate op het Studio-item, met drie statussen (voorgenomen, toegepast, gecontroleerd in de gerenderde uiting). Geen nieuw geheugen, geen nieuwe agent, database, dashboard of renderer.
+
+**Grenzen.** De controle bewijst dekking per kanaal, een bestaande verwijzing en een paar mechanische regels, niet de creatieve kwaliteit. Controleerbare productdata, aantallen en bronfeiten mogen in een uiting met bron; verzonnen getallen en prestatieclaims niet. Uitingen zonder Learning Gate worden niet geblokkeerd. Geen routine of opdracht is in deze PR gewijzigd en geen routine gebruikt de code.
+
+**Betrokken bestanden:** `src/marketing/toepassing.ts` (+ test), `scripts/marketing-research.ts`, `docs/marketing/toepassing.md`, `docs/marketing/README.md`.
