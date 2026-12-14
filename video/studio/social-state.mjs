@@ -15,6 +15,7 @@
 //   node video/studio/social-state.mjs budget <YYYY-MM>   → [{uuid, moment}] of that month
 //   node video/studio/social-state.mjs slot take <houder>  → takes the run slot (exit 6 if another run holds it)
 //   node video/studio/social-state.mjs slot release <houder>
+//   node video/studio/social-state.mjs slot check <houder>  → exit 6 unless the run holds the slot with >= 10 minutes left
 //
 // Reliability (decision log 2026-12-14): one run at a time through a lease ("slot") in the
 // record; patches of a run that no longer holds it are refused (fencing); a patch id is
@@ -127,6 +128,18 @@ export function validatePatch(patch) {
   return patch;
 }
 
+/**
+ * Does `houder` hold the slot now, with at least `marge` minutes left? The run checks this right before every
+ * write to Metricool (create, update): a run that stalled and lost its lease must not write there.
+ */
+export function slotCheck(state, houder, now = new Date(), marge = 10) {
+  const slot = state.slot;
+  if (!slot || slot.houder !== houder) return { ok: false, reden: 'Het slot is niet van deze run.' };
+  const left = (Date.parse(slot.tot) - now.getTime()) / 60_000;
+  if (!(left >= marge)) return { ok: false, reden: `Het slot verloopt over ${Math.max(0, Math.floor(left))} minuten.` };
+  return { ok: true, minuten: Math.floor(left) };
+}
+
 const refuse = (state, patch, reden) => ({ ...state, geweigerd: { id: patch.id, reden } });
 const plusMinutes = (now, m) => new Date(now.getTime() + m * 60_000).toISOString();
 
@@ -149,6 +162,10 @@ export function applyPatch(state, patch, now = new Date()) {
     if (!free && !held) return refuse(state, patch, `Het slot is van een andere run (tot ${slot.tot}).`);
     return { ...state, slot: { houder: patch.houder, sinds: held ? slot.sinds : now.toISOString(), tot: plusMinutes(now, SLOT_MINUTES) }, geweigerd: null, wijziging: patch.id, verwerkt };
   }
+  // The Publiceerder's own fields (items, laatsteRun, tegoed) are only written under the slot; a write without a houder is refused,
+  // so a run that skipped the slot, or an old routine, cannot overwrite what a run under the slot recorded.
+  const touchesRun = Object.keys(patch.items ?? {}).length > 0 || patch.laatsteRun !== undefined || patch.tegoed !== undefined;
+  if (touchesRun && patch.houder === undefined) return refuse(state, patch, 'Een wijziging van de stand vraagt een houder van het slot.');
   if (patch.houder !== undefined && !held) return refuse(state, patch, free ? 'Het slot is verlopen of niet genomen.' : 'Het slot is van een andere run.');
   const items = { ...state.items };
   for (const [key, value] of Object.entries(patch.items ?? {})) {
@@ -222,8 +239,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       console.log(JSON.stringify(res));
       if (res.geweigerd) process.exit(6);
       if (res.applied === false) process.exit(5);
+    } else if (cmd === 'slot' && a === 'check') {
+      if (!b) throw new Error('Gebruik: slot check <houder>');
+      const res = slotCheck(getState().state, b);
+      console.log(JSON.stringify(res));
+      if (!res.ok) process.exit(6);
     } else if (cmd === 'slot') {
-      if (!['take', 'release'].includes(a) || !b) throw new Error('Gebruik: slot take|release <houder>');
+      if (!['take', 'release'].includes(a) || !b) throw new Error('Gebruik: slot take|release|check <houder>');
       const res = sendPatch({ slot: a, houder: b }, { wait: true });
       console.log(JSON.stringify(res));
       if (res.geweigerd) process.exit(6);
@@ -238,7 +260,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       const patch = JSON.parse(Buffer.from(process.env.PATCH_B64 ?? '', 'base64').toString('utf8'));
       fs.writeFileSync(a, JSON.stringify(applyPatch(current, patch), null, 2) + '\n');
       console.log('ok');
-    } else throw new Error('Gebruik: get | patch <bestand> [--wait] | slot take|release <houder> | budget <JJJJ-MM> | apply <bestand>');
+    } else throw new Error('Gebruik: get | patch <bestand> [--wait] | slot take|release|check <houder> | budget <JJJJ-MM> | apply <bestand>');
   } catch (e) {
     console.error(e.message);
     process.exit(1);

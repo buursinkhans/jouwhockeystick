@@ -1087,6 +1087,13 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 - **Herstel.** Een post die wel in Metricool staat maar niet in de stand (afgebroken run) wordt overgenomen. Een oude "bezig" zonder post in Metricool blijft "onzeker": er wordt niets aangemaakt (de regel van de eigenaar blijft). Een ingetrokken post die niet in de kalender wordt gevonden, wordt ook nooit opnieuw aangemaakt.
 - **Maandmaximum.** De telling neemt ook mee: kanalen met alleen een id (oudere records), kanalen die nog "bezig" zijn (jonger dan 24 uur, met moment) en wat de run zelf al aanmaakte (`run` in de invoer van `metricool-budget.ts`). Dat kan een post dubbel tellen; te hoog is de veilige kant van een grens.
 
+**Aanscherping na onafhankelijke review (2026-12-14, eigenaar).**
+- Een ingetrokken post krijgt `ingetrokken` (moment). Alleen een post die wij introkken, en die de eigenaar daarna opnieuw goedkeurde, wordt weer aangezet. Een concept in Metricool dat niet van ons is (of waarvan het intrekmoment ontbreekt) wordt nooit aangezet.
+- Na een time-out of onduidelijk antwoord van Metricool blijft de markering "bezig" staan (`social-guard.mjs create-result`); alleen een duidelijke afwijzing haalt haar weg.
+- Een uuid in de stand die niet in Metricool staat telt niet als ingepland: bij een toekomstig moment is het "onzeker", na het moment wordt aangenomen dat de post is geplaatst (getScheduledPosts toont alleen nog niet geplaatste posts).
+- `slot check` vlak vóór elke schrijfactie naar Metricool (minstens 10 minuten over). Wijzigingen van `items`, `laatsteRun` en `tegoed` zonder houder worden geweigerd; resultaten en onderzoek van andere agents blijven zonder slot mogelijk.
+- Matching houdt rekening met het posttype (Short tegenover lange video, Reel tegenover carrouselpost); bij gelijke posts geldt de oudste als bestaande. Een afwijkende tekst of een ander aantal beelden wordt gemeld, niet aangepast.
+
 **Grenzen.** De routine zelf is een geplande taak die `docs/marketing/publiceerder.md` van `main` leest; de wijziging werkt dus pas na het mergen en is te herstellen door de PR terug te draaien. De slot-bewaking werkt alleen als de run de stappen volgt. Productiegegevens zijn niet aangeraakt.
 
 **Betrokken bestanden:** `video/studio/social-state.mjs`, `video/studio/social-guard.mjs` (+ tests), `scripts/metricool-budget.ts`, `src/marketing/metricoolBudget.test.ts`, `docs/marketing/publiceerder.md`.

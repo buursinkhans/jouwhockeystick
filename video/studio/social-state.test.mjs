@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { applyPatch, emptyState, itemKey, parseState, plannedPosts, SLOT_MINUTES, validatePatch } from './social-state.mjs';
+import { applyPatch, emptyState, itemKey, parseState, plannedPosts, slotCheck, SLOT_MINUTES, validatePatch } from './social-state.mjs';
 
 const id = 'a1b2c3d4-patch';
+/** The record with the slot taken by run-aaaaaaaa, as of now. */
+const slotted = (state) => applyPatch(state, { id: 'take-0000000', slot: 'take', houder: 'run-aaaaaaaa' }, new Date());
 
 test('a new record is empty and valid', () => {
   assert.deepEqual(parseState(JSON.stringify(emptyState())), emptyState());
@@ -20,7 +22,7 @@ test('item keys follow the studio collections', () => {
 
 test('a patch replaces whole items, removes one with null, and records its id', () => {
   const start = { ...emptyState(), items: { 'posts/a': { fout: 'x' }, 'posts/b': { media: {} } } };
-  const next = applyPatch(start, { id, items: { 'posts/a': { fout: null, render: { klaar: 't' } }, 'posts/b': null }, tegoed: { maand: '2026-11', gebruikt: 1, grens: 20 } });
+  const next = applyPatch(slotted(start), { id, houder: 'run-aaaaaaaa', items: { 'posts/a': { fout: null, render: { klaar: 't' } }, 'posts/b': null }, tegoed: { maand: '2026-11', gebruikt: 1, grens: 20 } }, new Date(Date.now() + 60_000));
   assert.deepEqual(next.items, { 'posts/a': { fout: null, render: { klaar: 't' } } });
   assert.equal(next.wijziging, id);
   assert.deepEqual(next.tegoed, { maand: '2026-11', gebruikt: 1, grens: 20 });
@@ -30,8 +32,8 @@ test('a patch replaces whole items, removes one with null, and records its id', 
 });
 
 test('applying the same patch twice gives the same record', () => {
-  const p = { id, items: { 'videos/v': { kanalen: { reels: { uuid: 'u', moment: '2026-11-18T19:30:00' } } } } };
-  const once = applyPatch(emptyState(), p);
+  const p = { id, houder: 'run-aaaaaaaa', items: { 'videos/v': { kanalen: { reels: { uuid: 'u', moment: '2026-11-18T19:30:00' } } } } };
+  const once = applyPatch(slotted(emptyState()), p);
   assert.deepEqual(applyPatch(once, p), once);
 });
 
@@ -140,7 +142,7 @@ test('a patch id that was already applied is not applied again (a dispatch sent 
 test('a channel with a uuid never loses it to a whole-record write that lacks it', () => {
   const start = { ...emptyState(), items: { 'posts/a': { media: { slides: [1] }, kanalen: { insta: { id: '1', uuid: 'u1', moment: '2026-12-16T19:30:00' } } } } };
   // A run that read the record earlier writes a "bezig" for the same channel, and a record without media.
-  const next = applyPatch(start, { id: 'p-000001', items: { 'posts/a': { kanalen: { insta: { bezig: '2026-12-15T10:00:00Z' }, pinterest: { bezig: '2026-12-15T10:00:00Z' } } } } });
+  const next = applyPatch(slotted(start), { id: 'p-000001', houder: 'run-aaaaaaaa', items: { 'posts/a': { kanalen: { insta: { bezig: '2026-12-15T10:00:00Z' }, pinterest: { bezig: '2026-12-15T10:00:00Z' } } } } });
   assert.equal(next.items['posts/a'].kanalen.insta.uuid, 'u1');
   assert.deepEqual(next.items['posts/a'].kanalen.pinterest, { bezig: '2026-12-15T10:00:00Z' });
   assert.deepEqual(next.items['posts/a'].media, { slides: [1] });
@@ -148,7 +150,7 @@ test('a channel with a uuid never loses it to a whole-record write that lacks it
 
 test('a new uuid for a channel is accepted (the withdrawn post put back may get a new id)', () => {
   const start = { ...emptyState(), items: { 'posts/a': { kanalen: { insta: { id: '1', uuid: 'u1', moment: 'm', concept: true } } } } };
-  const next = applyPatch(start, { id: 'p-000001', items: { 'posts/a': { kanalen: { insta: { id: '2', uuid: 'u1', moment: 'm' } } } } });
+  const next = applyPatch(slotted(start), { id: 'p-000001', houder: 'run-aaaaaaaa', items: { 'posts/a': { kanalen: { insta: { id: '2', uuid: 'u1', moment: 'm' } } } } });
   assert.deepEqual(next.items['posts/a'].kanalen.insta, { id: '2', uuid: 'u1', moment: 'm' });
 });
 
@@ -176,4 +178,53 @@ test('patch validation: houder and slot', () => {
   assert.throws(() => validatePatch({ id, slot: 'take' }), /houder/);
   assert.throws(() => validatePatch({ id, slot: 'grab', houder: run1 }), /take of release/);
   assert.throws(() => validatePatch({ id, houder: 'x' }), /houder/);
+});
+
+test('a write to the run record without a houder is refused, also while no one holds the slot and while another run does', () => {
+  const noHolder = { id: 'p-000001', items: { 'posts/a': { fout: 'x' } } };
+  const free = applyPatch(emptyState(), noHolder, T0);
+  assert.deepEqual(free.items, {});
+  assert.match(free.geweigerd.reden, /houder/);
+  const held = applyPatch(emptyState(), take(run1, 'p-000002'), T0);
+  const refused = applyPatch(held, { id: 'p-000003', items: { 'posts/a': { fout: 'x' } } }, minutes(1));
+  assert.deepEqual(refused.items, {});
+  assert.equal(refused.slot.houder, run1);
+  // laatsteRun and tegoed are the Publiceerder's too.
+  assert.match(applyPatch(held, { id: 'p-000004', laatsteRun: 'x' }, minutes(1)).geweigerd.reden, /houder/);
+  assert.match(applyPatch(held, { id: 'p-000005', tegoed: { maand: '2026-12' } }, minutes(1)).geweigerd.reden, /houder/);
+});
+
+test('other agents may still write results and research without a slot', () => {
+  const next = applyPatch(emptyState(), { id: 'p-000001', resultaten: { 'instagram/u1': { waarde: 1 } }, onderzoek: { week: '51' } }, T0);
+  assert.equal(next.geweigerd ?? null, null);
+  assert.deepEqual(next.onderzoek, { week: '51' });
+});
+
+test('a refused patch can be sent again with the same id once the slot is taken', () => {
+  const p = { id: 'p-000009', houder: run1, items: { 'posts/a': { fout: 'x' } } };
+  const refused = applyPatch(emptyState(), p, T0);
+  assert.deepEqual(refused.items, {});
+  const taken = applyPatch(refused, take(run1, 'p-000010'), minutes(1));
+  const again = applyPatch(taken, p, minutes(2));
+  assert.equal(again.items['posts/a'].fout, 'x');
+});
+
+test('a delayed patch of a run that lost its lease is refused, also when the same record was changed by the new holder meanwhile', () => {
+  let s = applyPatch(emptyState(), take(run1, 'p-000001'), T0);
+  // Run 1 queues a write (a dispatch that waits behind others), then stalls past its lease.
+  const delayed = { id: 'p-000002', houder: run1, items: { 'posts/a': { kanalen: { insta: { bezig: 'x' } } } } };
+  s = applyPatch(s, take(run2, 'p-000003'), minutes(SLOT_MINUTES + 1));
+  s = applyPatch(s, { id: 'p-000004', houder: run2, items: { 'posts/a': { kanalen: { insta: { id: '9', uuid: 'u9', moment: 'm' } } } } }, minutes(SLOT_MINUTES + 2));
+  const late = applyPatch(s, delayed, minutes(SLOT_MINUTES + 3));
+  assert.equal(late.items['posts/a'].kanalen.insta.uuid, 'u9');
+  assert.equal(late.geweigerd.id, 'p-000002');
+});
+
+test('slotCheck: valid only for the holder, and only with enough time left before a write to Metricool', () => {
+  const s = applyPatch(emptyState(), take(run1, 'p-000001'), T0);
+  assert.equal(slotCheck(s, run1, minutes(5)).ok, true);
+  assert.equal(slotCheck(s, run2, minutes(5)).ok, false);
+  assert.equal(slotCheck(s, run1, minutes(SLOT_MINUTES - 5)).ok, false, 'under 10 minutes left');
+  assert.equal(slotCheck(s, run1, minutes(SLOT_MINUTES + 1)).ok, false, 'expired');
+  assert.equal(slotCheck(emptyState(), run1, T0).ok, false, 'no slot');
 });

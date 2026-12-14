@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { afterCreate, channelsFor, decide, findMatches, fingerprint, joinFouten } from './social-guard.mjs';
+import { afterCreate, channelsFor, createResult, decide, findMatches, fingerprint, joinFouten, verschillen } from './social-guard.mjs';
 import { applyPatch, emptyState, plannedPosts, SLOT_MINUTES } from './social-state.mjs';
 
 const NU = '2026-12-15T10:00:00';
@@ -21,7 +21,8 @@ test('a post is recognised by uuid, or by date, network and the first 60 charact
 
 test('a known channel is done; two posts for it are a duplicate, reported and never deleted', () => {
   const kanaal = { id: 'm1', uuid: 'u1', moment: MOMENT };
-  assert.deepEqual(decide({ kanaal, matches: [], moment: MOMENT, nu: NU }), { actie: 'klaar' });
+  const known = findMatches([post()], want);
+  assert.deepEqual(decide({ kanaal, matches: known, moment: MOMENT, nu: NU }), { actie: 'klaar', bevestigd: true });
   const m = findMatches([post(), post({ id: 'm2', uuid: 'u2' })], want);
   assert.deepEqual(decide({ kanaal, matches: m, moment: MOMENT, nu: NU }), { actie: 'dubbel', behoud: 'u1', extra: ['u2'] });
 });
@@ -31,14 +32,43 @@ test('repeated order: a post that is in Metricool but not in the record is adopt
   assert.deepEqual(decide({ kanaal: null, matches: m, moment: MOMENT, nu: NU }), { actie: 'adopteer', behoud: 'u1', id: 'm1', moment: MOMENT });
 });
 
-test('a withdrawn concept comes back through update, not through a second post', () => {
+test('a withdrawn concept is switched on only after a newer approval, never by itself', () => {
   const m = findMatches([post({ draft: true })], want);
-  const kanaal = { id: 'm1', uuid: 'u1', moment: MOMENT, concept: true };
-  assert.equal(decide({ kanaal, matches: m, moment: MOMENT, nu: NU }).actie, 'herstel');
-  // Concept in the record but not found in the calendar: never create, ask.
-  assert.equal(decide({ kanaal, matches: [], moment: MOMENT, nu: NU }).actie, 'onzeker');
+  const kanaal = { id: 'm1', uuid: 'u1', moment: MOMENT, concept: true, ingetrokken: '2026-12-15T08:00:00' };
+  // Approval older than the withdrawal, or none: it stays a concept.
+  assert.equal(decide({ kanaal, matches: m, moment: MOMENT, nu: NU, akkoordOp: '2026-12-14T09:00:00' }).actie, 'concept-blijft');
+  assert.equal(decide({ kanaal, matches: m, moment: MOMENT, nu: NU }).actie, 'concept-blijft');
+  assert.equal(decide({ kanaal, matches: m, moment: MOMENT, nu: NU, akkoordOp: '2026-12-15T08:00:00' }).actie, 'concept-blijft', 'same moment is not newer');
+  // Approved again after the withdrawal: put back.
+  assert.equal(decide({ kanaal, matches: m, moment: MOMENT, nu: NU, akkoordOp: '2026-12-15T09:30:00' }).actie, 'herstel');
   // Too late to put back.
-  assert.equal(decide({ kanaal, matches: m, moment: '2026-12-15T10:10:00', nu: NU }).actie, 'te-laat');
+  assert.equal(decide({ kanaal, matches: m, moment: '2026-12-15T10:10:00', nu: NU, akkoordOp: '2026-12-15T09:30:00' }).actie, 'te-laat');
+  // A legacy concept without a recorded withdrawal moment is never switched on by the run.
+  const legacy = { ...kanaal, ingetrokken: undefined };
+  assert.equal(decide({ kanaal: legacy, matches: m, moment: MOMENT, nu: NU, akkoordOp: '2026-12-15T09:30:00' }).actie, 'onzeker');
+  // Concept in the record but not in the calendar: never create, ask.
+  assert.equal(decide({ kanaal, matches: [], moment: MOMENT, nu: NU, akkoordOp: '2026-12-15T09:30:00' }).actie, 'onzeker');
+  // Already switched on in Metricool (by hand): adopt, clearing the concept.
+  assert.equal(decide({ kanaal, matches: findMatches([post()], want), moment: MOMENT, nu: NU, akkoordOp: '2026-12-15T09:30:00' }).actie, 'adopteer');
+});
+
+test('a concept in Metricool that the record does not know is not switched on (the owner may have made or withdrawn it)', () => {
+  const m = findMatches([post({ draft: true })], want);
+  assert.equal(decide({ kanaal: null, matches: m, moment: MOMENT, nu: NU, akkoordOp: '2026-12-15T09:30:00' }).actie, 'onzeker');
+  // A proef is a concept by design: adopted.
+  assert.equal(decide({ kanaal: null, matches: m, moment: MOMENT, nu: NU, test: true }).actie, 'adopteer');
+});
+
+test('a uuid in the record that is not in Metricool is not "planned": future moment is onzeker, past moment is assumed published, a gelijke post with another uuid is onzeker', () => {
+  const kanaal = { id: 'm1', uuid: 'uX', moment: MOMENT };
+  assert.equal(decide({ kanaal, matches: [], moment: MOMENT, nu: NU }).actie, 'onzeker');
+  assert.deepEqual(decide({ kanaal, matches: [], moment: '2026-12-15T09:00:00', nu: NU }), { actie: 'klaar', bevestigd: false });
+  const other = findMatches([post({ uuid: 'u2' })], want);
+  const res = decide({ kanaal, matches: other, moment: MOMENT, nu: NU });
+  assert.equal(res.actie, 'onzeker');
+  assert.match(res.reden, /andere uuid/);
+  // Nothing is ever created in these cases.
+  for (const m of [[], other]) assert.notEqual(decide({ kanaal, matches: m, moment: MOMENT, nu: NU }).actie, 'plan-in');
 });
 
 test('partial failure: a channel with only an id (older record) is never created again', () => {
@@ -166,4 +196,73 @@ test('the allowance counts the post of an interrupted run through its "bezig" ma
   const w = world();
   runChannel(w, 'run-aaaaaaaa', { crashAfter: 'bezig' });
   assert.deepEqual(plannedPosts(w.state, w.now), [{ uuid: 'bezig:posts/a:insta', moment: MOMENT }]);
+});
+
+test('a time-out or unclear answer from createScheduledPost keeps "bezig"; only a clear refusal releases it', () => {
+  assert.equal(createResult({ response: { id: 5 } }).uitkomst, 'gelukt');
+  assert.equal(createResult({ error: { timedOut: true } }).uitkomst, 'onzeker');
+  assert.equal(createResult({ error: { message: 'socket hang up' } }).uitkomst, 'onzeker');
+  assert.equal(createResult({ error: { status: 502 } }).uitkomst, 'onzeker');
+  assert.equal(createResult({ error: { status: 408 } }).uitkomst, 'onzeker');
+  assert.equal(createResult({}).uitkomst, 'onzeker', 'no response, no error');
+  assert.equal(createResult({ error: { status: 422, message: 'invalid board' } }).uitkomst, 'afgewezen');
+  assert.equal(createResult({ error: { status: 400 } }).uitkomst, 'afgewezen');
+});
+
+test('after an unclear create the next run sees "bezig": the post is adopted if it exists, nothing is created if it does not', () => {
+  const w = world();
+  assert.equal(runChannel(w, 'run-aaaaaaaa', { crashAfter: 'create' }), 'crash'); // the create went through, the answer got lost
+  w.now = new Date(w.now.getTime() + (SLOT_MINUTES + 1) * 60_000);
+  assert.equal(runChannel(w, 'run-bbbbbbbb'), 'adopteer');
+  const w2 = world();
+  runChannel(w2, 'run-aaaaaaaa', { crashAfter: 'bezig' }); // the create never happened
+  w2.now = new Date(w2.now.getTime() + (SLOT_MINUTES + 1) * 60_000);
+  assert.equal(runChannel(w2, 'run-bbbbbbbb'), 'onzeker');
+  assert.equal(w2.creates, 0);
+});
+
+// ---- Matching: Shorts, long videos, reels, carousels, concepts and media versions (shapes taken from getScheduledPosts) ----
+const yt = (type, o = {}) => post({ providers: [{ network: 'youtube' }], youtubeData: { type }, text: 'Kies de stickmaat op de lichaamslengte en niet op leeftijd. Twee kinderen', ...o });
+const ytWant = { datum: '2026-12-16', text: 'Kies de stickmaat op de lichaamslengte en niet op leeftijd. Twee kinderen van dezelfde leeftijd.' };
+
+test('a Short is never the long YouTube video, and the other way round, even with the same start of the text', () => {
+  const short = yt('short', { id: 's', uuid: 'us' });
+  const long = yt('video', { id: 'l', uuid: 'ul' });
+  assert.deepEqual(findMatches([short, long], { ...ytWant, channel: 'shorts' }).map((m) => m.uuid), ['us']);
+  assert.deepEqual(findMatches([short, long], { ...ytWant, channel: 'youtube' }).map((m) => m.uuid), ['ul']);
+  // Only a Short exists: the long video is not "already there".
+  assert.equal(decide({ kanaal: null, matches: findMatches([short], { ...ytWant, channel: 'youtube' }), moment: MOMENT, nu: NU }).actie, 'plan-in');
+});
+
+test('a Reel is not a carousel post, and Instagram, TikTok and Pinterest posts with the same text start do not mix', () => {
+  const reel = post({ id: 'r', uuid: 'ur', instagramData: { type: 'REEL' } });
+  const carousel = post({ id: 'c', uuid: 'uc', instagramData: { type: 'POST' } });
+  assert.deepEqual(findMatches([reel, carousel], { ...want, channel: 'reels' }).map((m) => m.uuid), ['ur']);
+  assert.deepEqual(findMatches([reel, carousel], { ...want, channel: 'insta' }).map((m) => m.uuid), ['uc']);
+  const tiktok = post({ id: 't', uuid: 'ut', providers: [{ network: 'tiktok' }] });
+  assert.equal(findMatches([tiktok], { ...want, channel: 'insta' }).length, 0);
+  assert.equal(findMatches([tiktok], { ...want, channel: 'tiktok' }).length, 1);
+});
+
+test('a post that reports no type still matches by network and text (nothing is missed because of a missing field)', () => {
+  assert.equal(findMatches([post()], { ...want, channel: 'reels' }).length, 1);
+});
+
+test('duplicates: the oldest post is kept as the one that existed first, the others are reported', () => {
+  const a = post({ id: 'a', uuid: 'ua', creationDate: { dateTime: '2026-12-14T19:18:00' } });
+  const b = post({ id: 'b', uuid: 'ub', creationDate: { dateTime: '2026-12-14T19:16:00' } });
+  const res = decide({ kanaal: null, matches: findMatches([a, b], want), moment: MOMENT, nu: NU });
+  assert.deepEqual([res.actie, res.behoud, res.extra], ['dubbel', 'ub', ['ua']]);
+});
+
+test('media and text versions: a different number of images or a changed text is reported, the post is left as it is', () => {
+  const base = 'Kies je stick op lengte, niet op leeftijd. Twee kinderen van dezelfde leeftijd kunnen een andere maat nodig hebben.';
+  const carousel = post({ media: ['1', '2', '3', '4', '5'], text: base + ' Nieuw slot.' });
+  const w = { ...want, text: base };
+  const m = findMatches([carousel], w);
+  assert.equal(m.length, 1, 'same first 60 characters: it is this post');
+  assert.deepEqual(verschillen(m[0], { text: base, mediaCount: 5 }), ['tekst']);
+  assert.deepEqual(verschillen(m[0], { text: base + ' Nieuw slot.', mediaCount: 4 }), ['media']);
+  const res = decide({ kanaal: { id: 'm1', uuid: 'u1', moment: MOMENT }, matches: m, moment: MOMENT, nu: NU, verwacht: { text: base, mediaCount: 4 } });
+  assert.deepEqual(res, { actie: 'klaar', bevestigd: true, waarschuwing: ['tekst', 'media'] });
 });
