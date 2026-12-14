@@ -17,6 +17,7 @@
  * judgement at approval. Items without a Learning Gate are not blocked.
  * Pure: no files, no network, no private knowledge.
  */
+import '@/lib/zodSetup';
 import { z } from 'zod';
 
 export const BRAND = 'jouwhockeystick';
