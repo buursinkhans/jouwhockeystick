@@ -1365,7 +1365,7 @@
           "op": "2026-12-13T13:09:09Z"
         }
       },
-      "fout": "Facebook-post met de tekst van 24 december staat op 22 december (id 468191174), niet in de stand; verwijder hem in Metricool, anders wordt hij gepubliceerd.",
+      "fout": "Metricool zet Instagram, Pinterest en Facebook (id 468191174) op 22 december; de studio zegt 24 december. Verplaats of verwijder ze in Metricool.",
       "media": {
         "slides": [
           {
@@ -1451,13 +1451,13 @@
       "fout": "Extra Facebook-post voor 23 december (id 468191185), niet in de stand; verwijder hem in Metricool, anders wordt hij gepubliceerd."
     }
   },
-  "laatsteRun": "2026-12-14T22:09:56.783Z",
+  "laatsteRun": "2026-12-14T23:10:26.741Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 55,
     "grens": 100
   },
-  "wijziging": "64bee3aa-c30b-4962-ae38-d1cb41fdee22",
+  "wijziging": "af070f96-80b6-429a-8939-9db4348a53f0",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2436,10 +2436,11 @@
   "slot": {
     "houder": "run-ug6rn3xe",
     "sinds": "2026-12-14T23:08:07.321Z",
-    "tot": "2026-12-14T23:38:07.321Z"
+    "tot": "2026-12-14T23:40:37.454Z"
   },
   "geweigerd": null,
   "verwerkt": [
-    "64bee3aa-c30b-4962-ae38-d1cb41fdee22"
+    "64bee3aa-c30b-4962-ae38-d1cb41fdee22",
+    "af070f96-80b6-429a-8939-9db4348a53f0"
   ]
 }
