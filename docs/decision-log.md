@@ -1097,3 +1097,9 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Grenzen.** De routine zelf is een geplande taak die `docs/marketing/publiceerder.md` van `main` leest; de wijziging werkt dus pas na het mergen en is te herstellen door de PR terug te draaien. De slot-bewaking werkt alleen als de run de stappen volgt. Productiegegevens zijn niet aangeraakt.
 
 **Betrokken bestanden:** `video/studio/social-state.mjs`, `video/studio/social-guard.mjs` (+ tests), `scripts/metricool-budget.ts`, `src/marketing/metricoolBudget.test.ts`, `docs/marketing/publiceerder.md`.
+
+## 2026-12-14: hotfix Publiceerder-guard na PR #453
+
+- **Fout:** `social-guard.mjs` had de functie `createResult()`, maar de CLI kende het commando `create-result` niet. De Publiceerder-instructie (stap 3a.7) roept het commando wel aan. Het commando is toegevoegd; een nieuwe test voert het echte CLI-commando uit (ook voor een onbekend commando en voor `decide` en `after`), zodat dit niet opnieuw alleen op functieniveau getest wordt.
+- **Concept is niet ingepland:** een uuid in de stand die in Metricool als concept staat (`draft: true`) gold als bevestigd ingepland (`klaar`, `bevestigd: true`). Nu geeft `decide` `onzeker` met de melding dat de post als concept staat; er wordt niets aangezet of aangemaakt. Een proef (`test: true`) blijft zoals voorheen.
+- **Niet aangeraakt:** Metricool, de stand en andere productiegegevens, de routines, `docs/marketing/publiceerder.md`.

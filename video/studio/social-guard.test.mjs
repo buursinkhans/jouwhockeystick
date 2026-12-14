@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { afterCreate, channelsFor, createResult, decide, findMatches, fingerprint, joinFouten, verschillen } from './social-guard.mjs';
 import { applyPatch, emptyState, plannedPosts, SLOT_MINUTES } from './social-state.mjs';
 
@@ -265,4 +270,55 @@ test('media and text versions: a different number of images or a changed text is
   assert.deepEqual(verschillen(m[0], { text: base + ' Nieuw slot.', mediaCount: 4 }), ['media']);
   const res = decide({ kanaal: { id: 'm1', uuid: 'u1', moment: MOMENT }, matches: m, moment: MOMENT, nu: NU, verwacht: { text: base, mediaCount: 4 } });
   assert.deepEqual(res, { actie: 'klaar', bevestigd: true, waarschuwing: ['tekst', 'media'] });
+});
+
+// The routine calls the CLI, not the functions: these tests run the real command (hotfix after PR #453, where
+// the function createResult existed but the dispatch did not know the command "create-result").
+const GUARD = fileURLToPath(new URL('./social-guard.mjs', import.meta.url));
+function cli(cmd, input) {
+  const dir = mkdtempSync(join(tmpdir(), 'guard-'));
+  try {
+    const file = join(dir, 'in.json');
+    writeFileSync(file, JSON.stringify(input));
+    const r = spawnSync(process.execPath, [GUARD, cmd, file], { encoding: 'utf8' });
+    return { status: r.status, out: r.stdout.trim() ? JSON.parse(r.stdout) : null, err: r.stderr.trim() };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test('CLI create-result: gelukt, afgewezen and onzeker come out of the real command, exit 0', () => {
+  assert.deepEqual(cli('create-result', { response: { id: 5, uuid: 'u5' } }), { status: 0, out: { uitkomst: 'gelukt' }, err: '' });
+  assert.deepEqual(cli('create-result', { error: { status: 422, message: 'invalid board' } }), { status: 0, out: { uitkomst: 'afgewezen' }, err: '' });
+  assert.deepEqual(cli('create-result', { error: { timedOut: true } }), { status: 0, out: { uitkomst: 'onzeker' }, err: '' });
+  assert.deepEqual(cli('create-result', { error: { status: 502 } }), { status: 0, out: { uitkomst: 'onzeker' }, err: '' });
+  assert.deepEqual(cli('create-result', {}), { status: 0, out: { uitkomst: 'onzeker' }, err: '' }, 'no answer at all is never "gelukt"');
+});
+
+test('CLI: an unknown command fails with exit 1 and names create-result among the commands', () => {
+  const r = cli('bestaat-niet', {});
+  assert.equal(r.status, 1);
+  assert.match(r.err, /create-result/);
+});
+
+test('CLI decide and after still work through the real command', () => {
+  const kanaal = { id: 'm1', uuid: 'u1', moment: MOMENT };
+  assert.equal(cli('decide', { kanaal, scheduled: [post()], ...want, channel: 'insta', moment: MOMENT, nu: NU }).out.actie, 'klaar');
+  assert.equal(cli('after', { scheduled: [post()], ...want }).status, 0);
+  assert.equal(cli('after', { scheduled: [], ...want }).status, 4);
+});
+
+test('a known uuid that is a concept in Metricool is not "ingepland": onzeker, never klaar, never switched on, never created again', () => {
+  const kanaal = { id: 'm1', uuid: 'u1', moment: MOMENT };
+  const concept = findMatches([post({ draft: true })], want);
+  const res = decide({ kanaal, matches: concept, moment: MOMENT, nu: NU });
+  assert.equal(res.actie, 'onzeker');
+  assert.notEqual(res.bevestigd, true);
+  assert.match(res.reden, /concept/);
+  // Also through the real command, as the routine runs it.
+  const viaCli = cli('decide', { kanaal, scheduled: [post({ draft: true })], ...want, channel: 'insta', moment: MOMENT, nu: NU });
+  assert.equal(viaCli.out.actie, 'onzeker');
+  // The same post, not a concept, is still planned; a proef (test: true) keeps its own concepts as before.
+  assert.deepEqual(decide({ kanaal, matches: findMatches([post()], want), moment: MOMENT, nu: NU }), { actie: 'klaar', bevestigd: true });
+  assert.equal(decide({ kanaal, matches: concept, moment: MOMENT, nu: NU, test: true }).actie, 'klaar');
 });

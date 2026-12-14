@@ -119,6 +119,8 @@ export function decide({ kanaal, matches = [], moment, nu, test = false, tegoed 
         ? `De uuid in de stand staat niet in Metricool, wel een gelijke post met een andere uuid (${behoud.uuid}); controleer Metricool.`
         : 'De post staat in de stand maar niet in Metricool; is hij verwijderd of verplaatst? Controleer Metricool.');
     }
+    // getScheduledPosts also lists concepts. A known uuid that is a concept in Metricool is not planned: it does not publish.
+    if (known.draft && !test) return onzeker('De post staat als concept in Metricool en is dus niet ingepland; de Publiceerder zet hem niet aan. Zet hem zelf aan of verwijder hem.');
     return extra.length ? { actie: 'dubbel', behoud: known.uuid, extra } : { actie: 'klaar', bevestigd: true, ...warn(known) };
   }
   if (k.concept && k.uuid) {
@@ -207,6 +209,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       console.log(JSON.stringify(res));
       if (!res.ok) process.exit(4);
     } else if (cmd === 'channels') console.log(JSON.stringify(channelsFor(input, { pinterest: flag === '--pin' })));
+    else if (cmd === 'create-result') console.log(JSON.stringify(createResult(input)));
     else throw new Error('Gebruik: decide|after|channels|create-result <bestand>');
   } catch (e) {
     console.error(e.message);
