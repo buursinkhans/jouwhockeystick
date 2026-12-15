@@ -1455,13 +1455,13 @@
       "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen. Extra Facebook-post 468191185 verwijderen."
     }
   },
-  "laatsteRun": "2026-12-15T02:09:00Z",
+  "laatsteRun": "2026-12-15T03:09:11Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 55,
     "grens": 100
   },
-  "wijziging": "55c3e555-11a8-492e-a9f6-66778c861da9",
+  "wijziging": "a8a0874e-7d35-49c7-b45a-80ee5971889a",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2440,7 +2440,7 @@
   "slot": {
     "houder": "run-pd4bvm3f",
     "sinds": "2026-12-15T03:08:08.794Z",
-    "tot": "2026-12-15T03:38:08.794Z"
+    "tot": "2026-12-15T03:39:21.987Z"
   },
   "geweigerd": null,
   "verwerkt": [
@@ -2458,6 +2458,7 @@
     "e4c5f025-b96b-41d0-9042-03c932f743d8",
     "e8731a85-d785-4ffd-8099-186bed57bc2a",
     "ea3fe8c9-9823-4516-8e23-1827d3b0a6bd",
-    "55c3e555-11a8-492e-a9f6-66778c861da9"
+    "55c3e555-11a8-492e-a9f6-66778c861da9",
+    "a8a0874e-7d35-49c7-b45a-80ee5971889a"
   ]
 }
