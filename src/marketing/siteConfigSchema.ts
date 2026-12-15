@@ -103,6 +103,8 @@ export const siteConfigSchema = z
     verbodenClaims: z.array(z.string().min(2)),
     /** Month (1-12) a season year starts. */
     seizoenStart: z.number().int().min(1).max(12),
+    /** From this creation date (YYYY-MM-DD) a new item needs a Learning Gate. Null = not switched on yet; only the owner sets it (docs/marketing/toepassing.md). */
+    leerpoortVerplichtVanaf: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().default(null),
     /** Recurring content lines; none is fine. */
     contentlijnen: z.array(contentLineSchema).default([]),
     markten: z.array(marketSchema).min(1),

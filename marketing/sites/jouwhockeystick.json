@@ -38,6 +38,7 @@
     "gegarandeerd", "bewezen", "\\bkorting\\b", "\\breview\\b", "voorkomt blessures", "\\baanrader\\b"
   ],
   "seizoenStart": 8,
+  "leerpoortVerplichtVanaf": null,
   "contentlijnen": [
     {
       "id": "welke-hockeystick-kopen",

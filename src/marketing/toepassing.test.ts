@@ -1,0 +1,291 @@
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { blocking, controleer, exportHash, formaatVan, isNieuw, laadInstructies, leesLeerpoort, parseExport, resolve, selecteer, type Instructie } from './toepassing';
+
+const file = readFileSync(new URL('../../docs/marketing/optimalisatie.md', import.meta.url), 'utf8');
+const instructies = parseExport(file);
+
+const H = { alle: '13cbf28e1531fee3', data: 'c8804f730ff1432e', beeld: 'df0e009d228a8f42', tabel: 'a83c8079251065dd' };
+
+describe('selecteer', () => {
+  it('reads the instructions of the real export', () => {
+    expect(instructies.map((i) => i.h)).toEqual(Object.values(H));
+  });
+
+  it('selects by brand, channel and format', () => {
+    const h = (kanaal: string, formaat: string, merk = 'jouwhockeystick') => selecteer(instructies, { merk, kanaal, formaat }).map((i) => i.h);
+    expect(h('instagram', 'video')).toEqual([H.alle, H.data, H.beeld, H.tabel]);
+    expect(h('website', 'video')).toEqual([H.alle, H.data, H.tabel]);
+    expect(h('website', 'artikel')).toEqual([H.alle, H.data, H.tabel]);
+    expect(h('instagram', 'artikel')).toEqual([H.alle, H.data, H.tabel]);
+    expect(h('tiktok', 'beeld')).toEqual([H.alle, H.data, H.beeld, H.tabel]);
+    // Another brand only gets what applies to all brands.
+    expect(h('instagram', 'video', 'heldernalaten')).toEqual([H.alle]);
+  });
+
+  it('maps a studio form to a format', () => {
+    expect(['carrousel', 'beeld', 'reel', 'short', 'artikel', 'iets'].map(formaatVan)).toEqual(['beeld', 'beeld', 'video', 'video', 'artikel', null]);
+  });
+});
+
+describe('resolve', () => {
+  const item = { onderschrift: 'tekst', slides: [{ kop: 'a' }, { kop: 'b', punten: ['x'] }] };
+  it('reads paths', () => {
+    expect(resolve(item, 'onderschrift')).toBe('tekst');
+    expect(resolve(item, 'slides[1].kop')).toBe('b');
+    expect(resolve(item, 'slides[5].kop')).toBeUndefined();
+    expect(resolve(item, '')).toBeUndefined();
+  });
+});
+
+describe('controleer (Learning Gate)', () => {
+  const base = {
+    titel: 'Meer carbon in de zaal?',
+    onderschrift: 'Meer carbon in een zaalstick levert vaak weinig op. Bekijk de zaalsticks.',
+    scenes: [{ soort: 'opening', kop: 'Meer carbon? In de zaal niet per se' }, { soort: 'tabel', kop: 'Zaal: wat telt', rijen: [['Slaan', 'Mag niet']] }, { soort: 'slot', knop: 'Bekijk de zaalsticks' }],
+  };
+  const gate = (toegepast: unknown[], extra: Record<string, unknown> = {}) => ({
+    klantdoel: 'Ouder wil weten of meer carbon in een zaalstick zin heeft',
+    zakelijkDoel: 'Bezoek aan de kennispagina over de zaalstick',
+    functie4P: 'push',
+    kernboodschap: 'In de zaal levert meer carbon weinig op',
+    vervolgstap: 'Bekijk de zaalsticks',
+    behouden: [{ wat: 'De bronpagina als enige feitenbron', bron: 'document:bronpagina' }],
+    toegepast,
+    meting: { kpi: 'Bezoeken via de campagne', moment: 'na 7 dagen' },
+    ...extra,
+  });
+  const entry = (h: string, o: Record<string, unknown> = {}): Record<string, unknown> => ({ h, status: 'toegepast', hoe: `Concreet verwerkt in deze uiting voor ${h.slice(0, 4)}`, waar: ['scenes[0].kop'], ...o });
+  const all = (o: Record<string, unknown> = {}): Record<string, unknown>[] => [entry(H.alle, { waar: ['scenes[0]'] }), { h: H.data, status: 'toegepast', nvt: 'De uiting bevat geen cijfers of effectclaim', waar: [] }, entry(H.beeld, { waar: ['scenes[2].knop'], hoe: 'Eén knop in het slot, de tweede oproep is vervallen' }), entry(H.tabel, { waar: ['scenes[1]'], hoe: 'Tabelscene met drie bronfeiten uit de kennispagina' })].map((e) => ({ ...e, ...o }));
+  const opts: { kanalen: string[]; formaat: string } = { kanalen: ['instagram', 'tiktok'], formaat: 'video' };
+  const rules = (item: Record<string, unknown>, o = opts, i: readonly Instructie[] = instructies) => controleer(item, i, o).findings.map((f) => f.rule);
+
+  it('does not block an item without a Learning Gate', () => {
+    const r = controleer(base, instructies, { ...opts, fase: 'publicatie' });
+    expect(r.geenLeerpoort).toBe(true);
+    expect(r.findings).toEqual([]);
+    expect(r.geselecteerd.map((g) => g.kanaal)).toEqual(['instagram', 'tiktok']);
+  });
+
+  it('accepts a complete gate at approval', () => {
+    const r = controleer({ ...base, leerpoort: gate(all()) }, instructies, { ...opts, fase: 'goedkeuring' });
+    expect(r.findings).toEqual([]);
+  });
+
+  it('asks for an instruction that applies but is not in the gate', () => {
+    const item = { ...base, leerpoort: gate(all().slice(0, 3)) };
+    expect(rules(item)).toContain('instructie-niet-verwerkt');
+    expect(controleer(item, instructies, { ...opts, fase: 'goedkeuring' }).findings.find((f) => f.rule === 'instructie-niet-verwerkt')?.level).toBe('P0');
+    expect(controleer(item, instructies, opts).findings.find((f) => f.rule === 'instructie-niet-verwerkt')?.level).toBe('P1');
+  });
+
+  it('checks every channel an item goes to, also when an entry names only some of them', () => {
+    const only = all().map((e) => (e.h === H.beeld ? { ...e, kanalen: ['instagram'] } : e));
+    const found = controleer({ ...base, leerpoort: gate(only) }, instructies, opts).findings.filter((f) => f.rule === 'instructie-niet-verwerkt');
+    expect(found.map((f) => f.detail)).toEqual([expect.stringContaining('tiktok')]);
+  });
+
+  it('refuses a reference to a field that is not there or is empty', () => {
+    const bad = all().map((e) => (e.h === H.tabel ? { ...e, waar: ['scenes[9]'] } : e));
+    expect(rules({ ...base, leerpoort: gate(bad) })).toContain('verwijzing-ongeldig');
+    const empty = all().map((e) => (e.h === H.tabel ? { ...e, waar: ['scenes[2].tekst'] } : e));
+    expect(rules({ ...base, leerpoort: gate(empty) })).toContain('verwijzing-ongeldig');
+  });
+
+  it('refuses a made-up instruction id', () => {
+    expect(rules({ ...base, leerpoort: gate([...all(), entry('0123456789abcdef')]) })).toContain('instructie-onbekend');
+  });
+
+  it('keeps the three stages apart: planned, applied, checked in the render', () => {
+    const planned = all().map((e) => (e.nvt ? e : { ...e, status: 'voorgenomen' }));
+    const item = { ...base, leerpoort: gate(planned) };
+    expect(rules(item)).toEqual([]);
+    expect(controleer(item, instructies, { ...opts, fase: 'goedkeuring' }).findings.map((f) => f.rule)).toContain('nog-niet-toegepast');
+    const applied = { ...base, leerpoort: gate(all()) };
+    expect(controleer(applied, instructies, { ...opts, fase: 'publicatie' }).findings.map((f) => f.rule)).toContain('nog-niet-gecontroleerd');
+    const checked = all().map((e) => (e.nvt ? e : { ...e, status: 'gecontroleerd', gecontroleerd: { door: 'mens', op: '2026-12-15' } }));
+    expect(controleer({ ...base, leerpoort: gate(checked) }, instructies, { ...opts, fase: 'publicatie' }).findings).toEqual([]);
+    const noWho = all().map((e) => (e.nvt ? e : { ...e, status: 'gecontroleerd' }));
+    expect(rules({ ...base, leerpoort: gate(noWho) })).toContain('controle-ontbreekt');
+  });
+
+  it('is not fooled by ticking: the same explanation everywhere, or the instruction pasted back', () => {
+    const same = all().map((e) => (e.nvt ? e : { ...e, hoe: 'Verwerkt in de uiting zoals gevraagd in de instructie' }));
+    expect(rules({ ...base, leerpoort: gate(same) })).toContain('dezelfde-toelichting');
+    const paste = all().map((e) => (e.h === H.beeld ? { ...e, hoe: instructies.find((i) => i.h === H.beeld)!.tekst } : e));
+    expect(rules({ ...base, leerpoort: gate(paste) })).toContain('hoe-herhaalt-instructie');
+    const lazy = all().map((e) => ({ ...e, nvt: 'Past niet bij deze uiting, zie boven', waar: [] }));
+    expect(rules({ ...base, leerpoort: gate(lazy) })).toContain('veel-nvt');
+  });
+
+  it('checks the single main action', () => {
+    const item = { ...base, cta: 'Bekijk de zaalsticks op de site', leerpoort: gate(all()) };
+    expect(rules(item)).toContain('meerdere-hoofdacties');
+    expect(rules({ ...base, cta: 'Bekijk de zaalsticks', leerpoort: gate(all()) })).not.toContain('meerdere-hoofdacties');
+  });
+
+  it('allows figures with a source and refuses figures without one or a result claim', () => {
+    const withFigure = { ...base, onderschrift: 'Een zaalseizoen duurt 3 maanden.', leerpoort: gate(all(), { feiten: [{ tekst: 'Het zaalseizoen duurt 3 maanden', bron: 'pagina:/kennis/zaalstick-voor-kinderen' }] }) };
+    expect(rules(withFigure)).not.toContain('getal-zonder-bron');
+    expect(rules({ ...withFigure, leerpoort: gate(all()) })).toContain('getal-zonder-bron');
+    expect(rules({ ...base, onderschrift: 'Dit levert 40% meer bereik op.', leerpoort: gate(all()) })).toContain('prestatieclaim');
+  });
+
+  it('reports missing or conflicting knowledge, and refuses an unknown part of the gate', () => {
+    const none = rules({ ...base, leerpoort: gate([]) }, { kanalen: ['pinterest'], formaat: 'tekst' }, instructies.slice(2, 3));
+    expect(none).toContain('signaal-ontbreekt');
+    const signal = { signalen: [{ soort: 'ontbreekt', tekst: 'Geen kennis over dit kanaal en formaat' }] };
+    expect(rules({ ...base, leerpoort: gate([], signal) }, { kanalen: ['pinterest'], formaat: 'tekst' }, instructies.slice(2, 3))).not.toContain('signaal-ontbreekt');
+    const conflict = { signalen: [{ soort: 'tegenstrijdig', tekst: 'Twee instructies sluiten elkaar hier uit' }] };
+    expect(blocking(controleer({ ...base, leerpoort: gate(all(), conflict) }, instructies, { ...opts, fase: 'goedkeuring' }).findings).map((f) => f.rule)).toContain('tegenstrijdige-kennis');
+    expect(rules({ ...base, leerpoort: gate(all(), { standaard: 'nieuwe regel' }) })).toContain('leerpoort-ongeldig');
+  });
+
+  it('needs either a description of what changed or a reason why not', () => {
+    const noHow = all().map((e) => (e.h === H.alle ? { h: e.h, status: 'toegepast', waar: ['scenes[0]'] } : e));
+    expect(rules({ ...base, leerpoort: gate(noHow) })).toContain('leerpoort-ongeldig');
+  });
+
+  it('allows operational feedback and a hypothesis without a new permanent rule', () => {
+    const extra = {
+      operationeel: [{ feedback: 'De opening was te lang voor een video zonder geluid', aanpassing: 'Opening ingekort tot zes woorden', bron: 'onderzoeker:2026-w50' }],
+      hypothese: { tekst: 'Een tabelscene houdt kijkers langer vast dan lopende tekst', toets: 'Gepaarde test met dezelfde weekdag en tijd, 7 dagen' },
+    };
+    expect(rules({ ...base, leerpoort: gate(all(), extra) })).toEqual([]);
+  });
+});
+
+describe('new items versus older items', () => {
+  const hash = exportHash(file)!;
+  const item = { titel: 'Zaalstick', onderschrift: 'Meer carbon in een zaalstick levert vaak weinig op.', aangemaakt: '2026-12-20T09:00:00Z' };
+  const opts = { kanalen: ['instagram'], formaat: 'beeld', nieuw: true, exportHash: hash };
+  const gate = (extra: Record<string, unknown> = {}) => ({
+    klantdoel: 'Ouder wil weten of meer carbon in een zaalstick zin heeft',
+    zakelijkDoel: 'Bezoek aan de kennispagina over de zaalstick',
+    functie4P: 'push',
+    kernboodschap: 'In de zaal levert meer carbon weinig op',
+    vervolgstap: 'Bekijk de zaalsticks',
+    behouden: [{ wat: 'De bronpagina als enige feitenbron', bron: 'document:bronpagina' }],
+    toegepast: [
+      { h: H.alle, status: 'toegepast', hoe: 'Opening noemt de klantvraag en legt het jargon uit', waar: ['onderschrift'] },
+      { h: H.data, status: 'toegepast', nvt: 'De uiting bevat geen cijfers of effectclaim', waar: [] },
+      { h: H.beeld, status: 'toegepast', hoe: 'Eén vervolgstap in het onderschrift, geen tweede oproep', waar: ['onderschrift'] },
+      { h: H.tabel, status: 'toegepast', hoe: 'Een controleerbaar feit van de bronpagina in plaats van een aanname', waar: ['onderschrift'] },
+    ],
+    meting: { kpi: 'Bezoeken via de campagne', moment: 'na 7 dagen' },
+    kennisselectie: { status: 'gelukt', exportHash: hash, op: '2026-12-20T09:01:00Z' },
+    ...extra,
+  });
+  const r = (i: Record<string, unknown>, fase: 'concept' | 'goedkeuring' | 'publicatie', o: Record<string, unknown> = {}) => controleer(i, instructies, { ...opts, fase, ...o });
+
+  it('knows which items are new, and nothing is new until the owner switches it on', () => {
+    expect(isNieuw(item, null)).toBe(false);
+    expect(isNieuw(item, undefined)).toBe(false);
+    expect(isNieuw(item, '2026-12-20')).toBe(true);
+    expect(isNieuw(item, '2026-12-21')).toBe(false);
+    expect(isNieuw({ titel: 'zonder datum' }, '2026-12-20')).toBe(false);
+  });
+
+  it('keeps the gate optional for an older item and requires it for a new one', () => {
+    const old = controleer(item, instructies, { ...opts, nieuw: false, fase: 'publicatie' });
+    expect(old.findings).toEqual([]);
+    expect(old.blokkeert).toBe(false);
+    const missing = r(item, 'goedkeuring');
+    expect(missing.verplicht).toBe(true);
+    expect(missing.blokkeert).toBe(true);
+    expect(missing.findings.map((f) => f.rule)).toEqual(['leerpoort-verplicht']);
+    // A reminder at concept, a stop from approval on.
+    expect(r(item, 'concept').blokkeert).toBe(false);
+    expect(r(item, 'concept').findings[0]?.level).toBe('P1');
+  });
+
+  it('never lets a missing or failed knowledge selection pass for a new item', () => {
+    const noSel = { ...item, leerpoort: Object.fromEntries(Object.entries(gate()).filter(([k]) => k !== 'kennisselectie')) };
+    expect(r(noSel, 'goedkeuring').findings.map((f) => f.rule)).toContain('kennisselectie-ontbreekt');
+    expect(r(noSel, 'goedkeuring').blokkeert).toBe(true);
+    const failed = { ...item, leerpoort: gate({ kennisselectie: { status: 'mislukt', op: '2026-12-20T09:01:00Z' } }) };
+    expect(r(failed, 'concept').blokkeert).toBe(true);
+    expect(r(failed, 'concept').findings.map((f) => f.rule)).toContain('kennisselectie-mislukt');
+  });
+
+  it('notices that the export changed after the selection', () => {
+    const stale = { ...item, leerpoort: gate() };
+    expect(r(stale, 'goedkeuring', { exportHash: 'a'.repeat(64) }).findings.map((f) => f.rule)).toContain('export-gewijzigd');
+    expect(r(stale, 'goedkeuring').findings.map((f) => f.rule)).not.toContain('export-gewijzigd');
+  });
+
+  it('holds a new item at publication until the owner checked the rendered item, and again after a change', () => {
+    const unchecked = { ...item, leerpoort: gate(), bijgewerkt: '2026-12-20T10:00:00Z' };
+    const held = r(unchecked, 'publicatie');
+    expect(held.blokkeert).toBe(true);
+    expect(held.findings.map((f) => f.rule)).toContain('uiting-niet-gecontroleerd');
+    const checked = { ...unchecked, leerpoortControle: { door: 'mens', op: '2026-12-20T10:00:30Z' } };
+    expect(r(checked, 'publicatie').findings).toEqual([]);
+    const changed = { ...checked, bijgewerkt: '2026-12-20T12:00:00Z' };
+    expect(r(changed, 'publicatie').findings.map((f) => f.rule)).toContain('controle-verouderd');
+    expect(r(changed, 'publicatie').blokkeert).toBe(true);
+    // The approval updates the item a moment after the check; that is not a change.
+    expect(r({ ...checked, bijgewerkt: '2026-12-20T10:02:00Z' }, 'publicatie').findings).toEqual([]);
+  });
+
+  it('refuses a gate with an unknown field and reads a complete one', () => {
+    expect(leesLeerpoort({ ...gate(), standaard: 'nieuwe regel' }).ok).toBe(false);
+    expect(leesLeerpoort(gate()).ok).toBe(true);
+    expect(leesLeerpoort('tekst').ok).toBe(false);
+  });
+});
+
+describe('laadInstructies and the commands', () => {
+  it('passes the real export and fails closed on a changed file', () => {
+    const ok = laadInstructies(file);
+    expect(ok.ok).toBe(true);
+    expect(laadInstructies(file.replace('Benoem vooraf', 'Benoem later')).ok).toBe(false);
+    expect(laadInstructies(null).ok).toBe(false);
+    expect(laadInstructies('').ok).toBe(false);
+  });
+
+  const root = new URL('../../', import.meta.url).pathname;
+  const run = (cwd: string, args: string[]) => {
+    try {
+      const stdout = execFileSync('node', ['--experimental-strip-types', '--no-warnings', '--import', join(root, 'scripts/ts-register.mjs'), join(root, 'scripts/kennis.ts'), ...args], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+      return { code: 0, out: JSON.parse(stdout) as Record<string, unknown> };
+    } catch (e) {
+      const err = e as { status: number; stdout: string };
+      return { code: err.status, out: JSON.parse(err.stdout) as Record<string, unknown> };
+    }
+  };
+  const workdir = (exportText: string, vanaf: string | null) => {
+    const dir = mkdtempSync(join(tmpdir(), 'kennis-'));
+    mkdirSync(join(dir, 'docs/marketing'), { recursive: true });
+    mkdirSync(join(dir, 'marketing/sites'), { recursive: true });
+    writeFileSync(join(dir, 'docs/marketing/optimalisatie.md'), exportText);
+    writeFileSync(join(dir, 'marketing/sites/jouwhockeystick.json'), JSON.stringify({ leerpoortVerplichtVanaf: vanaf }));
+    return dir;
+  };
+
+  it('selects with the real export, without any installed package, and returns the selection record', () => {
+    const dir = workdir(file, null);
+    const r = run(dir, ['selecteer', 'instagram,website', 'video']);
+    expect(r.code).toBe(0);
+    expect(r.out.ok).toBe(true);
+    expect((r.out.kennisselectie as { exportHash: string }).exportHash).toBe(exportHash(file));
+    expect((r.out.perKanaal as { instructies: unknown[] }[]).map((p) => p.instructies.length)).toEqual([4, 3]);
+  });
+
+  it('stops with exit 4 on a changed export, and blocks a new item', () => {
+    const tampered = workdir(file.replace('Benoem vooraf', 'Benoem later'), '2026-12-01');
+    expect(run(tampered, ['selecteer', 'instagram', 'video']).code).toBe(4);
+    const itemFile = join(tampered, 'item.json');
+    writeFileSync(itemFile, JSON.stringify({ aangemaakt: '2026-12-20T09:00:00Z', titel: 'x' }));
+    const blocked = run(tampered, ['toepassing', itemFile, 'instagram', 'video', 'goedkeuring']);
+    expect(blocked.code).toBe(3);
+    expect(blocked.out.blokkeert).toBe(true);
+    // The same broken file only reports for an older item.
+    const older = workdir(file.replace('Benoem vooraf', 'Benoem later'), '2027-01-01');
+    writeFileSync(join(older, 'item.json'), JSON.stringify({ aangemaakt: '2026-12-20T09:00:00Z', titel: 'x' }));
+    expect(run(older, ['toepassing', join(older, 'item.json'), 'instagram', 'video', 'goedkeuring']).code).toBe(4);
+  });
+});
