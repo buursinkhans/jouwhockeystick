@@ -1265,7 +1265,7 @@
         "gestart": "2026-12-06T15:27:05Z",
         "klaar": "2026-12-06T15:40:42Z"
       },
-      "fout": "De post staat in Metricool als concept en gaat dus niet vanzelf online; zet hem zelf aan of trek de goedkeuring in en keur opnieuw goed. Pinterest: tekst wijkt af van het studio-item.",
+      "fout": "Insta 17 dec.: een concept en een live post met dezelfde tekst; zet het concept niet aan, verwijder er één in Metricool. Pinterest: tekst wijkt af van het studio-item.",
       "media": {
         "slides": [
           {
@@ -1455,13 +1455,13 @@
       "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen."
     }
   },
-  "laatsteRun": "2026-12-15T19:09:41Z",
+  "laatsteRun": "2026-12-15T20:10:12.929Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 54,
     "grens": 100
   },
-  "wijziging": "4341a75c-dcdf-4f3c-8d65-0ba815966978",
+  "wijziging": "0c14f449-4896-49ef-b5c1-ccb399a4c54b",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2440,14 +2440,10 @@
   "slot": {
     "houder": "run-1kalmifu",
     "sinds": "2026-12-15T20:08:15.986Z",
-    "tot": "2026-12-15T20:38:15.986Z"
+    "tot": "2026-12-15T20:40:42.577Z"
   },
-  "geweigerd": {
-    "id": "0c14f449-4896-49ef-b5c1-ccb399a4c54b",
-    "reden": "Een wijziging van de stand vraagt een houder van het slot."
-  },
+  "geweigerd": null,
   "verwerkt": [
-    "96acf07c-4c50-4df0-8776-8138a4977651",
     "ca3f556e-4710-496d-8043-f6454a4389b7",
     "8594e0f1-1ea2-44f2-a46e-a01e2b99ff9e",
     "44c33417-5113-41e7-b33e-22dd473b6a5d",
@@ -2486,6 +2482,7 @@
     "e569ac21-edf0-4354-962f-2e20fa3c4415",
     "6a1b35a2-f5f3-43ec-8a59-d61ea1ecd4d6",
     "67fb845a-b012-4882-a6e7-484a0aedc512",
-    "4341a75c-dcdf-4f3c-8d65-0ba815966978"
+    "4341a75c-dcdf-4f3c-8d65-0ba815966978",
+    "0c14f449-4896-49ef-b5c1-ccb399a4c54b"
   ]
 }
