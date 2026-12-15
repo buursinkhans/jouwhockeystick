@@ -1150,6 +1150,14 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Betrokken bestanden:** `src/marketing/toepassing.ts` (+ test), `scripts/marketing-research.ts`, `docs/marketing/toepassing.md`, `docs/marketing/README.md`.
 
+## 2026-12-14: Social-planner en Content-agent lezen de vrijgegeven instructies (PR C)
+
+**Besluit (eigenaar, 2026-12-14).** De opdracht van de Social-planner (`social-planner.md`) krijgt stap 0e (instructies selecteren uit `docs/marketing/optimalisatie.md`), de regel LEARNING GATE (veld `leerpoort`, status `toegepast` maar nooit `gecontroleerd`) en een controle met `marketing:research -- toepassing` bij de redactiecontrole. Het handboek van de Content-agent krijgt §6: de regels met een passende scope-tag toepassen en in de PR-beschrijving vermelden, zonder npm-commando's (beveiligingsreview 2026-11-13). Routines lezen alleen het openbare exportbestand; een test bewaakt dat geen opdracht naar de privérepo of een privé-id verwijst.
+
+**Grenzen.** Een wijziging in deze opdrachten gaat voor de routines gelden zodra ze op `main` staat: mergen is akkoord. De Publiceerder, Onderzoeker en het Weekrapport zijn in deze PR niet inhoudelijk gewijzigd. In een verse kloon moet `npm ci --ignore-scripts` eerst draaien (15 seconden); de opdracht zegt dat.
+
+**Betrokken bestanden:** `docs/marketing/social-planner.md`, `docs/content-agent.md`, `src/marketing/opdrachten.test.ts`.
+
 ## 2026-12-15: Learning Gate verplicht voor nieuwe uitingen, optioneel voor bestaande (aanscherping PR A)
 
 **Besluit (eigenaar, 2026-12-15).** Bestaande uitingen houden de Learning Gate optioneel; nieuwe uitingen (aangemaakt op of na `leerpoortVerplichtVanaf` in `marketing/sites/jouwhockeystick.json`, nu `null` en dus nog uit) hebben hem nodig. Een ontbrekende gate, een ontbrekende of mislukte kennisselectie of een gewijzigd exportbestand blokkeert een nieuwe uiting vanaf goedkeuring. De commando's `selecteer` en `toepassing` zitten in `npm run kennis` (geen geïnstalleerde pakketten nodig), draaien eerst de integriteitscontrole van het exportbestand en falen gesloten (exit 4). De Learning Gate wordt zonder Zod gelezen, zodat dit in een routine zonder installatie werkt.
@@ -1157,3 +1165,35 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Grenzen.** Het datumveld zet alleen de eigenaar; tot dan blokkeert niets. De controle van de gerenderde uiting (`leerpoortControle`) komt van de eigenaar bij goedkeuren in de Studio; dat vraagt een aanpassing van de Studio-pagina die alleen na zijn akkoord live gaat (PR C).
 
 **Betrokken bestanden:** `src/marketing/toepassing.ts`, `scripts/kennis.ts`, `src/marketing/siteConfigSchema.ts`, `marketing/sites/jouwhockeystick.json`, `package.json`, `docs/marketing/toepassing.md`.
+
+
+## 2026-12-14: Meetbetrouwbaarheid: gemeten nul, ontbrekend, onvolledig en niet van toepassing
+
+**Aanleiding.** Het goedgekeurde standaardinzicht zegt: onderscheid gemeten nul van ontbrekende data. Het Weekrapport zette een ontbrekend cijfer nog op 0 en de Onderzoeker kende geen regel voor een post zonder bereik. Een nul die eigenlijk ontbreekt geeft een schijndaling en drukt de mediaan waarmee lessen rekenen.
+
+**Besluit (eigenaar, 2026-12-14, hoge prioriteit).** `WeekNumbers` kent `null` voor ontbrekend en `meetstatus` (`onvolledig`, `nvt`); `kpis` en `weekComparison` geven per cijfer een `status` en nemen alleen gemeten weken mee in het gemiddelde. Een onvolledige week wordt getoond en niet vergeleken. `Result` in `learning.ts` kent `waarde: null` en `meting`; een nul telt alleen met `meting: "gemeten"`. Oudere resultaten met een nul zijn onbevestigd en blijven uit de basislijn en de lessen; `marketing:research -- controle` laat zien hoeveel dat er zijn. Deelmetingen (`bewaard`, `gedeeld`, `blijven`) blijven bewaard. Vijf posts per variant en 20% verschil blijven een signaleringsgrens: een les heet `niveau: "signaal"` en is geen gevalideerd inzicht.
+
+**Grenzen.** Oude weekrapporten waarin een ontbrekend cijfer 0 werd, zijn niet meer te herkennen; zulke nullen blijven in oude weekcijfers staan. Het KPI-dashboard is een claude.ai-pagina buiten deze repo en moet nulls en `status` kunnen tonen (zie het Weekrapport, Dashboard, punt 5). De opdrachtwijzigingen in `weekrapport.md` en `onderzoeker.md` gelden voor de routines zodra deze PR op `main` staat.
+
+**Betrokken bestanden:** `src/marketing/kpi.ts`, `src/marketing/learning.ts`, `src/marketing/voorstellenIssue.ts`, `scripts/marketing-research.ts`, `docs/marketing/weekrapport.md`, `docs/marketing/onderzoeker.md` (+ tests).
+
+## 2026-12-15: Meetbetrouwbaarheid aangescherpt (PR B)
+
+**Besluit (eigenaar, 2026-12-15).** (1) Weekcijfers krijgen `meetversie: 2`; een 0 uit een week zonder `meetversie` is `onbevestigd` en blijft buiten gemiddelde en vergelijking, zodat oude nullen de nieuwe vergelijkingen niet vertekenen. (2) Eerder ontbrekende of onvolledige resultaten worden later aangevuld met `marketing:research -- vervolledig`: een gemeten resultaat vervangt een zwakker, nooit andersom. (3) Een gepaarde test wordt alleen beslist als beide posts een telbaar resultaat met basislijn hebben (`paarresultaat`); anders blijft hij open met de reden. (4) Het KPI-dashboard staat in de Agent-regiekamer op `gepland`: er is geen pagina die de weekcijfers leest, dus er is nu niets dat `null` of `status` verkeerd verwerkt.
+
+**Grenzen.** Een echte nul uit een oud rapport is niet te onderscheiden van een ontbrekend cijfer en blijft daarom buiten de vergelijking. Lessen blijven signalen.
+
+**Betrokken bestanden:** `src/marketing/kpi.ts`, `src/marketing/learning.ts`, `scripts/marketing-research.ts`, `docs/marketing/weekrapport.md`, `docs/marketing/onderzoeker.md` (+ tests).
+
+
+## 2026-12-14: Vier vrijgegeven optimalisatie-instructies overgenomen
+
+## 2026-12-15: Aansluiting op goedkeuren en publiceren, en pakkettencontrole (PR C)
+
+**Besluit (eigenaar, 2026-12-15).** (1) Elke routine die `marketing:research` gebruikt (Social-planner, Onderzoeker, Weekrapport) controleert eerst of de pakketten er zijn en meldt anders dat ze stappen overslaat. De kennis-commando's (`npm run kennis`) en `marketing:budget` hebben geen pakketten nodig. (2) De Publiceerder krijgt STAP 1b: een nieuwe uiting die de Learning Gate-controle niet haalt wordt niet ingepland. (3) De controle van de gerenderde uiting doet de eigenaar bij Goedkeuren in de Marketingstudio en staat als `leerpoortControle` op het item. Een test bewaakt dat elk genoemd commando bestaat, ook die van PR B en A.
+
+**Grenzen.** De Studio-pagina is nog niet aangepast; het voorstel staat als `studio-leerpoort.diff` en gaat alleen live na akkoord van de eigenaar. `leerpoortVerplichtVanaf` blijft `null` tot de Studio is aangepast; tot dan blokkeert niets.
+
+**Betrokken bestanden:** `docs/marketing/social-planner.md`, `publiceerder.md`, `onderzoeker.md`, `weekrapport.md`, `docs/marketing/toepassing.md`, `scripts/kennis.ts`, `src/marketing/opdrachten.test.ts`.
+
+**Betrokken bestanden:** `docs/marketing/optimalisatie.md`, `docs/marketing/README.md`.
