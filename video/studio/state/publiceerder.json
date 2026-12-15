@@ -912,7 +912,7 @@
           "op": "2026-12-12T13:10:16.259Z"
         }
       },
-      "fout": "Extra Facebook-post voor 15 december (Metricool-id 468214060), niet in de stand; verwijder hem in Metricool, anders wordt hij gepubliceerd."
+      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen. Extra Facebook-post 468214060 verwijderen."
     },
     "posts/20261210-geschiedenis-winkeltermen": {
       "render": {
@@ -1188,35 +1188,39 @@
           "id": 456504784,
           "uuid": "-3418604595255623032",
           "moment": "2026-12-16T19:30:00",
-          "op": "2026-12-08T12:10:19Z"
+          "op": "2026-12-08T12:10:19Z",
+          "behoud": "-3418604595255623032"
         },
         "shorts": {
           "id": 456505129,
           "uuid": "2131838009291262480",
           "moment": "2026-12-16T19:30:00",
-          "op": "2026-12-08T12:10:19Z"
+          "op": "2026-12-08T12:10:19Z",
+          "behoud": "2131838009291262480"
         },
         "tiktok": {
           "id": 456505487,
           "uuid": "-2010318294882105255",
           "moment": "2026-12-16T19:30:00",
-          "op": "2026-12-08T12:10:19Z"
+          "op": "2026-12-08T12:10:19Z",
+          "behoud": "-2010318294882105255"
         },
         "youtube": {
           "id": 456505530,
           "uuid": "4079085379490825931",
           "moment": "2026-12-16T17:00:00",
-          "op": "2026-12-08T12:10:19Z"
+          "op": "2026-12-08T12:10:19Z",
+          "behoud": "4079085379490825931"
         }
       },
-      "fout": "Dubbele Metricool-posts voor 16 december, waaronder een Facebook-post (id 468191126) die gepubliceerd wordt; verwijder de extra posts in Metricool."
+      "fout": "Dubbel in Metricool gevonden (reels, shorts, tiktok, youtube: elk drie posts); controleer en verwijder er één per kanaal. Facebook-post 468191126 wordt gepubliceerd."
     },
     "videos/20261218-zaal-10-cm": {
       "render": {
         "gestart": "2026-12-06T15:40:42Z",
         "klaar": "2026-12-06T15:43:30Z"
       },
-      "fout": "Extra Facebook-post voor 18 december (id 468191159), niet in de stand; verwijder hem in Metricool, anders wordt hij gepubliceerd.",
+      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen. Extra Facebook-post 468191159 verwijderen.",
       "media": {
         "reel": {
           "name": "20261218-zaal-10-cm-reel.mp4",
@@ -1261,7 +1265,7 @@
         "gestart": "2026-12-06T15:27:05Z",
         "klaar": "2026-12-06T15:40:42Z"
       },
-      "fout": "Dubbele Metricool-posts voor 17 december: Facebook (id 468191146) en Instagram (id 468192194), niet in de stand; verwijder ze in Metricool, anders worden ze gepubliceerd.",
+      "fout": "De post staat in Metricool als concept en gaat dus niet vanzelf online; zet hem zelf aan of trek de goedkeuring in en keur opnieuw goed. Dubbele posts 468191146 en 468192194 controleren.",
       "media": {
         "slides": [
           {
@@ -1344,7 +1348,7 @@
           "op": "2026-12-13T13:09:40Z"
         }
       },
-      "fout": "Dubbele Metricool-post voor 25 december (uuid -3174080751641804321, fb-reel); verwijder de extra in Metricool."
+      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen. Dubbele Facebook-reel (uuid -3174080751641804321) verwijderen."
     },
     "posts/20261224-zaalschoen-non-marking": {
       "render": {
@@ -1365,7 +1369,7 @@
           "op": "2026-12-13T13:09:09Z"
         }
       },
-      "fout": "Metricool zet Instagram, Pinterest en Facebook (id 468191174) op 22 december; de studio zegt 24 december. Verplaats of verwijder ze in Metricool.",
+      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen. Instagram, Pinterest en Facebook staan op 22 dec.: verplaats ze.",
       "media": {
         "slides": [
           {
@@ -1448,16 +1452,16 @@
           "op": "2026-12-13T14:13:27Z"
         }
       },
-      "fout": "Extra Facebook-post voor 23 december (id 468191185), niet in de stand; verwijder hem in Metricool, anders wordt hij gepubliceerd."
+      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen. Extra Facebook-post 468191185 verwijderen."
     }
   },
-  "laatsteRun": "2026-12-15T00:10:20Z",
+  "laatsteRun": "2026-12-15T01:15:00Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 55,
     "grens": 100
   },
-  "wijziging": "bfb488c1-4ca4-4de5-9ae7-0735bb6d8980",
+  "wijziging": "b1c1ebee-ef5e-4e93-a277-6d90f0ef4463",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2436,7 +2440,7 @@
   "slot": {
     "houder": "run-6go0p9cf",
     "sinds": "2026-12-15T01:08:09.408Z",
-    "tot": "2026-12-15T01:38:09.408Z"
+    "tot": "2026-12-15T01:40:42.273Z"
   },
   "geweigerd": null,
   "verwerkt": [
@@ -2448,6 +2452,7 @@
     "d25a906f-3459-47f1-82dc-48f48f44f798",
     "bc3e43bb-8d64-47e2-94f6-c74af9c1db81",
     "b1d67c67-2cff-40f1-8a72-d670200b572b",
-    "bfb488c1-4ca4-4de5-9ae7-0735bb6d8980"
+    "bfb488c1-4ca4-4de5-9ae7-0735bb6d8980",
+    "b1c1ebee-ef5e-4e93-a277-6d90f0ef4463"
   ]
 }
