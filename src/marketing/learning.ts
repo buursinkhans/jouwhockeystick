@@ -144,3 +144,53 @@ export function lessons(results: readonly Result[], today: string, { threshold =
   }
   return out.sort((a, b) => Math.abs(b.index - 1) - Math.abs(a.index - 1));
 }
+
+/**
+ * Fills in what was missing, later. An earlier result that is missing, partial
+ * or an unconfirmed zero is replaced by a later measured one; a measured result
+ * is never replaced by something weaker, and partial measurements only fill
+ * gaps. Keys are `<network>/<uuid>` as in `state.resultaten`. Returns only the
+ * entries that changed, ready to patch into the state.
+ */
+export function vervolledig(bestaand: Readonly<Record<string, Result>>, nieuw: Readonly<Record<string, Result>>): Record<string, Result> {
+  const changed: Record<string, Result> = {};
+  for (const [key, fresh] of Object.entries(nieuw)) {
+    const old = bestaand[key];
+    if (!old) {
+      changed[key] = fresh;
+      continue;
+    }
+    const oldCounts = counts(old);
+    const freshCounts = counts(fresh) || (fresh.meting === 'gemeten' && typeof fresh.waarde === 'number');
+    const merged: Result = { ...old };
+    if (!oldCounts && freshCounts) {
+      merged.waarde = fresh.waarde;
+      merged.meting = fresh.meting ?? 'gemeten';
+    }
+    for (const part of ['bewaard', 'gedeeld', 'blijven'] as const) {
+      if ((merged[part] === undefined || merged[part] === null) && typeof fresh[part] === 'number') merged[part] = fresh[part];
+    }
+    if (JSON.stringify(merged) !== JSON.stringify(old)) changed[key] = merged;
+  }
+  return changed;
+}
+
+export type PaarUitkomst = { klaar: true; indexA: number; indexB: number; beter: 'A' | 'B' | 'gelijk' } | { klaar: false; reden: string };
+
+/**
+ * The comparison of a paired test (docs/marketing/onderzoeker.md, STAP 4):
+ * only when both posts have a counting result with a baseline. Otherwise the
+ * test stays open and says why; a missing or partial result never decides it.
+ */
+export function vergelijkPaar(a: Result, b: Result, all: readonly Result[], today: string): PaarUitkomst {
+  for (const [naam, r] of [['A', a], ['B', b]] as const) {
+    const reason = uitsluiting(r);
+    if (reason) return { klaar: false, reden: `Post ${naam}: ${reason}.` };
+    if (!ripe([r], today).length) return { klaar: false, reden: `Post ${naam} staat nog geen ${RESULT_AFTER_DAYS} dagen online.` };
+  }
+  const ia = indexOf(a, all);
+  const ib = indexOf(b, all);
+  if (ia === null || ib === null) return { klaar: false, reden: `Post ${ia === null ? 'A' : 'B'} heeft geen basislijn (minstens 3 eerdere posts in dit kanaal).` };
+  const verschil = Math.abs(ia - ib) / Math.max(ia, ib);
+  return { klaar: true, indexA: Math.round(ia * 100) / 100, indexB: Math.round(ib * 100) / 100, beter: verschil < 0.05 ? 'gelijk' : ia > ib ? 'A' : 'B' };
+}

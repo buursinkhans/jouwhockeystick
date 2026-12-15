@@ -21,12 +21,12 @@ import { contentLine, lineUtm, planLine, type LineItem } from '../src/marketing/
 import { momentsOn, pushOn } from '../src/marketing/calendar';
 import { loadSiteConfig, market } from '../src/marketing/siteConfig';
 import { kpis, weekComparison, type WeekNumbers } from '../src/marketing/kpi';
-import { controleer, lessons, type Result } from '../src/marketing/learning';
+import { controleer, lessons, vergelijkPaar, vervolledig, type Result } from '../src/marketing/learning';
 import { rankIdeas, type IdeaFacts } from '../src/marketing/research';
 import { buildIssueBody, parseTicks } from '../src/marketing/voorstellenIssue';
 import { plannerHints } from '../src/market/socialSignals';
 
-const [cmd, a, b, c] = process.argv.slice(2);
+const [cmd, a, b, c, d] = process.argv.slice(2);
 const json = (file: string | undefined) => JSON.parse(readFileSync(file ?? '', 'utf8')) as unknown;
 const day = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -58,6 +58,16 @@ try {
   } else if (cmd === 'controle') {
     // Run before `lessen`: how many stored results count, and why the others do not (missing, partial, unconfirmed zero).
     console.log(JSON.stringify(controleer(json(a) as Result[]), null, 2));
+  } else if (cmd === 'vervolledig') {
+    // Later fill-in: `vervolledig <bestaand.json> <nieuw.json>`, both `{"<netwerk>/<uuid>": result}`; prints only what changes.
+    console.log(JSON.stringify(vervolledig(json(a) as Record<string, Result>, json(b) as Record<string, Result>), null, 2));
+  } else if (cmd === 'paarresultaat') {
+    // `paarresultaat <resultaten.json> <id-A> <id-B> <JJJJ-MM-DD>`: may a paired test be decided?
+    const all = json(a) as Result[];
+    const ra = all.find((r) => r.id === b);
+    const rb = all.find((r) => r.id === c);
+    if (!ra || !rb || !day.test(d ?? '')) throw new Error('Gebruik: paarresultaat <resultaten.json> <id-A> <id-B> <JJJJ-MM-DD> (beide resultaten moeten in het bestand staan)');
+    console.log(JSON.stringify(vergelijkPaar(ra, rb, all, d!), null, 2));
   } else if (cmd === 'paar') {
     const p = json(a) as { vraag: Parameters<typeof pairProblem>[0]; a: Parameters<typeof pairProblem>[1]; b: Parameters<typeof pairProblem>[2] };
     const problem = pairProblem(p.vraag, p.a, p.b);
@@ -90,7 +100,7 @@ try {
     }
     console.log(JSON.stringify(input === null ? { geldig: false, reden: 'Geen signaalbestand gevonden; plan zonder marktsignaal.' } : plannerHints(input, b!, json(c) as string[]), null, 2));
   } else {
-    throw new Error('Gebruik: kalender | score | lessen | controle | paar | issue | vinkjes | kpi | lijn | markt');
+    throw new Error('Gebruik: kalender | score | lessen | controle | vervolledig | paarresultaat | paar | issue | vinkjes | kpi | lijn | markt');
   }
 } catch (e) {
   console.error(e instanceof Error ? e.message : String(e));

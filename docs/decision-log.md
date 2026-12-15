@@ -1115,3 +1115,11 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Grenzen.** Oude weekrapporten waarin een ontbrekend cijfer 0 werd, zijn niet meer te herkennen; zulke nullen blijven in oude weekcijfers staan. Het KPI-dashboard is een claude.ai-pagina buiten deze repo en moet nulls en `status` kunnen tonen (zie het Weekrapport, Dashboard, punt 5). De opdrachtwijzigingen in `weekrapport.md` en `onderzoeker.md` gelden voor de routines zodra deze PR op `main` staat.
 
 **Betrokken bestanden:** `src/marketing/kpi.ts`, `src/marketing/learning.ts`, `src/marketing/voorstellenIssue.ts`, `scripts/marketing-research.ts`, `docs/marketing/weekrapport.md`, `docs/marketing/onderzoeker.md` (+ tests).
+
+## 2026-12-15: Meetbetrouwbaarheid aangescherpt (PR B)
+
+**Besluit (eigenaar, 2026-12-15).** (1) Weekcijfers krijgen `meetversie: 2`; een 0 uit een week zonder `meetversie` is `onbevestigd` en blijft buiten gemiddelde en vergelijking, zodat oude nullen de nieuwe vergelijkingen niet vertekenen. (2) Eerder ontbrekende of onvolledige resultaten worden later aangevuld met `marketing:research -- vervolledig`: een gemeten resultaat vervangt een zwakker, nooit andersom. (3) Een gepaarde test wordt alleen beslist als beide posts een telbaar resultaat met basislijn hebben (`paarresultaat`); anders blijft hij open met de reden. (4) Het KPI-dashboard staat in de Agent-regiekamer op `gepland`: er is geen pagina die de weekcijfers leest, dus er is nu niets dat `null` of `status` verkeerd verwerkt.
+
+**Grenzen.** Een echte nul uit een oud rapport is niet te onderscheiden van een ontbrekend cijfer en blijft daarom buiten de vergelijking. Lessen blijven signalen.
+
+**Betrokken bestanden:** `src/marketing/kpi.ts`, `src/marketing/learning.ts`, `scripts/marketing-research.ts`, `docs/marketing/weekrapport.md`, `docs/marketing/onderzoeker.md` (+ tests).

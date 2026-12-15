@@ -101,7 +101,7 @@ describe('KPIs', () => {
     expect(missing.status.bereik).toBe('ontbreekt');
     expect(missing.status.bewaardPer1000).toBe('ontbreekt');
     // A measured zero stays a zero and a measured status.
-    const zero = kpis(w({ winkelkliks: 0 }));
+    const zero = kpis(w({ winkelkliks: 0, meetversie: 2 }));
     expect(zero.trechter.winkelkliks).toBe(0);
     expect(zero.status.winkelkliks).toBe('gemeten');
   });
@@ -116,6 +116,19 @@ describe('KPIs', () => {
     ];
     const cmp = weekComparison(weeks, config.noordster.naam)['Stickwijzer-starts uit social']!;
     expect(cmp).toEqual({ waarde: 12, gemiddelde4: 10, verschilPct: 20, status: 'gemeten' });
+  });
+
+  it('does not let unconfirmed zeros of older weeks distort the new comparisons', () => {
+    // Weeks before `meetversie` 2: a 0 may have been a missing figure.
+    const old = [kpis(w({ noordsterSocial: 0 })), kpis(w({ noordsterSocial: 0 })), kpis(w({ noordsterSocial: 10 }))];
+    expect(old[0]!.status.noordsterSocial).toBe('onbevestigd');
+    const now = kpis(w({ noordsterSocial: 12, meetversie: 2 }));
+    const cmp = weekComparison([...old, now], config.noordster.naam)['Stickwijzer-starts uit social']!;
+    expect(cmp).toEqual({ waarde: 12, gemiddelde4: 10, verschilPct: 20, status: 'gemeten' });
+    // A zero of a week measured under the new rules is a real zero and counts.
+    const zero = kpis(w({ noordsterSocial: 0, meetversie: 2 }));
+    expect(zero.status.noordsterSocial).toBe('gemeten');
+    expect(weekComparison([kpis(w({ noordsterSocial: 10, meetversie: 2 })), zero, now], config.noordster.naam)['Stickwijzer-starts uit social']!.gemiddelde4).toBe(5);
   });
 
   it('shows a partial current week without comparing it', () => {

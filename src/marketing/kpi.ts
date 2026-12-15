@@ -28,6 +28,12 @@ export type WeekNumbers = {
    * no entry; a figure without entry is a measured value.
    */
   meetstatus?: Partial<Record<MetricKey, 'onvolledig' | 'nvt'>>;
+  /**
+   * 2 = this week was measured with the rules of decision 2026-12-15: a missing
+   * figure is `null`, so a 0 is a measured 0. Older weeks have no `meetversie`:
+   * a 0 in them may have been a missing figure, so it is `onbevestigd`.
+   */
+  meetversie?: 2;
   /** Viewers who stay (share of the video watched), per hook type. */
   blijvenPerHook: Record<string, { posts: number; blijven: number }>;
   /** Health. */
@@ -40,8 +46,8 @@ export type WeekNumbers = {
   uurTotGoedkeuring: number | null;
 };
 
-/** `gemeten`: a number from the source (0 included). `ontbreekt`: no data. `onvolledig`: partial period. `nvt`: not applicable. */
-export type KpiStatus = 'gemeten' | 'ontbreekt' | 'onvolledig' | 'nvt';
+/** `gemeten`: a number from the source (0 included). `ontbreekt`: no data. `onvolledig`: partial period. `nvt`: not applicable. `onbevestigd`: a 0 from a week before `meetversie` 2. */
+export type KpiStatus = 'gemeten' | 'ontbreekt' | 'onvolledig' | 'nvt' | 'onbevestigd';
 
 export type Kpis = {
   week: string;
@@ -61,13 +67,14 @@ const KEYS: readonly MetricKey[] = ['bereik', 'bewaard', 'gedeeld', 'sitebezoekS
 function statusOf(w: WeekNumbers, key: MetricKey): KpiStatus {
   const declared = w.meetstatus?.[key];
   if (declared) return declared;
-  return typeof w[key] === 'number' ? 'gemeten' : 'ontbreekt';
+  if (typeof w[key] !== 'number') return 'ontbreekt';
+  return w[key] === 0 && w.meetversie !== 2 ? 'onbevestigd' : 'gemeten';
 }
 
 /** A rate needs both parts measured; otherwise it takes the weaker status. */
 function rateStatus(w: WeekNumbers, key: 'bewaard' | 'gedeeld'): KpiStatus {
   const parts = [statusOf(w, key), statusOf(w, 'bereik')];
-  for (const s of ['nvt', 'ontbreekt', 'onvolledig'] as const) if (parts.includes(s)) return s;
+  for (const s of ['nvt', 'ontbreekt', 'onvolledig', 'onbevestigd'] as const) if (parts.includes(s)) return s;
   return per1000(w[key], w.bereik) === null ? 'ontbreekt' : 'gemeten';
 }
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { canStart, currentQuestion, pairProblem, testLabel, type TestPost } from './abtest';
 import { loadSiteConfig } from './siteConfig';
-import { controleer, indexOf, lessons, median, ripe, uitsluiting, type Result } from './learning';
+import { controleer, indexOf, lessons, median, ripe, uitsluiting, vergelijkPaar, vervolledig, type Result } from './learning';
 import { rankIdeas, scoreIdea, type IdeaFacts } from './research';
 
 const config = loadSiteConfig('jouwhockeystick');
@@ -113,6 +113,38 @@ describe('learning from incomplete measurements', () => {
   it('reports the stored results before they feed a lesson', () => {
     const list = [r('a', '2026-10-01', 100), r('b', '2026-10-02', 0), r('c', '2026-10-03', null), r('d', '2026-10-04', 80, { meting: 'onvolledig' }), r('a', '2026-10-01', 100)];
     expect(controleer(list)).toEqual({ totaal: 5, telt: 2, uitgesloten: { 'waarde-ontbreekt': 1, 'ontbreekt-gemarkeerd': 0, onvolledig: 1, 'onbevestigde-nul': 1, 'datum-ongeldig': 0 }, dubbel: 1 });
+  });
+
+  it('fills in later: a measured result replaces a weaker one and never the other way round', () => {
+    const missing = r('p1', '2026-10-01', null, { meting: 'ontbreekt', bewaard: 4 });
+    const partial = r('p2', '2026-10-02', 30, { meting: 'onvolledig' });
+    const measured = r('p3', '2026-10-03', 200, { meting: 'gemeten' });
+    const old = { 'instagram/p1': missing, 'instagram/p2': partial, 'instagram/p3': measured };
+    const fresh = {
+      'instagram/p1': r('p1', '2026-10-01', 150, { meting: 'gemeten', bewaard: 9, gedeeld: 2 }),
+      'instagram/p2': r('p2', '2026-10-02', 90, { meting: 'gemeten' }),
+      'instagram/p3': r('p3', '2026-10-03', null, { meting: 'ontbreekt', gedeeld: 5 }),
+      'instagram/p4': r('p4', '2026-10-04', 70, { meting: 'gemeten' }),
+    };
+    const changed = vervolledig(old, fresh);
+    expect(changed['instagram/p1']).toMatchObject({ waarde: 150, meting: 'gemeten', bewaard: 4, gedeeld: 2 });
+    expect(changed['instagram/p2']).toMatchObject({ waarde: 90, meting: 'gemeten' });
+    // The measured result stays; only the missing partial measurement is added.
+    expect(changed['instagram/p3']).toMatchObject({ waarde: 200, meting: 'gemeten', gedeeld: 5 });
+    expect(changed['instagram/p4']).toBeDefined();
+    expect(vervolledig(old, {})).toEqual({});
+  });
+
+  it('decides a paired test only when both posts have a counting result', () => {
+    const base = [r('b1', '2026-09-01', 100), r('b2', '2026-09-08', 100), r('b3', '2026-09-15', 100)];
+    const a = r('a', '2026-10-01', 150, { meting: 'gemeten' });
+    const b = r('b', '2026-10-08', 100, { meting: 'gemeten' });
+    const all = [...base, a, b];
+    expect(vergelijkPaar(a, b, all, '2026-10-30')).toEqual({ klaar: true, indexA: 1.5, indexB: 1, beter: 'A' });
+    expect(vergelijkPaar(a, r('b', '2026-10-08', null, { meting: 'ontbreekt' }), all, '2026-10-30')).toMatchObject({ klaar: false });
+    expect(vergelijkPaar(a, r('b', '2026-10-08', 0), all, '2026-10-30')).toMatchObject({ klaar: false, reden: expect.stringContaining('onbevestigde-nul') });
+    expect(vergelijkPaar(a, r('b', '2026-10-08', 100, { meting: 'onvolledig' }), all, '2026-10-30')).toMatchObject({ klaar: false });
+    expect(vergelijkPaar(a, b, all, '2026-10-12')).toMatchObject({ klaar: false, reden: expect.stringContaining('nog geen 7 dagen') });
   });
 
   it('calls a lesson a signal, never a validated insight', () => {
