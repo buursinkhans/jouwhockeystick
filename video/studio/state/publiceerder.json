@@ -1451,13 +1451,13 @@
       "fout": "Extra Facebook-post voor 23 december (id 468191185), niet in de stand; verwijder hem in Metricool, anders wordt hij gepubliceerd."
     }
   },
-  "laatsteRun": "2026-12-14T23:10:26.741Z",
+  "laatsteRun": "2026-12-15T00:10:20Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 55,
     "grens": 100
   },
-  "wijziging": "d25a906f-3459-47f1-82dc-48f48f44f798",
+  "wijziging": "bc3e43bb-8d64-47e2-94f6-c74af9c1db81",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2436,7 +2436,7 @@
   "slot": {
     "houder": "run-4k09wo1z",
     "sinds": "2026-12-15T00:10:15.286Z",
-    "tot": "2026-12-15T00:40:15.286Z"
+    "tot": "2026-12-15T00:40:28.811Z"
   },
   "geweigerd": null,
   "verwerkt": [
@@ -2445,6 +2445,7 @@
     "94816d14-c286-4031-829c-1fe02be0216f",
     "d673e90b-6c21-4070-a758-7283c325522d",
     "511d763d-963f-44c7-acaa-489a987edeff",
-    "d25a906f-3459-47f1-82dc-48f48f44f798"
+    "d25a906f-3459-47f1-82dc-48f48f44f798",
+    "bc3e43bb-8d64-47e2-94f6-c74af9c1db81"
   ]
 }
