@@ -1115,3 +1115,11 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Besluit.** `create-result` toegevoegd aan de CLI. Een bekende uuid die in Metricool een concept is (en geen proef), geeft nu "onzeker": een concept gaat niet vanzelf online. De tests starten de echte CLI en controleren dat elk commando uit `docs/marketing/publiceerder.md` bestaat. De gesplitste Facebook- en Instagram-posts zijn bewust en blijven; de waarschuwingen daarover in de stand horen bij het werkpakket synchronisatie.
 
 **Betrokken bestanden:** `video/studio/social-guard.mjs` (+ test), `docs/decision-log.md`.
+
+## 2026-12-14: Vier vrijgegeven optimalisatie-instructies overgenomen
+
+**Besluit (eigenaar, 2026-12-14).** De eigenaar heeft in `marketing-motor` (PR 5) vier instructies vrijgegeven door te mergen. `docs/marketing/optimalisatie.md` bevat nu die vier regels, byte voor byte de gegenereerde export (hash van het bestand `4d307c46...ecf01` in de voettekst). De openbare controle (`src/marketing/optimalisatie.test.ts`) keurt opbouw, hashes en scope-tags goed.
+
+**Grenzen.** Geen routine of prompt is gewijzigd en geen routine gebruikt het bestand al. Het bestand wijzigen kan alleen via een nieuwe export uit `marketing-motor`.
+
+**Betrokken bestanden:** `docs/marketing/optimalisatie.md`, `docs/marketing/README.md`.
