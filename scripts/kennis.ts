@@ -68,7 +68,7 @@ if (cmd === 'selecteer') {
     process.exit(nieuw ? 3 : 4);
   }
   const result = controleer(item, loaded.instructies, { kanalen: networks(b), formaat, fase: fase as Fase, nieuw, exportHash: loaded.exportHash });
-  out({ ok: true, ...result, blokkerend: blocking(result.findings).map((f) => f.rule) });
+  out({ ok: true, ...result, blokkerend: [...new Set(blocking(result.findings).map((f) => f.rule))] });
   process.exit(result.blokkeert ? 3 : 0);
 } else {
   console.error('Gebruik: selecteer | toepassing');
