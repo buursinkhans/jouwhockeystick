@@ -1147,3 +1147,21 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Grenzen.** Het datumveld zet alleen de eigenaar; tot dan blokkeert niets. De controle van de gerenderde uiting (`leerpoortControle`) komt van de eigenaar bij goedkeuren in de Studio; dat vraagt een aanpassing van de Studio-pagina die alleen na zijn akkoord live gaat (PR C).
 
 **Betrokken bestanden:** `src/marketing/toepassing.ts`, `scripts/kennis.ts`, `src/marketing/siteConfigSchema.ts`, `marketing/sites/jouwhockeystick.json`, `package.json`, `docs/marketing/toepassing.md`.
+
+## 2026-12-14: Meetbetrouwbaarheid: gemeten nul, ontbrekend, onvolledig en niet van toepassing
+
+**Aanleiding.** Het goedgekeurde standaardinzicht zegt: onderscheid gemeten nul van ontbrekende data. Het Weekrapport zette een ontbrekend cijfer nog op 0 en de Onderzoeker kende geen regel voor een post zonder bereik. Een nul die eigenlijk ontbreekt geeft een schijndaling en drukt de mediaan waarmee lessen rekenen.
+
+**Besluit (eigenaar, 2026-12-14, hoge prioriteit).** `WeekNumbers` kent `null` voor ontbrekend en `meetstatus` (`onvolledig`, `nvt`); `kpis` en `weekComparison` geven per cijfer een `status` en nemen alleen gemeten weken mee in het gemiddelde. Een onvolledige week wordt getoond en niet vergeleken. `Result` in `learning.ts` kent `waarde: null` en `meting`; een nul telt alleen met `meting: "gemeten"`. Oudere resultaten met een nul zijn onbevestigd en blijven uit de basislijn en de lessen; `marketing:research -- controle` laat zien hoeveel dat er zijn. Deelmetingen (`bewaard`, `gedeeld`, `blijven`) blijven bewaard. Vijf posts per variant en 20% verschil blijven een signaleringsgrens: een les heet `niveau: "signaal"` en is geen gevalideerd inzicht.
+
+**Grenzen.** Oude weekrapporten waarin een ontbrekend cijfer 0 werd, zijn niet meer te herkennen; zulke nullen blijven in oude weekcijfers staan. Het KPI-dashboard is een claude.ai-pagina buiten deze repo en moet nulls en `status` kunnen tonen (zie het Weekrapport, Dashboard, punt 5). De opdrachtwijzigingen in `weekrapport.md` en `onderzoeker.md` gelden voor de routines zodra deze PR op `main` staat.
+
+**Betrokken bestanden:** `src/marketing/kpi.ts`, `src/marketing/learning.ts`, `src/marketing/voorstellenIssue.ts`, `scripts/marketing-research.ts`, `docs/marketing/weekrapport.md`, `docs/marketing/onderzoeker.md` (+ tests).
+
+## 2026-12-15: Meetbetrouwbaarheid aangescherpt (PR B)
+
+**Besluit (eigenaar, 2026-12-15).** (1) Weekcijfers krijgen `meetversie: 2`; een 0 uit een week zonder `meetversie` is `onbevestigd` en blijft buiten gemiddelde en vergelijking, zodat oude nullen de nieuwe vergelijkingen niet vertekenen. (2) Eerder ontbrekende of onvolledige resultaten worden later aangevuld met `marketing:research -- vervolledig`: een gemeten resultaat vervangt een zwakker, nooit andersom. (3) Een gepaarde test wordt alleen beslist als beide posts een telbaar resultaat met basislijn hebben (`paarresultaat`); anders blijft hij open met de reden. (4) Het KPI-dashboard staat in de Agent-regiekamer op `gepland`: er is geen pagina die de weekcijfers leest, dus er is nu niets dat `null` of `status` verkeerd verwerkt.
+
+**Grenzen.** Een echte nul uit een oud rapport is niet te onderscheiden van een ontbrekend cijfer en blijft daarom buiten de vergelijking. Lessen blijven signalen.
+
+**Betrokken bestanden:** `src/marketing/kpi.ts`, `src/marketing/learning.ts`, `scripts/marketing-research.ts`, `docs/marketing/weekrapport.md`, `docs/marketing/onderzoeker.md` (+ tests).
