@@ -912,7 +912,7 @@
           "op": "2026-12-12T13:10:16.259Z"
         }
       },
-      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen. Extra Facebook-post 468214060 verwijderen."
+      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen."
     },
     "posts/20261210-geschiedenis-winkeltermen": {
       "render": {
@@ -1213,14 +1213,14 @@
           "behoud": "4079085379490825931"
         }
       },
-      "fout": "Dubbel in Metricool gevonden (reels, shorts, tiktok en youtube: elk 3 posts); controleer en verwijder er één per kanaal. Shorts wijkt af van het studio-item (tekst)."
+      "fout": "Dubbel in Metricool gevonden (4 kanalen, elk 3 posts); controleer en verwijder er één per kanaal."
     },
     "videos/20261218-zaal-10-cm": {
       "render": {
         "gestart": "2026-12-06T15:40:42Z",
         "klaar": "2026-12-06T15:43:30Z"
       },
-      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen. Extra Facebook-post 468191159 verwijderen.",
+      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen.",
       "media": {
         "reel": {
           "name": "20261218-zaal-10-cm-reel.mp4",
@@ -1265,7 +1265,7 @@
         "gestart": "2026-12-06T15:27:05Z",
         "klaar": "2026-12-06T15:40:42Z"
       },
-      "fout": "De post staat in Metricool als concept en gaat dus niet vanzelf online; zet hem zelf aan of trek de goedkeuring in en keur opnieuw goed. Dubbele posts 468191146 en 468192194 controleren.",
+      "fout": "De post staat in Metricool als concept en gaat dus niet vanzelf online; zet hem zelf aan of trek de goedkeuring in en keur opnieuw goed.",
       "media": {
         "slides": [
           {
@@ -1348,7 +1348,7 @@
           "op": "2026-12-13T13:09:40Z"
         }
       },
-      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen. Dubbele Facebook-reel (uuid -3174080751641804321) verwijderen."
+      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen."
     },
     "posts/20261224-zaalschoen-non-marking": {
       "render": {
@@ -1369,7 +1369,7 @@
           "op": "2026-12-13T13:09:09Z"
         }
       },
-      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen. Instagram, Pinterest en Facebook staan op 22 dec.: verplaats ze.",
+      "fout": "Post in Metricool wijkt af van het studio-item (tekst en datum: insta en Pinterest staan op 22 dec. in plaats van 24 dec.); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen.",
       "media": {
         "slides": [
           {
@@ -1452,16 +1452,16 @@
           "op": "2026-12-13T14:13:27Z"
         }
       },
-      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen. Extra Facebook-post 468191185 verwijderen."
+      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen."
     }
   },
-  "laatsteRun": "2026-12-15T07:10:03Z",
+  "laatsteRun": "2026-12-15T08:11:08Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 55,
     "grens": 100
   },
-  "wijziging": "254d145d-a25a-478b-a0a7-3fad4a387616",
+  "wijziging": "6dc10cf8-adec-4778-85c4-9d49fbae57a6",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2440,7 +2440,7 @@
   "slot": {
     "houder": "run-li2oi07t",
     "sinds": "2026-12-15T08:08:03.498Z",
-    "tot": "2026-12-15T08:38:03.498Z"
+    "tot": "2026-12-15T08:41:22.104Z"
   },
   "geweigerd": null,
   "verwerkt": [
@@ -2474,6 +2474,7 @@
     "a4e0392b-1642-45bf-a934-8b90815512b5",
     "8dcc9b02-bab0-4a86-aa15-3c1d16b6dec5",
     "18c97d52-467e-4e3d-a150-ad9f5f9bd65b",
-    "254d145d-a25a-478b-a0a7-3fad4a387616"
+    "254d145d-a25a-478b-a0a7-3fad4a387616",
+    "6dc10cf8-adec-4778-85c4-9d49fbae57a6"
   ]
 }
