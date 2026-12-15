@@ -1148,6 +1148,7 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Betrokken bestanden:** `src/marketing/toepassing.ts`, `scripts/kennis.ts`, `src/marketing/siteConfigSchema.ts`, `marketing/sites/jouwhockeystick.json`, `package.json`, `docs/marketing/toepassing.md`.
 
+
 ## 2026-12-14: Meetbetrouwbaarheid: gemeten nul, ontbrekend, onvolledig en niet van toepassing
 
 **Aanleiding.** Het goedgekeurde standaardinzicht zegt: onderscheid gemeten nul van ontbrekende data. Het Weekrapport zette een ontbrekend cijfer nog op 0 en de Onderzoeker kende geen regel voor een post zonder bereik. Een nul die eigenlijk ontbreekt geeft een schijndaling en drukt de mediaan waarmee lessen rekenen.
@@ -1166,6 +1167,9 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Betrokken bestanden:** `src/marketing/kpi.ts`, `src/marketing/learning.ts`, `scripts/marketing-research.ts`, `docs/marketing/weekrapport.md`, `docs/marketing/onderzoeker.md` (+ tests).
 
+
+## 2026-12-14: Vier vrijgegeven optimalisatie-instructies overgenomen
+
 ## 2026-12-15: Aansluiting op goedkeuren en publiceren, en pakkettencontrole (PR C)
 
 **Besluit (eigenaar, 2026-12-15).** (1) Elke routine die `marketing:research` gebruikt (Social-planner, Onderzoeker, Weekrapport) controleert eerst of de pakketten er zijn en meldt anders dat ze stappen overslaat. De kennis-commando's (`npm run kennis`) en `marketing:budget` hebben geen pakketten nodig. (2) De Publiceerder krijgt STAP 1b: een nieuwe uiting die de Learning Gate-controle niet haalt wordt niet ingepland. (3) De controle van de gerenderde uiting doet de eigenaar bij Goedkeuren in de Marketingstudio en staat als `leerpoortControle` op het item. Een test bewaakt dat elk genoemd commando bestaat, ook die van PR B en A.
@@ -1173,3 +1177,5 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Grenzen.** De Studio-pagina is nog niet aangepast; het voorstel staat als `studio-leerpoort.diff` en gaat alleen live na akkoord van de eigenaar. `leerpoortVerplichtVanaf` blijft `null` tot de Studio is aangepast; tot dan blokkeert niets.
 
 **Betrokken bestanden:** `docs/marketing/social-planner.md`, `publiceerder.md`, `onderzoeker.md`, `weekrapport.md`, `docs/marketing/toepassing.md`, `scripts/kennis.ts`, `src/marketing/opdrachten.test.ts`.
+
+**Betrokken bestanden:** `docs/marketing/optimalisatie.md`, `docs/marketing/README.md`.
