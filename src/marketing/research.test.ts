@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { canStart, currentQuestion, pairProblem, testLabel, type TestPost } from './abtest';
 import { loadSiteConfig } from './siteConfig';
-import { indexOf, lessons, median, ripe, type Result } from './learning';
+import { controleer, indexOf, lessons, median, ripe, uitsluiting, vergelijkPaar, vervolledig, type Result } from './learning';
 import { rankIdeas, scoreIdea, type IdeaFacts } from './research';
 
 const config = loadSiteConfig('jouwhockeystick');
@@ -53,7 +53,7 @@ describe('scoreIdea', () => {
 });
 
 describe('learning', () => {
-  const r = (id: string, datum: string, waarde: number, labels = {}, kanaal = 'instagram'): Result => ({ id, kanaal, datum, waarde, labels });
+  const r = (id: string, datum: string, waarde: number | null, labels = {}, kanaal = 'instagram'): Result => ({ id, kanaal, datum, waarde, labels });
   const base = [r('b1', '2026-09-01', 100), r('b2', '2026-09-08', 100), r('b3', '2026-09-15', 100), r('b4', '2026-09-22', 100)];
 
   it('takes the median', () => {
@@ -82,6 +82,75 @@ describe('learning', () => {
     const ls = lessons(posts, '2026-10-30');
     expect(ls.map((l) => l.id)).toEqual(['hook=vraag']);
     expect(ls[0]!.tekst).toMatch(/^Hooktype "vraag" doet het \d+% beter dan gewoonlijk, over 5 posts\.$/);
+  });
+});
+
+describe('learning from incomplete measurements', () => {
+  const r = (id: string, datum: string, waarde: number | null, o: Partial<Result> = {}): Result => ({ id, kanaal: 'instagram', datum, waarde, labels: {}, ...o });
+
+  it('keeps missing, partial and unconfirmed-zero results out, and a measured zero in', () => {
+    expect(uitsluiting(r('a', '2026-10-01', 120))).toBeNull();
+    expect(uitsluiting(r('a', '2026-10-01', null))).toBe('waarde-ontbreekt');
+    expect(uitsluiting(r('a', '2026-10-01', 0))).toBe('onbevestigde-nul');
+    expect(uitsluiting(r('a', '2026-10-01', 0, { meting: 'gemeten' }))).toBeNull();
+    expect(uitsluiting(r('a', '2026-10-01', 50, { meting: 'onvolledig' }))).toBe('onvolledig');
+    expect(uitsluiting(r('a', '2026-10-01', 50, { meting: 'ontbreekt' }))).toBe('ontbreekt-gemarkeerd');
+    expect(uitsluiting(r('a', '2026-13-01', 50))).toBe('datum-ongeldig');
+  });
+
+  it('does not let an unconfirmed zero or a missing value pull the baseline down', () => {
+    const base = [r('b1', '2026-09-01', 100), r('b2', '2026-09-08', 100), r('b3', '2026-09-15', 100), r('b4', '2026-09-22', 0), r('b5', '2026-09-23', null)];
+    expect(indexOf(r('n', '2026-10-01', 150), base)).toBe(1.5);
+    expect(indexOf(r('n', '2026-10-01', null), base)).toBeNull();
+  });
+
+  it('keeps partial measurements next to a missing main value', () => {
+    const post = r('p', '2026-10-01', null, { bewaard: 12, gedeeld: 3 });
+    expect(post.bewaard).toBe(12);
+    expect(uitsluiting(post)).toBe('waarde-ontbreekt');
+  });
+
+  it('reports the stored results before they feed a lesson', () => {
+    const list = [r('a', '2026-10-01', 100), r('b', '2026-10-02', 0), r('c', '2026-10-03', null), r('d', '2026-10-04', 80, { meting: 'onvolledig' }), r('a', '2026-10-01', 100)];
+    expect(controleer(list)).toEqual({ totaal: 5, telt: 2, uitgesloten: { 'waarde-ontbreekt': 1, 'ontbreekt-gemarkeerd': 0, onvolledig: 1, 'onbevestigde-nul': 1, 'datum-ongeldig': 0 }, dubbel: 1 });
+  });
+
+  it('fills in later: a measured result replaces a weaker one and never the other way round', () => {
+    const missing = r('p1', '2026-10-01', null, { meting: 'ontbreekt', bewaard: 4 });
+    const partial = r('p2', '2026-10-02', 30, { meting: 'onvolledig' });
+    const measured = r('p3', '2026-10-03', 200, { meting: 'gemeten' });
+    const old = { 'instagram/p1': missing, 'instagram/p2': partial, 'instagram/p3': measured };
+    const fresh = {
+      'instagram/p1': r('p1', '2026-10-01', 150, { meting: 'gemeten', bewaard: 9, gedeeld: 2 }),
+      'instagram/p2': r('p2', '2026-10-02', 90, { meting: 'gemeten' }),
+      'instagram/p3': r('p3', '2026-10-03', null, { meting: 'ontbreekt', gedeeld: 5 }),
+      'instagram/p4': r('p4', '2026-10-04', 70, { meting: 'gemeten' }),
+    };
+    const changed = vervolledig(old, fresh);
+    expect(changed['instagram/p1']).toMatchObject({ waarde: 150, meting: 'gemeten', bewaard: 4, gedeeld: 2 });
+    expect(changed['instagram/p2']).toMatchObject({ waarde: 90, meting: 'gemeten' });
+    // The measured result stays; only the missing partial measurement is added.
+    expect(changed['instagram/p3']).toMatchObject({ waarde: 200, meting: 'gemeten', gedeeld: 5 });
+    expect(changed['instagram/p4']).toBeDefined();
+    expect(vervolledig(old, {})).toEqual({});
+  });
+
+  it('decides a paired test only when both posts have a counting result', () => {
+    const base = [r('b1', '2026-09-01', 100), r('b2', '2026-09-08', 100), r('b3', '2026-09-15', 100)];
+    const a = r('a', '2026-10-01', 150, { meting: 'gemeten' });
+    const b = r('b', '2026-10-08', 100, { meting: 'gemeten' });
+    const all = [...base, a, b];
+    expect(vergelijkPaar(a, b, all, '2026-10-30')).toEqual({ klaar: true, indexA: 1.5, indexB: 1, beter: 'A' });
+    expect(vergelijkPaar(a, r('b', '2026-10-08', null, { meting: 'ontbreekt' }), all, '2026-10-30')).toMatchObject({ klaar: false });
+    expect(vergelijkPaar(a, r('b', '2026-10-08', 0), all, '2026-10-30')).toMatchObject({ klaar: false, reden: expect.stringContaining('onbevestigde-nul') });
+    expect(vergelijkPaar(a, r('b', '2026-10-08', 100, { meting: 'onvolledig' }), all, '2026-10-30')).toMatchObject({ klaar: false });
+    expect(vergelijkPaar(a, b, all, '2026-10-12')).toMatchObject({ klaar: false, reden: expect.stringContaining('nog geen 7 dagen') });
+  });
+
+  it('calls a lesson a signal, never a validated insight', () => {
+    const base = [r('b1', '2026-09-01', 100), r('b2', '2026-09-08', 100), r('b3', '2026-09-15', 100)];
+    const posts = [...base, ...['10-01', '10-03', '10-05', '10-07', '10-09'].map((d, i) => r(`v${i}`, `2026-${d}`, 140, { labels: { hook: 'vraag' } }))];
+    expect(lessons(posts, '2026-10-30').every((l) => l.niveau === 'signaal')).toBe(true);
   });
 });
 

@@ -3,6 +3,14 @@
  * carries labels; after 7 days its result is compared with the median of the
  * same channel over the 8 weeks before. A lesson only comes from at least 5
  * posts per variant. Pure: the Onderzoeker fetches the numbers from Metricool.
+ *
+ * Measurement honesty (decision 2026-12-14): a measured zero, a missing value,
+ * an incomplete period and a not-applicable KPI are four different things. A
+ * missing value is `waarde: null`, never 0. A zero only counts when the result
+ * says `meting: 'gemeten'`; older results hold unconfirmed zeros, which
+ * `controleer` reports and which stay out of baselines and lessons. Partial
+ * measurements (`bewaard`, `gedeeld`, `blijven`) are kept when `waarde` is
+ * missing. The 5 posts and 20% are a signalling threshold, never proof.
  */
 export const LABEL_KEYS = ['serie', 'hook', 'soort', 'vorm', 'pagina', 'markt', 'dag', 'tijd'] as const;
 export type LabelKey = (typeof LABEL_KEYS)[number];
@@ -14,9 +22,47 @@ export type Result = {
   /** YYYY-MM-DD of publication. */
   datum: string;
   labels: Labels;
-  /** The number we compare: per channel the one that counts (reach, saves per 1,000, viewers who stay). */
-  waarde: number;
+  /** The number we compare: per channel the one that counts (reach, saves per 1,000, viewers who stay). Null when it is missing. */
+  waarde: number | null;
+  /** How `waarde` was obtained. Absent on older results: a zero without `gemeten` is unconfirmed. */
+  meting?: Meting;
+  /** Partial measurements, kept even when `waarde` is missing. */
+  bewaard?: number | null;
+  gedeeld?: number | null;
+  blijven?: number | null;
 };
+
+/** `gemeten`: read from the source (a zero is then a real zero). `ontbreekt`: the source gave nothing. `onvolledig`: the period is not complete. */
+export type Meting = 'gemeten' | 'ontbreekt' | 'onvolledig';
+
+/** Why a result stays out of baselines and lessons, or null when it counts. */
+export type Uitsluiting = 'waarde-ontbreekt' | 'ontbreekt-gemarkeerd' | 'onvolledig' | 'onbevestigde-nul' | 'datum-ongeldig';
+
+export function uitsluiting(r: Result): Uitsluiting | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(r.datum) || Number.isNaN(day(r.datum))) return 'datum-ongeldig';
+  if (r.meting === 'ontbreekt') return 'ontbreekt-gemarkeerd';
+  if (r.meting === 'onvolledig') return 'onvolledig';
+  if (typeof r.waarde !== 'number' || !Number.isFinite(r.waarde) || r.waarde < 0) return 'waarde-ontbreekt';
+  if (r.waarde === 0 && r.meting !== 'gemeten') return 'onbevestigde-nul';
+  return null;
+}
+
+export const counts = (r: Result): r is Result & { waarde: number } => uitsluiting(r) === null;
+
+/** Report on stored results before they feed a lesson: how many count, and why the others do not. */
+export function controleer(results: readonly Result[]): { totaal: number; telt: number; uitgesloten: Record<Uitsluiting, number>; dubbel: number } {
+  const uitgesloten: Record<Uitsluiting, number> = { 'waarde-ontbreekt': 0, 'ontbreekt-gemarkeerd': 0, onvolledig: 0, 'onbevestigde-nul': 0, 'datum-ongeldig': 0 };
+  const seen = new Set<string>();
+  let dubbel = 0;
+  for (const r of results) {
+    const u = uitsluiting(r);
+    if (u) uitgesloten[u] += 1;
+    const key = `${r.kanaal}/${r.id}`;
+    if (seen.has(key)) dubbel += 1;
+    seen.add(key);
+  }
+  return { totaal: results.length, telt: results.filter(counts).length, uitgesloten, dubbel };
+}
 
 /** Days after publication before a result counts (it is still growing before that). */
 export const RESULT_AFTER_DAYS = 7;
@@ -41,8 +87,9 @@ export const ripe = (results: readonly Result[], today: string) => results.filte
  * baseline (fewer than 3 earlier posts, or a median of 0).
  */
 export function indexOf(result: Result, all: readonly Result[]): number | null {
+  if (!counts(result)) return null;
   const from = day(result.datum) - BASELINE_WEEKS * 7;
-  const base = all.filter((r) => r.kanaal === result.kanaal && r.id !== result.id && day(r.datum) < day(result.datum) && day(r.datum) >= from).map((r) => r.waarde);
+  const base = all.filter((r) => r.kanaal === result.kanaal && r.id !== result.id && counts(r) && day(r.datum) < day(result.datum) && day(r.datum) >= from).map((r) => r.waarde as number);
   const m = base.length >= 3 ? median(base) : null;
   return m ? result.waarde / m : null;
 }
@@ -55,6 +102,8 @@ export type Lesson = {
   posts: number;
   /** Median index of the variant (1 = as usual). */
   index: number;
+  /** Always a signal: 5 posts and a 20% difference do not validate an insight. */
+  niveau: 'signaal';
   /** One sentence for the owner, in plain Dutch. */
   tekst: string;
 };
@@ -88,9 +137,60 @@ export function lessons(results: readonly Result[], today: string, { threshold =
         variant,
         posts: indices.length,
         index: Math.round(m * 100) / 100,
+        niveau: 'signaal',
         tekst: `${LABEL_NAME[label]} "${variant}" doet het ${pct(m)} ${m > 1 ? 'beter' : 'minder goed'} dan gewoonlijk, over ${indices.length} posts.`,
       });
     }
   }
   return out.sort((a, b) => Math.abs(b.index - 1) - Math.abs(a.index - 1));
+}
+
+/**
+ * Fills in what was missing, later. An earlier result that is missing, partial
+ * or an unconfirmed zero is replaced by a later measured one; a measured result
+ * is never replaced by something weaker, and partial measurements only fill
+ * gaps. Keys are `<network>/<uuid>` as in `state.resultaten`. Returns only the
+ * entries that changed, ready to patch into the state.
+ */
+export function vervolledig(bestaand: Readonly<Record<string, Result>>, nieuw: Readonly<Record<string, Result>>): Record<string, Result> {
+  const changed: Record<string, Result> = {};
+  for (const [key, fresh] of Object.entries(nieuw)) {
+    const old = bestaand[key];
+    if (!old) {
+      changed[key] = fresh;
+      continue;
+    }
+    const oldCounts = counts(old);
+    const freshCounts = counts(fresh) || (fresh.meting === 'gemeten' && typeof fresh.waarde === 'number');
+    const merged: Result = { ...old };
+    if (!oldCounts && freshCounts) {
+      merged.waarde = fresh.waarde;
+      merged.meting = fresh.meting ?? 'gemeten';
+    }
+    for (const part of ['bewaard', 'gedeeld', 'blijven'] as const) {
+      if ((merged[part] === undefined || merged[part] === null) && typeof fresh[part] === 'number') merged[part] = fresh[part];
+    }
+    if (JSON.stringify(merged) !== JSON.stringify(old)) changed[key] = merged;
+  }
+  return changed;
+}
+
+export type PaarUitkomst = { klaar: true; indexA: number; indexB: number; beter: 'A' | 'B' | 'gelijk' } | { klaar: false; reden: string };
+
+/**
+ * The comparison of a paired test (docs/marketing/onderzoeker.md, STAP 4):
+ * only when both posts have a counting result with a baseline. Otherwise the
+ * test stays open and says why; a missing or partial result never decides it.
+ */
+export function vergelijkPaar(a: Result, b: Result, all: readonly Result[], today: string): PaarUitkomst {
+  for (const [naam, r] of [['A', a], ['B', b]] as const) {
+    const reason = uitsluiting(r);
+    if (reason) return { klaar: false, reden: `Post ${naam}: ${reason}.` };
+    if (!ripe([r], today).length) return { klaar: false, reden: `Post ${naam} staat nog geen ${RESULT_AFTER_DAYS} dagen online.` };
+  }
+  const ia = indexOf(a, all);
+  const ib = indexOf(b, all);
+  if (ia === null || ib === null) return { klaar: false, reden: `Post ${ia === null ? 'A' : 'B'} heeft geen basislijn (minstens 3 eerdere posts in dit kanaal).` };
+  const verschil = Math.abs(ia - ib) / Math.max(ia, ib);
+  return { klaar: true, indexA: Math.round(ia * 100) / 100, indexB: Math.round(ib * 100) / 100, beter: verschil < 0.05 ? 'gelijk' : ia > ib ? 'A' : 'B' };
 }

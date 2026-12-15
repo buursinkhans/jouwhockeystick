@@ -39,6 +39,7 @@ export function buildIssueBody(week: string, voorstellen: readonly Voorstel[], l
   }
   lines.push('', '## Lessen uit de resultaten', '');
   if (!lessen.length) lines.push('Nog geen lessen: daarvoor zijn per variant minstens 5 posts met een resultaat nodig.');
+  if (lessen.length) lines.push('Een les is een signaal uit minstens 5 posts met een verschil van minstens 20%, geen bevestigd inzicht. Posts zonder bereik of met een onbevestigde nul tellen niet mee.', '');
   for (const l of lessen) {
     if (!ID.test(l.id)) throw new Error(`Ongeldige id: ${l.id}`);
     lines.push(`- [ ] ${clean(l.tekst)} <!-- les:${l.id} -->`);
