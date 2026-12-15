@@ -1213,7 +1213,7 @@
           "behoud": "4079085379490825931"
         }
       },
-      "fout": "Dubbel in Metricool gevonden (reels, tiktok en youtube: elk 3 posts); controleer en verwijder er één per kanaal. Shorts wijkt af van het studio-item (tekst)."
+      "fout": "Dubbel in Metricool gevonden (reels, shorts, tiktok en youtube: elk 3 posts); controleer en verwijder er één per kanaal. Shorts wijkt af van het studio-item (tekst)."
     },
     "videos/20261218-zaal-10-cm": {
       "render": {
@@ -1455,13 +1455,13 @@
       "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen. Extra Facebook-post 468191185 verwijderen."
     }
   },
-  "laatsteRun": "2026-12-15T04:12:00Z",
+  "laatsteRun": "2026-12-15T05:10:16Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 55,
     "grens": 100
   },
-  "wijziging": "3f049cfc-9516-4413-97a5-b43b2016def4",
+  "wijziging": "bb92cffc-646e-4e92-bda3-0c1931b222bd",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2440,12 +2440,9 @@
   "slot": {
     "houder": "run-u0i7uxsw",
     "sinds": "2026-12-15T05:08:07.431Z",
-    "tot": "2026-12-15T05:38:07.431Z"
+    "tot": "2026-12-15T05:40:53.501Z"
   },
-  "geweigerd": {
-    "id": "bb92cffc-646e-4e92-bda3-0c1931b222bd",
-    "reden": "Een wijziging van de stand vraagt een houder van het slot."
-  },
+  "geweigerd": null,
   "verwerkt": [
     "64bee3aa-c30b-4962-ae38-d1cb41fdee22",
     "af070f96-80b6-429a-8939-9db4348a53f0",
@@ -2467,6 +2464,7 @@
     "c35687d7-0574-468e-a8bc-3298b28046ac",
     "0987dc73-206d-46bc-a1bc-9e3f1c0a0a20",
     "1daa06f3-b1ad-4d6a-a5f7-05b79ce81079",
-    "3f049cfc-9516-4413-97a5-b43b2016def4"
+    "3f049cfc-9516-4413-97a5-b43b2016def4",
+    "bb92cffc-646e-4e92-bda3-0c1931b222bd"
   ]
 }
