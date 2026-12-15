@@ -52,6 +52,16 @@ Een veldverwijzing bewijst dat de instructie is verwerkt, niet dat ze goed is ve
 - Bij publicatie vraagt een nieuwe uiting bovendien een controle van de gerenderde uiting: `leerpoortControle {door, op}` op het item, door de eigenaar bij het goedkeuren in de Studio. Is het item daarna gewijzigd (meer dan 5 minuten na de controle), dan vervalt de controle (`controle-verouderd`).
 - De Publiceerder draait de controle met fase `publicatie` en plant een nieuwe uiting die blokkeert niet in (zie `publiceerder.md`).
 
+## Goedkeuren en publiceren: wie controleert, waar het staat, wat tegenhoudt
+
+1. **Social-planner** maakt het item en vult de Learning Gate (voorgenomen of toegepast), nooit `gecontroleerd`.
+2. **Eigenaar in de Marketingstudio** ziet op de kaart het voorbeeld van de gerenderde uiting en het blok "Learning Gate" (klantdoel, kennisselectie, per instructie wat er veranderde en waar). Met de tik op Goedkeuren legt de studio `leerpoortControle {door: "mens", op}` op het item vast. Dit is de controle van de gerenderde uiting, door de eigenaar, in het studio-item zelf. Geen tweede database of dashboard.
+3. **Publiceerder** draait bij elk goedgekeurd item `kennis -- toepassing … auto publicatie` (STAP 1b van `publiceerder.md`). Een nieuwe uiting zonder Learning Gate, met een mislukte of verouderde kennisselectie, of zonder controle (of met een wijziging ná de controle) wordt niet ingepland en krijgt `fout` "Learning Gate: …". Bestaande uitingen blijven doorgaan.
+
+Volgorde van live gaan, per stap met akkoord van de eigenaar: (a) deze PR's mergen, (b) de aanpassing van de Studio-pagina publiceren (`studio-leerpoort.diff`, toont het blok en schrijft `leerpoortControle`), (c) pas daarna `leerpoortVerplichtVanaf` op een datum zetten. Wordt (c) vóór (b) gedaan, dan kan een nieuwe uiting niet worden gecontroleerd en blijft ze hangen.
+
+De Studio bewaart extra velden al: items worden met `update` per veld bijgewerkt en de planner schrijft het hele document, dus `leerpoort` en `leerpoortControle` gaan niet verloren. Zichtbaar zijn ze pas na (b).
+
 ## Grenzen
 
 Een regel met een eigen controle (`MECHANISCH`) is gekoppeld aan de hash van de goedgekeurde regel: wijzigt de tekst, dan vervalt die controle tot ze is nagekeken. Tegenstrijdigheid tussen instructies detecteert het systeem niet; de maker meldt ze als signaal.

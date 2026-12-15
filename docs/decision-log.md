@@ -1165,3 +1165,11 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Grenzen.** Een echte nul uit een oud rapport is niet te onderscheiden van een ontbrekend cijfer en blijft daarom buiten de vergelijking. Lessen blijven signalen.
 
 **Betrokken bestanden:** `src/marketing/kpi.ts`, `src/marketing/learning.ts`, `scripts/marketing-research.ts`, `docs/marketing/weekrapport.md`, `docs/marketing/onderzoeker.md` (+ tests).
+
+## 2026-12-15: Aansluiting op goedkeuren en publiceren, en pakkettencontrole (PR C)
+
+**Besluit (eigenaar, 2026-12-15).** (1) Elke routine die `marketing:research` gebruikt (Social-planner, Onderzoeker, Weekrapport) controleert eerst of de pakketten er zijn en meldt anders dat ze stappen overslaat. De kennis-commando's (`npm run kennis`) en `marketing:budget` hebben geen pakketten nodig. (2) De Publiceerder krijgt STAP 1b: een nieuwe uiting die de Learning Gate-controle niet haalt wordt niet ingepland. (3) De controle van de gerenderde uiting doet de eigenaar bij Goedkeuren in de Marketingstudio en staat als `leerpoortControle` op het item. Een test bewaakt dat elk genoemd commando bestaat, ook die van PR B en A.
+
+**Grenzen.** De Studio-pagina is nog niet aangepast; het voorstel staat als `studio-leerpoort.diff` en gaat alleen live na akkoord van de eigenaar. `leerpoortVerplichtVanaf` blijft `null` tot de Studio is aangepast; tot dan blokkeert niets.
+
+**Betrokken bestanden:** `docs/marketing/social-planner.md`, `publiceerder.md`, `onderzoeker.md`, `weekrapport.md`, `docs/marketing/toepassing.md`, `scripts/kennis.ts`, `src/marketing/opdrachten.test.ts`.
