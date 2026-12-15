@@ -17,8 +17,7 @@
  * judgement at approval. Items without a Learning Gate are not blocked.
  * Pure: no files, no network, no private knowledge.
  */
-import '@/lib/zodSetup';
-import { z } from 'zod';
+import { checkOptimalisatie } from './optimalisatie';
 
 export const BRAND = 'jouwhockeystick';
 
@@ -46,6 +45,27 @@ export function parseExport(markdown: string): Instructie[] {
   return out;
 }
 
+/** The hash of the whole export file (its footer), which an item stores with its selection. */
+export function exportHash(markdown: string): string | null {
+  return /^<!-- export-sha256:([0-9a-f]{64}) -->$/m.exec(markdown)?.[1] ?? null;
+}
+
+export type Geladen = { ok: true; instructies: Instructie[]; exportHash: string } | { ok: false; reden: string };
+
+/**
+ * The instructions for an actual selection. Runs the integrity check of the
+ * export first and fails closed: a file that does not pass gives no instructions,
+ * so a broken or edited file never reaches an item unnoticed.
+ */
+export function laadInstructies(markdown: string | null): Geladen {
+  if (markdown === null) return { ok: false, reden: 'Het exportbestand ontbreekt.' };
+  const findings = checkOptimalisatie(markdown);
+  if (findings.length > 0) return { ok: false, reden: `Het exportbestand klopt niet (${[...new Set(findings.map((f) => f.rule))].join(', ')}).` };
+  const hash = exportHash(markdown);
+  if (!hash) return { ok: false, reden: 'Het exportbestand heeft geen hash.' };
+  return { ok: true, instructies: parseExport(markdown), exportHash: hash };
+}
+
 const covers = (scope: string[] | 'alle', value: string) => scope === 'alle' || scope.includes(value);
 
 export type Context = { merk: string; kanaal: string; formaat: string };
@@ -65,53 +85,175 @@ export function formaatVan(vorm: string): string | null {
 
 // ---------------------------------------------------------------- Learning Gate
 
-const pointer = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._/:#-]{2,119}$/, 'een verwijzing zonder spaties, zoals issue:#123 of onderzoeker:2026-w50');
-const sentence = (min: number) => z.string().trim().min(min).max(400);
-
 export const STATUS_TOEPASSING = ['voorgenomen', 'toegepast', 'gecontroleerd'] as const;
+export type StatusToepassing = (typeof STATUS_TOEPASSING)[number];
 
-const toegepastSchema = z
-  .object({
-    /** Public id of the instruction (hash in the export). */
-    h: z.string().regex(/^[0-9a-f]{16}$/),
-    status: z.enum(STATUS_TOEPASSING),
-    /** Channels this entry covers; absent = every channel the item goes to. */
-    kanalen: z.array(z.string()).optional(),
-    /** What was done, concretely. Required unless the instruction is not applicable. */
-    hoe: sentence(25).optional(),
-    /** Where it shows in the item: paths such as `slides[2].kop`, `scenes[1]`, `onderschrift`. */
-    waar: z.array(z.string().min(1)).default([]),
-    /** Not applicable: the reason. Then `waar` stays empty. */
-    nvt: sentence(15).optional(),
-    /** Checked in the rendered item, by whom and when. Only with status `gecontroleerd`. */
-    gecontroleerd: z.object({ door: z.enum(['mens', 'render']), op: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }).optional(),
-  })
-  .strict()
-  .refine((t) => Boolean(t.nvt) || Boolean(t.hoe), { message: 'beschrijf wat er veranderde (hoe) of geef een reden (nvt)', path: ['hoe'] });
+export type Toegepast = {
+  /** Public id of the instruction (hash in the export). */
+  h: string;
+  status: StatusToepassing;
+  /** Channels this entry covers; absent = every channel the item goes to. */
+  kanalen?: string[];
+  /** What was done, concretely. Required unless the instruction is not applicable. */
+  hoe?: string;
+  /** Where it shows in the item: paths such as `slides[2].kop`, `scenes[1]`, `onderschrift`. */
+  waar: string[];
+  /** Not applicable: the reason. Then `waar` stays empty. */
+  nvt?: string;
+  /** Checked in the rendered item, by whom and when. Only with status `gecontroleerd`. */
+  gecontroleerd?: { door: 'mens' | 'render'; op: string };
+};
 
-export const leerpoortSchema = z
-  .object({
-    klantdoel: sentence(10),
-    zakelijkDoel: sentence(10),
-    functie4P: z.enum(['plan', 'pulse', 'push', 'peak']),
-    kernboodschap: sentence(5),
-    vervolgstap: sentence(3),
-    /** What is kept from earlier items, with where it came from; or why nothing can be kept. */
-    behouden: z.array(z.object({ wat: sentence(5), bron: pointer }).strict()).default([]),
-    geenBehoudenReden: sentence(10).optional(),
-    /** Operational feedback processed in this item: allowed without a new permanent rule. */
-    operationeel: z.array(z.object({ feedback: sentence(10), aanpassing: sentence(10), bron: pointer }).strict()).default([]),
-    /** Experimental knowledge: in plain words, never a released standard. */
-    hypothese: z.object({ tekst: sentence(15), toets: sentence(15) }).strict().nullable().default(null),
-    toegepast: z.array(toegepastSchema).default([]),
-    /** Checkable facts in the item: product data, counts, source facts, each with its source. */
-    feiten: z.array(z.object({ tekst: sentence(3), bron: pointer }).strict()).default([]),
-    /** Missing or conflicting knowledge, reported instead of left out. */
-    signalen: z.array(z.object({ soort: z.enum(['ontbreekt', 'tegenstrijdig']), tekst: sentence(10) }).strict()).default([]),
-    meting: z.object({ kpi: sentence(3), moment: sentence(3), labels: z.record(z.string(), z.string()).default({}) }).strict(),
-  })
-  .strict();
-export type Leerpoort = z.infer<typeof leerpoortSchema>;
+export type Leerpoort = {
+  klantdoel: string;
+  zakelijkDoel: string;
+  functie4P: 'plan' | 'pulse' | 'push' | 'peak';
+  kernboodschap: string;
+  vervolgstap: string;
+  /** What is kept from earlier items, with where it came from; or why nothing can be kept. */
+  behouden: { wat: string; bron: string }[];
+  geenBehoudenReden?: string;
+  /** Operational feedback processed in this item: allowed without a new permanent rule. */
+  operationeel: { feedback: string; aanpassing: string; bron: string }[];
+  /** Experimental knowledge: in plain words, never a released standard. */
+  hypothese: { tekst: string; toets: string } | null;
+  toegepast: Toegepast[];
+  /** Checkable facts in the item: product data, counts, source facts, each with its source. */
+  feiten: { tekst: string; bron: string }[];
+  /** Missing or conflicting knowledge, reported instead of left out. */
+  signalen: { soort: 'ontbreekt' | 'tegenstrijdig'; tekst: string }[];
+  meting: { kpi: string; moment: string; labels: Record<string, string> };
+  /** The selection the item was made with: `gelukt` with the hash of the export used, or `mislukt`. */
+  kennisselectie?: { status: 'gelukt' | 'mislukt'; exportHash?: string; op: string };
+};
+
+const POINTER = /^[A-Za-z0-9][A-Za-z0-9._/:#-]{2,119}$/;
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const isObj = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+/**
+ * Reads the `leerpoort` of an item. Strict on purpose: an unknown key (for
+ * example a new "standaard") is refused, so the gate cannot grow permanent
+ * rules. Hand-written instead of Zod so the check runs in a routine without
+ * installed packages.
+ */
+export function leesLeerpoort(value: unknown): { ok: true; data: Leerpoort } | { ok: false; issues: string[] } {
+  const issues: string[] = [];
+  const bad = (path: string, why: string) => issues.push(`${path}: ${why}`);
+  const text = (v: unknown, path: string, min: number, max = 400, optional = false): string | undefined => {
+    if (v === undefined && optional) return undefined;
+    if (typeof v !== 'string' || v.trim().length < min || v.trim().length > max) {
+      bad(path, `tekst van ${min} tot ${max} tekens verwacht`);
+      return undefined;
+    }
+    return v.trim();
+  };
+  const keys = (o: Record<string, unknown>, allowed: string[], path: string) => {
+    for (const k of Object.keys(o)) if (!allowed.includes(k)) bad(`${path}.${k}`, 'onbekend veld');
+  };
+  const arr = (v: unknown, path: string): unknown[] => {
+    if (v === undefined) return [];
+    if (!Array.isArray(v)) {
+      bad(path, 'lijst verwacht');
+      return [];
+    }
+    return v;
+  };
+  const pointer = (v: unknown, path: string) => {
+    if (typeof v !== 'string' || !POINTER.test(v)) bad(path, 'een verwijzing zonder spaties, zoals issue:#123 of onderzoeker:2026-w50');
+    return String(v);
+  };
+
+  if (!isObj(value)) return { ok: false, issues: ['leerpoort: object verwacht'] };
+  keys(value, ['klantdoel', 'zakelijkDoel', 'functie4P', 'kernboodschap', 'vervolgstap', 'behouden', 'geenBehoudenReden', 'operationeel', 'hypothese', 'toegepast', 'feiten', 'signalen', 'meting', 'kennisselectie'], 'leerpoort');
+  const klantdoel = text(value.klantdoel, 'klantdoel', 10);
+  const zakelijkDoel = text(value.zakelijkDoel, 'zakelijkDoel', 10);
+  const kernboodschap = text(value.kernboodschap, 'kernboodschap', 5);
+  const vervolgstap = text(value.vervolgstap, 'vervolgstap', 3);
+  const functie4P = value.functie4P;
+  if (!['plan', 'pulse', 'push', 'peak'].includes(String(functie4P))) bad('functie4P', 'plan, pulse, push of peak verwacht');
+  const geenBehoudenReden = text(value.geenBehoudenReden, 'geenBehoudenReden', 10, 400, true);
+
+  const behouden = arr(value.behouden, 'behouden').map((b, i) => {
+    const p = `behouden.${i}`;
+    if (!isObj(b)) return (bad(p, 'object verwacht'), { wat: '', bron: '' });
+    keys(b, ['wat', 'bron'], p);
+    return { wat: text(b.wat, `${p}.wat`, 5) ?? '', bron: pointer(b.bron, `${p}.bron`) };
+  });
+  const operationeel = arr(value.operationeel, 'operationeel').map((o, i) => {
+    const p = `operationeel.${i}`;
+    if (!isObj(o)) return (bad(p, 'object verwacht'), { feedback: '', aanpassing: '', bron: '' });
+    keys(o, ['feedback', 'aanpassing', 'bron'], p);
+    return { feedback: text(o.feedback, `${p}.feedback`, 10) ?? '', aanpassing: text(o.aanpassing, `${p}.aanpassing`, 10) ?? '', bron: pointer(o.bron, `${p}.bron`) };
+  });
+  let hypothese: Leerpoort['hypothese'] = null;
+  if (value.hypothese !== undefined && value.hypothese !== null) {
+    const h = value.hypothese;
+    if (!isObj(h)) bad('hypothese', 'object of null verwacht');
+    else {
+      keys(h, ['tekst', 'toets'], 'hypothese');
+      hypothese = { tekst: text(h.tekst, 'hypothese.tekst', 15) ?? '', toets: text(h.toets, 'hypothese.toets', 15) ?? '' };
+    }
+  }
+  const toegepast = arr(value.toegepast, 'toegepast').map((t, i): Toegepast => {
+    const p = `toegepast.${i}`;
+    const empty: Toegepast = { h: '', status: 'voorgenomen', waar: [] };
+    if (!isObj(t)) return (bad(p, 'object verwacht'), empty);
+    keys(t, ['h', 'status', 'kanalen', 'hoe', 'waar', 'nvt', 'gecontroleerd'], p);
+    const h = typeof t.h === 'string' && /^[0-9a-f]{16}$/.test(t.h) ? t.h : (bad(`${p}.h`, '16 hexadecimale tekens verwacht'), '');
+    const status = (STATUS_TOEPASSING as readonly string[]).includes(String(t.status)) ? (t.status as StatusToepassing) : (bad(`${p}.status`, 'voorgenomen, toegepast of gecontroleerd verwacht'), 'voorgenomen');
+    const waar = arr(t.waar, `${p}.waar`).filter((w): w is string => (typeof w === 'string' && w.length > 0) || (bad(`${p}.waar`, 'paden als tekst verwacht'), false));
+    const kanalen = t.kanalen === undefined ? undefined : arr(t.kanalen, `${p}.kanalen`).map(String);
+    const hoe = text(t.hoe, `${p}.hoe`, 25, 400, true);
+    const nvt = text(t.nvt, `${p}.nvt`, 15, 400, true);
+    if (!nvt && !hoe) bad(`${p}.hoe`, 'beschrijf wat er veranderde (hoe) of geef een reden (nvt)');
+    let gecontroleerd: Toegepast['gecontroleerd'];
+    if (t.gecontroleerd !== undefined) {
+      const g = t.gecontroleerd;
+      if (!isObj(g) || !['mens', 'render'].includes(String(g.door)) || !DAY.test(String(g.op))) bad(`${p}.gecontroleerd`, '{door: mens|render, op: JJJJ-MM-DD} verwacht');
+      else gecontroleerd = { door: g.door as 'mens' | 'render', op: String(g.op) };
+    }
+    return { h, status, ...(kanalen ? { kanalen } : {}), ...(hoe ? { hoe } : {}), waar, ...(nvt ? { nvt } : {}), ...(gecontroleerd ? { gecontroleerd } : {}) };
+  });
+  const feiten = arr(value.feiten, 'feiten').map((f, i) => {
+    const p = `feiten.${i}`;
+    if (!isObj(f)) return (bad(p, 'object verwacht'), { tekst: '', bron: '' });
+    keys(f, ['tekst', 'bron'], p);
+    return { tekst: text(f.tekst, `${p}.tekst`, 3) ?? '', bron: pointer(f.bron, `${p}.bron`) };
+  });
+  const signalen = arr(value.signalen, 'signalen').map((x, i): { soort: 'ontbreekt' | 'tegenstrijdig'; tekst: string } => {
+    const p = `signalen.${i}`;
+    if (!isObj(x)) return (bad(p, 'object verwacht'), { soort: 'ontbreekt', tekst: '' });
+    keys(x, ['soort', 'tekst'], p);
+    const soort = x.soort === 'ontbreekt' || x.soort === 'tegenstrijdig' ? x.soort : (bad(`${p}.soort`, 'ontbreekt of tegenstrijdig verwacht'), 'ontbreekt');
+    return { soort, tekst: text(x.tekst, `${p}.tekst`, 10) ?? '' };
+  });
+  let meting: Leerpoort['meting'] = { kpi: '', moment: '', labels: {} };
+  if (!isObj(value.meting)) bad('meting', 'object verwacht');
+  else {
+    keys(value.meting, ['kpi', 'moment', 'labels'], 'meting');
+    const labels: Record<string, string> = {};
+    if (value.meting.labels !== undefined) {
+      if (!isObj(value.meting.labels)) bad('meting.labels', 'object verwacht');
+      else for (const [k, v] of Object.entries(value.meting.labels)) {
+        if (typeof v === 'string') labels[k] = v;
+        else bad(`meting.labels.${k}`, 'tekst verwacht');
+      }
+    }
+    meting = { kpi: text(value.meting.kpi, 'meting.kpi', 3) ?? '', moment: text(value.meting.moment, 'meting.moment', 3) ?? '', labels };
+  }
+  let kennisselectie: Leerpoort['kennisselectie'];
+  if (value.kennisselectie !== undefined) {
+    const k = value.kennisselectie;
+    if (!isObj(k) || !['gelukt', 'mislukt'].includes(String(k.status)) || typeof k.op !== 'string' || !k.op || (k.exportHash !== undefined && !/^[0-9a-f]{64}$/.test(String(k.exportHash)))) bad('kennisselectie', '{status: gelukt|mislukt, exportHash?, op} verwacht');
+    else kennisselectie = { status: k.status as 'gelukt' | 'mislukt', ...(typeof k.exportHash === 'string' ? { exportHash: k.exportHash } : {}), op: k.op };
+  }
+  if (issues.length > 0) return { ok: false, issues };
+  return {
+    ok: true,
+    data: { klantdoel: klantdoel!, zakelijkDoel: zakelijkDoel!, functie4P: functie4P as Leerpoort['functie4P'], kernboodschap: kernboodschap!, vervolgstap: vervolgstap!, behouden, ...(geenBehoudenReden ? { geenBehoudenReden } : {}), operationeel, hypothese, toegepast, feiten, signalen, meting, ...(kennisselectie ? { kennisselectie } : {}) },
+  };
+}
 
 export type Finding = { level: 'P0' | 'P1'; rule: string; detail: string };
 
@@ -125,7 +267,25 @@ export type CheckOptions = {
   formaat: string;
   fase?: Fase;
   merk?: string;
+  /** A new item must have a Learning Gate (see `isNieuw`); an older item keeps it optional. */
+  nieuw?: boolean;
+  /** Hash of the export file the instructions were read from, to see whether the selection is current. */
+  exportHash?: string;
 };
+
+/** Minutes the owner's check may precede the last change of the item (the approval itself updates the item). */
+const CONTROLE_MARGE_MINUTEN = 5;
+
+/**
+ * Is the item new, so that the Learning Gate is required? `vanaf` is
+ * `leerpoortVerplichtVanaf` of the site configuration (null = not yet
+ * switched on by the owner). Compared on the creation date of the item.
+ */
+export function isNieuw(item: Record<string, unknown>, vanaf: string | null | undefined): boolean {
+  if (!vanaf || !DAY.test(vanaf)) return false;
+  const created = typeof item.aangemaakt === 'string' ? item.aangemaakt.slice(0, 10) : '';
+  return DAY.test(created) && created >= vanaf;
+}
 
 const ORDER: Record<(typeof STATUS_TOEPASSING)[number], number> = { voorgenomen: 0, toegepast: 1, gecontroleerd: 2 };
 
@@ -196,20 +356,37 @@ export function controleer(
   item: Record<string, unknown>,
   instructies: readonly Instructie[],
   opts: CheckOptions,
-): { geenLeerpoort: boolean; geselecteerd: { kanaal: string; h: string[] }[]; findings: Finding[] } {
+): { geenLeerpoort: boolean; verplicht: boolean; geselecteerd: { kanaal: string; h: string[] }[]; findings: Finding[]; blokkeert: boolean } {
   const merk = opts.merk ?? BRAND;
   const fase = opts.fase ?? 'concept';
+  const nieuw = opts.nieuw === true;
   const perKanaal = opts.kanalen.map((kanaal) => ({ kanaal, sel: selecteer(instructies, { merk, kanaal, formaat: opts.formaat }) }));
   const geselecteerd = perKanaal.map((p) => ({ kanaal: p.kanaal, h: p.sel.map((i) => i.h) }));
-  if (item.leerpoort === undefined || item.leerpoort === null) return { geenLeerpoort: true, geselecteerd, findings: [] };
+  const result = (findings: Finding[], geenLeerpoort: boolean) => ({ geenLeerpoort, verplicht: nieuw, geselecteerd, findings, blokkeert: blocking(findings).length > 0 });
+  // A new item that is already past the concept stage needs the gate as a hard condition; at concept it is a reminder.
+  const strict: Finding['level'] = fase === 'concept' ? 'P1' : 'P0';
 
-  const parsed = leerpoortSchema.safeParse(item.leerpoort);
-  if (!parsed.success) {
-    return { geenLeerpoort: false, geselecteerd, findings: parsed.error.issues.map((i) => ({ level: 'P0' as const, rule: 'leerpoort-ongeldig', detail: `${i.path.join('.') || 'leerpoort'}: ${i.message}` })) };
+  if (item.leerpoort === undefined || item.leerpoort === null) {
+    return result(nieuw ? [{ level: strict, rule: 'leerpoort-verplicht', detail: 'Een nieuwe uiting heeft een Learning Gate nodig; zonder gaat ze niet door.' }] : [], true);
+  }
+
+  const parsed = leesLeerpoort(item.leerpoort);
+  if (!parsed.ok) {
+    return result(parsed.issues.map((i) => ({ level: 'P0' as const, rule: 'leerpoort-ongeldig', detail: i })), false);
   }
   const gate = parsed.data;
   const findings: Finding[] = [];
   const add = (level: Finding['level'], rule: string, detail: string) => findings.push({ level, rule, detail });
+
+  // The knowledge selection must be on record, succeeded, and made with the current export.
+  const sel0 = gate.kennisselectie;
+  if (!sel0) {
+    if (nieuw) add(strict, 'kennisselectie-ontbreekt', 'Er is niet vastgelegd dat de kennis is geselecteerd; draai `selecteer` en zet het resultaat in `kennisselectie`.');
+  } else if (sel0.status === 'mislukt') {
+    add(nieuw ? 'P0' : 'P1', 'kennisselectie-mislukt', 'De kennisselectie is mislukt; los dat op voor deze uiting door kan.');
+  } else if (opts.exportHash && sel0.exportHash !== opts.exportHash) {
+    add(nieuw ? strict : 'P1', 'export-gewijzigd', 'Het exportbestand is veranderd sinds de selectie; selecteer opnieuw.');
+  }
   const known = new Set(instructies.map((i) => i.h));
 
   if (gate.behouden.length === 0 && !gate.geenBehoudenReden) add('P1', 'behouden-ontbreekt', 'Geef op wat uit eerdere uitingen behouden blijft, of waarom dat nog niet kan.');
@@ -233,6 +410,17 @@ export function controleer(
   const nvtCount = gate.toegepast.filter((t) => t.nvt).length;
   if (selectedCount >= 3 && nvtCount * 2 > selectedCount) add('P1', 'veel-nvt', `${nvtCount} van ${selectedCount} instructies als niet van toepassing gemarkeerd; controleer dat.`);
 
+  // The owner's check of the rendered item, written on the item at approval (`leerpoortControle`).
+  let controleOk = false;
+  const ctl = item.leerpoortControle;
+  if (isObj(ctl) && ['mens', 'render'].includes(String(ctl.door)) && typeof ctl.op === 'string' && !Number.isNaN(Date.parse(ctl.op))) {
+    const changed = typeof item.bijgewerkt === 'string' ? Date.parse(item.bijgewerkt) : NaN;
+    if (!Number.isNaN(changed) && changed > Date.parse(ctl.op) + CONTROLE_MARGE_MINUTEN * 60_000) {
+      add(fase === 'publicatie' ? 'P0' : 'P1', 'controle-verouderd', 'De uiting is na de controle nog gewijzigd; controleer de gerenderde uiting opnieuw.');
+    } else controleOk = true;
+  }
+  if (nieuw && fase === 'publicatie' && !controleOk) add('P0', 'uiting-niet-gecontroleerd', 'De gerenderde uiting is nog niet gecontroleerd; dat legt de eigenaar vast bij het goedkeuren.');
+
   // Coverage per channel: every instruction that applies is applied, or not applicable with a reason.
   const need = fase === 'concept' ? 0 : fase === 'goedkeuring' ? 1 : 2;
   for (const { kanaal, sel } of perKanaal) {
@@ -246,7 +434,8 @@ export function controleer(
         add(fase === 'concept' ? 'P1' : 'P0', 'instructie-niet-verwerkt', `Instructie ${i.h} geldt voor ${kanaal} en staat niet in de Learning Gate.`);
         continue;
       }
-      if (!entry.nvt && ORDER[entry.status] < need) {
+      const status: StatusToepassing = entry.gecontroleerd || controleOk ? 'gecontroleerd' : entry.status;
+      if (!entry.nvt && ORDER[status] < need) {
         add('P0', fase === 'goedkeuring' ? 'nog-niet-toegepast' : 'nog-niet-gecontroleerd', `Instructie ${i.h} voor ${kanaal}: status ${entry.status}, nodig is ${need === 1 ? 'toegepast' : 'gecontroleerd'}.`);
       }
     }
@@ -271,7 +460,7 @@ export function controleer(
   // Knowledge that conflicts waits for the owner.
   if (gate.signalen.some((s) => s.soort === 'tegenstrijdig') && fase !== 'concept') add('P0', 'tegenstrijdige-kennis', 'Er is tegenstrijdige kennis gemeld; de eigenaar beslist voor goedkeuring.');
 
-  return { geenLeerpoort: false, geselecteerd, findings };
+  return result(findings, false);
 }
 
 /** Findings that block the step the item is in. */

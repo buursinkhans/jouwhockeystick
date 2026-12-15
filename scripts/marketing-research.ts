@@ -24,7 +24,6 @@ import { kpis, weekComparison, type WeekNumbers } from '../src/marketing/kpi';
 import { lessons, type Result } from '../src/marketing/learning';
 import { rankIdeas, type IdeaFacts } from '../src/marketing/research';
 import { buildIssueBody, parseTicks } from '../src/marketing/voorstellenIssue';
-import { controleer as controleerToepassing, parseExport, selecteer, type Fase } from '../src/marketing/toepassing';
 import { plannerHints } from '../src/market/socialSignals';
 
 const [cmd, a, b, c] = process.argv.slice(2);
@@ -56,18 +55,6 @@ try {
   } else if (cmd === 'lessen') {
     if (!day.test(b ?? '')) throw new Error('Gebruik: lessen <resultaten.json> <JJJJ-MM-DD>');
     console.log(JSON.stringify(lessons(json(a) as Result[], b!), null, 2));
-  } else if (cmd === 'selecteer') {
-    // Released optimization instructions per channel for one format: `selecteer <kanalen,komma> <formaat>`.
-    if (!a || !b) throw new Error('Gebruik: selecteer <kanalen, gescheiden door komma> <formaat>');
-    const instructies = parseExport(readFileSync('docs/marketing/optimalisatie.md', 'utf8'));
-    const perKanaal = a.split(',').map((kanaal) => ({ kanaal, instructies: selecteer(instructies, { merk: 'jouwhockeystick', kanaal, formaat: b }) }));
-    console.log(JSON.stringify({ formaat: b, perKanaal, ontbreekt: perKanaal.filter((p) => p.instructies.length === 0).map((p) => p.kanaal) }, null, 2));
-  } else if (cmd === 'toepassing') {
-    // Checks the Learning Gate of an item: `toepassing <item.json> <kanalen,komma> <formaat> [concept|goedkeuring|publicatie]`.
-    const fase = process.argv[6] ?? 'concept';
-    if (!a || !b || !c || !['concept', 'goedkeuring', 'publicatie'].includes(fase)) throw new Error('Gebruik: toepassing <item.json> <kanalen, gescheiden door komma> <formaat> [concept|goedkeuring|publicatie]');
-    const instructies = parseExport(readFileSync('docs/marketing/optimalisatie.md', 'utf8'));
-    console.log(JSON.stringify(controleerToepassing(json(a) as Record<string, unknown>, instructies, { kanalen: b.split(','), formaat: c, fase: fase as Fase }), null, 2));
   } else if (cmd === 'paar') {
     const p = json(a) as { vraag: Parameters<typeof pairProblem>[0]; a: Parameters<typeof pairProblem>[1]; b: Parameters<typeof pairProblem>[2] };
     const problem = pairProblem(p.vraag, p.a, p.b);
