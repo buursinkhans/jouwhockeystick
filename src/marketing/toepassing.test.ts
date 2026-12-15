@@ -203,7 +203,7 @@ describe('new items versus older items', () => {
   });
 
   it('never lets a missing or failed knowledge selection pass for a new item', () => {
-    const noSel = { ...item, leerpoort: (({ kennisselectie, ...rest }) => rest)(gate()) };
+    const noSel = { ...item, leerpoort: Object.fromEntries(Object.entries(gate()).filter(([k]) => k !== 'kennisselectie')) };
     expect(r(noSel, 'goedkeuring').findings.map((f) => f.rule)).toContain('kennisselectie-ontbreekt');
     expect(r(noSel, 'goedkeuring').blokkeert).toBe(true);
     const failed = { ...item, leerpoort: gate({ kennisselectie: { status: 'mislukt', op: '2026-12-20T09:01:00Z' } }) };
