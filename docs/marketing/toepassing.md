@@ -14,7 +14,7 @@ Er is geen apart geheugen: operationeel en experimenteel staan op het Studio-ite
 
 ## Selectie
 
-`npm run --silent marketing:research -- selecteer <kanalen, komma> <formaat>` geeft per kanaal de instructies die gelden voor dit merk, kanaal en formaat (de scope-tag in het bestand). Een kanaal zonder instructies staat onder `ontbreekt`: dat is een signaal, geen stilte. Een uiting op meerdere kanalen krijgt de instructies van elk kanaal; elke combinatie moet gedekt zijn. Formaat: beeld (beeld, carrousel), video (reel, short, video), artikel.
+`npm run --silent kennis -- selecteer <kanalen, komma> <formaat>` geeft per kanaal de instructies die gelden voor dit merk, kanaal en formaat (de scope-tag in het bestand). Een kanaal zonder instructies staat onder `ontbreekt`: dat is een signaal, geen stilte. Het commando draait eerst dezelfde integriteitscontrole als de Kwaliteitscontrole op het exportbestand (opbouw, hashes, scope-tags) en stopt met exit 4 als die niet slaagt: een kapot of bewerkt bestand levert nooit instructies. De uitvoer bevat `kennisselectie` met de hash van het gebruikte bestand; dat komt in `leerpoort.kennisselectie` van het item. Het commando heeft geen geïnstalleerde pakketten nodig (zoals `marketing:budget`). Een uiting op meerdere kanalen krijgt de instructies van elk kanaal; elke combinatie moet gedekt zijn. Formaat: beeld (beeld, carrousel), video (reel, short, video), artikel.
 
 ## Learning Gate (veld `leerpoort` op het Studio-item)
 
@@ -34,7 +34,7 @@ Het proces vraagt per stap: concept mag `voorgenomen` zijn, **goedkeuring** vraa
 
 ## Wat de controle bewijst en wat niet
 
-`npm run --silent marketing:research -- toepassing <item.json> <kanalen> <formaat> [concept|goedkeuring|publicatie]` toetst:
+`npm run --silent kennis -- toepassing <item.json> <kanalen> <formaat> [concept|goedkeuring|publicatie]` (exit 3 als iets de stap blokkeert) toetst:
 - elke geldende instructie is per kanaal gedekt (toegepast of niet van toepassing met reden); een onbekend id wordt geweigerd;
 - elke verwijzing in `waar` bestaat en bevat tekst;
 - tegen afvinken: dezelfde toelichting bij meerdere instructies, de instructietekst als toelichting, en veel `nvt`;
@@ -42,7 +42,15 @@ Het proces vraagt per stap: concept mag `voorgenomen` zijn, **goedkeuring** vraa
 - getallen in de uiting staan bij `feiten` met bron (productdata, aantallen en bronfeiten mogen); een gemeten resultaat dat niet voor deze uiting is gemeten, is een prestatieclaim en geblokkeerd;
 - gemelde tegenstrijdige kennis wacht op de eigenaar.
 
-Een veldverwijzing bewijst dat de instructie is verwerkt, niet dat ze goed is verwerkt. Creatieve kwaliteit blijft het oordeel van de eigenaar bij goedkeuring. Een uiting zonder `leerpoort` wordt niet geblokkeerd.
+Een veldverwijzing bewijst dat de instructie is verwerkt, niet dat ze goed is verwerkt. Creatieve kwaliteit blijft het oordeel van de eigenaar bij goedkeuring. 
+
+## Bestaande en nieuwe uitingen
+
+- **Bestaand** (aangemaakt vóór `leerpoortVerplichtVanaf`): de Learning Gate blijft optioneel. Zonder gate geen bevinding en geen blokkade; met een gate wordt hij wel getoetst.
+- **Nieuw** (aangemaakt op of na die datum): de gate is verplicht. Bij het concept is een ontbrekende gate een herinnering (P1); bij goedkeuring en publicatie blokkeert ze (P0). Hetzelfde geldt voor een ontbrekende of mislukte `kennisselectie` en een exportbestand dat na de selectie is gewijzigd.
+- `leerpoortVerplichtVanaf` staat in `marketing/sites/jouwhockeystick.json` en is nu `null`: er is dus nog niets verplicht. Alleen de eigenaar zet daar een datum; dat is de live-activering.
+- Bij publicatie vraagt een nieuwe uiting bovendien een controle van de gerenderde uiting: `leerpoortControle {door, op}` op het item, door de eigenaar bij het goedkeuren in de Studio. Is het item daarna gewijzigd (meer dan 5 minuten na de controle), dan vervalt de controle (`controle-verouderd`).
+- De Publiceerder draait de controle met fase `publicatie` en plant een nieuwe uiting die blokkeert niet in (zie `publiceerder.md`).
 
 ## Grenzen
 

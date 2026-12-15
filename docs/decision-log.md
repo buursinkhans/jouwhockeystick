@@ -1131,3 +1131,11 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Grenzen.** De controle bewijst dekking per kanaal, een bestaande verwijzing en een paar mechanische regels, niet de creatieve kwaliteit. Controleerbare productdata, aantallen en bronfeiten mogen in een uiting met bron; verzonnen getallen en prestatieclaims niet. Uitingen zonder Learning Gate worden niet geblokkeerd. Geen routine of opdracht is in deze PR gewijzigd en geen routine gebruikt de code.
 
 **Betrokken bestanden:** `src/marketing/toepassing.ts` (+ test), `scripts/marketing-research.ts`, `docs/marketing/toepassing.md`, `docs/marketing/README.md`.
+
+## 2026-12-15: Learning Gate verplicht voor nieuwe uitingen, optioneel voor bestaande (aanscherping PR A)
+
+**Besluit (eigenaar, 2026-12-15).** Bestaande uitingen houden de Learning Gate optioneel; nieuwe uitingen (aangemaakt op of na `leerpoortVerplichtVanaf` in `marketing/sites/jouwhockeystick.json`, nu `null` en dus nog uit) hebben hem nodig. Een ontbrekende gate, een ontbrekende of mislukte kennisselectie of een gewijzigd exportbestand blokkeert een nieuwe uiting vanaf goedkeuring. De commando's `selecteer` en `toepassing` zitten in `npm run kennis` (geen geïnstalleerde pakketten nodig), draaien eerst de integriteitscontrole van het exportbestand en falen gesloten (exit 4). De Learning Gate wordt zonder Zod gelezen, zodat dit in een routine zonder installatie werkt.
+
+**Grenzen.** Het datumveld zet alleen de eigenaar; tot dan blokkeert niets. De controle van de gerenderde uiting (`leerpoortControle`) komt van de eigenaar bij goedkeuren in de Studio; dat vraagt een aanpassing van de Studio-pagina die alleen na zijn akkoord live gaat (PR C).
+
+**Betrokken bestanden:** `src/marketing/toepassing.ts`, `scripts/kennis.ts`, `src/marketing/siteConfigSchema.ts`, `marketing/sites/jouwhockeystick.json`, `package.json`, `docs/marketing/toepassing.md`.
