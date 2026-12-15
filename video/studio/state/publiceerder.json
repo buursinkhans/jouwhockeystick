@@ -1213,7 +1213,7 @@
           "behoud": "4079085379490825931"
         }
       },
-      "fout": "Dubbel in Metricool gevonden (reels, shorts, tiktok, youtube: elk drie posts); controleer en verwijder er één per kanaal. Facebook-post 468191126 wordt gepubliceerd."
+      "fout": "Dubbel in Metricool gevonden (reels, tiktok en youtube: elk 3 posts); controleer en verwijder er één per kanaal. Shorts wijkt af van het studio-item (tekst)."
     },
     "videos/20261218-zaal-10-cm": {
       "render": {
@@ -1455,13 +1455,13 @@
       "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen. Extra Facebook-post 468191185 verwijderen."
     }
   },
-  "laatsteRun": "2026-12-15T03:09:11Z",
+  "laatsteRun": "2026-12-15T04:12:00Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 55,
     "grens": 100
   },
-  "wijziging": "c35687d7-0574-468e-a8bc-3298b28046ac",
+  "wijziging": "0987dc73-206d-46bc-a1bc-9e3f1c0a0a20",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2440,7 +2440,7 @@
   "slot": {
     "houder": "run-4bglwx47",
     "sinds": "2026-12-15T04:07:56.619Z",
-    "tot": "2026-12-15T04:37:56.619Z"
+    "tot": "2026-12-15T04:41:09.524Z"
   },
   "geweigerd": null,
   "verwerkt": [
@@ -2461,6 +2461,7 @@
     "55c3e555-11a8-492e-a9f6-66778c861da9",
     "a8a0874e-7d35-49c7-b45a-80ee5971889a",
     "a8125d6d-9347-4ab9-9b15-92e915150317",
-    "c35687d7-0574-468e-a8bc-3298b28046ac"
+    "c35687d7-0574-468e-a8bc-3298b28046ac",
+    "0987dc73-206d-46bc-a1bc-9e3f1c0a0a20"
   ]
 }
