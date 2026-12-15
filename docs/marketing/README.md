@@ -2,7 +2,7 @@
 
 De marketingmachine van jouwhockeystick.nl: wat er al is, wat getest is, hoe de onderdelen samenwerken en wat nog moet gebeuren. Doel: groei in organisch verkeer, zichtbaarheid in AI-zoekmachines en relevant bereik op social media, met hooguit 15 tot 20 minuten regie van de eigenaar per week. Dat laatste is een ontwerpdoel, geen belofte.
 
-Uitgangspunten: bestaande systemen eerst, geen tweede planner of database, niets publiceren zonder goedkeuring, en alleen bouwen op toegang die bewezen is. De merkstem en de redactiecontrole staan in [merkstem.md](merkstem.md), de eerste pilot in [pilot-zaalhockey.md](pilot-zaalhockey.md). Door de eigenaar vrijgegeven optimalisatie-instructies uit de privérepo `marketing-motor` staan in [optimalisatie.md](optimalisatie.md) (gegenereerd, nu leeg; geen routine gebruikt het bestand al).
+Uitgangspunten: bestaande systemen eerst, geen tweede planner of database, niets publiceren zonder goedkeuring, en alleen bouwen op toegang die bewezen is. De merkstem en de redactiecontrole staan in [merkstem.md](merkstem.md), de eerste pilot in [pilot-zaalhockey.md](pilot-zaalhockey.md). Door de eigenaar vrijgegeven optimalisatie-instructies uit de privérepo `marketing-motor` staan in [optimalisatie.md](optimalisatie.md) (gegenereerd, nu vier instructies; geen routine gebruikt het bestand al).
 
 ## 1. Inventarisatie (stand 2026-11-09)
 
