@@ -7,6 +7,9 @@
  *
  * - the file has the fixed shape and nothing else (no free prose);
  * - the count, the hash per line and the hash of the whole file match;
+ * - every instruction starts with its scope tag `[brand | channels | formats]`,
+ *   so it can only be used where it applies; only this brand and "all brands"
+ *   belong in this public repository, never the scope of another concept;
  * - no private item id, no key, no personal data, no result figure.
  *
  * Findings carry a rule and a line number, never the text. The rules are an
@@ -33,6 +36,32 @@ const UNITS = new Set([
   'video', "video's", 'reel', 'reels', 'story', 'stories', 'zin', 'zinnen', 'alinea', "alinea's",
 ]);
 
+/** Scope vocabulary of the exported tag (marketing-motor, src/kennis/schema.ts, scopeLabel). */
+const BRANDS_HERE = new Set(['alle merken', 'jouwhockeystick']);
+const BRANDS_OTHER = new Set(['heldernalaten', 'stopmetopnieuwbeginnen']);
+const CHANNELS = new Set(['instagram', 'facebook', 'tiktok', 'youtube', 'pinterest', 'website']);
+const FORMATS = new Set(['video', 'beeld', 'artikel', 'tekst']);
+const SCOPE = /^\[([^\]|]+) \| ([^\]|]+) \| ([^\]|]+)\] (\S.*)$/;
+
+/** `all` alone, or a list of different known values: never `all` combined with others. */
+function validList(list: string, all: string, known: Set<string>): boolean {
+  if (list === all) return true;
+  const parts = list.split(', ');
+  return parts.every((p) => known.has(p)) && new Set(parts).size === parts.length;
+}
+
+/** The scope problem of a line, or null when the tag is complete and valid for this repository. */
+function scopeProblem(text: string): string | null {
+  const m = SCOPE.exec(text);
+  if (!m) return 'scope-ontbreekt';
+  const [, brand = '', channels = '', formats = ''] = m;
+  if (BRANDS_OTHER.has(brand)) return 'scope-ander-merk';
+  if (!BRANDS_HERE.has(brand) || !validList(channels, 'alle kanalen', CHANNELS) || !validList(formats, 'alle formaten', FORMATS)) {
+    return 'scope-ongeldig';
+  }
+  return null;
+}
+
 const PATTERNS: { rule: string; re: RegExp }[] = [
   { rule: 'sleutel', re: /gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}|sk-ant-[A-Za-z0-9_-]{20,}|nfp_[A-Za-z0-9]{30,}|phx_[A-Za-z0-9]{30,}|(EAA|IGAA)[A-Za-z0-9_-]{60,}|AIza[0-9A-Za-z_-]{35}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----/ },
   { rule: 'persoon-email', re: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/ },
@@ -45,7 +74,11 @@ const PATTERNS: { rule: string; re: RegExp }[] = [
 ];
 
 function hasLooseNumber(text: string): boolean {
-  const cleaned = text.replace(/\b\d{4}-\d{2}-\d{2}\b/g, ' ').replace(/\bweek\s+\d{1,2}\b/gi, ' ');
+  // The 4P rhythm of the method is a named term with a digit, no result.
+  const cleaned = text
+    .replace(/\b\d{4}-\d{2}-\d{2}\b/g, ' ')
+    .replace(/\bweek\s+\d{1,2}\b/gi, ' ')
+    .replace(/\b4P(?![\p{L}\d])/gu, ' ');
   for (const m of cleaned.matchAll(/\d[\d.,]*(?:\s*(?:-|–|tot|of)\s*\d[\d.,]*)?\s*([\p{L}']+)?/gu)) {
     if (!UNITS.has((m[1] ?? '').toLowerCase())) return true;
   }
@@ -84,6 +117,8 @@ export function checkOptimalisatie(file: string): OptimalisatieFinding[] {
     }
     bullets += 1;
     if (sha256(bullet[1] ?? '').slice(0, 16) !== bullet[2]) add('hash-van-regel-klopt-niet', i + 1);
+    const problem = scopeProblem(bullet[1] ?? '');
+    if (problem) add(problem, i + 1);
     if (hasLooseNumber(bullet[1] ?? '')) add('getal-zonder-toegestane-eenheid', i + 1);
     for (const { rule, re } of PATTERNS) if (re.test(bullet[1] ?? '')) add(rule, i + 1);
   }

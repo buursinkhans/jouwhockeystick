@@ -1076,6 +1076,16 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 
 **Betrokken bestanden:** `docs/marketing/optimalisatie.md`, `src/marketing/optimalisatie.ts` (+ test), `docs/beveiliging.md`, `docs/marketing/README.md`.
 
+## 2026-12-14: Scope-tag verplicht in de openbare controle van de optimalisatie-instructies
+
+**Aanleiding.** Een instructie mag alleen gebruikt worden voor het merk, kanaal en formaat waarvoor ze is vrijgegeven. De export uit `marketing-motor` zet daarom die scope vooraan elke regel. De openbare controle eiste dat nog niet.
+
+**Besluit (eigenaar, 2026-12-14).** `src/marketing/optimalisatie.test.ts` en `src/marketing/optimalisatie.ts` eisen voor elke regel een geldige tag `[merk | kanalen | formaten]`. Een ontbrekende of ongeldige tag, `alle` gecombineerd met een genoemde waarde, een dubbele waarde en de scope van een ander concept (Helder Nalaten, het boek) falen; die laatste hoort niet in deze openbare repo. De term "4P" mag in de tekst staan. Het bestand zelf blijft nu leeg: de vier goedgekeurde regels komen in een aparte PR nadat de eigenaar de vrijgave-PR in `marketing-motor` heeft gemerged.
+
+**Grenzen.** Een extra laag en geen garantie. Geen routine of prompt is gewijzigd en geen routine gebruikt het bestand.
+
+**Betrokken bestanden:** `src/marketing/optimalisatie.ts` (+ test), `docs/beveiliging.md`.
+
 ## 2026-12-14: Publiceerder: structureel geen dubbele posts meer (voorstel, wacht op akkoord eigenaar)
 
 **Aanleiding.** Op 6 december liepen minstens drie Publiceerder-runs tegelijk (zes goedkeuringen binnen 90 seconden). De beveiliging was een momentopname ("bestaat al" in Metricool) en een "bezig"-markering die pas na de patch-workflow (tot 3 minuten) zichtbaar is. Een run schreef het hele itemrecord terug, waarbij de laatste schrijfactie won. Het eigen maandmaximum (100) telde alleen posts met een uuid en liep achter.
@@ -1123,3 +1133,11 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Grenzen.** Een echte nul uit een oud rapport is niet te onderscheiden van een ontbrekend cijfer en blijft daarom buiten de vergelijking. Lessen blijven signalen.
 
 **Betrokken bestanden:** `src/marketing/kpi.ts`, `src/marketing/learning.ts`, `scripts/marketing-research.ts`, `docs/marketing/weekrapport.md`, `docs/marketing/onderzoeker.md` (+ tests).
+
+## 2026-12-14: Vier vrijgegeven optimalisatie-instructies overgenomen
+
+**Besluit (eigenaar, 2026-12-14).** De eigenaar heeft in `marketing-motor` (PR 5) vier instructies vrijgegeven door te mergen. `docs/marketing/optimalisatie.md` bevat nu die vier regels, byte voor byte de gegenereerde export (hash van het bestand `4d307c46...ecf01` in de voettekst). De openbare controle (`src/marketing/optimalisatie.test.ts`) keurt opbouw, hashes en scope-tags goed.
+
+**Grenzen.** Geen routine of prompt is gewijzigd en geen routine gebruikt het bestand al. Het bestand wijzigen kan alleen via een nieuwe export uit `marketing-motor`.
+
+**Betrokken bestanden:** `docs/marketing/optimalisatie.md`, `docs/marketing/README.md`.

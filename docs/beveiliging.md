@@ -40,7 +40,7 @@ De branch `social-state` is openbaar. Daarom staat daar geen leesbaar dagcijfer 
 
 ### Vrijgegeven optimalisatie-instructies
 
-Vertrouwelijke marketingkennis staat in de privérepo `marketing-motor` en komt niet in issues, PR's, logs of `social-state`. Alleen instructies die de eigenaar vrijgaf staan in `docs/marketing/optimalisatie.md`, een gegenereerd bestand dat de eigenaar eerst in de privérepo goedkeurt. `src/marketing/optimalisatie.test.ts` controleert in de Kwaliteitscontrole de vaste opbouw, de hashes en het ontbreken van privé-id's, sleutels, persoonsgegevens en resultaatcijfers. Dat is een extra laag en geen garantie; de goedkeuring van de exacte tekst blijft de poort. Zie het besluit van 2026-12-14 in de decision log.
+Vertrouwelijke marketingkennis staat in de privérepo `marketing-motor` en komt niet in issues, PR's, logs of `social-state`. Alleen instructies die de eigenaar vrijgaf staan in `docs/marketing/optimalisatie.md`, een gegenereerd bestand dat de eigenaar eerst in de privérepo goedkeurt. `src/marketing/optimalisatie.test.ts` controleert in de Kwaliteitscontrole de vaste opbouw, de hashes, het ontbreken van privé-id's, sleutels, persoonsgegevens en resultaatcijfers, en dat elke instructie haar scope-tag `[merk | kanalen | formaten]` draagt (alleen dit merk of alle merken; de scope van een ander concept hoort hier niet). Dat is een extra laag en geen garantie; de goedkeuring van de exacte tekst blijft de poort. Zie het besluit van 2026-12-14 in de decision log.
 
 ### Geschiedenis van social-state opschonen
 
