@@ -1213,7 +1213,7 @@
           "behoud": "4079085379490825931"
         }
       },
-      "fout": "Dubbel in Metricool gevonden (4 kanalen, elk 3 posts); controleer en verwijder er één per kanaal."
+      "fout": "Dubbel in Metricool gevonden (8 extra posts op 4 kanalen); controleer en verwijder er één per kanaal."
     },
     "videos/20261218-zaal-10-cm": {
       "render": {
@@ -1265,7 +1265,7 @@
         "gestart": "2026-12-06T15:27:05Z",
         "klaar": "2026-12-06T15:40:42Z"
       },
-      "fout": "Insta 17 dec.: een concept en een live post met dezelfde tekst; zet het concept niet aan, verwijder er één in Metricool. Pinterest: tekst wijkt af van het studio-item.",
+      "fout": "Insta: de post staat als concept in Metricool en gaat niet vanzelf online; zet hem zelf aan of trek de goedkeuring in en keur opnieuw goed. Pinterest: vorige controle vond een tekstafwijking.",
       "media": {
         "slides": [
           {
@@ -1455,13 +1455,13 @@
       "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen."
     }
   },
-  "laatsteRun": "2026-12-16T04:09:01Z",
+  "laatsteRun": "2026-12-16T05:11:00.862Z",
   "tegoed": {
     "maand": "2026-12",
-    "gebruikt": 56,
+    "gebruikt": 54,
     "grens": 100
   },
-  "wijziging": "be56391e-ca1f-4ad6-a5dc-ed0978bce4d4",
+  "wijziging": "e7ea81dc-ea0a-43e7-8cd2-5c1d19084a1c",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2440,11 +2440,10 @@
   "slot": {
     "houder": "run-6pk4kpjx",
     "sinds": "2026-12-16T05:08:10.799Z",
-    "tot": "2026-12-16T05:38:10.799Z"
+    "tot": "2026-12-16T05:41:21.843Z"
   },
   "geweigerd": null,
   "verwerkt": [
-    "226c5ce1-fe3d-400d-a50c-b3145bf8efd2",
     "5c602f35-40ee-4394-9eb8-efb2de450ed1",
     "857a6658-9069-4fb2-a39f-ec2bd5c6d664",
     "e569ac21-edf0-4354-962f-2e20fa3c4415",
@@ -2483,6 +2482,7 @@
     "91f568fa-a3e8-4ca4-b4a1-7b6420f5d262",
     "e044db76-bc9a-45ef-a2d4-b8c8f6c04ba3",
     "460a9fcb-61b4-4758-ab03-18698d953843",
-    "be56391e-ca1f-4ad6-a5dc-ed0978bce4d4"
+    "be56391e-ca1f-4ad6-a5dc-ed0978bce4d4",
+    "e7ea81dc-ea0a-43e7-8cd2-5c1d19084a1c"
   ]
 }
