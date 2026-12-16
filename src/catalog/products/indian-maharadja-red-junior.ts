@@ -14,6 +14,8 @@ export const indianMaharadjaRedJunior: Product = {
   dataStatus: 'verified',
   bolProductUrl:
     'https://www.bol.com/nl/nl/p/the-indian-maharadja-red-jr-hockeystick/9300000112645904/',
+  passaSportsProductUrl:
+    'https://www.passasports.nl/indian-maharadja-red-junior-10221065',
   imageAlt: 'The Indian Maharadja Red Jr Kinder Veldhockeystick hockeystick',
   imageUrl: 'https://media.s-bol.com/JjGmlKA4YKvK/R6kRP4z/539x840.jpg',
   imageSourceUrl: SOURCE,
