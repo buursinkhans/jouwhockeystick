@@ -2442,7 +2442,10 @@
     "sinds": "2026-12-16T14:08:16.570Z",
     "tot": "2026-12-16T14:38:16.570Z"
   },
-  "geweigerd": null,
+  "geweigerd": {
+    "id": "9a2b8beb-a473-4817-8d71-313d9a59528c",
+    "reden": "Een wijziging van de stand vraagt een houder van het slot."
+  },
   "verwerkt": [
     "aab7cda1-84a3-482d-a592-eb61283cc201",
     "679dede6-68d4-44b4-8121-207943485880",
