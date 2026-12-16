@@ -1455,13 +1455,13 @@
       "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen."
     }
   },
-  "laatsteRun": "2026-12-16T00:09:47Z",
+  "laatsteRun": "2026-12-16T01:11:02Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 54,
     "grens": 100
   },
-  "wijziging": "a2283e13-f97f-4b83-9693-a6586e689010",
+  "wijziging": "a35275f7-3237-4965-b1db-f90675063f79",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2440,11 +2440,10 @@
   "slot": {
     "houder": "run-wg7a0iw8",
     "sinds": "2026-12-16T01:10:54.140Z",
-    "tot": "2026-12-16T01:40:54.140Z"
+    "tot": "2026-12-16T01:41:20.410Z"
   },
   "geweigerd": null,
   "verwerkt": [
-    "20853e94-61cf-4dd9-b96d-ef5fdb77d57c",
     "7d6701ed-2d69-4243-bef7-ecca551b1f72",
     "1a70b1b6-c15a-48df-90f3-ce9cb3ec50ad",
     "aa451011-e113-4245-81dd-254788f3db1c",
@@ -2483,6 +2482,7 @@
     "99ecbe5e-2b0f-4947-a16d-4ea97e76411c",
     "210111e5-7d71-404d-889b-d4c7d2a774a2",
     "f077dd82-6738-434e-acdc-e836a92ab56e",
-    "a2283e13-f97f-4b83-9693-a6586e689010"
+    "a2283e13-f97f-4b83-9693-a6586e689010",
+    "a35275f7-3237-4965-b1db-f90675063f79"
   ]
 }
