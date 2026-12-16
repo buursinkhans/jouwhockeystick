@@ -1455,13 +1455,13 @@
       "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen."
     }
   },
-  "laatsteRun": "2026-12-16T14:09:44Z",
+  "laatsteRun": "2026-12-16T15:09:11Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 55,
     "grens": 100
   },
-  "wijziging": "842911ca-abdb-4b2d-b95a-3a418008bca4",
+  "wijziging": "45d5f085-01cb-428f-a61d-4dcfbf7f9386",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2440,11 +2440,10 @@
   "slot": {
     "houder": "run-k7x2m9qp",
     "sinds": "2026-12-16T15:08:10.679Z",
-    "tot": "2026-12-16T15:38:10.679Z"
+    "tot": "2026-12-16T15:39:24.128Z"
   },
   "geweigerd": null,
   "verwerkt": [
-    "e044db76-bc9a-45ef-a2d4-b8c8f6c04ba3",
     "460a9fcb-61b4-4758-ab03-18698d953843",
     "be56391e-ca1f-4ad6-a5dc-ed0978bce4d4",
     "e7ea81dc-ea0a-43e7-8cd2-5c1d19084a1c",
@@ -2483,6 +2482,7 @@
     "b98ca557-e4fb-4c44-af1f-d2eca51359e1",
     "e6dde1e1-d0b2-4727-b20e-58749212008c",
     "ebb0735c-c3c4-414b-b6a7-c26cc104ea40",
-    "842911ca-abdb-4b2d-b95a-3a418008bca4"
+    "842911ca-abdb-4b2d-b95a-3a418008bca4",
+    "45d5f085-01cb-428f-a61d-4dcfbf7f9386"
   ]
 }
