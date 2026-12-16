@@ -2438,7 +2438,10 @@
     "besloten": []
   },
   "slot": null,
-  "geweigerd": null,
+  "geweigerd": {
+    "id": "3a61894e-545e-46f6-822e-1555e7bedbaa",
+    "reden": "Het slot is verlopen of niet genomen."
+  },
   "verwerkt": [
     "7014d474-e014-4ce4-a5c1-7d1bdf8209fc",
     "bbab2c23-a19f-4b5a-96ed-94416d8a5717",
