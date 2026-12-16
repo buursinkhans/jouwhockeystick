@@ -1455,13 +1455,13 @@
       "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen."
     }
   },
-  "laatsteRun": "2026-12-16T10:11:34Z",
+  "laatsteRun": "2026-12-16T12:11:34Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 54,
     "grens": 100
   },
-  "wijziging": "59eedb1b-942e-4558-b3a0-69611076a43e",
+  "wijziging": "c5000df2-2956-41f5-965b-cfbd86d72356",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2440,11 +2440,10 @@
   "slot": {
     "houder": "run-tft6zuch",
     "sinds": "2026-12-16T12:11:22.978Z",
-    "tot": "2026-12-16T12:41:22.978Z"
+    "tot": "2026-12-16T12:41:46.198Z"
   },
   "geweigerd": null,
   "verwerkt": [
-    "9e043e3b-102b-4cfc-9c4b-2037afe2db25",
     "ff41b370-9720-4ea5-99ac-1a21b4e52253",
     "99bf46d3-d679-4969-ac81-34529b296aec",
     "92817670-e9ad-4118-9036-11b78315d6ed",
@@ -2483,6 +2482,7 @@
     "4ed46048-174b-4c47-8dd1-7285210f0cee",
     "d0e549a9-d448-452e-a4ce-f2d8ee617aa5",
     "f650da0b-dd00-4de8-9cbd-ca63b2255945",
-    "59eedb1b-942e-4558-b3a0-69611076a43e"
+    "59eedb1b-942e-4558-b3a0-69611076a43e",
+    "c5000df2-2956-41f5-965b-cfbd86d72356"
   ]
 }
