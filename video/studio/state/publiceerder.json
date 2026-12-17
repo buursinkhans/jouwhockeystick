@@ -1265,7 +1265,7 @@
         "gestart": "2026-12-06T15:27:05Z",
         "klaar": "2026-12-06T15:40:42Z"
       },
-      "fout": "Insta: concept in Metricool, gaat niet vanzelf online. Er staat ook een actieve post met dezelfde tekst op 17 dec 19:30: controleer Metricool. Pinterest wijkt af (tekst).",
+      "fout": "Insta: de post staat in Metricool als concept en gaat niet vanzelf online; zet hem zelf aan of trek de goedkeuring in en keur opnieuw goed. Pinterest wijkt af (tekst).",
       "media": {
         "slides": [
           {
@@ -1455,13 +1455,13 @@
       "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen."
     }
   },
-  "laatsteRun": "2026-12-17T06:11:45Z",
+  "laatsteRun": "2026-12-17T07:10:04.660Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 54,
     "grens": 100
   },
-  "wijziging": "0ac7c3c5-d927-4476-b1b5-4c34c7224cf8",
+  "wijziging": "77b5d43a-386d-4bc7-98c9-1b14a1b6b0f4",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2440,14 +2440,10 @@
   "slot": {
     "houder": "run-88vfu39o",
     "sinds": "2026-12-17T07:08:08.603Z",
-    "tot": "2026-12-17T07:38:08.603Z"
+    "tot": "2026-12-17T07:40:38.562Z"
   },
-  "geweigerd": {
-    "id": "77b5d43a-386d-4bc7-98c9-1b14a1b6b0f4",
-    "reden": "Een wijziging van de stand vraagt een houder van het slot."
-  },
+  "geweigerd": null,
   "verwerkt": [
-    "badfc207-227b-4e6e-9469-e061df8ce555",
     "c96fcfe4-2a35-4446-a780-03ee95fccf08",
     "434eafa3-3b67-4729-8e9b-12714d47440b",
     "a452d6fa-ba00-47f7-a561-fd52b1bf1602",
@@ -2486,6 +2482,7 @@
     "02f86172-4c0e-4843-8ffd-bf04a767834a",
     "ff3a7223-90ff-4e6b-b1d8-2b8590817cd6",
     "c237af0c-7794-425a-8121-3c093537be31",
-    "0ac7c3c5-d927-4476-b1b5-4c34c7224cf8"
+    "0ac7c3c5-d927-4476-b1b5-4c34c7224cf8",
+    "77b5d43a-386d-4bc7-98c9-1b14a1b6b0f4"
   ]
 }
