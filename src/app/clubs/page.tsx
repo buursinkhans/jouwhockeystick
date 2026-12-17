@@ -1,4 +1,5 @@
-import { pageMetadata, CONTACT_EMAIL, SITE_URL } from '@/lib/site';
+import Link from 'next/link';
+import { pageMetadata, CONTACT_EMAIL, LENGTH_TABLE_PATH, SITE_URL } from '@/lib/site';
 import { LENGTH_GUIDE } from '@/advice-engine/sizeAdvice';
 import { CLUBS_PAGE } from '@/content/clubs';
 import { formatInch } from '@/content/stickwijzer/resultCopy';
@@ -93,6 +94,13 @@ export default function ClubsPage() {
           </table>
         </div>
         <p className="mt-3 text-sm text-inkt/80">{CLUBS_PAGE.tableNote}</p>
+        <p className="mt-3 text-inkt/80 print:hidden">
+          {CLUBS_PAGE.guideIntro}{' '}
+          <Link href={LENGTH_TABLE_PATH} className="text-veld underline">
+            {CLUBS_PAGE.guideLabel}
+          </Link>
+          .
+        </p>
         <p className="mt-2 hidden text-sm print:block">
           Persoonlijk stickadvies: {SITE_URL.replace('https://', '')}/stickwijzer
         </p>
