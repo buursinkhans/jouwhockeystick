@@ -10,7 +10,7 @@ export const CLUBS_PAGE = {
     'Gratis voor hockeyclubs: een printbare lengtetabel, een link naar de stickwijzer en een kant-en-klare tekst voor je nieuwsbrief of ouder-app.',
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-10-12',
-  updatedAt: '2026-10-12',
+  updatedAt: '2026-12-17',
   intro: [
     'Welke stick moet mijn kind hebben? Die vraag krijgt elke jeugdcommissie aan het begin van het seizoen. Op deze pagina vind je gratis materiaal om nieuwe leden en hun ouders op weg te helpen: een printbare lengtetabel, een link naar onze stickwijzer en een tekst die je zo in je nieuwsbrief of ouder-app kunt zetten. Je hoeft je nergens voor aan te melden en er zit geen tegenprestatie aan vast.',
   ],
@@ -24,6 +24,8 @@ export const CLUBS_PAGE = {
   tableHeading: 'Printbare lengtetabel',
   tableIntro:
     'Een richtlijn per lichaamslengte, gemeten zonder schoenen. Dezelfde tabel gebruikt de stickwijzer. Print deze pagina of sla hem via je browser op als pdf; de navigatie valt bij het printen weg.',
+  guideIntro: 'Twijfel je tussen twee maten of geven merken verschillende adviezen? Bekijk de',
+  guideLabel: 'volledige lengtetabel voor kinderen en volwassenen',
   tableNote:
     'Dit is een redactionele richtlijn, geen norm van de KNHB of een fabrikant. Op de grens tussen twee maten noemen we beide.',
   honestyHeading: 'Wie zijn wij',

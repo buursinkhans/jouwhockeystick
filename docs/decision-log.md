@@ -1197,3 +1197,7 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 **Betrokken bestanden:** `docs/marketing/social-planner.md`, `publiceerder.md`, `onderzoeker.md`, `weekrapport.md`, `docs/marketing/toepassing.md`, `scripts/kennis.ts`, `src/marketing/opdrachten.test.ts`.
 
 **Betrokken bestanden:** `docs/marketing/optimalisatie.md`, `docs/marketing/README.md`.
+
+## 2026-12-17 — Maatadvies voor clubouders
+
+Onder de printbare tabel op /clubs staat één link naar de uitgebreide lengtetabel voor ouders die twijfelen tussen maten of merken. De afdruk, maatadviezen en kennisartikelen blijven gelijk.
