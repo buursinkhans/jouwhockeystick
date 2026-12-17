@@ -1220,7 +1220,7 @@
         "gestart": "2026-12-06T15:40:42Z",
         "klaar": "2026-12-06T15:43:30Z"
       },
-      "fout": "YouTube: beeld of video ontbreekt; trek de goedkeuring in en keur opnieuw goed. Reel, Short en TikTok: post wijkt af (tekst).",
+      "fout": null,
       "media": {
         "reel": {
           "name": "20261218-zaal-10-cm-reel.mp4",
@@ -1265,7 +1265,7 @@
         "gestart": "2026-12-06T15:27:05Z",
         "klaar": "2026-12-06T15:40:42Z"
       },
-      "fout": "Insta: de post staat in Metricool als concept en gaat niet vanzelf online; zet hem zelf aan of trek de goedkeuring in en keur opnieuw goed. Pinterest wijkt af (tekst).",
+      "fout": "Insta 17 dec: de stand kent een concept, maar Metricool heeft ook een geplande post met dezelfde tekst die online gaat; controleer en verwijder één. Pinterest niet gecontroleerd.",
       "media": {
         "slides": [
           {
@@ -1348,7 +1348,7 @@
           "op": "2026-12-13T13:09:40Z"
         }
       },
-      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen."
+      "fout": null
     },
     "posts/20261224-zaalschoen-non-marking": {
       "render": {
@@ -1452,16 +1452,16 @@
           "op": "2026-12-13T14:13:27Z"
         }
       },
-      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen."
+      "fout": null
     }
   },
-  "laatsteRun": "2026-12-17T09:10:00Z",
+  "laatsteRun": "2026-12-17T10:10:39Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 55,
     "grens": 100
   },
-  "wijziging": "c47e029d-d77f-4381-b3a6-4f2b7f572b22",
+  "wijziging": "43fe1931-316a-442d-a284-7baeab510a85",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2757,11 +2757,10 @@
   "slot": {
     "houder": "run-0mt8if6v",
     "sinds": "2026-12-17T10:08:06.734Z",
-    "tot": "2026-12-17T10:38:06.734Z"
+    "tot": "2026-12-17T10:40:51.337Z"
   },
   "geweigerd": null,
   "verwerkt": [
-    "a9fda377-f9f2-4869-bb08-ee755272543c",
     "8106d15e-95a2-4ae9-82ad-7b83defd96ec",
     "4962473d-1531-49e7-b6df-9e3cab61a7f9",
     "303db97e-4c8d-4f46-bf11-3da43438c488",
@@ -2800,6 +2799,7 @@
     "95764d5f-a433-4ce1-b61a-92065874aa9a",
     "2b55e77c-a7bb-468b-a63e-7970c1ca6485",
     "6f1f4056-5363-48b8-b893-e296667f6903",
-    "c47e029d-d77f-4381-b3a6-4f2b7f572b22"
+    "c47e029d-d77f-4381-b3a6-4f2b7f572b22",
+    "43fe1931-316a-442d-a284-7baeab510a85"
   ]
 }
