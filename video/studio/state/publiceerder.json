@@ -2759,7 +2759,10 @@
     "sinds": "2026-12-17T12:08:03.941Z",
     "tot": "2026-12-17T12:38:03.941Z"
   },
-  "geweigerd": null,
+  "geweigerd": {
+    "id": "d0722fbd-4201-461a-af2c-6d7a939a9e59",
+    "reden": "Een wijziging van de stand vraagt een houder van het slot."
+  },
   "verwerkt": [
     "f1262a41-c3ad-4720-9ea8-58dda9f3dade",
     "0320fc7c-534a-4e06-a396-3d930eb8ee15",
