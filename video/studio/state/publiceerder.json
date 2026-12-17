@@ -1461,7 +1461,7 @@
     "gebruikt": 55,
     "grens": 100
   },
-  "wijziging": "338a6dd3-37fe-4da2-a307-4e7ccb84c31a",
+  "wijziging": "1fdfcdbb-fa4b-4f50-8844-295c41f80c17",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2437,14 +2437,9 @@
     "test": null,
     "besloten": []
   },
-  "slot": {
-    "houder": "run-w9y25p4p",
-    "sinds": "2026-12-17T02:08:02.855Z",
-    "tot": "2026-12-17T02:40:50.652Z"
-  },
+  "slot": null,
   "geweigerd": null,
   "verwerkt": [
-    "044d4e48-c115-4976-9d47-6e4de25d9435",
     "028c9eb3-54a6-4e5e-85b0-3be30a76dea5",
     "b4f79d50-7707-45ef-88f6-59a910b2684f",
     "ffa13e05-5262-46a9-bc90-3c8b22d7e06b",
@@ -2483,6 +2478,7 @@
     "866e44c0-9d3c-41f0-9b90-dbb003ab67d2",
     "d9dc32c0-03c1-48e7-9688-c14566c42eb4",
     "8ffcfe76-56d5-482e-8387-c6d22399f168",
-    "338a6dd3-37fe-4da2-a307-4e7ccb84c31a"
+    "338a6dd3-37fe-4da2-a307-4e7ccb84c31a",
+    "1fdfcdbb-fa4b-4f50-8844-295c41f80c17"
   ]
 }
