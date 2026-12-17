@@ -1461,7 +1461,7 @@
     "gebruikt": 55,
     "grens": 100
   },
-  "wijziging": "490e8f9b-85c5-4971-a89a-f1cda58bc888",
+  "wijziging": "b41350c4-ec7b-484b-a48c-5d9166d2bf9d",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2754,10 +2754,13 @@
     "test": null,
     "besloten": []
   },
-  "slot": null,
+  "slot": {
+    "houder": "run-sljs2zfk",
+    "sinds": "2026-12-17T12:08:03.941Z",
+    "tot": "2026-12-17T12:38:03.941Z"
+  },
   "geweigerd": null,
   "verwerkt": [
-    "e0431daf-d1e6-4a0f-91fd-69f8c64684fd",
     "f1262a41-c3ad-4720-9ea8-58dda9f3dade",
     "0320fc7c-534a-4e06-a396-3d930eb8ee15",
     "df579084-8e8b-4dc5-8898-b59b8344d6ed",
@@ -2796,6 +2799,7 @@
     "eeb20908-989f-4b9f-b79a-f6ace72bacee",
     "59125e39-c833-4c2e-9d9e-39e291978fd1",
     "b8981b0e-0b26-49ad-a67d-fde7f3fdd89b",
-    "490e8f9b-85c5-4971-a89a-f1cda58bc888"
+    "490e8f9b-85c5-4971-a89a-f1cda58bc888",
+    "b41350c4-ec7b-484b-a48c-5d9166d2bf9d"
   ]
 }
