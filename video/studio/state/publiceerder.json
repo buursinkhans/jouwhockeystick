@@ -1265,7 +1265,7 @@
         "gestart": "2026-12-06T15:27:05Z",
         "klaar": "2026-12-06T15:40:42Z"
       },
-      "fout": "De post staat in Metricool als concept en gaat dus niet vanzelf online; zet hem zelf aan of trek de goedkeuring in en keur opnieuw goed.",
+      "fout": "Instagram-post staat als concept in Metricool en gaat niet vanzelf online; zet hem zelf aan. Pinterest wijkt af van het studio-item (tekst).",
       "media": {
         "slides": [
           {
@@ -1455,13 +1455,13 @@
       "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen."
     }
   },
-  "laatsteRun": "2026-12-17T15:09:42Z",
+  "laatsteRun": "2026-12-17T16:10:26.430Z",
   "tegoed": {
     "maand": "2026-12",
-    "gebruikt": 54,
+    "gebruikt": 49,
     "grens": 100
   },
-  "wijziging": "a802165a-21eb-4fec-ad67-f8c443ad11c5",
+  "wijziging": "b90e8b93-f26a-447d-a406-f8941339df0c",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2757,11 +2757,10 @@
   "slot": {
     "houder": "run-vixv19ee",
     "sinds": "2026-12-17T16:07:59.944Z",
-    "tot": "2026-12-17T16:37:59.944Z"
+    "tot": "2026-12-17T16:40:36.304Z"
   },
   "geweigerd": null,
   "verwerkt": [
-    "794cbac4-7822-454e-b8cb-f99dc55b1a7b",
     "8fd2b9f6-f82e-43ca-b7b9-92fe881533ce",
     "f3053170-d061-4d45-b5e6-bfa624045bfc",
     "b2d3f09a-cf29-44f3-b08c-babca3be12e8",
@@ -2800,6 +2799,7 @@
     "f016d98c-e9c8-4899-a11d-87e8ee2393fe",
     "dd585f21-e000-41a6-8ea7-4784074d8c8b",
     "34e788a5-fa0d-4e95-beff-1c0bedb2b6b6",
-    "a802165a-21eb-4fec-ad67-f8c443ad11c5"
+    "a802165a-21eb-4fec-ad67-f8c443ad11c5",
+    "b90e8b93-f26a-447d-a406-f8941339df0c"
   ]
 }
