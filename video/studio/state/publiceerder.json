@@ -1265,7 +1265,7 @@
         "gestart": "2026-12-06T15:27:05Z",
         "klaar": "2026-12-06T15:40:42Z"
       },
-      "fout": "Insta 17 dec: Metricool heeft een concept met deze tekst, dat niet vanzelf online gaat; zet het zelf aan of trek de goedkeuring in en keur opnieuw goed.",
+      "fout": "De post staat in Metricool als concept en gaat dus niet vanzelf online; zet hem zelf aan of trek de goedkeuring in en keur opnieuw goed.",
       "media": {
         "slides": [
           {
@@ -1455,13 +1455,13 @@
       "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen."
     }
   },
-  "laatsteRun": "2026-12-17T13:09:48Z",
+  "laatsteRun": "2026-12-17T14:10:16Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 55,
     "grens": 100
   },
-  "wijziging": "acf4abec-11b8-4e37-a774-7aa8c62d371e",
+  "wijziging": "76643df3-8fd1-4d1a-aa2b-89cef3645cd2",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2757,11 +2757,10 @@
   "slot": {
     "houder": "run-sxhry7sf",
     "sinds": "2026-12-17T14:08:11.574Z",
-    "tot": "2026-12-17T14:38:11.574Z"
+    "tot": "2026-12-17T14:40:50.433Z"
   },
   "geweigerd": null,
   "verwerkt": [
-    "1fdfcdbb-fa4b-4f50-8844-295c41f80c17",
     "805e8a65-2b01-4c05-a716-923c7a39979d",
     "f2aea240-bc67-4b9d-832a-8ae9c88a2688",
     "eedc5279-b896-4023-b451-d6a8402d454e",
@@ -2800,6 +2799,7 @@
     "45775339-f36c-44a2-8402-95778bb10f80",
     "18446f60-f19b-42b7-ab29-09853dd79c6d",
     "e0d75967-a393-4427-ab76-5c3b4bcc3e9a",
-    "acf4abec-11b8-4e37-a774-7aa8c62d371e"
+    "acf4abec-11b8-4e37-a774-7aa8c62d371e",
+    "76643df3-8fd1-4d1a-aa2b-89cef3645cd2"
   ]
 }
