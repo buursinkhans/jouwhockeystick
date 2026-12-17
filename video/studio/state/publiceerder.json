@@ -1220,7 +1220,7 @@
         "gestart": "2026-12-06T15:40:42Z",
         "klaar": "2026-12-06T15:43:30Z"
       },
-      "fout": null,
+      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen.",
       "media": {
         "reel": {
           "name": "20261218-zaal-10-cm-reel.mp4",
@@ -1265,7 +1265,7 @@
         "gestart": "2026-12-06T15:27:05Z",
         "klaar": "2026-12-06T15:40:42Z"
       },
-      "fout": "Insta 17 dec: de stand kent een concept, maar Metricool heeft ook een geplande post met dezelfde tekst die online gaat; controleer en verwijder één. Pinterest niet gecontroleerd.",
+      "fout": "Insta 17 dec: Metricool heeft een concept met deze tekst, dat niet vanzelf online gaat; zet het zelf aan of trek de goedkeuring in en keur opnieuw goed. Pinterest niet gecontroleerd.",
       "media": {
         "slides": [
           {
@@ -1348,7 +1348,7 @@
           "op": "2026-12-13T13:09:40Z"
         }
       },
-      "fout": null
+      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen."
     },
     "posts/20261224-zaalschoen-non-marking": {
       "render": {
@@ -1452,16 +1452,16 @@
           "op": "2026-12-13T14:13:27Z"
         }
       },
-      "fout": null
+      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen."
     }
   },
-  "laatsteRun": "2026-12-17T11:09:45Z",
+  "laatsteRun": "2026-12-17T12:10:31Z",
   "tegoed": {
     "maand": "2026-12",
     "gebruikt": 55,
     "grens": 100
   },
-  "wijziging": "b41350c4-ec7b-484b-a48c-5d9166d2bf9d",
+  "wijziging": "d0722fbd-4201-461a-af2c-6d7a939a9e59",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -2757,14 +2757,10 @@
   "slot": {
     "houder": "run-sljs2zfk",
     "sinds": "2026-12-17T12:08:03.941Z",
-    "tot": "2026-12-17T12:38:03.941Z"
+    "tot": "2026-12-17T12:41:08.380Z"
   },
-  "geweigerd": {
-    "id": "d0722fbd-4201-461a-af2c-6d7a939a9e59",
-    "reden": "Een wijziging van de stand vraagt een houder van het slot."
-  },
+  "geweigerd": null,
   "verwerkt": [
-    "f1262a41-c3ad-4720-9ea8-58dda9f3dade",
     "0320fc7c-534a-4e06-a396-3d930eb8ee15",
     "df579084-8e8b-4dc5-8898-b59b8344d6ed",
     "866e44c0-9d3c-41f0-9b90-dbb003ab67d2",
@@ -2803,6 +2799,7 @@
     "59125e39-c833-4c2e-9d9e-39e291978fd1",
     "b8981b0e-0b26-49ad-a67d-fde7f3fdd89b",
     "490e8f9b-85c5-4971-a89a-f1cda58bc888",
-    "b41350c4-ec7b-484b-a48c-5d9166d2bf9d"
+    "b41350c4-ec7b-484b-a48c-5d9166d2bf9d",
+    "d0722fbd-4201-461a-af2c-6d7a939a9e59"
   ]
 }
