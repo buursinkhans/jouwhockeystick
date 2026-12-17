@@ -18,9 +18,9 @@ const ROUTE_OPTIONS =
     : [];
 
 export const metadata = pageMetadata({
-  title: 'Stickwijzer',
+  title: 'Stickwijzer: welke hockeystick past bij jou?',
   description:
-    'Keuzehulp voor een hockeystick: een korte route voor een eerste stick en een verdiepende route voor gevorderde spelers. Je ziet per advies de redenen, de afweging en de bronnen.',
+    'Vind een passende hockeystick op basis van je lengte, ervaring, speelstijl en budget. Je krijgt maximaal drie suggesties met uitleg per stick.',
   path: '/stickwijzer',
 });
 

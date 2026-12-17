@@ -1201,3 +1201,7 @@ De spec noemt positie "alleen verfijning"; de engine leest positie niet. De teks
 ## 2026-12-17 — Maatadvies voor clubouders
 
 Onder de printbare tabel op /clubs staat één link naar de uitgebreide lengtetabel voor ouders die twijfelen tussen maten of merken. De afdruk, maatadviezen en kennisartikelen blijven gelijk.
+
+## 2026-12-17 — Stickwijzer en zaaladvies voor kinderen
+
+De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijgt. Het kinderartikel verwijst voor het verschil tussen veld- en zaalsticks naar de uitleg over die vraag. De adviesroutes en de overige categorielinks blijven gelijk.
