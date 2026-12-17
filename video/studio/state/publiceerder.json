@@ -1461,7 +1461,7 @@
     "gebruikt": 54,
     "grens": 100
   },
-  "wijziging": "3553e768-1105-482d-8590-698024f68210",
+  "wijziging": "7bf77093-749f-4876-9d3b-e93f19e075ff",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -1565,7 +1565,8 @@
         "tijd": "19:30"
       },
       "waarde": 0,
-      "gedeeld": 0
+      "gedeeld": 0,
+      "meting": "gemeten"
     },
     "fb/7262225222097453236": {
       "id": "7262225222097453236",
@@ -1579,7 +1580,8 @@
         "tijd": "19:30"
       },
       "waarde": 0,
-      "gedeeld": 0
+      "gedeeld": 0,
+      "meting": "gemeten"
     },
     "fb/423733727": {
       "id": "423733727",
@@ -1593,7 +1595,8 @@
         "tijd": "19:30"
       },
       "waarde": 0,
-      "gedeeld": 0
+      "gedeeld": 0,
+      "meting": "gemeten"
     },
     "fb/423734326": {
       "id": "423734326",
@@ -1607,7 +1610,8 @@
         "tijd": "19:30"
       },
       "waarde": 0,
-      "gedeeld": 0
+      "gedeeld": 0,
+      "meting": "gemeten"
     },
     "fb/429129134": {
       "id": "429129134",
@@ -1621,7 +1625,8 @@
         "tijd": "19:30"
       },
       "waarde": 0,
-      "gedeeld": 0
+      "gedeeld": 0,
+      "meting": "gemeten"
     },
     "fb/423734726": {
       "id": "423734726",
@@ -1634,8 +1639,9 @@
         "dag": "do",
         "tijd": "19:30"
       },
-      "waarde": 0,
-      "gedeeld": 0
+      "waarde": 1,
+      "gedeeld": 0,
+      "meting": "gemeten"
     },
     "reels/1276885417256634051": {
       "id": "1276885417256634051",
@@ -1857,7 +1863,8 @@
         "dag": "vr"
       },
       "waarde": 0,
-      "gedeeld": 0
+      "gedeeld": 0,
+      "meting": "gemeten"
     },
     "fb/430469744": {
       "id": "430469744",
@@ -1871,7 +1878,8 @@
         "dag": "za"
       },
       "waarde": 0,
-      "gedeeld": 0
+      "gedeeld": 0,
+      "meting": "gemeten"
     },
     "fb/430389822": {
       "id": "430389822",
@@ -1885,7 +1893,8 @@
         "dag": "di"
       },
       "waarde": 0,
-      "gedeeld": 0
+      "gedeeld": 0,
+      "meting": "gemeten"
     },
     "fb/430407642": {
       "id": "430407642",
@@ -1899,7 +1908,8 @@
         "dag": "wo"
       },
       "waarde": 0,
-      "gedeeld": 0
+      "gedeeld": 0,
+      "meting": "gemeten"
     },
     "fb/430532591": {
       "id": "430532591",
@@ -2042,7 +2052,8 @@
         "tijd": "19:30"
       },
       "waarde": 0,
-      "gedeeld": 0
+      "gedeeld": 0,
+      "meting": "gemeten"
     },
     "insta/-5324752117399535049": {
       "id": "-5324752117399535049",
@@ -2071,7 +2082,8 @@
         "tijd": "19:30"
       },
       "waarde": 0,
-      "gedeeld": 0
+      "gedeeld": 0,
+      "meting": "gemeten"
     },
     "insta/-9083972300789561567": {
       "id": "-9083972300789561567",
@@ -2100,7 +2112,8 @@
         "tijd": "19:30"
       },
       "waarde": 0,
-      "gedeeld": 0
+      "gedeeld": 0,
+      "meting": "gemeten"
     },
     "reels/-3765608390043350676": {
       "id": "-3765608390043350676",
@@ -2231,6 +2244,306 @@
         "tijd": "17:00"
       },
       "waarde": 1,
+      "gedeeld": 0
+    },
+    "insta/-2361942060607586168": {
+      "id": "-2361942060607586168",
+      "kanaal": "insta",
+      "datum": "2026-12-08",
+      "labels": {
+        "vorm": "carrousel",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "di",
+        "tijd": "19:30"
+      },
+      "waarde": 7,
+      "meting": "gemeten",
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "insta/107395425272221290": {
+      "id": "107395425272221290",
+      "kanaal": "insta",
+      "datum": "2026-12-10",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "do",
+        "tijd": "19:30"
+      },
+      "waarde": 8,
+      "meting": "gemeten",
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "fb/443549594": {
+      "id": "443549594",
+      "kanaal": "fb",
+      "datum": "2026-12-08",
+      "labels": {
+        "vorm": "carrousel",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "di",
+        "tijd": "19:30"
+      },
+      "waarde": 0,
+      "meting": "gemeten",
+      "gedeeld": 0
+    },
+    "fb/458812676": {
+      "id": "458812676",
+      "kanaal": "fb",
+      "datum": "2026-12-10",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "do",
+        "tijd": "19:30"
+      },
+      "waarde": 0,
+      "meting": "gemeten",
+      "gedeeld": 0
+    },
+    "reels/-1869074572778386434": {
+      "id": "-1869074572778386434",
+      "kanaal": "reels",
+      "datum": "2026-12-09",
+      "labels": {
+        "hook": "resultaat",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/sticks",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": 66,
+      "meting": "gemeten",
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "shorts/7955046136173576487": {
+      "id": "7955046136173576487",
+      "kanaal": "shorts",
+      "datum": "2026-12-09",
+      "labels": {
+        "hook": "resultaat",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/sticks",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": 7,
+      "meting": "gemeten",
+      "gedeeld": 0
+    },
+    "youtube/-6529041513304538047": {
+      "id": "-6529041513304538047",
+      "kanaal": "youtube",
+      "datum": "2026-12-09",
+      "labels": {
+        "hook": "resultaat",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/sticks",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "17:00"
+      },
+      "waarde": null,
+      "meting": "ontbreekt"
+    },
+    "tiktok/2936496184597364903": {
+      "id": "2936496184597364903",
+      "kanaal": "tiktok",
+      "datum": "2026-11-11",
+      "labels": {
+        "hook": "mythe",
+        "soort": "hockey",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/-4145196506843362231": {
+      "id": "-4145196506843362231",
+      "kanaal": "tiktok",
+      "datum": "2026-11-13",
+      "labels": {
+        "hook": "resultaat",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/hockeystick-lengte-tabel",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/-6833373053095100125": {
+      "id": "-6833373053095100125",
+      "kanaal": "tiktok",
+      "datum": "2026-11-16",
+      "labels": {
+        "hook": "vergelijking",
+        "soort": "lijst",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "ma",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/1384797643167059592": {
+      "id": "1384797643167059592",
+      "kanaal": "tiktok",
+      "datum": "2026-11-18",
+      "labels": {
+        "hook": "mythe",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/zaalstick-voor-kinderen",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/7150096310724086510": {
+      "id": "7150096310724086510",
+      "kanaal": "tiktok",
+      "datum": "2026-11-20",
+      "labels": {
+        "hook": "fout",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/hockeystick-kinderen-en-beginners",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/-6645801265158405668": {
+      "id": "-6645801265158405668",
+      "kanaal": "tiktok",
+      "datum": "2026-11-23",
+      "labels": {
+        "hook": "vraag",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "ma",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/-4969368842095079784": {
+      "id": "-4969368842095079784",
+      "kanaal": "tiktok",
+      "datum": "2026-11-25",
+      "labels": {
+        "hook": "vergelijking",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/hoe-kies-je-de-juiste-hockeystick",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/102773457834426593": {
+      "id": "102773457834426593",
+      "kanaal": "tiktok",
+      "datum": "2026-11-27",
+      "labels": {
+        "hook": "getal",
+        "soort": "hockey",
+        "vorm": "video",
+        "pagina": "/kennis/veldstick-zaalhockey",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/-753879197912381150": {
+      "id": "-753879197912381150",
+      "kanaal": "tiktok",
+      "datum": "2026-12-02",
+      "labels": {
+        "hook": "mythe",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/wat-kost-een-hockeystick",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/2500377135193932762": {
+      "id": "2500377135193932762",
+      "kanaal": "tiktok",
+      "datum": "2026-12-04",
+      "labels": {
+        "hook": "getal",
+        "soort": "lijst",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/-3954247823385081641": {
+      "id": "-3954247823385081641",
+      "kanaal": "tiktok",
+      "datum": "2026-12-09",
+      "labels": {
+        "hook": "resultaat",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/sticks",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
       "gedeeld": 0
     }
   },
@@ -2440,7 +2753,6 @@
   "slot": null,
   "geweigerd": null,
   "verwerkt": [
-    "434eafa3-3b67-4729-8e9b-12714d47440b",
     "a452d6fa-ba00-47f7-a561-fd52b1bf1602",
     "d89fc782-d1f5-42df-8863-d2facc59ba8c",
     "86c1ecb0-f028-488e-aee1-51b33d5e06d0",
@@ -2479,6 +2791,7 @@
     "c237af0c-7794-425a-8121-3c093537be31",
     "0ac7c3c5-d927-4476-b1b5-4c34c7224cf8",
     "77b5d43a-386d-4bc7-98c9-1b14a1b6b0f4",
-    "3553e768-1105-482d-8590-698024f68210"
+    "3553e768-1105-482d-8590-698024f68210",
+    "7bf77093-749f-4876-9d3b-e93f19e075ff"
   ]
 }
