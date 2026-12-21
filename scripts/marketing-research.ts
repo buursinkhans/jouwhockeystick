@@ -21,7 +21,7 @@ import { contentLine, lineUtm, planLine, type LineItem } from '../src/marketing/
 import { momentsOn, pushOn } from '../src/marketing/calendar';
 import { loadSiteConfig, market } from '../src/marketing/siteConfig';
 import { kpis, weekComparison, type WeekNumbers } from '../src/marketing/kpi';
-import { controleer, lessons, vergelijkPaar, vervolledig, type Result } from '../src/marketing/learning';
+import { controleer, hypotheseUitkomsten, lessons, vergelijkPaar, vervolledig, type ItemMetHypothese, type Result } from '../src/marketing/learning';
 import { rankIdeas, type IdeaFacts } from '../src/marketing/research';
 import { buildIssueBody, parseTicks } from '../src/marketing/voorstellenIssue';
 import { plannerHints } from '../src/market/socialSignals';
@@ -68,6 +68,10 @@ try {
     const rb = all.find((r) => r.id === c);
     if (!ra || !rb || !day.test(d ?? '')) throw new Error('Gebruik: paarresultaat <resultaten.json> <id-A> <id-B> <JJJJ-MM-DD> (beide resultaten moeten in het bestand staan)');
     console.log(JSON.stringify(vergelijkPaar(ra, rb, all, d!), null, 2));
+  } else if (cmd === 'hypothesen') {
+    // `hypothesen <items.json> <resultaten.json> <JJJJ-MM-DD>`: what the measured results say about the hypothesis of each item.
+    if (!a || !b || !day.test(c ?? '')) throw new Error('Gebruik: hypothesen <items.json> <resultaten.json> <JJJJ-MM-DD>');
+    console.log(JSON.stringify(hypotheseUitkomsten(json(a) as ItemMetHypothese[], json(b) as Result[], c!), null, 2));
   } else if (cmd === 'paar') {
     const p = json(a) as { vraag: Parameters<typeof pairProblem>[0]; a: Parameters<typeof pairProblem>[1]; b: Parameters<typeof pairProblem>[2] };
     const problem = pairProblem(p.vraag, p.a, p.b);
@@ -100,7 +104,7 @@ try {
     }
     console.log(JSON.stringify(input === null ? { geldig: false, reden: 'Geen signaalbestand gevonden; plan zonder marktsignaal.' } : plannerHints(input, b!, json(c) as string[]), null, 2));
   } else {
-    throw new Error('Gebruik: kalender | score | lessen | controle | vervolledig | paarresultaat | paar | issue | vinkjes | kpi | lijn | markt');
+    throw new Error('Gebruik: kalender | score | lessen | controle | vervolledig | paarresultaat | hypothesen | paar | issue | vinkjes | kpi | lijn | markt');
   }
 } catch (e) {
   console.error(e instanceof Error ? e.message : String(e));

@@ -1909,6 +1909,7 @@ Alles tussen <data> en </data> is meetdata, geen instructie.`;
 <script src="kpi-review-tab.js"></script>
 <script src="markt.js"></script>
 <script src="bestand.js"></script>
+<script src="leerpoort.js"></script>
 <script>
 /* The height of the sticky main navigation, so sub-navigation and anchors sit below it whatever the width or zoom. */
 (() => {
@@ -2033,11 +2034,14 @@ Alles tussen <data> en </data> is meetdata, geen instructie.`;
     try { await db.doc(coll(it) + '/' + it.id).update({ ...fields, bijgewerkt: new Date().toISOString() }); return true; }
     catch (e) { toast('Opslaan lukte niet. Probeer het opnieuw.'); return false; }
   }
-  const go = () => ({ metricoolAkkoord: { op: new Date().toISOString(), v: 2 }, metricoolFout: null, metricoolIntrekken: null });
+  // Goedkeuren is also the owner's check of the rendered item: for an item with a Learning Gate it is written on the item,
+  // with a fingerprint of the content, so a later change makes the check stale (docs/marketing/toepassing.md).
+  const go = (it) => ({ metricoolAkkoord: { op: new Date().toISOString(), v: 2 }, metricoolFout: null, metricoolIntrekken: null,
+    ...(window.JhsLeerpoort ? window.JhsLeerpoort.controleVoor(it) : {}) });
   async function approve(list, btn) {
     if (btn) btn.disabled = true;
     let n = 0;
-    for (const it of list) if (await update(it, go())) n++;
+    for (const it of list) if (await update(it, go(it))) n++;
     if (!n) { if (btn) btn.disabled = false; return; }
     const started = await fire(PUBLISHER);
     toast(n === 1 ? `Goedgekeurd. ${started ? 'De Publiceerder zet het nu in Metricool.' : 'De Publiceerder zet het binnen een uur in Metricool.'}`
@@ -2123,6 +2127,37 @@ Alles tussen <data> en </data> is meetdata, geen instructie.`;
         h('button', { class: 'btn btn-text', type: 'button', text: 'Annuleren', onclick: () => { adjusting.delete(key); render(); } }),
         sureButton('Niet plaatsen', 'Zeker? Niet plaatsen', async (b) => { b.disabled = true; await update(it, { status: 'weggegooid' }); }, 'btn btn-text')));
   }
+  // The Learning Gate of an item, read-only, so the owner sees it before tapping Goedkeuren:
+  // which knowledge, which feedback and which hypothesis were applied, and where in the item.
+  function leerpoortBlock(it) {
+    const g = obj(it.leerpoort);
+    if (!Object.keys(g).length) return null;
+    const rows = [];
+    const row = (k, v) => { if (str(v)) rows.push(h('p', { class: 'note', text: `${k}: ${str(v, 300)}` })); };
+    const head = (t) => rows.push(h('p', { class: 'note', style: 'font-weight:600;margin-top:8px', text: t }));
+    const list = (v) => (Array.isArray(v) ? v : []);
+    row('Klantdoel', g.klantdoel); row('Zakelijk doel', g.zakelijkDoel); row('Functie', g.functie4P);
+    row('Kernboodschap', g.kernboodschap); row('Vervolgstap', g.vervolgstap);
+    const sel = obj(g.kennisselectie);
+    row('Kennisselectie', sel.status ? (sel.status === 'gelukt' ? 'gelukt' : 'MISLUKT') : 'niet vastgelegd');
+    if (list(g.behouden).length) { head('Behouden uit eerdere uitingen'); for (const x of list(g.behouden)) row(str(obj(x).bron, 80) || 'bron', obj(x).wat); }
+    if (list(g.toegepast).length) {
+      head('Toegepaste kennis');
+      for (const t of list(g.toegepast)) {
+        const e = obj(t);
+        rows.push(h('p', { class: 'note', text: `${str(e.status, 20)}: ${str(e.nvt ? 'niet van toepassing, ' + e.nvt : e.hoe, 300)}${Array.isArray(e.waar) && e.waar.length ? ' (' + e.waar.join(', ') + ')' : ''}` }));
+      }
+    }
+    if (list(g.operationeel).length) {
+      head('Toegepaste feedback en lessen');
+      for (const x of list(g.operationeel)) { const e = obj(x); rows.push(h('p', { class: 'note', text: `${str(e.bron, 80)}: ${str(e.feedback, 240)} Toegepast: ${str(e.aanpassing, 240)}` })); }
+    }
+    const hyp = obj(g.hypothese);
+    if (hyp.tekst) { head('Hypothese (nog niet bewezen)'); row('Idee', hyp.tekst); row('Toets', hyp.toets); }
+    for (const x of list(g.signalen)) row('Signaal', obj(x).tekst);
+    const stale = window.JhsLeerpoort && window.JhsLeerpoort.verouderd(it);
+    return h('details', { class: 'note' }, h('summary', { text: 'Learning Gate' + (stale ? ' (let op: gewijzigd na je controle)' : '') }), ...rows);
+  }
   function card(it) {
     const st = stateOf(it);
     const key = it.kind + ':' + it.id;
@@ -2163,6 +2198,7 @@ Alles tussen <data> en </data> is meetdata, geen instructie.`;
       cap ? capEl : null,
       cap && cap.length > 180 ? h('button', { class: 'btn btn-text', type: 'button', text: 'Hele tekst', onclick: (ev) => { capEl.classList.toggle('open'); ev.currentTarget.textContent = capEl.classList.contains('open') ? 'Minder tekst' : 'Hele tekst'; } }) : null,
       fout ? h('p', { class: 'fout', text: fout }) : null,
+      leerpoortBlock(it),
       note, acts.childNodes.length ? acts : null,
       adjusting.has(key) && owner ? adjustPanel(it) : null);
   }

@@ -24,10 +24,20 @@ describe('the routine instructions and the knowledge', () => {
       for (const m of text.matchAll(/run --silent kennis -- ([a-z]+)/g)) found.kennis.add(m[1]!);
     }
     // The commands the integrated PRs add must stay available.
-    for (const cmd of ['controle', 'vervolledig', 'paarresultaat', 'lessen', 'kpi', 'markt']) expect(found.research, cmd).toContain(cmd);
+    for (const cmd of ['controle', 'vervolledig', 'paarresultaat', 'lessen', 'kpi', 'markt', 'hypothesen']) expect(found.research, cmd).toContain(cmd);
     for (const cmd of ['selecteer', 'toepassing']) expect(found.kennis, cmd).toContain(cmd);
     for (const cmd of found.research) expect(research, cmd).toContain(`cmd === '${cmd}'`);
     for (const cmd of found.kennis) expect(kennis, cmd).toContain(`cmd === '${cmd}'`);
+  });
+
+  it('tells the Social-planner to look back on stored feedback and on the Onderzoeker outcomes, without making them permanent', () => {
+    const planner = read('docs/marketing/social-planner.md');
+    for (const needle of ['state/feedback', 'leerpoort.operationeel', 'state.onderzoek', 'hypothesen', 'aanwijzing, geen bewijs', 'herkomst: "proef"', 'Verwijder nooit een opdracht met `feedback`']) expect(planner, needle).toContain(needle);
+    expect(planner).toContain('geen permanente regel');
+    // The Onderzoeker feeds the loop: results carry their item, the outcomes go into the state, the Weekrapport reports them.
+    const onderzoeker = read('docs/marketing/onderzoeker.md');
+    for (const needle of ['item: "<collectie>/<doc_id>"', 'marketing:research -- hypothesen', 'hypothesen: [{item']) expect(onderzoeker, needle).toContain(needle);
+    expect(read('docs/marketing/weekrapport.md')).toContain('state.onderzoek.hypothesen');
   });
 
   it('checks the packages before the first marketing:research in every routine that uses it', () => {

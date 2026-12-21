@@ -2,9 +2,11 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
-import { blocking, controleer, exportHash, formaatVan, isNieuw, laadInstructies, leesLeerpoort, parseExport, resolve, selecteer, type Instructie } from './toepassing';
+import { blocking, controleer, exportHash, formaatVan, inhoudsHash, isNieuw, laadInstructies, leesLeerpoort, parseExport, resolve, selecteer, type Instructie } from './toepassing';
 
+const require = createRequire(import.meta.url);
 const file = readFileSync(new URL('../../docs/marketing/optimalisatie.md', import.meta.url), 'utf8');
 const instructies = parseExport(file);
 
@@ -229,6 +231,32 @@ describe('new items versus older items', () => {
     expect(r(changed, 'publicatie').blokkeert).toBe(true);
     // The approval updates the item a moment after the check; that is not a change.
     expect(r({ ...checked, bijgewerkt: '2026-12-20T10:02:00Z' }, 'publicatie').findings).toEqual([]);
+  });
+
+  it('notices a content change after approval even when the modification date did not move', () => {
+    const base = { ...item, leerpoort: gate(), scenes: [{ soort: 'opening', kop: 'Low bow of mid bow?' }], bijgewerkt: '2026-12-20T10:00:00Z' };
+    const checked = { ...base, leerpoortControle: { door: 'mens', op: '2026-12-20T10:00:30Z', inhoud: inhoudsHash(base) } };
+    expect(r(checked, 'publicatie').findings).toEqual([]);
+    const silent = { ...checked, scenes: [{ soort: 'opening', kop: 'Meer carbon is altijd beter?' }] };
+    expect(r(silent, 'publicatie').findings.map((f) => f.rule)).toContain('controle-verouderd');
+    expect(r(silent, 'publicatie').blokkeert).toBe(true);
+    // Writing channel fields later (the planner and the Publiceerder do) is not a content change.
+    const planned = { ...checked, kanalen: { reels: 'ingepland' }, metricool: { reels: { uuid: '1' } }, bijgewerkt: '2026-12-21T09:00:00Z' };
+    expect(r(planned, 'publicatie').findings).toEqual([]);
+  });
+
+  it('keeps the fingerprint equal to the one the Studio writes', () => {
+    const studio = require('../../social/studio/leerpoort.js') as { inhoudsHash: (i: unknown) => string; verouderd: (i: unknown) => boolean; controleVoor: (i: unknown, nu?: string) => { leerpoortControle?: { inhoud: string } } };
+    const sample = { titel: 'Bow', scenes: [{ soort: 'opening', kop: 'Kop ë', nested: { b: 2, a: [1, null] } }], hashtags: ['#a'], kanalen: { x: 1 }, leerpoort: { a: 1 } };
+    expect(studio.inhoudsHash(sample)).toBe(inhoudsHash(sample));
+    expect(studio.inhoudsHash({ ...sample, kanalen: { y: 2 } })).toBe(inhoudsHash(sample));
+    expect(studio.inhoudsHash({ ...sample, titel: 'Bow 2' })).not.toBe(inhoudsHash(sample));
+    // Goedkeuren writes a check only for an item with a Learning Gate, and a later change makes it stale.
+    expect(studio.controleVoor(sample, '2026-12-20T10:00:00Z')).toEqual({ leerpoortControle: { door: 'mens', op: '2026-12-20T10:00:00Z', inhoud: inhoudsHash(sample) } });
+    expect(studio.controleVoor({ titel: 'zonder gate' })).toEqual({});
+    const approved = { ...sample, ...studio.controleVoor(sample, '2026-12-20T10:00:00Z') };
+    expect(studio.verouderd(approved)).toBe(false);
+    expect(studio.verouderd({ ...approved, titel: 'Anders' })).toBe(true);
   });
 
   it('refuses a gate with an unknown field and reads a complete one', () => {

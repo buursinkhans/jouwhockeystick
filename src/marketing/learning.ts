@@ -24,6 +24,10 @@ export type Result = {
   labels: Labels;
   /** The number we compare: per channel the one that counts (reach, saves per 1,000, viewers who stay). Null when it is missing. */
   waarde: number | null;
+  /** The studio item this result belongs to, as `videos/<id>` or `posts/<id>`. Lets a result be tied to the hypothesis and the choices of that item. */
+  item?: string;
+  /** `proef`: a simulated or test result. It never enters baselines, lessons or hypothesis outcomes. Absent or `gemeten`: read from the source. */
+  herkomst?: 'gemeten' | 'proef';
   /** How `waarde` was obtained. Absent on older results: a zero without `gemeten` is unconfirmed. */
   meting?: Meting;
   /** Partial measurements, kept even when `waarde` is missing. */
@@ -36,9 +40,10 @@ export type Result = {
 export type Meting = 'gemeten' | 'ontbreekt' | 'onvolledig';
 
 /** Why a result stays out of baselines and lessons, or null when it counts. */
-export type Uitsluiting = 'waarde-ontbreekt' | 'ontbreekt-gemarkeerd' | 'onvolledig' | 'onbevestigde-nul' | 'datum-ongeldig';
+export type Uitsluiting = 'proef' | 'waarde-ontbreekt' | 'ontbreekt-gemarkeerd' | 'onvolledig' | 'onbevestigde-nul' | 'datum-ongeldig';
 
 export function uitsluiting(r: Result): Uitsluiting | null {
+  if (r.herkomst === 'proef') return 'proef';
   if (!/^\d{4}-\d{2}-\d{2}$/.test(r.datum) || Number.isNaN(day(r.datum))) return 'datum-ongeldig';
   if (r.meting === 'ontbreekt') return 'ontbreekt-gemarkeerd';
   if (r.meting === 'onvolledig') return 'onvolledig';
@@ -51,7 +56,7 @@ export const counts = (r: Result): r is Result & { waarde: number } => uitsluiti
 
 /** Report on stored results before they feed a lesson: how many count, and why the others do not. */
 export function controleer(results: readonly Result[]): { totaal: number; telt: number; uitgesloten: Record<Uitsluiting, number>; dubbel: number } {
-  const uitgesloten: Record<Uitsluiting, number> = { 'waarde-ontbreekt': 0, 'ontbreekt-gemarkeerd': 0, onvolledig: 0, 'onbevestigde-nul': 0, 'datum-ongeldig': 0 };
+  const uitgesloten: Record<Uitsluiting, number> = { proef: 0, 'waarde-ontbreekt': 0, 'ontbreekt-gemarkeerd': 0, onvolledig: 0, 'onbevestigde-nul': 0, 'datum-ongeldig': 0 };
   const seen = new Set<string>();
   let dubbel = 0;
   for (const r of results) {
@@ -193,4 +198,68 @@ export function vergelijkPaar(a: Result, b: Result, all: readonly Result[], toda
   if (ia === null || ib === null) return { klaar: false, reden: `Post ${ia === null ? 'A' : 'B'} heeft geen basislijn (minstens 3 eerdere posts in dit kanaal).` };
   const verschil = Math.abs(ia - ib) / Math.max(ia, ib);
   return { klaar: true, indexA: Math.round(ia * 100) / 100, indexB: Math.round(ib * 100) / 100, beter: verschil < 0.05 ? 'gelijk' : ia > ib ? 'A' : 'B' };
+}
+
+/** What an item states about its own choices, as far as the loop needs it (a subset of the Studio item). */
+export type ItemMetHypothese = {
+  /** `videos/<id>` or `posts/<id>`. */
+  id: string;
+  leerpoort?: {
+    hypothese?: { tekst?: string; toets?: string } | null;
+    meting?: { labels?: Record<string, string> };
+  };
+};
+
+export type HypotheseUitkomst = {
+  item: string;
+  /** The item this one was made to improve (`leerpoort.meting.labels.origineel`), when it names one. */
+  origineel: string | null;
+  hypothese: string;
+  toets: string | null;
+  /** Per channel where both items have a result. */
+  kanalen: { kanaal: string; uitkomst: PaarUitkomst }[];
+  /** `aanwijzing`: at least one channel could be compared. Never `bewezen`: one pair is a pointer, not proof, and nothing here becomes permanent knowledge. */
+  status: 'open' | 'aanwijzing';
+  reden: string | null;
+  /** Only measured results count; `proef` results are left out and named in `reden`. */
+  herkomst: 'gemeten';
+};
+
+const QUALIFIED = (collection: string, id: string) => (id.includes('/') ? id : `${collection}/${id}`);
+
+/**
+ * Ties measured results to the hypothesis of the item that earned them, by comparing the item with the item it
+ * improved (docs/marketing/onderzoeker.md, STAP 4b). The comparison is the paired test of `vergelijkPaar`: both
+ * results must count, be ripe and have a baseline, otherwise the hypothesis stays open and says why. A result from
+ * a test (`herkomst: 'proef'`) never decides anything. The outcome is a pointer for the next item, not a validated
+ * insight, and it is never promoted to permanent knowledge by code.
+ */
+export function hypotheseUitkomsten(items: readonly ItemMetHypothese[], results: readonly Result[], today: string): HypotheseUitkomst[] {
+  const out: HypotheseUitkomst[] = [];
+  for (const item of items) {
+    const h = item.leerpoort?.hypothese;
+    if (!h || typeof h.tekst !== 'string' || !h.tekst.trim()) continue;
+    const collection = item.id.split('/')[0] ?? 'videos';
+    const orig = item.leerpoort?.meting?.labels?.origineel;
+    const origineel = orig ? QUALIFIED(collection, orig) : null;
+    const base: Omit<HypotheseUitkomst, 'kanalen' | 'status' | 'reden'> = { item: item.id, origineel, hypothese: h.tekst, toets: typeof h.toets === 'string' ? h.toets : null, herkomst: 'gemeten' };
+    if (!origineel) {
+      out.push({ ...base, kanalen: [], status: 'open', reden: 'De hypothese noemt geen origineel om mee te vergelijken (leerpoort.meting.labels.origineel).' });
+      continue;
+    }
+    const mine = results.filter((r) => r.item === item.id);
+    const theirs = results.filter((r) => r.item === origineel);
+    if (mine.length === 0) {
+      out.push({ ...base, kanalen: [], status: 'open', reden: 'Er is nog geen resultaat van deze uiting bewaard.' });
+      continue;
+    }
+    const kanalen: HypotheseUitkomst['kanalen'] = [];
+    for (const a of mine) {
+      const b = theirs.find((r) => r.kanaal === a.kanaal);
+      if (b) kanalen.push({ kanaal: a.kanaal, uitkomst: vergelijkPaar(b, a, results, today) });
+    }
+    const klaar = kanalen.some((k) => k.uitkomst.klaar);
+    out.push({ ...base, kanalen, status: klaar ? 'aanwijzing' : 'open', reden: kanalen.length === 0 ? 'Het origineel heeft in geen enkel kanaal van deze uiting een resultaat.' : klaar ? null : 'Geen enkel kanaal is vergelijkbaar: zie de reden per kanaal.' });
+  }
+  return out;
 }

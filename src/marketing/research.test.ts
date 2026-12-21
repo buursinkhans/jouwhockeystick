@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { canStart, currentQuestion, pairProblem, testLabel, type TestPost } from './abtest';
 import { loadSiteConfig } from './siteConfig';
-import { controleer, indexOf, lessons, median, ripe, uitsluiting, vergelijkPaar, vervolledig, type Result } from './learning';
+import { controleer, hypotheseUitkomsten, indexOf, lessons, median, ripe, uitsluiting, vergelijkPaar, vervolledig, type Result } from './learning';
 import { rankIdeas, scoreIdea, type IdeaFacts } from './research';
 
 const config = loadSiteConfig('jouwhockeystick');
@@ -112,7 +112,7 @@ describe('learning from incomplete measurements', () => {
 
   it('reports the stored results before they feed a lesson', () => {
     const list = [r('a', '2026-10-01', 100), r('b', '2026-10-02', 0), r('c', '2026-10-03', null), r('d', '2026-10-04', 80, { meting: 'onvolledig' }), r('a', '2026-10-01', 100)];
-    expect(controleer(list)).toEqual({ totaal: 5, telt: 2, uitgesloten: { 'waarde-ontbreekt': 1, 'ontbreekt-gemarkeerd': 0, onvolledig: 1, 'onbevestigde-nul': 1, 'datum-ongeldig': 0 }, dubbel: 1 });
+    expect(controleer(list)).toEqual({ totaal: 5, telt: 2, uitgesloten: { proef: 0, 'waarde-ontbreekt': 1, 'ontbreekt-gemarkeerd': 0, onvolledig: 1, 'onbevestigde-nul': 1, 'datum-ongeldig': 0 }, dubbel: 1 });
   });
 
   it('fills in later: a measured result replaces a weaker one and never the other way round', () => {
@@ -145,6 +145,41 @@ describe('learning from incomplete measurements', () => {
     expect(vergelijkPaar(a, r('b', '2026-10-08', 0), all, '2026-10-30')).toMatchObject({ klaar: false, reden: expect.stringContaining('onbevestigde-nul') });
     expect(vergelijkPaar(a, r('b', '2026-10-08', 100, { meting: 'onvolledig' }), all, '2026-10-30')).toMatchObject({ klaar: false });
     expect(vergelijkPaar(a, b, all, '2026-10-12')).toMatchObject({ klaar: false, reden: expect.stringContaining('nog geen 7 dagen') });
+  });
+
+  describe('hypothesis outcomes (docs/marketing/onderzoeker.md, STAP 4b)', () => {
+    const base = [r('b1', '2026-09-01', 100), r('b2', '2026-09-08', 100), r('b3', '2026-09-15', 100)];
+    const nieuw = { id: 'videos/nieuw', leerpoort: { hypothese: { tekst: 'Een spelersvraag houdt meer kijkers vast.', toets: '26 dagen na plaatsing' }, meting: { labels: { origineel: 'oud' } } } };
+    it('ties a measured result to the hypothesis of the item and compares it with the original', () => {
+      const oud = r('o', '2026-10-01', 100, { meting: 'gemeten', item: 'videos/oud' });
+      const nw = r('n', '2026-10-08', 150, { meting: 'gemeten', item: 'videos/nieuw' });
+      const [u] = hypotheseUitkomsten([nieuw], [...base, oud, nw], '2026-11-30');
+      expect(u).toMatchObject({ item: 'videos/nieuw', origineel: 'videos/oud', status: 'aanwijzing', herkomst: 'gemeten' });
+      expect(u?.kanalen[0]?.uitkomst).toEqual({ klaar: true, indexA: 1, indexB: 1.5, beter: 'B' });
+      // The outcome is a pointer: it has no field that promotes it to knowledge.
+      expect(Object.keys(u ?? {})).not.toContain('permanent');
+    });
+    it('stays open, with the reason, when a result is missing, too young or has no baseline', () => {
+      const nw = r('n', '2026-10-08', 150, { meting: 'gemeten', item: 'videos/nieuw' });
+      expect(hypotheseUitkomsten([nieuw], [...base, nw], '2026-11-30')[0]).toMatchObject({ status: 'open', reden: expect.stringContaining('geen enkel kanaal') });
+      expect(hypotheseUitkomsten([nieuw], base, '2026-11-30')[0]).toMatchObject({ status: 'open', reden: expect.stringContaining('nog geen resultaat') });
+      const oud = r('o', '2026-10-01', 100, { meting: 'gemeten', item: 'videos/oud' });
+      expect(hypotheseUitkomsten([nieuw], [...base, oud, nw], '2026-10-10')[0]).toMatchObject({ status: 'open' });
+      expect(hypotheseUitkomsten([nieuw], [oud, nw], '2026-11-30')[0]).toMatchObject({ status: 'open' });
+    });
+    it('never lets a simulated result decide a hypothesis, and keeps it out of baselines and lessons', () => {
+      const oud = r('o', '2026-10-01', 100, { meting: 'gemeten', item: 'videos/oud' });
+      const proef = r('n', '2026-10-08', 999, { meting: 'gemeten', item: 'videos/nieuw', herkomst: 'proef' });
+      expect(uitsluiting(proef)).toBe('proef');
+      expect(hypotheseUitkomsten([nieuw], [...base, oud, proef], '2026-11-30')[0]?.status).toBe('open');
+      expect(indexOf(r('x', '2026-10-20', 150, { meting: 'gemeten' }), [...base, proef])).toBe(1.5);
+      expect(controleer([proef]).uitgesloten.proef).toBe(1);
+    });
+    it('skips items without a hypothesis and says when no original is named', () => {
+      expect(hypotheseUitkomsten([{ id: 'posts/x', leerpoort: { hypothese: null } }, { id: 'posts/y' }], [], '2026-11-30')).toEqual([]);
+      const zonder = { id: 'videos/z', leerpoort: { hypothese: { tekst: 'Iets.' } } };
+      expect(hypotheseUitkomsten([zonder], [], '2026-11-30')[0]).toMatchObject({ status: 'open', origineel: null });
+    });
   });
 
   it('calls a lesson a signal, never a validated insight', () => {

@@ -287,6 +287,39 @@ export function isNieuw(item: Record<string, unknown>, vanaf: string | null | un
   return DAY.test(created) && created >= vanaf;
 }
 
+/** Fields that reach the audience or the channels; the owner's check covers exactly these. Keep equal to INHOUD in social/studio/leerpoort.js. */
+export const INHOUD_FIELDS = ['titel', 'pagina', 'slides', 'scenes', 'onderschrift', 'hashtags', 'altTeksten', 'hook', 'link', 'youtube', 'short', 'reel', 'tiktok', 'thumbnail', 'onderdelen', 'cta', 'tekst', 'datum'] as const;
+
+function stable(v: unknown): string {
+  if (Array.isArray(v)) return `[${v.map(stable).join(',')}]`;
+  if (v && typeof v === 'object') {
+    const o = v as Record<string, unknown>;
+    return `{${Object.keys(o).sort().filter((k) => o[k] !== undefined).map((k) => `${JSON.stringify(k)}:${stable(o[k])}`).join(',')}}`;
+  }
+  return JSON.stringify(v === undefined ? null : v);
+}
+
+/** cyrb53, as in the Studio (social/studio/leerpoort.js). Detects change; it is not security. */
+function cyrb53(str: string): string {
+  let h1 = 0xdeadbeef;
+  let h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(14, '0');
+}
+
+/** The fingerprint of what the audience sees. Stored in `leerpoortControle.inhoud` at approval. */
+export function inhoudsHash(item: Record<string, unknown>): string {
+  const pick: Record<string, unknown> = {};
+  for (const k of INHOUD_FIELDS) if (item[k] !== undefined && item[k] !== null) pick[k] = item[k];
+  return cyrb53(stable(pick));
+}
+
 const ORDER: Record<(typeof STATUS_TOEPASSING)[number], number> = { voorgenomen: 0, toegepast: 1, gecontroleerd: 2 };
 
 /** Text fields of an item that reach the audience. */
@@ -414,8 +447,12 @@ export function controleer(
   let controleOk = false;
   const ctl = item.leerpoortControle;
   if (isObj(ctl) && ['mens', 'render'].includes(String(ctl.door)) && typeof ctl.op === 'string' && !Number.isNaN(Date.parse(ctl.op))) {
+    // With a stored fingerprint the content decides: a change without a new modification date is seen too,
+    // and a write to channel fields (kanalen, metricool) does not void the check. Older checks fall back on the date.
+    const stored = typeof ctl.inhoud === 'string' ? ctl.inhoud : null;
     const changed = typeof item.bijgewerkt === 'string' ? Date.parse(item.bijgewerkt) : NaN;
-    if (!Number.isNaN(changed) && changed > Date.parse(ctl.op) + CONTROLE_MARGE_MINUTEN * 60_000) {
+    const stale = stored !== null ? stored !== inhoudsHash(item) : !Number.isNaN(changed) && changed > Date.parse(ctl.op) + CONTROLE_MARGE_MINUTEN * 60_000;
+    if (stale) {
       add(fase === 'publicatie' ? 'P0' : 'P1', 'controle-verouderd', 'De uiting is na de controle nog gewijzigd; controleer de gerenderde uiting opnieuw.');
     } else controleOk = true;
   }
