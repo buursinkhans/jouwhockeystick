@@ -167,3 +167,27 @@
   to = "https://jouwhockeystick.nl/:splat"
   status = 301
   force = true
+
+[[redirects]]
+  from = "http://bestehockeystick.nl/*"
+  to = "https://jouwhockeystick.nl/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://bestehockeystick.nl/*"
+  to = "https://jouwhockeystick.nl/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.bestehockeystick.nl/*"
+  to = "https://jouwhockeystick.nl/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.bestehockeystick.nl/*"
+  to = "https://jouwhockeystick.nl/:splat"
+  status = 301
+  force = true
