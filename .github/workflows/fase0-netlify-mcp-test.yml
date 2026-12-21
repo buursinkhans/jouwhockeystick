@@ -1,0 +1,32 @@
+# TEMPORARY phase 0 test (security & traffic monitor research). Not part of the
+# site. Runs once on push of this branch, read-only: starts the pinned Netlify
+# MCP server, lists its tools and calls only the observability reader with two
+# count queries. Prints counts only. Delete this file and .github/fase0/ after
+# the test.
+name: Fase 0 test Netlify MCP (tijdelijk)
+
+on:
+  push:
+    branches: ['claude/project-thread-kg7950']
+    paths:
+      - '.github/workflows/fase0-netlify-mcp-test.yml'
+      - '.github/fase0/**'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Probe (alleen lezen)
+        env:
+          NETLIFY_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: node .github/fase0/mcp-probe.cjs
