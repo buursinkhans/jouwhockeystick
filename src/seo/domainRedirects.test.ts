@@ -20,6 +20,7 @@ const EXTRA_DOMAINS = [
   'jouwhockeystick.com',
   'jouwhockeystick.store',
   'jouwhockeyschoenen.nl',
+  'bestehockeystick.nl',
 ] as const;
 const SHOES_DOMAIN = 'jouwhockeyschoenen.nl';
 
@@ -106,6 +107,11 @@ describe('domain redirects in netlify.toml', () => {
           expect(resolve(`${protocol}://${host}/zaalsticks?utm_source=x&a=1`)).toEqual({
             status: 301,
             location: `${SITE_URL}/zaalsticks?utm_source=x&a=1`,
+          });
+          const nike = '/hockeyschoenen/merk/nike?kleur=zwart%20wit&budget=100';
+          expect(resolve(`${protocol}://${host}${nike}`)).toEqual({
+            status: 301,
+            location: `${SITE_URL}${nike}`,
           });
           const home = domain === SHOES_DOMAIN ? '/hockeyschoenen' : '/';
           expect(resolve(`${protocol}://${host}/?ref=flyer`)?.location).toBe(

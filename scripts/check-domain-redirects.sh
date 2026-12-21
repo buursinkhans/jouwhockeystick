@@ -7,7 +7,7 @@
 set -u
 
 PRIMARY="https://jouwhockeystick.nl"
-DOMAINS="jouwhockeystick.info jouwhockeystick.be jouwhockeystick.com jouwhockeystick.store jouwhockeyschoenen.nl"
+DOMAINS="jouwhockeystick.info jouwhockeystick.be jouwhockeystick.com jouwhockeystick.store jouwhockeyschoenen.nl bestehockeystick.nl"
 failed=0
 
 check() { # url expected_status expected_location
@@ -35,6 +35,10 @@ for domain in $DOMAINS; do
     for protocol in http https; do
       check "$protocol://$host/" 301 "$home"
       check "$protocol://$host/zaalsticks?utm_source=test" 301 "$PRIMARY/zaalsticks?utm_source=test"
+      if [ "$domain" = "bestehockeystick.nl" ]; then
+        path="/hockeyschoenen/merk/nike?kleur=zwart%20wit&budget=100"
+        check "$protocol://$host$path" 301 "$PRIMARY$path"
+      fi
     done
   done
 done
