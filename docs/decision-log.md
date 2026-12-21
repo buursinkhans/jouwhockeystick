@@ -1205,3 +1205,9 @@ Onder de printbare tabel op /clubs staat één link naar de uitgebreide lengteta
 ## 2026-12-17 — Stickwijzer en zaaladvies voor kinderen
 
 De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijgt. Het kinderartikel verwijst voor het verschil tussen veld- en zaalsticks naar de uitleg over die vraag. De adviesroutes en de overige categorielinks blijven gelijk.
+
+## 2026-12-21 — Tokenverbruik geplande taken
+
+- Besluit eigenaar: Publiceerder draait 3x per dag (07:07, 13:07, 19:07) in plaats van elk uur, en na Goedkeuren direct. Met een voorcontrole in de routine-tekst: is er niets te doen, dan stopt hij zonder `docs/marketing/publiceerder.md` te lezen.
+- Reactie-wachter en Dagbericht draaien weer in een nieuwe sessie per run (doorlopende sessies werden per run zwaarder). De oude taken staan uit.
+- Het model van die twee volgt het projectmodel; per taak instellen kan niet via de beheertools.
