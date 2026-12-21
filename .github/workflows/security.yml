@@ -73,7 +73,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh label create beveiliging --color B60205 --description "Wekelijkse beveiligingscontrole" --force
-          number=$(gh issue list --label beveiliging --state open --json number --jq '.[0].number')
+          # By title: the Verkeersmonitor watchdog also uses this label for its alert issue.
+          number=$(gh issue list --label beveiliging --state open --json number,title --jq '[.[] | select(.title == "Beveiligingscontrole")][0].number // empty')
           if [ -n "$number" ]; then
             gh issue edit "$number" --body-file "$RUNNER_TEMP/report.md"
             gh issue comment "$number" --body "Controle bijgewerkt op $(date -u +%F)."
