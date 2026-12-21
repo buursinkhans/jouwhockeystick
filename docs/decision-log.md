@@ -1211,3 +1211,18 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 - Besluit eigenaar: Publiceerder draait 3x per dag (07:07, 13:07, 19:07) in plaats van elk uur, en na Goedkeuren direct. Met een voorcontrole in de routine-tekst: is er niets te doen, dan stopt hij zonder `docs/marketing/publiceerder.md` te lezen.
 - Reactie-wachter en Dagbericht draaien weer in een nieuwe sessie per run (doorlopende sessies werden per run zwaarder). De oude taken staan uit.
 - Het model van die twee volgt het projectmodel; per taak instellen kan niet via de beheertools.
+
+## 2026-12-21 — Verkeersmonitor fase 1 (dagelijkse controle van het verkeer)
+
+**Aanleiding.** Botverkeer op 2026-12-21 (Go-scanner met webshell-paden, Reflectionbot) en de wens om verdachte activiteit, beschikbaarheid en crawlergedrag dagelijks te controleren zonder veel tokens. Onderzoek en fase 0 staan in de projectthread "Ontwerp Security & Traffic Monitor".
+
+**Besluit (eigenaar).** Eén dagelijkse geplande Claude-taak met de Netlify MCP (Sonnet, 08:00 Europe/Amsterdam). Vaste regels in het script `scripts/traffic-check.ts` bepalen groen, oranje of rood; AI analyseert alleen afwijkingen. Een onafhankelijke workflow (`verkeer-waakhond.yml`, 13:17 UTC) controleert dat de laatste geslaagde hartslag maximaal 30 uur oud is en maakt of sluit één issue met label `beveiliging`. De norm van 20.000 tokens per run vervalt voor deze route (gemeten circa 0,26 USD per run).
+
+**Afgewezen: ophalen vanuit GitHub Actions.** Netlify documenteert geen programmatische toegang tot Observability. Het endpoint dat de MCP gebruikt (`api.netlify.com/api/v1/sites/{id}/observability/query/{query}`) gaf met de bestaande persoonlijke token HTTP 401, terwijl dezelfde token voor projectgegevens werkt. Netlify heeft geen read-only tokens: elke token heeft de rechten van het account. Er is geen nieuwe token aangemaakt.
+
+**Grenzen.** Alleen lezen, geen blokkades, geen wijzigingen aan WAF, robots.txt, Netlify of deployments. Geen IP-adressen, volledige URL's of user-agents in GitHub; de hartslag bevat alleen codes en aantallen; de privacytekst blijft ongewijzigd. De geplande taak krijgt schrijftoegang tot de repo voor één comment per dag (push-niveau; niet te beperken tot issues). Netlify bewaart 24 uur aan gegevens op dit plan; gebruik nooit dagbuckets voor vergelijkingen (de eerste dag telt de hele kalenderdag mee).
+
+**Aanpassing aan bestaand werk.** `security.yml` zoekt het wekelijkse issue nu op titel ("Beveiligingscontrole") in plaats van het eerste issue met label `beveiliging`.
+
+**Betrokken bestanden:** `docs/verkeersmonitor.md`, `src/security/trafficRules.ts`, `src/security/trafficHeartbeat.ts`, `scripts/traffic-check.ts`, `scripts/traffic-watchdog.ts`, `.github/workflows/verkeer-waakhond.yml`, `.github/workflows/security.yml`, `docs/beveiliging.md`, `docs/README.md`. De geplande taak zelf wordt pas aangemaakt na akkoord op de PR en de prompt.
+

@@ -1,0 +1,97 @@
+# Watchdog of the Verkeersmonitor (docs/verkeersmonitor.md). The monitor itself
+# is a scheduled Claude task that posts one heartbeat comment per day on the
+# issue with label `verkeer`. This workflow runs independently, uses no AI and
+# no Netlify access, and checks that the last successful heartbeat is at most
+# 30 hours old. If not, if the last run failed, or if the last verdict was
+# red, it creates or updates ONE issue with label `beveiliging` (found by a
+# hidden marker, so the weekly "Beveiligingscontrole" issue is never touched)
+# and closes it again when the monitor is healthy. Alert text comes from fixed
+# templates; comments are untrusted and only read, never copied.
+# 13:17 UTC: about six hours after the 08:00 Amsterdam run, so a missing run
+# of today is already more than 30 hours after yesterday's heartbeat.
+name: Verkeersmonitor waakhond
+
+on:
+  schedule:
+    - cron: '17 13 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: verkeer-waakhond
+  cancel-in-progress: false
+
+jobs:
+  waakhond:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Hartslag-issue klaarzetten
+        id: hartslag
+        run: |
+          gh label create verkeer --color 0E8A16 --description "Hartslag van de Verkeersmonitor" --force
+          gh label create beveiliging --color B60205 --description "Wekelijkse beveiligingscontrole" --force
+          number=$(gh issue list --label verkeer --state open --json number,title --jq '[.[] | select(.title == "Verkeersmonitor hartslag")][0].number // empty')
+          if [ -z "$number" ]; then
+            cat > "$RUNNER_TEMP/hartslag.md" <<'TEXT'
+          Technisch issue: de dagelijkse taak "Verkeersmonitor" zet hier elke ochtend één hartslag-reactie. De workflow "Verkeersmonitor waakhond" controleert dat de laatste geslaagde hartslag maximaal 30 uur oud is. Reageer hier niet zelf; reacties van anderen dan de eigenaar en de bots tellen niet mee.
+
+          Een hartslag bevat alleen een niveau (groen, oranje, rood), vaste codes en aantallen. Nooit IP-adressen, URL's of user-agents. Zie docs/verkeersmonitor.md.
+          TEXT
+            number=$(gh issue create --title "Verkeersmonitor hartslag" --label verkeer --body-file "$RUNNER_TEMP/hartslag.md" | grep -o '[0-9]*$')
+          fi
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          echo "created=$(gh api "repos/$GH_REPO/issues/$number" --jq .created_at)" >> "$GITHUB_OUTPUT"
+
+      - name: Hartslagen ophalen
+        env:
+          NUMBER: ${{ steps.hartslag.outputs.number }}
+        run: |
+          since=$(date -u -d '14 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          gh api "repos/$GH_REPO/issues/$NUMBER/comments?since=$since&per_page=100" > "$RUNNER_TEMP/comments.json"
+
+      - name: Controle
+        id: controle
+        env:
+          CREATED: ${{ steps.hartslag.outputs.created }}
+        run: |
+          node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs \
+            scripts/traffic-watchdog.ts --comments "$RUNNER_TEMP/comments.json" \
+            --issue-created "$CREATED" --body "$RUNNER_TEMP/alarm.md"
+
+      - name: Melding maken, bijwerken of sluiten
+        env:
+          ALARM: ${{ steps.controle.outputs.alarm }}
+          STATE: ${{ steps.controle.outputs.state }}
+        run: |
+          marker='<!-- verkeersmonitor-waakhond -->'
+          existing=$(gh issue list --label beveiliging --state open --limit 100 --json number,body \
+            --jq "[.[] | select(.body | contains(\"$marker\"))][0].number // empty")
+          title=$(cat "$RUNNER_TEMP/alarm.md.title")
+          if [ "$ALARM" = "true" ]; then
+            if [ -n "$existing" ]; then
+              gh issue edit "$existing" --title "$title" --body-file "$RUNNER_TEMP/alarm.md"
+              gh issue comment "$existing" --body "Opnieuw gecontroleerd op $(date -u +%F): status $STATE."
+            else
+              gh issue create --title "$title" --label beveiliging --body-file "$RUNNER_TEMP/alarm.md"
+            fi
+          elif [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "Hersteld op $(date -u +%F): de Verkeersmonitor is weer gezond (status $STATE)."
+            gh issue close "$existing"
+          else
+            echo "Status $STATE: geen melding nodig."
+          fi

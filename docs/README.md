@@ -29,6 +29,7 @@ Alle afspraken en handboeken op één plek. Begin bij `CLAUDE.md` in de root: da
 | [`business-model.md`](business-model.md) | Verdienmodel en strategie. De actuele situatie staat in sectie 5; de partnerprogramma's per winkel in sectie 5a; hockeyschoenen in sectie 5b. |
 | [`decision-log.md`](decision-log.md) | Elke wijziging aan adviesregels, catalogus of afspraken, met de reden. Bevat de lopende maand, nieuwste onderaan; oudere maanden staan ongewijzigd in [`decision-log/`](decision-log/). |
 | [`beveiliging.md`](beveiliging.md) | Beveiliging: de wekelijkse controle en hoe agents met tekst van buiten omgaan. Met [`beveiliging/injectietest.md`](beveiliging/injectietest.md), een test die de eigenaar zelf uitvoert. |
+| [`verkeersmonitor.md`](verkeersmonitor.md) | Dagelijkse verkeerscontrole (fase 1, besluit 2026-12-21): geplande Claude-taak met Netlify Observability, vaste regels voor security, beschikbaarheid en crawlers, hartslag en waakhond, kosten en beperkingen. Met de taakprompt. |
 
 ## Handboeken per agent of taak
 
@@ -60,6 +61,7 @@ Deze workflows lezen alleen en maken een rapport, meestal als issue. De orchestr
 | `search-console.yml` | Kansen per zoekopdracht uit Google Search Console |
 | `bing-webmaster.yml` | Maandag 05:47 UTC: kliks, vertoningen, CTR en positie uit Bing Webmaster Tools naast de week ervoor, de top 20 zoekvragen en pagina's, en zoekvragen die groeien; één issue per week ("Bing-rapport <week>", label `bing`). Met de hand: GitHub → Actions → *Bing-rapport* → *Run workflow*. Citaties in Copilot staan niet in de API |
 | `security.yml` | Maandag: beveiliging van de live site, kwetsbaarheden en nieuwere versies van pakketten, sleutels in de code; opent een PR met veilige updates (zie [`beveiliging.md`](beveiliging.md)) |
+| `verkeer-waakhond.yml` | Dagelijks 13:17 UTC: controleert de hartslag van de Verkeersmonitor en maakt of sluit één issue met label `beveiliging` (zie [`verkeersmonitor.md`](verkeersmonitor.md)) |
 | `indexnow.yml` | Na elke deploy: meldt nieuwe en gewijzigde pagina's uit de sitemap bij Bing en andere IndexNow-zoekmachines. Met de hand: GitHub → Actions → *IndexNow* → *Run workflow*, kies `all` voor de hele sitemap of `changed` voor de laatste commit |
 | `technical-seo.yml` | Crawlt de live sitemap op technische SEO-problemen, en controleert of AI-crawlers (OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot) en Bingbot de site kunnen lezen |
 | `sales-report.yml` | Kliks en bestellingen per plek (en bij bol.com per stick) bij bol.com, PassaHockey, HockeyCity, Plutosport (Awin), Daka en Jumbo Sports (Daisycon) en Decathlon (Odyssey); alleen aantallen, want de repo is openbaar. Zie [`analytics.md`](analytics.md) |
