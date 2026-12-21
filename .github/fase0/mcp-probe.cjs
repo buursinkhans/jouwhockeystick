@@ -5,6 +5,7 @@
 const { spawn } = require('node:child_process');
 const SITE = 'f1f8d98b-f2af-40c4-833c-88e67a853fc9';
 const ALLOWED = /^netlify-observability-services-reader$/;
+console.log('token_set=' + Boolean(process.env.NETLIFY_TOKEN) + ' len=' + (process.env.NETLIFY_TOKEN || '').length);
 const listOnly = process.argv[2] === 'list';
 const child = spawn('npx', ['-y', '@netlify/mcp@1.23.0'], {
   env: { ...process.env, NETLIFY_PERSONAL_ACCESS_TOKEN: process.env.NETLIFY_TOKEN || 'dummy' },
@@ -57,6 +58,12 @@ const scrub = (s) => String(s).replace(/[A-Za-z0-9_\-]{30,}/g, '[x]').slice(0, 3
       return 'OK keys=' + items.length + ' total=' + items.reduce((a, b) => a + b.count, 0) + ' chars=' + text.length;
     } catch { return 'UNPARSED ' + scrub(text.slice(0, 120)); }
   };
+  const pr = tools.find((t) => t.name === 'netlify-project-services-reader');
+  if (pr) {
+    const r = await rpc('tools/call', { name: pr.name, arguments: { selectSchema: { operation: 'get-project', params: { siteId: SITE } } } });
+    const text = (r.result && r.result.content || []).map((c) => c.text || '').join('');
+    console.log('RESULT get-project:', r.result && r.result.isError ? 'TOOL_ERROR ' + scrub(text) : 'OK chars=' + text.length);
+  }
   console.log('RESULT status_codes:', await call('status_codes'));
   console.log('RESULT user_agent_categories:', await call('user_agent_categories'));
 })().catch((e) => console.log('FAIL', scrub(e.message))).finally(() => child.kill());
