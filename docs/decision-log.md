@@ -1226,3 +1226,18 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 
 **Betrokken bestanden:** `docs/verkeersmonitor.md`, `src/security/trafficRules.ts`, `src/security/trafficHeartbeat.ts`, `scripts/traffic-check.ts`, `scripts/traffic-watchdog.ts`, `.github/workflows/verkeer-waakhond.yml`, `.github/workflows/security.yml`, `docs/beveiliging.md`, `docs/README.md`. De geplande taak zelf wordt pas aangemaakt na akkoord op de PR en de prompt.
 
+
+## 2026-12-22: Kennis en feedback aantoonbaar toepassen (praktijkproef en leerlus)
+
+**Aanleiding.** Praktijkproef met de bow-video (low bow of mid bow) en een controle van de leerlus. De Social-planner maakte zelfstandig een verbeterd concept, verwerkte feedback van de eigenaar en vond die bij een volgende, afzonderlijke uiting terug zonder dat ze in de opdracht stond. Drie schakels waren zwak of ontbraken.
+
+**Besluit (voorstel, wacht op akkoord van de eigenaar via de PR).**
+1. De controle van de gerenderde uiting bewaart een vingerafdruk van de inhoud (`leerpoortControle.inhoud`, `social/studio/leerpoort.js` en `inhoudsHash` in `toepassing.ts`). Een wijziging na goedkeuring wordt nu ook gezien als de wijzigingsdatum niet verandert; schrijven op kanaalvelden telt niet als wijziging. Eerdere controles zonder vingerafdruk vallen terug op de datum.
+2. De Studio-aanpassing (voorstel van 2026-12-14, uitgebreid) toont per uiting welke kennis, feedback en hypothese zijn toegepast en waar, en waarschuwt bij een wijziging na de controle. Publiceren blijft een besluit van de eigenaar.
+3. Resultaten krijgen `item` en `herkomst`. `marketing:research -- hypothesen` vergelijkt een uiting met het origineel waar de hypothese over gaat (paartest) en geeft `open` (met reden) of `aanwijzing`, nooit `bewezen`. Proefresultaten (`herkomst: "proef"`) tellen nergens mee. De Onderzoeker bewaart de uitkomsten in `state.onderzoek.hypothesen`, het Weekrapport toont ze, de Social-planner gebruikt ze als operationele kennis.
+4. De Social-planner bewaart feedback van de eigenaar in `state/feedback` (bestaande collectie `state`) en leest die bij elke nieuwe uiting; opdrachten met onbewaarde feedback worden niet opgeruimd.
+5. Publiceerder-instructie: de zin over `social-guard.mjs channels` liet de test "every command named in publiceerder.md exists" falen en daarmee de workflow Social renderen sinds 2026-12-15. Alleen de zinsvolgorde is aangepast.
+
+**Grenzen.** `leerpoortVerplichtVanaf` blijft `null`. Geen automatische promotie van hypotheses of feedback naar permanente kennis; elke uitkomst is een aanwijzing. De videotekenaar kan geen twee sticks naast elkaar, geen grotere stick en geen tekening in de opening: dat vraagt een aanpassing van `video/studio/videoart.js` en een besluit van de eigenaar.
+
+**Betrokken bestanden:** `src/marketing/toepassing.ts`, `src/marketing/learning.ts`, `scripts/marketing-research.ts`, `social/studio/leerpoort.js`, `social/studio/index.html`, `social/studio/README.md`, `docs/marketing/{social-planner,onderzoeker,weekrapport,toepassing,publiceerder}.md` (+ tests).
