@@ -81,6 +81,14 @@ Onderscheid in bewijs: verdacht verzoek (`probe_scan`, `probe_laag`), exploitati
 
 Gemeten in fase 0 (5 aanroepen, Sonnet): 57.500 nieuwe tokens en 275.000 tokens inclusief cache, circa 0,26 USD tegen lijstprijs per run. Het grootste deel is vaste overhead van de sessie (86.600 tokens startcontext). Twaalf aanroepen en de Bash-stappen kosten naar schatting 0,30 tot 0,35 USD per run, dus 9 tot 11 USD per maand tegen lijstprijs (verbruik van het abonnement, geen aparte factuur; schatting). De waakhond en het script kosten niets (gratis Actions-minuten op een openbare repo). Netlify rekent niets voor het uitlezen.
 
+## Gecontroleerd op echte data (2026-12-21)
+
+- Alle twaalf aanroepen uit de taakprompt zijn met de alleen-lezen Netlify-connector uitgevoerd en slaagden. Het schema laat bereikoperatoren (`>=`) alleen toe op `StatusCode`; dat is precies wat de prompt gebruikt (`>= 400`, `>= 500`). Filters op URL, user-agent en IP-adres zijn alleen exact (`=`) en worden niet gebruikt.
+- De toplijsten geven URL's met schema en host (`https://jouwhockeystick.nl/...`) en meer velden dan de snapshot nodig heeft; de snapshot neemt alleen `key` en `count` over.
+- Bij een statusfilter kan `count` groter zijn dan `error_count` (een verzoek met meerdere onderdelen telt mee). De regels gebruiken `count`; dat kan licht overschatten, niet onderschatten.
+- Een snapshot met de echte status-, IP-, 404- en tijdreeksdata gaf `oranje` (`probe_scan`, `ip_concentratie`), een tijdreeks zonder gegevens gaf terecht `fout`.
+- Zie bij 404 ook het pad `/:splat`: een letterlijke `:splat` in een redirectregel. Dat is een los aandachtspunt voor de site, geen onderdeel van de monitor.
+
 ## Taakprompt
 
 De geplande taak heet "Verkeersmonitor", draait elke dag om 08:00 (`CRON_TZ=Europe/Amsterdam 0 8 * * *`), in een nieuwe sessie met Sonnet en alleen de Netlify-connector. De taak wordt pas aangemaakt na akkoord van de eigenaar op deze tekst. `trafficPrompt.test.ts` controleert dat de vaste veiligheidsregels in het blok blijven staan.
