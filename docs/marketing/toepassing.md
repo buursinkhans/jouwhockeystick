@@ -62,6 +62,24 @@ Volgorde van live gaan, per stap met akkoord van de eigenaar: (a) deze PR's merg
 
 De Studio bewaart extra velden al: items worden met `update` per veld bijgewerkt en de planner schrijft het hele document, dus `leerpoort` en `leerpoortControle` gaan niet verloren. Zichtbaar zijn ze pas na (b).
 
+## Meetrijpheid: wanneer is een resultaat rijp
+
+Besluit eigenaar 2026-12-22 (pilot 8 tot 12 weken). Eén tabel voor alle routines, zodat 7, 30 en andere termijnen niet door elkaar lopen. Code: `RESULT_AFTER_DAYS` en `CONFIRM_AFTER_DAYS` in `src/marketing/learning.ts`.
+
+| Wat | Rijp na | Wat het mag zeggen |
+|---|---|---|
+| Resultaat van een social-uiting in `state.resultaten` | 7 dagen online, meting `gemeten` | Telt mee in de basislijn (mediaan van 8 weken, minstens 3 eerdere resultaten). Een eerste lezing, geen oordeel. |
+| Les (`marketing:research -- lessen`) | Minstens 5 uitingen per variant en 20% verschil | Signaal om te toetsen. Geen bewijs, ook niet met herhaling. |
+| Gepaarde test (`abtest.ts`) | Beide uitingen 7 dagen online, zelfde weekdag en tijd, 7 tot 14 dagen uit elkaar | Eén paar is een aanwijzing. |
+| Hypothese van een uiting | De termijn in de eigen `toets`: standaard **7 dagen** (eerste lezing) of **30 dagen** (bevestigende lezing) | `open` (met reden) of `aanwijzing`; nooit `bewezen`. Een ander getal in de toets wordt gemeld als afwijkend. Eerder oordelen kan niet: de code houdt de uitkomst `open` tot de termijn. |
+| Kennisartikel of websiteverbetering (Search Console) | 4 weken (eerste venster) en 8 weken (tweede) na het live gaan; de SEO-routine meet bestaande aanbevelingen na 28 dagen | Zoekprestatie in woorden, met aantallen en de beperking dat seizoen meespeelt. |
+| Actie uit de managementreview | Op de `evaluateOn` van de actie | Uitkomst volgens het reviewschema, ook `onvoldoende_gegevens`. |
+| Strategische aanname (`aanname` in de kennisomgeving) | Elke maandreview; de kwartaalreview vervangt de maandreview | Herbevestigen, aanscherpen, toetsen, stoppen of onzeker laten. |
+
+**Waarom niet 26 dagen.** De proefitems van 22 december noemden "7 en 26 dagen" in hun meetmoment. Dat getal staat nergens in het ontwerp (Blueprint: 7 dagen, eventueel 14 of 30) en de seed in `marketing-motor` gebruikt 7 en 30. Gebruik in nieuwe uitingen 7 of 30. De code oordeelt een hypothese op de termijn die de toets zelf noemt en markeert elk ander getal als `afwijkendeTermijn`, zodat de Onderzoeker het kan melden in plaats van stilzwijgend te accepteren.
+
+**Kleine aantallen.** Bij de huidige volumes (honderden weergaven per video) is `onbeslist` de normale uitkomst. Dat is een geldige uitkomst en telt als leren.
+
 ## Grenzen
 
 Een regel met een eigen controle (`MECHANISCH`) is gekoppeld aan de hash van de goedgekeurde regel: wijzigt de tekst, dan vervalt die controle tot ze is nagekeken. Tegenstrijdigheid tussen instructies detecteert het systeem niet; de maker meldt ze als signaal.

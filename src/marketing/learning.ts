@@ -71,6 +71,11 @@ export function controleer(results: readonly Result[]): { totaal: number; telt: 
 
 /** Days after publication before a result counts (it is still growing before that). */
 export const RESULT_AFTER_DAYS = 7;
+/**
+ * Second reading of a hypothesis (docs/marketing/toepassing.md, "Meetrijpheid"): the first reading at 7 days only
+ * enters the baseline; a hypothesis is judged at the moment its own `toets` names, normally 7 or 30 days.
+ */
+export const CONFIRM_AFTER_DAYS = 30;
 export const BASELINE_WEEKS = 8;
 export const MIN_POSTS = 5;
 
@@ -216,6 +221,10 @@ export type HypotheseUitkomst = {
   origineel: string | null;
   hypothese: string;
   toets: string | null;
+  /** Days after publication at which the `toets` of the item asks to judge it (7 when it names none). */
+  termijnDagen: number;
+  /** True when the term is not one of the two standard readings (7 and 30 days); it still counts, but is flagged. */
+  afwijkendeTermijn: boolean;
   /** Per channel where both items have a result. */
   kanalen: { kanaal: string; uitkomst: PaarUitkomst }[];
   /** `aanwijzing`: at least one channel could be compared. Never `bewezen`: one pair is a pointer, not proof, and nothing here becomes permanent knowledge. */
@@ -224,6 +233,15 @@ export type HypotheseUitkomst = {
   /** Only measured results count; `proef` results are left out and named in `reden`. */
   herkomst: 'gemeten';
 };
+
+/**
+ * The moment (in days after publication) a hypothesis asks to be judged: the largest number in front of "dagen" in
+ * its `toets` ("beide 26 dagen na plaatsing", "7 en 30 dagen"). Never earlier than the 7 days a result needs to be ripe.
+ */
+export function toetsDagen(toets: string | null | undefined): number {
+  const found = [...(toets ?? '').matchAll(/(\d{1,3})\s*(?:en\s*(\d{1,3})\s*)?dagen/gi)].flatMap((m) => [m[1], m[2]]).filter((x): x is string => Boolean(x)).map(Number);
+  return Math.max(RESULT_AFTER_DAYS, ...found);
+}
 
 const QUALIFIED = (collection: string, id: string) => (id.includes('/') ? id : `${collection}/${id}`);
 
@@ -242,7 +260,8 @@ export function hypotheseUitkomsten(items: readonly ItemMetHypothese[], results:
     const collection = item.id.split('/')[0] ?? 'videos';
     const orig = item.leerpoort?.meting?.labels?.origineel;
     const origineel = orig ? QUALIFIED(collection, orig) : null;
-    const base: Omit<HypotheseUitkomst, 'kanalen' | 'status' | 'reden'> = { item: item.id, origineel, hypothese: h.tekst, toets: typeof h.toets === 'string' ? h.toets : null, herkomst: 'gemeten' };
+    const termijnDagen = toetsDagen(h.toets);
+    const base: Omit<HypotheseUitkomst, 'kanalen' | 'status' | 'reden'> = { item: item.id, origineel, hypothese: h.tekst, toets: typeof h.toets === 'string' ? h.toets : null, herkomst: 'gemeten', termijnDagen, afwijkendeTermijn: termijnDagen !== RESULT_AFTER_DAYS && termijnDagen !== CONFIRM_AFTER_DAYS };
     if (!origineel) {
       out.push({ ...base, kanalen: [], status: 'open', reden: 'De hypothese noemt geen origineel om mee te vergelijken (leerpoort.meting.labels.origineel).' });
       continue;
@@ -256,7 +275,10 @@ export function hypotheseUitkomsten(items: readonly ItemMetHypothese[], results:
     const kanalen: HypotheseUitkomst['kanalen'] = [];
     for (const a of mine) {
       const b = theirs.find((r) => r.kanaal === a.kanaal);
-      if (b) kanalen.push({ kanaal: a.kanaal, uitkomst: vergelijkPaar(b, a, results, today) });
+      if (!b) continue;
+      // The hypothesis is judged at the moment its own toets names, for both items.
+      const online = Math.min(day(today) - day(a.datum), day(today) - day(b.datum));
+      kanalen.push({ kanaal: a.kanaal, uitkomst: online < termijnDagen ? { klaar: false, reden: `De toets vraagt ${termijnDagen} dagen; de jongste uiting staat ${online} dagen online.` } : vergelijkPaar(b, a, results, today) });
     }
     const klaar = kanalen.some((k) => k.uitkomst.klaar);
     out.push({ ...base, kanalen, status: klaar ? 'aanwijzing' : 'open', reden: kanalen.length === 0 ? 'Het origineel heeft in geen enkel kanaal van deze uiting een resultaat.' : klaar ? null : 'Geen enkel kanaal is vergelijkbaar: zie de reden per kanaal.' });
