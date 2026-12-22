@@ -1,10 +1,19 @@
 <!-- GEGENEREERD door marketing-motor (npm run kennis:export). Niet met de hand bewerken. -->
 # Optimalisatie-instructies
 
-Alleen instructies die de eigenaar heeft vrijgegeven. Aantal: 4.
+Alleen instructies die de eigenaar heeft vrijgegeven. Aantal: 13.
 
 - [alle merken | alle kanalen | alle formaten] Benoem vooraf de klantvraag, het klantgerichte en zakelijke doel, de functie binnen het 4P-ritme, één kernboodschap en één relevante vervolgstap. Maak de opening begrijpelijk zonder voorkennis. <!-- h:13cbf28e1531fee3 -->
+- [alle merken | alle kanalen | beeld, video] Leg de creativiteit in concept, storytelling, compositie en beeldgebruik, niet in het aantal effecten. Een effect staat er alleen als het de boodschap helpt. <!-- h:73be915cf9d841da -->
+- [alle merken | alle kanalen | beeld, video] Kies authenticiteit en geloofwaardigheid boven spektakel. Laat niets zien dat in werkelijkheid anders is dan het beeld doet voorkomen. <!-- h:e0736cbba0d9a431 -->
+- [alle merken | alle kanalen | beeld, video] Maak productvisualisaties realistisch en inhoudelijk correct. Behoud de werkelijke vorm, verhoudingen en kenmerken van het product en vervorm niets voor het effect. <!-- h:89238f0468e63b92 -->
+- [alle merken | alle kanalen | beeld, video] Laat beweging de boodschap ondersteunen. Elke beweging, camerabeweging of overgang helpt de kijker iets te zien, te begrijpen of te vergelijken. <!-- h:7f5c6bbbbec42ca9 -->
+- [alle merken | alle kanalen | beeld, video] Behoud bewust de sterke elementen van eerdere uitingen en benoem bij een nieuwe uiting welke je behoudt en waarom. Pas niet alles tegelijk aan. <!-- h:c605a5bf0569d525 -->
 - [jouwhockeystick | alle kanalen | alle formaten] Onderscheid gemeten nul van ontbrekende data. Claim geen effect per uiting bij onzekerheid over media-ID, KPI-definitie, meetperiode of attributie. Vergelijk binnen hetzelfde kanaal en bij vergelijkbare publicatieleeftijd. Rapporteer aantallen, noemer en beperkingen. <!-- h:c8804f730ff1432e -->
 - [jouwhockeystick | instagram, facebook, tiktok, youtube, pinterest | video, beeld] Behoud de goedgekeurde huisstijl en onafhankelijke merktoon. Controleer de daadwerkelijk gerenderde media op inhoudelijke juistheid, logo, eindbeeld, CTA, tijdclaims en begrijpelijkheid zonder geluid. Gebruik één hoofdactie. <!-- h:df0e009d228a8f42 -->
 - [jouwhockeystick | instagram, facebook, tiktok, youtube, pinterest, website | artikel, beeld, video] Gebruik een tabel, diagram, productkenmerk of controleerbaar catalogusfeit wanneer dit de klantvraag beter beantwoordt. Laat beeld en beweging de uitleg versterken. Vermeld bij databewijs de scope en peildatum. Verzin nooit aantallen, scores of tests. <!-- h:a83c8079251065dd -->
-<!-- export-sha256:4d307c460e7ac6028c0f8cdbf36bedf7e86ec13a33b58a1116e2b7bb2eaecf01 -->
+- [jouwhockeystick | instagram, facebook, tiktok, youtube, pinterest | beeld, video] Laat de uiting professioneel, sportief, toegankelijk en betrouwbaar aanvoelen. Spreek de hockeyer en de ouder helder en zonder jargon aan. <!-- h:a31fa19462ae8e06 -->
+- [jouwhockeystick | instagram, facebook, tiktok, youtube, pinterest | beeld, video] Behoud de herkenbare huisstijl: kleuren, lettertypen, logo en vaste onderdelen. Creativiteit zit in de opbouw; niet elke video hoeft dezelfde indeling te hebben. <!-- h:264cdea976942c06 -->
+- [jouwhockeystick | instagram, facebook, tiktok, youtube, pinterest | beeld, video] Vermijd overdreven effecten en onrealistische productvormen, zoals een hockeystick met een verzonnen of vervormde kromming of een onjuiste verhouding. <!-- h:2b973aa3011c4340 -->
+- [jouwhockeystick | instagram, facebook, tiktok, youtube, pinterest | beeld, video] Gebruik echte productbeelden wanneer die inhoudelijke of creatieve meerwaarde hebben en de gebruiksrechten voor dat gebruik schriftelijk zijn geregeld. Anders een eigen, juiste illustratie. <!-- h:8f02bd1995031725 -->
+<!-- export-sha256:e47ea6df484f2a77bf2204eaebc416ace655269c43b4f1ea6f539b3805072210 -->
