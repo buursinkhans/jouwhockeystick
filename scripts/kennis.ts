@@ -16,7 +16,7 @@
  * finding blocks the stage the item is in, otherwise 0.
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { blocking, controleer, isNieuw, laadInstructies, selecteer, type Fase } from '../src/marketing/toepassing';
+import { blocking, controleer, isBeschermd, isNieuw, laadInstructies, selecteer, type Fase } from '../src/marketing/toepassing';
 
 const [cmd, a, b, c, d] = process.argv.slice(2);
 const FILE = 'docs/marketing/optimalisatie.md';
@@ -60,6 +60,7 @@ if (cmd === 'selecteer') {
   const item = (raw.data && typeof raw.data === 'object' && !Array.isArray(raw.data) ? raw.data : raw) as Record<string, unknown>;
   const site = JSON.parse(readFileSync(SITE, 'utf8')) as { leerpoortVerplichtVanaf?: string | null };
   const nieuw = isNieuw(item, site.leerpoortVerplichtVanaf);
+  const beschermd = isBeschermd(item, site.leerpoortVerplichtVanaf);
   const formaat = c === 'auto' ? (raw.collection === 'videos' ? 'video' : 'beeld') : c;
   const loaded = geladen();
   if (!loaded.ok) {
@@ -67,7 +68,7 @@ if (cmd === 'selecteer') {
     out({ ok: false, reden: loaded.reden, verplicht: nieuw, blokkeert: nieuw, findings: [{ level: nieuw ? 'P0' : 'P1', rule: 'kennisselectie-mislukt', detail: loaded.reden }] });
     process.exit(nieuw ? 3 : 4);
   }
-  const result = controleer(item, loaded.instructies, { kanalen: networks(b), formaat, fase: fase as Fase, nieuw, exportHash: loaded.exportHash });
+  const result = controleer(item, loaded.instructies, { kanalen: networks(b), formaat, fase: fase as Fase, nieuw, beschermd, exportHash: loaded.exportHash });
   out({ ok: true, ...result, blokkerend: [...new Set(blocking(result.findings).map((f) => f.rule))] });
   process.exit(result.blokkeert ? 3 : 0);
 } else {
