@@ -663,8 +663,7 @@ window.VideoArt = (() => {
   }
 
   /* ---------- stick drawn to scale (own drawing) and rights-gated photos ---------- */
-  // Own illustration: side view of a stick lying on a flat floor, length and bow depth in the same
-  // millimetres, so nothing is exaggerated. The bow profiles are the ones of the site (BOW above).
+  // Own illustration, to scale: length and bow depth in the same millimetres, so nothing is exaggerated. The bow profiles are the ones of the site (BOW above).
   const STICK_MM = 36 * 25.4; // a common full-size stick, 36 inch
   const SHAFT_MM = 28; // thickness of the shaft in this view (illustration)
   function stickRows(s) {
@@ -750,20 +749,20 @@ window.VideoArt = (() => {
     ctx.font = `500 ${F.portrait ? 28 : 24}px ${FB}`; ctx.fillStyle = C.bal; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
     ctx.fillText('oranje: 25 mm, de grens van de FIH', area.x + area.w, area.y + area.h + 4);
     ctx.textAlign = 'left';
-    const note = str(s.voetnoot, 200) || 'Eigen tekening, lengte en kromming op ware grootte (36 inch). De plek van het diepste punt is schematisch.';
+    const note = str(s.voetnoot, 200) || 'Eigen tekening, lengte en kromming op schaal (36 inch). De plek van het diepste punt is schematisch.';
     ctx.font = `400 ${F.portrait ? 26 : 22}px ${FB}`; ctx.fillStyle = C.grijs;
     wrapWords(ctx, note, b.w).slice(0, 2).forEach((l, li) => ctx.fillText(l.map((w) => w.w).join(' '), b.x, area.y + area.h + 4 + (F.portrait ? 38 : 32) + li * (F.portrait ? 32 : 28)));
     ctx.restore();
     return false;
   }
 
-  // Photos: only with a recorded source and permission. Every image keeps its own proportions.
+  // Photos: only from the register of released images. Every image keeps its own proportions.
   const IMAGES = new Map();
   const beeldenOf = (s) => (Array.isArray(s.beelden) ? s.beelden : []).slice(0, 2).filter((x) => x && typeof x === 'object');
-  /** A photo may be used only with a source and a recorded permission, and an https address. */
+  /** A photo needs an https address and a source line, which stays visible in the picture. Whether it may be used at all is decided by the register of released images (social-items.mjs, render.mjs), not here. */
   function rechtenOk(x) {
     const r = x && x.rechten;
-    return !!(r && typeof r.bron === 'string' && r.bron.trim() && typeof r.toestemming === 'string' && r.toestemming.trim() && typeof x.src === 'string' && /^https:\/\//.test(x.src));
+    return !!(r && typeof r.bron === 'string' && r.bron.trim() && typeof x.src === 'string' && /^https:\/\//.test(x.src));
   }
   /** Loads the photos of the video once; frames draw them from the cache. Resolves also when one fails (the scene then says so). */
   function preload(video) {
@@ -776,16 +775,31 @@ window.VideoArt = (() => {
       img.src = src;
     })));
   }
-  /** Draws a part of the image into a rectangle: the source rectangle always has the proportions of the target, so there is no stretching. */
+  /**
+   * The part of an image (natW x natH) that fills a w x h target without stretching: the source rectangle always has the
+   * proportions of the target. cam = {x, y, w}: left, top and width as fractions of the image. When the wanted
+   * rectangle is taller than the image, it is scaled down uniformly (never squeezed), then moved inside the image.
+   */
+  function cropRect(natW, natH, w, h, cam) {
+    const ratio = h / w;
+    let cw = clamp(Number(cam.w) || 1, 0.05, 1) * natW;
+    let ch = cw * ratio;
+    if (ch > natH) { ch = natH; cw = ch / ratio; }
+    if (cw > natW) { cw = natW; ch = cw * ratio; }
+    const sx = clamp((Number(cam.x) || 0) * natW, 0, Math.max(0, natW - cw));
+    const sy = clamp((Number(cam.y) || 0) * natH, 0, Math.max(0, natH - ch));
+    return { sx, sy, sw: cw, sh: ch };
+  }
   function drawCrop(ctx, img, x, y, w, h, cam) {
-    const cw = clamp(cam.w, 0.1, 1) * img.naturalWidth;
-    const ch = cw * (h / w);
-    const sx = clamp(cam.x * img.naturalWidth, 0, Math.max(0, img.naturalWidth - cw));
-    const sy = clamp(cam.y * img.naturalHeight, 0, Math.max(0, img.naturalHeight - ch));
+    const r = cropRect(img.naturalWidth, img.naturalHeight, w, h, cam);
     ctx.save();
     ctx.beginPath(); ctx.roundRect(x, y, w, h, 24); ctx.clip();
-    ctx.drawImage(img, sx, sy, Math.min(cw, img.naturalWidth), Math.min(ch, img.naturalHeight), x, y, w, h);
+    ctx.drawImage(img, r.sx, r.sy, r.sw, r.sh, x, y, w, h);
     ctx.restore();
+  }
+  /** The photo addresses of a video that are not loaded (or have no source line): a render must stop on any of them. */
+  function missingImages(video) {
+    return scenesOf(video).filter((s) => s.soort === 'foto').flatMap((s) => beeldenOf(s)).filter((x) => !rechtenOk(x) || !IMAGES.has(x.src)).map((x) => str(x && x.src, 200) || '(geen adres)');
   }
   function sceneFoto(ctx, F, s, t, isFirst, dur, sfx) {
     backdrop(ctx, F, t, false);
@@ -810,7 +824,7 @@ window.VideoArt = (() => {
       if (!img) {
         ctx.fillStyle = C.nl; ctx.beginPath(); ctx.roundRect(bx, by, w, h, 24); ctx.fill();
         ctx.fillStyle = C.inkt; ctx.font = `600 ${F.portrait ? 34 : 28}px ${FB}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
-        ctx.fillText(rechtenOk(x) ? 'Beeld wordt geladen' : 'Beeld niet gebruikt: geen vastgelegde toestemming', bx + w / 2, by + h / 2);
+        ctx.fillText('Beeld ontbreekt: niet te gebruiken', bx + w / 2, by + h / 2); // only seen in the Studio preview: a render stops on it (missingImages)
         ctx.textAlign = 'left'; ctx.textBaseline = 'top';
         return;
       }
@@ -1326,5 +1340,5 @@ window.VideoArt = (() => {
 
   const canH264 = () => /avc1/.test(pickMime() || '') || typeof VideoEncoder !== 'undefined';
   // cues, SOUNDS and VOLUME are used by video/studio/render.mjs to mix the same sound in ffmpeg.
-  return { FORMATS, FPS, canH264, timeline, drawFrame, cues, SOUNDS, VOLUME, still, play, record, canRecord, writeMp4, thumbnail, thumbnailShort, thumbnailReel: (canvas, video) => thumbnailShort(canvas, video, true), pickMime, fontsReady, preload, rechtenOk, loadRaw, duration: (v, fmt) => timeline(v, fmt).total };
+  return { FORMATS, FPS, canH264, timeline, drawFrame, cues, SOUNDS, VOLUME, still, play, record, canRecord, writeMp4, thumbnail, thumbnailShort, thumbnailReel: (canvas, video) => thumbnailShort(canvas, video, true), pickMime, fontsReady, preload, rechtenOk, cropRect, missingImages, loadRaw, duration: (v, fmt) => timeline(v, fmt).total };
 })();
