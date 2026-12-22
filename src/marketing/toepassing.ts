@@ -269,6 +269,8 @@ export type CheckOptions = {
   merk?: string;
   /** A new item must have a Learning Gate (see `isNieuw`); an older item keeps it optional. */
   nieuw?: boolean;
+  /** Approved before the gate was switched on (see `isBeschermd`): findings are shown but never block. */
+  beschermd?: boolean;
   /** Hash of the export file the instructions were read from, to see whether the selection is current. */
   exportHash?: string;
 };
@@ -285,6 +287,20 @@ export function isNieuw(item: Record<string, unknown>, vanaf: string | null | un
   if (!vanaf || !DAY.test(vanaf)) return false;
   const created = typeof item.aangemaakt === 'string' ? item.aangemaakt.slice(0, 10) : '';
   return DAY.test(created) && created >= vanaf;
+}
+
+/**
+ * Was the item approved before the owner switched the gate on? Such an item is
+ * protected: it keeps its planning, whatever its Learning Gate looks like. The
+ * date of approval (`metricoolAkkoord.op`) decides, not the creation date, so
+ * an item that is approved again after the switch-on is judged like a new one
+ * only when it is new (`isNieuw`).
+ */
+export function isBeschermd(item: Record<string, unknown>, vanaf: string | null | undefined): boolean {
+  if (!vanaf || !DAY.test(vanaf) || isNieuw(item, vanaf)) return false;
+  const akkoord = item.metricoolAkkoord;
+  const op = akkoord && typeof akkoord === 'object' && !Array.isArray(akkoord) ? (akkoord as Record<string, unknown>).op : undefined;
+  return typeof op === 'string' && DAY.test(op.slice(0, 10)) && op.slice(0, 10) < vanaf;
 }
 
 /** Fields that reach the audience or the channels; the owner's check covers exactly these. Keep equal to INHOUD in social/studio/leerpoort.js. */
@@ -385,7 +401,7 @@ const numbersIn = (text: string): string[] =>
  * Returns no findings for an item without a Learning Gate (older items stay as
  * they are) and says so in `geenLeerpoort`.
  */
-export function controleer(
+function controleerOngewijzigd(
   item: Record<string, unknown>,
   instructies: readonly Instructie[],
   opts: CheckOptions,
@@ -501,4 +517,12 @@ export function controleer(
 }
 
 /** Findings that block the step the item is in. */
+/** The check of one item. A protected item (approved before the switch-on) gets its findings as advice only. */
+export function controleer(item: Record<string, unknown>, instructies: readonly Instructie[], opts: CheckOptions): ReturnType<typeof controleerOngewijzigd> {
+  const r = controleerOngewijzigd(item, instructies, opts);
+  if (!opts.beschermd || opts.nieuw) return r;
+  const findings = r.findings.map((f): Finding => (f.level === 'P0' ? { ...f, level: 'P1', detail: `${f.detail} (beschermd: goedgekeurd vóór de activatie, blokkeert niet)` } : f));
+  return { ...r, findings, blokkeert: false };
+}
+
 export const blocking = (findings: readonly Finding[]) => findings.filter((f) => f.level === 'P0');
