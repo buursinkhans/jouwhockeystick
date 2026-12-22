@@ -30,6 +30,8 @@ export type Result = {
   herkomst?: 'gemeten' | 'proef';
   /** How `waarde` was obtained. Absent on older results: a zero without `gemeten` is unconfirmed. */
   meting?: Meting;
+  /** YYYY-MM-DD on which `waarde` was read from the source. The period measured is `gemetenOp` minus `datum`. Absent on older results. */
+  gemetenOp?: string;
   /** Partial measurements, kept even when `waarde` is missing. */
   bewaard?: number | null;
   gedeeld?: number | null;
@@ -88,8 +90,15 @@ export function median(values: readonly number[]): number | null {
   return s.length % 2 ? s[mid]! : (s[mid - 1]! + s[mid]!) / 2;
 }
 
-/** Results old enough to count on `today`. */
-export const ripe = (results: readonly Result[], today: string) => results.filter((r) => day(today) - day(r.datum) >= RESULT_AFTER_DAYS);
+/**
+ * Days between publication and the moment `waarde` was read, or null when the reading date is unknown.
+ * A value read on day 8 says nothing about day 30, however old the post is by now.
+ */
+export const gemetenNaDagen = (r: Result): number | null => (r.gemetenOp && /^\d{4}-\d{2}-\d{2}$/.test(r.gemetenOp) ? day(r.gemetenOp) - day(r.datum) : null);
+
+/** Results old enough to count on `today`: old enough, and (when the reading date is known) read after the minimum period. */
+export const ripe = (results: readonly Result[], today: string) =>
+  results.filter((r) => day(today) - day(r.datum) >= RESULT_AFTER_DAYS && (gemetenNaDagen(r) ?? RESULT_AFTER_DAYS) >= RESULT_AFTER_DAYS);
 
 /**
  * The index of a result: its value divided by the median of the same channel
@@ -278,6 +287,13 @@ export function hypotheseUitkomsten(items: readonly ItemMetHypothese[], results:
       if (!b) continue;
       // The hypothesis is judged at the moment its own toets names, for both items.
       const online = Math.min(day(today) - day(a.datum), day(today) - day(b.datum));
+      // The reading itself must cover the term: a value read after 8 days is not a 30-day result. Unknown reading date is accepted only at 7 days.
+      const gelezen = [a, b].map(gemetenNaDagen);
+      const tekort = termijnDagen > RESULT_AFTER_DAYS ? gelezen.some((g) => g === null || g < termijnDagen) : gelezen.some((g) => g !== null && g < termijnDagen);
+      if (tekort) {
+        kanalen.push({ kanaal: a.kanaal, uitkomst: { klaar: false, reden: `De toets vraagt ${termijnDagen} dagen; het resultaat is ${gelezen.some((g) => g === null) ? 'zonder bekende leesdatum (gemetenOp)' : 'eerder gelezen'} bewaard en dekt die periode niet. Lees het opnieuw.` } });
+        continue;
+      }
       kanalen.push({ kanaal: a.kanaal, uitkomst: online < termijnDagen ? { klaar: false, reden: `De toets vraagt ${termijnDagen} dagen; de jongste uiting staat ${online} dagen online.` } : vergelijkPaar(b, a, results, today) });
     }
     const klaar = kanalen.some((k) => k.uitkomst.klaar);

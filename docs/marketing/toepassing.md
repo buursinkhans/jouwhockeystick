@@ -83,3 +83,8 @@ Besluit eigenaar 2026-12-22 (pilot 8 tot 12 weken). Eén tabel voor alle routine
 ## Grenzen
 
 Een regel met een eigen controle (`MECHANISCH`) is gekoppeld aan de hash van de goedgekeurde regel: wijzigt de tekst, dan vervalt die controle tot ze is nagekeken. Tegenstrijdigheid tussen instructies detecteert het systeem niet; de maker meldt ze als signaal.
+
+### Leesdatum van een resultaat
+
+Een resultaat bewaart naast `datum` (publicatie) ook `gemetenOp`: de dag waarop de waarde uit de bron is gelezen. De gemeten periode is het verschil. Een waarde die na 8 dagen is gelezen telt niet als 30-dagenresultaat, hoe oud de uiting nu ook is. Een resultaat telt pas mee (`ripe`) als het na minstens 7 dagen is gelezen. Een hypothese met een termijn boven 7 dagen blijft `open` zolang beide resultaten niet na die termijn zijn gelezen of de leesdatum ontbreekt; de reden zegt dan dat het resultaat opnieuw gelezen moet worden. Routines zetten `gemetenOp` op de dag van het lezen en overschrijven een eerder gelezen waarde alleen als het nieuwe moment later ligt.
+
