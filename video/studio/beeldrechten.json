@@ -1,0 +1,5 @@
+{
+  "toelichting": "Register van beelden die in een video mogen. Een beeld staat hier alleen na een besluit van de eigenaar, met verwijzing naar een bewijsstuk in de repository (docs/rechten/). Een ingevuld veld in een uiting is geen bewijs: de controle kijkt alleen naar dit register. Wijzigen kan alleen via een PR die de eigenaar merget.",
+  "versie": 1,
+  "beelden": []
+}

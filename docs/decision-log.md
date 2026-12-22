@@ -1252,3 +1252,16 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 **Bescherming.** Uitingen die vóór 28 december zijn goedgekeurd blijven publiceerbaar: bij ontbrekende of verouderde gate is de bevinding een advies, geen blokkade (zie de PR over gate-bescherming). Nieuwe uitingen na de datum kennen een volledige gate; een ontbrekende gate blokkeert dan.
 
 **Betrokken bestanden:** `marketing/sites/jouwhockeystick.json`.
+
+## 2026-12-22: Negen kwaliteitsstandaarden voor video en beeld in de openbare export
+
+**Besluit (eigenaar, 2026-12-22).** De eigenaar heeft in `marketing-motor` (PR 6) negen kwaliteitsstandaarden vrijgegeven door te mergen: vijf voor alle merken (creativiteit in het concept, authenticiteit boven spektakel, realistische en correcte productvisualisaties, beweging ondersteunt de boodschap, sterke elementen bewust behouden) en vier voor jouwhockeystick (professioneel en betrouwbaar, herkenbare huisstijl met vrije opbouw, geen overdreven effecten of onrealistische sticks, echte productbeelden alleen met schriftelijk geregelde rechten). Het zijn keuzes voor vakmanschap en geen bewezen prestatieverbeteringen. `docs/marketing/optimalisatie.md` is byte voor byte de nieuwe export (dertien regels, hash `e47ea6df...2210`). Geen routine gebruikt de export automatisch; de Social-planner leest hem via `npm run --silent kennis -- selecteer`.
+
+
+## 2026-12-22: Exitcode van de gate-controle voor bestaande uitingen
+
+**Aanleiding.** Door de uitbreiding van het exportbestand van 4 naar 13 instructies (19:42 UTC) gaf `kennis toepassing` voor alle bestaande, al goedgekeurde uitingen exitcode 3, ook zonder dat de gate verplicht is. De Publiceerder kon die uitingen daardoor laten liggen, terwijl `docs/marketing/publiceerder.md` zegt dat bestaande uitingen blijven werken (exit 4).
+
+**Besluit (voorstel, wacht op akkoord van de eigenaar via de PR).** Exit 3 stopt een nieuwe uiting bij elke blokkerende bevinding. Een oudere uiting stopt alleen op een harde kwaliteitscontrole (prestatieclaim, tegenstrijdige kennis, ongeldige verwijzing, mechanische regel, wijziging na de controle); bij alleen een onvolledige gate is het exit 4: melden en doorgaan. `exitCodeVoor` in `src/marketing/toepassing.ts`.
+
+**Betrokken bestanden:** `src/marketing/toepassing.ts`, `scripts/kennis.ts`, `src/marketing/toepassing.test.ts`.

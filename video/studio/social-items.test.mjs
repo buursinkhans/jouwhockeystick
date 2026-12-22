@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { decodeItem, fileNames, releaseUrl, sha256, uploadAction, videoFormats } from './social-items.mjs';
+import { decodeItem, fileNames, loadImageRegister, releaseUrl, sha256, uploadAction, videoFormats } from './social-items.mjs';
 
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64');
 const post = {
@@ -82,7 +82,40 @@ test('decodeItem accepts every scene kind that videoart.js can draw (bow include
   const kinds = [...match[1].matchAll(/(\w+):/g)].map((m) => m[1]);
   assert.ok(kinds.includes('bow'));
   for (const soort of kinds) {
-    const item = { kind: 'video', id: '20270106-scene-kind', scenes: [{ soort }], kanalen: { youtube: 'overslaan' } };
-    assert.doesNotThrow(() => decodeItem(Buffer.from(JSON.stringify(item)).toString('base64')), soort);
+    const scene = soort === 'foto' ? { soort, beelden: [{ src: 'https://example.org/a.jpg' }] } : { soort };
+    const item = { kind: 'video', id: '20270106-scene-kind', scenes: [scene], kanalen: { youtube: 'overslaan' } };
+    assert.doesNotThrow(() => decodeItem(Buffer.from(JSON.stringify(item)).toString('base64'), { register: { versie: 1, beelden: [{ src: 'https://example.org/a.jpg', bron: 'Eigen foto', toestemming: 'eigen opname van de eigenaar', bewijs: 'docs/rechten/a.md', vastgelegd: '2026-12-22' }] }, exists: () => true }), soort);
   }
+});
+
+test('a photo is only allowed when it is in the register of released images, with its proof file', () => {
+  const enc = (scene) => Buffer.from(JSON.stringify({ kind: 'video', id: '20270110-foto-proef', scenes: [scene], kanalen: { youtube: 'overslaan' } })).toString('base64');
+  const src = 'https://example.org/stick.jpg';
+  const foto = { soort: 'foto', beelden: [{ src, label: 'Eigen foto', rechten: { bron: 'Eigen foto', toestemming: 'eigen opname, 2026-12-22' } }] };
+  const entry = { src, bron: 'Eigen foto', toestemming: 'Eigen opname van de eigenaar, 22 december 2026', bewijs: 'docs/rechten/stick-eigen-foto.md', vastgelegd: '2026-12-22' };
+  const register = (beelden) => ({ register: { versie: 1, beelden }, exists: () => true });
+
+  // A filled-in permission field in the item proves nothing: the register decides.
+  assert.throws(() => decodeItem(enc(foto), register([])), /register van vrijgegeven beelden/);
+  assert.throws(() => decodeItem(enc(foto)), /register van vrijgegeven beelden/); // the real register is empty
+  assert.throws(() => decodeItem(enc({ soort: 'foto', beelden: [{ src }] }), register([{ ...entry, src: 'https://example.org/andere.jpg' }])), /register van vrijgegeven beelden/);
+  // Registered, but the proof file is missing.
+  assert.throws(() => decodeItem(enc(foto), { register: { versie: 1, beelden: [entry] }, exists: () => false }), /bewijsstuk .* bestaat niet/);
+  // Registered with proof, and the structure is right.
+  assert.doesNotThrow(() => decodeItem(enc(foto), register([entry])));
+  assert.doesNotThrow(() => decodeItem(enc({ soort: 'foto', beelden: [{ src }] }), register([entry]))); // no rechten field needed
+  assert.throws(() => decodeItem(enc({ soort: 'foto', beelden: [{ src: 'http://example.org/a.jpg' }] }), register([])), /https/);
+  assert.throws(() => decodeItem(enc({ soort: 'foto', beelden: [] }), register([entry])), /een of twee beelden/);
+});
+
+test('the register file in the repository is valid and has no released images yet', () => {
+  const reg = loadImageRegister();
+  assert.equal(reg.versie, 1);
+  assert.deepEqual(reg.beelden, []);
+  assert.throws(() => loadImageRegister(new URL('data:application/json,{"versie":1,"beelden":[{"src":"https://a.nl/x.jpg","bron":"Eigen","toestemming":"kort","bewijs":"elders/x.md","vastgelegd":"2026-12-22"}]}')), /./);
+});
+
+test('a stick scene needs no photo rights: it is our own drawing', () => {
+  const item = { kind: 'video', id: '20270110-stick-proef', scenes: [{ soort: 'stick', kop: 'Mid bow of low bow?', sticks: [{ profiel: 'midbow' }, { profiel: 'lowbow' }] }], kanalen: { youtube: 'overslaan' } };
+  assert.doesNotThrow(() => decodeItem(Buffer.from(JSON.stringify(item)).toString('base64')));
 });

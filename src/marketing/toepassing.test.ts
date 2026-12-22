@@ -4,17 +4,32 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
-import { blocking, controleer, exportHash, formaatVan, inhoudsHash, isNieuw, laadInstructies, leesLeerpoort, parseExport, resolve, selecteer, type Instructie } from './toepassing';
+import { blocking, controleer, exitCodeVoor, exportHash, formaatVan, inhoudsHash, isBeschermd, isNieuw, laadInstructies, leesLeerpoort, parseExport, resolve, selecteer, type Instructie } from './toepassing';
 
 const require = createRequire(import.meta.url);
 const file = readFileSync(new URL('../../docs/marketing/optimalisatie.md', import.meta.url), 'utf8');
-const instructies = parseExport(file);
+const alleInstructies = parseExport(file);
 
 const H = { alle: '13cbf28e1531fee3', data: 'c8804f730ff1432e', beeld: 'df0e009d228a8f42', tabel: 'a83c8079251065dd' };
+/** The first four instructions (2026-12-14): the gate tests below are written against these. */
+const instructies = alleInstructies.filter((i) => Object.values(H).includes(i.h));
 
 describe('selecteer', () => {
-  it('reads the instructions of the real export', () => {
-    expect(instructies.map((i) => i.h)).toEqual(Object.values(H));
+  it('reads the instructions of the real export: the first four and the nine video quality standards of 2026-12-22', () => {
+    expect(alleInstructies).toHaveLength(13);
+    expect(alleInstructies.slice(0, 0).concat(instructies).map((i) => i.h).sort()).toEqual(Object.values(H).sort());
+  });
+
+  it('selects the nine video quality standards where they apply, and nothing for the website or an article', () => {
+    const pick = (kanaal: string, formaat: string, merk = 'jouwhockeystick') => selecteer(alleInstructies, { merk, kanaal, formaat });
+    // Instagram video of this brand: the four first instructions, five generic standards and four brand standards.
+    expect(pick('instagram', 'video')).toHaveLength(13);
+    expect(pick('pinterest', 'beeld')).toHaveLength(13);
+    // Another brand only gets the five generic standards next to the first generic instruction.
+    expect(pick('instagram', 'video', 'heldernalaten')).toHaveLength(6);
+    // They are for pictures and video only; the brand standards skip the website.
+    expect(pick('website', 'artikel').map((i) => i.h)).toEqual([H.alle, H.data, H.tabel]);
+    expect(pick('website', 'video')).toHaveLength(4 - 1 + 5);
   });
 
   it('selects by brand, channel and format', () => {
@@ -204,6 +219,43 @@ describe('new items versus older items', () => {
     expect(r(item, 'concept').findings[0]?.level).toBe('P1');
   });
 
+  it('protects an item that was approved before the switch-on when only the gate is incomplete', () => {
+    const approved = { ...item, aangemaakt: '2026-12-10T09:00:00Z', metricoolAkkoord: { op: '2026-12-12T10:00:00Z', v: 2 } };
+    // A valid gate that skips instructions that apply: the coverage per channel is a gate-completeness finding.
+    const incomplete = { ...approved, leerpoort: gate({ toegepast: [{ h: H.alle, status: 'toegepast', hoe: 'Opening noemt de klantvraag en legt het jargon uit', waar: ['onderschrift'] }] }) };
+    expect(isBeschermd(approved, '2026-12-28')).toBe(true);
+    const open = controleer(incomplete, instructies, { ...opts, nieuw: false, fase: 'publicatie' });
+    expect(open.blokkeert).toBe(true);
+    const safe = controleer(incomplete, instructies, { ...opts, nieuw: false, beschermd: true, fase: 'publicatie' });
+    expect(safe.blokkeert).toBe(false);
+    expect(safe.findings.length).toBe(open.findings.length);
+    expect(safe.findings.every((f) => f.level === 'P1')).toBe(true);
+    expect(safe.findings.some((f) => f.detail.includes('beschermd'))).toBe(true);
+  });
+
+  it('keeps hard quality checks blocking for a protected item', () => {
+    const approved = { ...item, aangemaakt: '2026-12-10T09:00:00Z', metricoolAkkoord: { op: '2026-12-12T10:00:00Z', v: 2 } };
+    const claim = { ...approved, onderschrift: 'Dit levert 40% meer bereik op.', leerpoort: gate({ toegepast: [{ h: H.alle, status: 'toegepast', hoe: 'Opening noemt de klantvraag en legt het jargon uit', waar: ['onderschrift'] }] }) };
+    const r1 = controleer(claim, instructies, { ...opts, nieuw: false, beschermd: true, fase: 'publicatie' });
+    expect(r1.blokkeert).toBe(true);
+    expect(r1.findings.some((f) => f.level === 'P0' && f.rule === 'prestatieclaim')).toBe(true);
+    const unknown = { ...approved, leerpoort: gate({ toegepast: [{ h: 'deadbeefdeadbeef', status: 'toegepast', hoe: 'Opening noemt de klantvraag en legt het jargon uit', waar: ['onderschrift'] }] }) };
+    const r2 = controleer(unknown, instructies, { ...opts, nieuw: false, beschermd: true, fase: 'publicatie' });
+    expect(r2.blokkeert).toBe(true);
+    expect(r2.findings.some((f) => f.level === 'P0' && f.rule === 'instructie-onbekend')).toBe(true);
+  });
+
+  it('protects nothing before the switch-on, nothing that is new, and nothing approved on or after the date', () => {
+    const approved = { ...item, aangemaakt: '2026-12-10T09:00:00Z', metricoolAkkoord: { op: '2026-12-12T10:00:00Z', v: 2 } };
+    expect(isBeschermd(approved, null)).toBe(false);
+    expect(isBeschermd({ ...item, aangemaakt: '2026-12-29T09:00:00Z', metricoolAkkoord: { op: '2026-12-12T10:00:00Z' } }, '2026-12-28')).toBe(false);
+    expect(isBeschermd({ ...approved, metricoolAkkoord: { op: '2026-12-28T07:00:00Z', v: 2 } }, '2026-12-28')).toBe(false);
+    expect(isBeschermd({ ...approved, metricoolAkkoord: undefined }, '2026-12-28')).toBe(false);
+    // A new item is never softened, whatever the flag says.
+    const nieuwItem = { ...item, aangemaakt: '2026-12-29T09:00:00Z' };
+    expect(controleer(nieuwItem, instructies, { ...opts, nieuw: true, beschermd: true, fase: 'goedkeuring' }).blokkeert).toBe(true);
+  });
+
   it('never lets a missing or failed knowledge selection pass for a new item', () => {
     const noSel = { ...item, leerpoort: Object.fromEntries(Object.entries(gate()).filter(([k]) => k !== 'kennisselectie')) };
     expect(r(noSel, 'goedkeuring').findings.map((f) => f.rule)).toContain('kennisselectie-ontbreekt');
@@ -300,7 +352,7 @@ describe('laadInstructies and the commands', () => {
     expect(r.code).toBe(0);
     expect(r.out.ok).toBe(true);
     expect((r.out.kennisselectie as { exportHash: string }).exportHash).toBe(exportHash(file));
-    expect((r.out.perKanaal as { instructies: unknown[] }[]).map((p) => p.instructies.length)).toEqual([4, 3]);
+    expect((r.out.perKanaal as { instructies: unknown[] }[]).map((p) => p.instructies.length)).toEqual([13, 8]);
   });
 
   it('stops with exit 4 on a changed export, and blocks a new item', () => {
@@ -315,5 +367,19 @@ describe('laadInstructies and the commands', () => {
     const older = workdir(file.replace('Benoem vooraf', 'Benoem later'), '2027-01-01');
     writeFileSync(join(older, 'item.json'), JSON.stringify({ aangemaakt: '2026-12-20T09:00:00Z', titel: 'x' }));
     expect(run(older, ['toepassing', join(older, 'item.json'), 'instagram', 'video', 'goedkeuring']).code).toBe(4);
+  });
+});
+
+describe('exit code of the gate check', () => {
+  const f = (level: 'P0' | 'P1', rule: string) => ({ level, rule, detail: 'x' });
+  it('stops a new item on any blocking finding', () => {
+    expect(exitCodeVoor([], true)).toBe(0);
+    expect(exitCodeVoor([f('P1', 'export-gewijzigd')], true)).toBe(0);
+    expect(exitCodeVoor([f('P0', 'instructie-niet-verwerkt')], true)).toBe(3);
+  });
+  it('lets an older item carry on when only the gate is incomplete, and stops it on a hard quality check', () => {
+    expect(exitCodeVoor([f('P0', 'instructie-niet-verwerkt'), f('P0', 'nog-niet-gecontroleerd')], false)).toBe(4);
+    expect(exitCodeVoor([f('P0', 'instructie-niet-verwerkt'), f('P0', 'prestatieclaim')], false)).toBe(3);
+    expect(exitCodeVoor([f('P0', 'controle-verouderd')], false)).toBe(3);
   });
 });

@@ -83,7 +83,20 @@ export function ffmpegArgs({ framesPattern, fps, total, cues, volume, soundFiles
  * Renders the requested formats ('short' = 9:16, 'uitleg' = 16:9) and both thumbnails.
  * Returns { short?: {mp4, seconds}, uitleg?: {mp4, seconds}, thumbnail, thumbnailShort }.
  */
+/** Photos in a video only come from the register of released images (video/studio/beeldrechten.json). Plain JSON, no packages: this file runs in workflows without an install. */
+export function assertRegisteredImages(video, registerFile = path.join(path.dirname(fileURLToPath(import.meta.url)), 'beeldrechten.json')) {
+  const register = JSON.parse(fs.readFileSync(registerFile, 'utf8'));
+  const known = new Set((register.beelden || []).map((b) => b.src));
+  for (const sc of Array.isArray(video && video.scenes) ? video.scenes : []) {
+    if (!sc || sc.soort !== 'foto') continue;
+    for (const x of Array.isArray(sc.beelden) ? sc.beelden : []) {
+      if (!x || !known.has(x.src)) throw new Error(`Renderen gestopt: het beeld ${x && x.src} staat niet in het register van vrijgegeven beelden.`);
+    }
+  }
+}
+
 export async function render(video, { formats = ['short'], outDir, log = () => {} } = {}) {
+  assertRegisteredImages(video);
   const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
   fs.mkdirSync(outDir, { recursive: true });
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'videoart-'));
@@ -97,7 +110,11 @@ export async function render(video, { formats = ['short'], outDir, log = () => {
       window.__v = v;
       await Promise.all(['500 40px "Bricolage Grotesque"', '800 40px "Bricolage Grotesque"', '400 40px "Instrument Sans"'].map((f) => document.fonts.load(f)));
       await window.VideoArt.fontsReady;
+      await window.VideoArt.preload(v);
     }, video);
+    // A photo that did not load must never end up in a finished video: stop here, nothing is rendered.
+    const missing = await page.evaluate(() => window.VideoArt.missingImages(window.__v));
+    if (missing.length) throw new Error(`Renderen gestopt: het beeld is niet geladen of mist toestemming (${missing.join(', ')}).`);
 
     for (const fmt of formats) {
       const info = await page.evaluate((f) => {
