@@ -81,11 +81,24 @@ Besluit eigenaar 2026-12-22 (pilot 8 tot 12 weken). Eén tabel voor alle routine
 
 **Kleine aantallen.** Bij de huidige volumes (honderden weergaven per video) is `onbeslist` de normale uitkomst. Dat is een geldige uitkomst en telt als leren.
 
-## Grenzen
-
-Een regel met een eigen controle (`MECHANISCH`) is gekoppeld aan de hash van de goedgekeurde regel: wijzigt de tekst, dan vervalt die controle tot ze is nagekeken. Tegenstrijdigheid tussen instructies detecteert het systeem niet; de maker meldt ze als signaal.
-
 ### Leesdatum van een resultaat
 
 Een resultaat bewaart naast `datum` (publicatie) ook `gemetenOp`: de dag waarop de waarde uit de bron is gelezen. De gemeten periode is het verschil. Een waarde die na 8 dagen is gelezen telt niet als 30-dagenresultaat, hoe oud de uiting nu ook is. Een resultaat telt pas mee (`ripe`) als het na minstens 7 dagen is gelezen. Een hypothese met een termijn boven 7 dagen blijft `open` zolang beide resultaten niet na die termijn zijn gelezen of de leesdatum ontbreekt; de reden zegt dan dat het resultaat opnieuw gelezen moet worden. Routines zetten `gemetenOp` op de dag van het lezen en overschrijven een eerder gelezen waarde alleen als het nieuwe moment later ligt.
 
+## Grenzen
+
+Een regel met een eigen controle (`MECHANISCH`) is gekoppeld aan de hash van de goedgekeurde regel: wijzigt de tekst, dan vervalt die controle tot ze is nagekeken. Tegenstrijdigheid tussen instructies detecteert het systeem niet; de maker meldt ze als signaal.
+
+## Van observatie naar permanente kennis
+
+Een inzicht wordt nooit automatisch permanent. De route heeft vijf stappen en elke stap heeft een eigenaar.
+
+1. **Observatie.** De Onderzoeker of het Weekrapport ziet een patroon in eigen cijfers. Het staat als signaal in het rapport, met aantal uitingen en meetmoment. Een signaal is geen bewijs.
+2. **Hypothese.** Een signaal dat een vervolgtest verdient, wordt een hypothese met toets en termijn (7 of 30 dagen, zie Meetrijpheid). Status `open`; na een gepaarde test hooguit `aanwijzing`. Nooit `bewezen`.
+3. **Kandidaat.** Terugkerende aanwijzingen over meerdere meetmomenten kan de Onderzoeker voorstellen als kennisitem met status `kandidaat` in de privé-repo `marketing-motor` (`kennis/items/`). Dat gebeurt via een pull request daar.
+4. **Akkoord.** Alleen de eigenaar zet een item op `geaccordeerd`, door die pull request te mergen. Een hypothese kan nooit geaccordeerd of vrijgegeven worden; alleen een inzicht of kwaliteitsstandaard kan dat.
+5. **Vrijgave.** Alleen een geaccordeerd, vrijgegeven item komt in `docs/marketing/optimalisatie.md` en kan door routines worden toegepast. De exportcontrole in `marketing-motor` bewaakt dat er niets privés meekomt.
+
+**Terugkijken.** De maandelijkse Management Review (in een kwartaalreview vervangen door de kwartaalversie) bevestigt, vervangt of trekt elk geaccordeerd item in op basis van nieuwe cijfers en tegenbewijs. Een ingetrokken item verdwijnt bij de volgende export.
+
+**Wat niet mag.** Geen promotie door een routine, geen akkoord zonder eigenaar, geen vrijgave van een hypothese, en geen privécijfers in de publieke repo.
