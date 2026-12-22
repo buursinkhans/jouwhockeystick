@@ -1241,3 +1241,14 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 **Grenzen.** `leerpoortVerplichtVanaf` blijft `null`. Geen automatische promotie van hypotheses of feedback naar permanente kennis; elke uitkomst is een aanwijzing. De videotekenaar kan geen twee sticks naast elkaar, geen grotere stick en geen tekening in de opening: dat vraagt een aanpassing van `video/studio/videoart.js` en een besluit van de eigenaar.
 
 **Betrokken bestanden:** `src/marketing/toepassing.ts`, `src/marketing/learning.ts`, `scripts/marketing-research.ts`, `social/studio/leerpoort.js`, `social/studio/index.html`, `social/studio/README.md`, `docs/marketing/{social-planner,onderzoeker,weekrapport,toepassing,publiceerder}.md` (+ tests).
+
+
+## 2026-12-22: Learning Gate verplicht vanaf 28 december 2026 (voorbereiding)
+
+**Besluit eigenaar.** Beoogde activering 28 december 2026, uitsluitend na succesvolle publicatie en validatie van de Studio. Peak valt buiten de operationele pilot. Weekrapport verhuist naar dinsdag.
+
+**Voorwaarde vóór merge.** De eigenaar keurt één echte uiting goed in de gepubliceerde Studio en controleert dat `leerpoortControle` met `inhoud` is bewaard. Merge deze PR pas daarna, en uiterlijk voor 28 december. Wordt de datum niet gehaald, pas dan alleen `leerpoortVerplichtVanaf` aan.
+
+**Bescherming.** Uitingen die vóór 28 december zijn goedgekeurd blijven publiceerbaar: bij ontbrekende of verouderde gate is de bevinding een advies, geen blokkade (zie de PR over gate-bescherming). Nieuwe uitingen na de datum kennen een volledige gate; een ontbrekende gate blokkeert dan.
+
+**Betrokken bestanden:** `marketing/sites/jouwhockeystick.json`.
