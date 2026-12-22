@@ -16,7 +16,7 @@
  * finding blocks the stage the item is in, otherwise 0.
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { blocking, controleer, isBeschermd, isNieuw, laadInstructies, selecteer, type Fase } from '../src/marketing/toepassing';
+import { blocking, controleer, exitCodeVoor, isBeschermd, isNieuw, laadInstructies, selecteer, type Fase } from '../src/marketing/toepassing';
 
 const [cmd, a, b, c, d] = process.argv.slice(2);
 const FILE = 'docs/marketing/optimalisatie.md';
@@ -70,7 +70,7 @@ if (cmd === 'selecteer') {
   }
   const result = controleer(item, loaded.instructies, { kanalen: networks(b), formaat, fase: fase as Fase, nieuw, beschermd, exportHash: loaded.exportHash });
   out({ ok: true, ...result, blokkerend: [...new Set(blocking(result.findings).map((f) => f.rule))] });
-  process.exit(result.blokkeert ? 3 : 0);
+  process.exit(exitCodeVoor(result.findings, nieuw));
 } else {
   console.error('Gebruik: selecteer | toepassing');
   process.exit(2);
