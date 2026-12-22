@@ -543,3 +543,15 @@ export function controleer(item: Record<string, unknown>, instructies: readonly 
 }
 
 export const blocking = (findings: readonly Finding[]) => findings.filter((f) => f.level === 'P0');
+
+/**
+ * Exit code of `kennis toepassing`: 0 nothing blocks; 3 the Publiceerder must stop; 4 report and carry on.
+ * A new item stops on any blocking finding. An older item stops only on a hard quality check; an incomplete
+ * gate (for instance after the export grew) is reported but never stops existing, approved planning.
+ */
+export function exitCodeVoor(findings: readonly Finding[], nieuw: boolean): 0 | 3 | 4 {
+  const stoppers = blocking(findings);
+  if (stoppers.length === 0) return 0;
+  if (nieuw || stoppers.some((f) => !GATE_COMPLEETHEID.has(f.rule))) return 3;
+  return 4;
+}

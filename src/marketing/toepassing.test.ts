@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
-import { blocking, controleer, exportHash, formaatVan, inhoudsHash, isBeschermd, isNieuw, laadInstructies, leesLeerpoort, parseExport, resolve, selecteer, type Instructie } from './toepassing';
+import { blocking, controleer, exitCodeVoor, exportHash, formaatVan, inhoudsHash, isBeschermd, isNieuw, laadInstructies, leesLeerpoort, parseExport, resolve, selecteer, type Instructie } from './toepassing';
 
 const require = createRequire(import.meta.url);
 const file = readFileSync(new URL('../../docs/marketing/optimalisatie.md', import.meta.url), 'utf8');
@@ -367,5 +367,19 @@ describe('laadInstructies and the commands', () => {
     const older = workdir(file.replace('Benoem vooraf', 'Benoem later'), '2027-01-01');
     writeFileSync(join(older, 'item.json'), JSON.stringify({ aangemaakt: '2026-12-20T09:00:00Z', titel: 'x' }));
     expect(run(older, ['toepassing', join(older, 'item.json'), 'instagram', 'video', 'goedkeuring']).code).toBe(4);
+  });
+});
+
+describe('exit code of the gate check', () => {
+  const f = (level: 'P0' | 'P1', rule: string) => ({ level, rule, detail: 'x' });
+  it('stops a new item on any blocking finding', () => {
+    expect(exitCodeVoor([], true)).toBe(0);
+    expect(exitCodeVoor([f('P1', 'export-gewijzigd')], true)).toBe(0);
+    expect(exitCodeVoor([f('P0', 'instructie-niet-verwerkt')], true)).toBe(3);
+  });
+  it('lets an older item carry on when only the gate is incomplete, and stops it on a hard quality check', () => {
+    expect(exitCodeVoor([f('P0', 'instructie-niet-verwerkt'), f('P0', 'nog-niet-gecontroleerd')], false)).toBe(4);
+    expect(exitCodeVoor([f('P0', 'instructie-niet-verwerkt'), f('P0', 'prestatieclaim')], false)).toBe(3);
+    expect(exitCodeVoor([f('P0', 'controle-verouderd')], false)).toBe(3);
   });
 });
