@@ -204,18 +204,30 @@ describe('new items versus older items', () => {
     expect(r(item, 'concept').findings[0]?.level).toBe('P1');
   });
 
-  it('protects an item that was approved before the switch-on, even when its gate is broken', () => {
+  it('protects an item that was approved before the switch-on when only the gate is incomplete', () => {
     const approved = { ...item, aangemaakt: '2026-12-10T09:00:00Z', metricoolAkkoord: { op: '2026-12-12T10:00:00Z', v: 2 } };
-    const broken = { ...approved, leerpoort: gate({ toegepast: [{ h: 'ffffffffffffffff', status: 'toegepast', hoe: 'x', waar: ['onderschrift'] }] }) };
+    // A valid gate that skips instructions that apply: the coverage per channel is a gate-completeness finding.
+    const incomplete = { ...approved, leerpoort: gate({ toegepast: [{ h: H.alle, status: 'toegepast', hoe: 'Opening noemt de klantvraag en legt het jargon uit', waar: ['onderschrift'] }] }) };
     expect(isBeschermd(approved, '2026-12-28')).toBe(true);
-    // Without protection the broken gate blocks (an unknown instruction is a P0).
-    const open = controleer(broken, instructies, { ...opts, nieuw: false, fase: 'publicatie' });
+    const open = controleer(incomplete, instructies, { ...opts, nieuw: false, fase: 'publicatie' });
     expect(open.blokkeert).toBe(true);
-    const safe = controleer(broken, instructies, { ...opts, nieuw: false, beschermd: true, fase: 'publicatie' });
+    const safe = controleer(incomplete, instructies, { ...opts, nieuw: false, beschermd: true, fase: 'publicatie' });
     expect(safe.blokkeert).toBe(false);
     expect(safe.findings.length).toBe(open.findings.length);
     expect(safe.findings.every((f) => f.level === 'P1')).toBe(true);
     expect(safe.findings.some((f) => f.detail.includes('beschermd'))).toBe(true);
+  });
+
+  it('keeps hard quality checks blocking for a protected item', () => {
+    const approved = { ...item, aangemaakt: '2026-12-10T09:00:00Z', metricoolAkkoord: { op: '2026-12-12T10:00:00Z', v: 2 } };
+    const claim = { ...approved, onderschrift: 'Dit levert 40% meer bereik op.', leerpoort: gate({ toegepast: [{ h: H.alle, status: 'toegepast', hoe: 'Opening noemt de klantvraag en legt het jargon uit', waar: ['onderschrift'] }] }) };
+    const r1 = controleer(claim, instructies, { ...opts, nieuw: false, beschermd: true, fase: 'publicatie' });
+    expect(r1.blokkeert).toBe(true);
+    expect(r1.findings.some((f) => f.level === 'P0' && f.rule === 'prestatieclaim')).toBe(true);
+    const unknown = { ...approved, leerpoort: gate({ toegepast: [{ h: 'deadbeefdeadbeef', status: 'toegepast', hoe: 'Opening noemt de klantvraag en legt het jargon uit', waar: ['onderschrift'] }] }) };
+    const r2 = controleer(unknown, instructies, { ...opts, nieuw: false, beschermd: true, fase: 'publicatie' });
+    expect(r2.blokkeert).toBe(true);
+    expect(r2.findings.some((f) => f.level === 'P0' && f.rule === 'instructie-onbekend')).toBe(true);
   });
 
   it('protects nothing before the switch-on, nothing that is new, and nothing approved on or after the date', () => {

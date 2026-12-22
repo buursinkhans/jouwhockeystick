@@ -517,12 +517,29 @@ function controleerOngewijzigd(
 }
 
 /** Findings that block the step the item is in. */
-/** The check of one item. A protected item (approved before the switch-on) gets its findings as advice only. */
+/** The check of one item. A protected item (approved before the switch-on) gets gate-completeness findings as advice; hard quality checks still block. */
+/**
+ * Findings about the completeness of the Learning Gate. Only these are softened for a protected item.
+ * Hard quality checks (performance claims, conflicting knowledge, mechanical rules, a changed item after the
+ * check, invalid references) keep blocking, also for items approved before the switch-on.
+ */
+export const GATE_COMPLEETHEID: ReadonlySet<string> = new Set([
+  'leerpoort-verplicht',
+  'leerpoort-ongeldig',
+  'kennisselectie-ontbreekt',
+  'kennisselectie-mislukt',
+  'export-gewijzigd',
+  'instructie-niet-verwerkt',
+  'nog-niet-toegepast',
+  'nog-niet-gecontroleerd',
+  'uiting-niet-gecontroleerd',
+]);
+
 export function controleer(item: Record<string, unknown>, instructies: readonly Instructie[], opts: CheckOptions): ReturnType<typeof controleerOngewijzigd> {
   const r = controleerOngewijzigd(item, instructies, opts);
   if (!opts.beschermd || opts.nieuw) return r;
-  const findings = r.findings.map((f): Finding => (f.level === 'P0' ? { ...f, level: 'P1', detail: `${f.detail} (beschermd: goedgekeurd vóór de activatie, blokkeert niet)` } : f));
-  return { ...r, findings, blokkeert: false };
+  const findings = r.findings.map((f): Finding => (f.level === 'P0' && GATE_COMPLEETHEID.has(f.rule) ? { ...f, level: 'P1', detail: `${f.detail} (beschermd: goedgekeurd vóór de activatie, blokkeert niet)` } : f));
+  return { ...r, findings, blokkeert: blocking(findings).length > 0 };
 }
 
 export const blocking = (findings: readonly Finding[]) => findings.filter((f) => f.level === 'P0');
