@@ -43,6 +43,7 @@ import { graysPb10xiCompositeIndoor } from './products/grays-pb10xi-composite-in
 import { graysJb8xiCompositeIndoor } from './products/grays-jb8xi-composite-indoor';
 import { graysDb7xiCompositeIndoor } from './products/grays-db7xi-composite-indoor';
 import { graysPb9iIndoor } from './products/grays-pb9i-indoor';
+import { graysJb7iIndoor } from './products/grays-jb7i-indoor';
 import { princessCompetitionJr10StarIndoor } from './products/princess-competition-jr-10-star-indoor';
 import { grays6iDynabowIndoor } from './products/grays-6i-dynabow-indoor';
 import { grays4iDynabowIndoor } from './products/grays-4i-dynabow-indoor';
@@ -298,6 +299,7 @@ const ALL_PRODUCTS: Product[] = [
   y1Adb30StAdb3026,
   y1Ah16LtdLb10StAh11026,
   y1Jlb10StJlb1026,
+  graysJb7iIndoor,
 ];
 
 /**
