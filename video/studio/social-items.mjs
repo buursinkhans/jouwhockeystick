@@ -40,7 +40,7 @@ const post = z
 // Video scenes are drawn by videoart.js, which reads more fields per kind; it gets
 // the item as is. Checked here: the kinds and the channels.
 const scene = z
-  .object({ soort: z.enum(['opening', 'tekst', 'lijst', 'tabel', 'item', 'slot']) })
+  .object({ soort: z.enum(['opening', 'tekst', 'lijst', 'tabel', 'item', 'bow', 'slot']) })
   .loose();
 const video = z
   .object({
