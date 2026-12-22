@@ -40,8 +40,20 @@ const post = z
 // Video scenes are drawn by videoart.js, which reads more fields per kind; it gets
 // the item as is. Checked here: the kinds and the channels.
 const scene = z
-  .object({ soort: z.enum(['opening', 'tekst', 'lijst', 'tabel', 'item', 'bow', 'slot']) })
-  .loose();
+  .object({ soort: z.enum(['opening', 'tekst', 'lijst', 'tabel', 'item', 'bow', 'stick', 'foto', 'slot']) })
+  .loose()
+  .superRefine((sc, ctx) => {
+    // A photo scene only passes with a recorded source and permission per image (docs/video.md, "Echte productbeelden").
+    if (sc.soort !== 'foto') return;
+    const list = Array.isArray(sc.beelden) ? sc.beelden : [];
+    if (list.length < 1 || list.length > 2) ctx.addIssue({ code: 'custom', message: 'een fotoscène heeft een of twee beelden' });
+    list.forEach((x, i) => {
+      const r = x && typeof x === 'object' ? x.rechten : null;
+      const ok = r && typeof r.bron === 'string' && r.bron.trim() && typeof r.toestemming === 'string' && r.toestemming.trim();
+      if (!ok) ctx.addIssue({ code: 'custom', message: `beeld ${i + 1}: geen bron en vastgelegde toestemming, dus niet gebruiken` });
+      if (!x || typeof x.src !== 'string' || !/^https:\/\//.test(x.src)) ctx.addIssue({ code: 'custom', message: `beeld ${i + 1}: src moet een https-adres zijn` });
+    });
+  });
 const video = z
   .object({
     kind: z.literal('video'),

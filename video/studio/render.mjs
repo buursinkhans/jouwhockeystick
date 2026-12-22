@@ -97,6 +97,7 @@ export async function render(video, { formats = ['short'], outDir, log = () => {
       window.__v = v;
       await Promise.all(['500 40px "Bricolage Grotesque"', '800 40px "Bricolage Grotesque"', '400 40px "Instrument Sans"'].map((f) => document.fonts.load(f)));
       await window.VideoArt.fontsReady;
+      await window.VideoArt.preload(v);
     }, video);
 
     for (const fmt of formats) {

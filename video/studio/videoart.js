@@ -55,6 +55,8 @@ window.VideoArt = (() => {
         return clamp(Math.ceil((3 + rows * 0.55) / BEAT), 9, 24);
       }
       case 'slot': return 8;
+      case 'stick': return clamp(Math.ceil((3.5 + words(s.kop) * 0.15 + stickRows(s).length * 2.2) / BEAT), 12, 26);
+      case 'foto': return clamp(Math.ceil((3 + words(s.kop) * 0.15 + Math.max(1, beeldenOf(s).length) * 2) / BEAT), 10, 26);
       case 'bow': {
         const steps = bowSteps(s);
         const sec = 1.5 + words(s.kop) * 0.15 + steps.reduce((a, st) => a + 1.5 + words(st.tekst) * 0.22, 0);
@@ -660,7 +662,174 @@ window.VideoArt = (() => {
     return false;
   }
 
-  const SCENES = { opening: sceneOpening, tekst: sceneTekst, lijst: sceneLijst, tabel: sceneTabel, slot: sceneSlot, bow: sceneBow, item: sceneItem };
+  /* ---------- stick drawn to scale (own drawing) and rights-gated photos ---------- */
+  // Own illustration: side view of a stick lying on a flat floor, length and bow depth in the same
+  // millimetres, so nothing is exaggerated. The bow profiles are the ones of the site (BOW above).
+  const STICK_MM = 36 * 25.4; // a common full-size stick, 36 inch
+  const SHAFT_MM = 28; // thickness of the shaft in this view (illustration)
+  function stickRows(s) {
+    return (Array.isArray(s.sticks) ? s.sticks : []).slice(0, 2)
+      .filter((r) => r && typeof r === 'object' && Object.prototype.hasOwnProperty.call(BOW, r.profiel))
+      .map((r) => ({ profiel: r.profiel, label: str(r.label, 40) || BOW[r.profiel].label }));
+  }
+  // One stick, vertical: grip on top, hook at the bottom, the bow bulging sideways. Length and bow depth use the
+  // same pixels per millimetre (u), so the shape is not exaggerated. The hook follows the site's schematic figure.
+  function stickPoint(cx, top, Lpx, u, peak, tt) {
+    return [cx + bowDepthAt(tt, peak) * MAX_BOW_MM * u, top + (1 - tt) * Lpx];
+  }
+  function drawStickVertical(ctx, cx, top, Lpx, u, peak) {
+    const path = (from, to) => {
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const [px, py] = stickPoint(cx, top, Lpx, u, peak, from + ((to - from) * i) / 120);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    };
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.lineWidth = SHAFT_MM * u;
+    ctx.strokeStyle = C.veld; path(0, 0.78);
+    ctx.strokeStyle = C.inkt; path(0.78, 1); // grip, about 20 cm
+    // Hook at the bottom (toe), a simplified head about 8 cm wide.
+    const [hx, hy] = stickPoint(cx, top, Lpx, u, peak, 0);
+    ctx.strokeStyle = C.veld; ctx.lineWidth = SHAFT_MM * u;
+    ctx.beginPath(); ctx.moveTo(hx, hy);
+    ctx.bezierCurveTo(hx, hy + 45 * u, hx - 20 * u, hy + 70 * u, hx - 70 * u, hy + 72 * u);
+    ctx.stroke();
+  }
+  function sceneStick(ctx, F, s, t, isFirst, dur, sfx) {
+    backdrop(ctx, F, t, false);
+    const b = box(F);
+    const rows = stickRows(s).length ? stickRows(s) : [{ profiel: 'midbow', label: 'Mid bow' }, { profiel: 'lowbow', label: 'Low bow' }];
+    const head = headBlock(ctx, F, s.kop, F.portrait ? b.w : b.w * 0.42, F.portrait ? 300 : b.h * 0.6);
+    const fs = F.portrait ? 40 : 34;
+    const noteH = F.portrait ? 100 : 80;
+    // The drawing area: under the heading on a phone, right of it on a wide screen.
+    const area = F.portrait
+      ? { x: b.x, y: b.y + head.height + 30, w: b.w, h: b.h - head.height - 30 - noteH }
+      : { x: b.x + b.w * 0.48, y: b.y, w: b.w * 0.52, h: b.h - noteH };
+    const dt = drawHead(ctx, head, b.x, F.portrait ? b.y : centerY(b, head.height), t, C.inkt);
+    if (sfx) sfx('pop', 0.6 + dt);
+    const labelH = fs * 1.8;
+    const Lpx = Math.min(area.h - labelH - 20, area.h * 0.92 - labelH) * 0.98;
+    const u = Lpx / STICK_MM; // pixels per millimetre, the same for every stick
+    const appear = ease((t - 0.3 - dt) / 0.5);
+    const zoomTo = clamp(Number(s.zoom && s.zoom.naar) || 2.2, 1, 3);
+    const mid = clamp(Number(s.zoom && s.zoom.midden) || 0.35, 0.1, 0.9);
+    const zp = ease((t - 1.3 - dt) / Math.max(1.5, dur - 2.6 - dt));
+    const zoom = 1 + (zoomTo - 1) * zp;
+    const top = area.y + labelH + 10;
+    const colW = area.w / rows.length;
+    ctx.save();
+    ctx.globalAlpha = appear;
+    ctx.beginPath(); ctx.rect(area.x - 20, area.y + labelH, area.w + 160, area.h - labelH); ctx.clip();
+    const zy = top + (1 - mid) * Lpx; // zoom about this height: the camera moves uniformly, nothing is stretched
+    rows.forEach((r, i) => {
+      const cx = area.x + colW * (i + 0.5);
+      ctx.save();
+      ctx.translate(cx, zy); ctx.scale(zoom, zoom); ctx.translate(-cx, -zy);
+      // Straight reference line (a stick without bow) and the FIH limit line at 25 mm.
+      ctx.setLineDash([10, 8]); ctx.strokeStyle = C.grijs; ctx.lineWidth = Math.max(2, 3 / zoom);
+      ctx.beginPath(); ctx.moveTo(cx, top - 10); ctx.lineTo(cx, top + Lpx + 10); ctx.stroke();
+      ctx.strokeStyle = C.bal;
+      const lx = cx + MAX_BOW_MM * u;
+      ctx.beginPath(); ctx.moveTo(lx, top - 10); ctx.lineTo(lx, top + Lpx + 10); ctx.stroke();
+      ctx.setLineDash([]);
+      drawStickVertical(ctx, cx, top, Lpx, u, BOW[r.profiel].peak);
+      const [dx, dy] = stickPoint(cx, top, Lpx, u, BOW[r.profiel].peak, BOW[r.profiel].peak);
+      ctx.fillStyle = C.bal; ctx.beginPath(); ctx.arc(dx, dy, Math.max(6, 9 / zoom), 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    });
+    ctx.restore();
+    // Labels stay the same size on screen.
+    ctx.save(); ctx.globalAlpha = appear;
+    rows.forEach((r, i) => {
+      const cx = area.x + colW * (i + 0.5);
+      pill(ctx, r.label, cx, area.y, fs, 1, 'center');
+    });
+    ctx.font = `500 ${F.portrait ? 28 : 24}px ${FB}`; ctx.fillStyle = C.bal; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+    ctx.fillText('oranje: 25 mm, de grens van de FIH', area.x + area.w, area.y + area.h + 4);
+    ctx.textAlign = 'left';
+    const note = str(s.voetnoot, 200) || 'Eigen tekening, lengte en kromming op ware grootte (36 inch). De plek van het diepste punt is schematisch.';
+    ctx.font = `400 ${F.portrait ? 26 : 22}px ${FB}`; ctx.fillStyle = C.grijs;
+    wrapWords(ctx, note, b.w).slice(0, 2).forEach((l, li) => ctx.fillText(l.map((w) => w.w).join(' '), b.x, area.y + area.h + 4 + (F.portrait ? 38 : 32) + li * (F.portrait ? 32 : 28)));
+    ctx.restore();
+    return false;
+  }
+
+  // Photos: only with a recorded source and permission. Every image keeps its own proportions.
+  const IMAGES = new Map();
+  const beeldenOf = (s) => (Array.isArray(s.beelden) ? s.beelden : []).slice(0, 2).filter((x) => x && typeof x === 'object');
+  /** A photo may be used only with a source and a recorded permission, and an https address. */
+  function rechtenOk(x) {
+    const r = x && x.rechten;
+    return !!(r && typeof r.bron === 'string' && r.bron.trim() && typeof r.toestemming === 'string' && r.toestemming.trim() && typeof x.src === 'string' && /^https:\/\//.test(x.src));
+  }
+  /** Loads the photos of the video once; frames draw them from the cache. Resolves also when one fails (the scene then says so). */
+  function preload(video) {
+    const srcs = scenesOf(video).filter((s) => s.soort === 'foto').flatMap((s) => beeldenOf(s)).filter(rechtenOk).map((x) => x.src);
+    return Promise.all([...new Set(srcs)].map((src) => IMAGES.has(src) ? null : new Promise((res) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => { IMAGES.set(src, img); res(); };
+      img.onerror = () => res();
+      img.src = src;
+    })));
+  }
+  /** Draws a part of the image into a rectangle: the source rectangle always has the proportions of the target, so there is no stretching. */
+  function drawCrop(ctx, img, x, y, w, h, cam) {
+    const cw = clamp(cam.w, 0.1, 1) * img.naturalWidth;
+    const ch = cw * (h / w);
+    const sx = clamp(cam.x * img.naturalWidth, 0, Math.max(0, img.naturalWidth - cw));
+    const sy = clamp(cam.y * img.naturalHeight, 0, Math.max(0, img.naturalHeight - ch));
+    ctx.save();
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, 24); ctx.clip();
+    ctx.drawImage(img, sx, sy, Math.min(cw, img.naturalWidth), Math.min(ch, img.naturalHeight), x, y, w, h);
+    ctx.restore();
+  }
+  function sceneFoto(ctx, F, s, t, isFirst, dur, sfx) {
+    backdrop(ctx, F, t, false);
+    const b = box(F);
+    const list = beeldenOf(s);
+    const head = headBlock(ctx, F, s.kop, F.portrait ? b.w : b.w * 0.8, F.portrait ? 260 : 130);
+    const noteH = F.portrait ? 90 : 60;
+    const gap = 24;
+    const areaH = b.h - head.height - 40 - noteH;
+    let y = b.y;
+    const dt = drawHead(ctx, head, b.x, y, t, C.inkt);
+    y += head.height + 40;
+    const n = Math.max(1, list.length);
+    const w = F.portrait ? b.w : (b.w - gap * (n - 1)) / n;
+    const h = F.portrait ? (areaH - gap * (n - 1)) / n : areaH;
+    const p = ease((t - 0.2 - dt) / 0.6);
+    const move = ease((t - 0.8 - dt) / Math.max(1.5, dur - 2 - dt));
+    ctx.save(); ctx.globalAlpha = p;
+    list.forEach((x, i) => {
+      const bx = F.portrait ? b.x : b.x + i * (w + gap), by = F.portrait ? y + i * (h + gap) : y;
+      const img = rechtenOk(x) ? IMAGES.get(x.src) : null;
+      if (!img) {
+        ctx.fillStyle = C.nl; ctx.beginPath(); ctx.roundRect(bx, by, w, h, 24); ctx.fill();
+        ctx.fillStyle = C.inkt; ctx.font = `600 ${F.portrait ? 34 : 28}px ${FB}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+        ctx.fillText(rechtenOk(x) ? 'Beeld wordt geladen' : 'Beeld niet gebruikt: geen vastgelegde toestemming', bx + w / 2, by + h / 2);
+        ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+        return;
+      }
+      const a = (x.uitsnede && x.uitsnede.van) || { x: 0, y: 0, w: 1 };
+      const z = (x.uitsnede && x.uitsnede.naar) || a;
+      const cam = { x: a.x + (z.x - a.x) * move, y: a.y + (z.y - a.y) * move, w: a.w + (z.w - a.w) * move };
+      drawCrop(ctx, img, bx, by, w, h, { x: Number(cam.x) || 0, y: Number(cam.y) || 0, w: Number(cam.w) || 1 });
+      if (x.label) pill(ctx, str(x.label, 30), bx + 18, by + 18, F.portrait ? 40 : 32, 1);
+    });
+    ctx.restore();
+    // The source stays visible: credit line of every photo.
+    ctx.globalAlpha = p; ctx.font = `400 ${F.portrait ? 26 : 22}px ${FB}`; ctx.fillStyle = C.grijs; ctx.textBaseline = 'top';
+    const credit = [...new Set(list.filter(rechtenOk).map((x) => str(x.rechten.bron, 80)))].join(' · ');
+    ctx.fillText((credit ? 'Beeld: ' + credit : '') + (s.voetnoot ? (credit ? '. ' : '') + str(s.voetnoot, 120) : ''), b.x, b.y + b.h - noteH + 14);
+    ctx.globalAlpha = 1;
+    return false;
+  }
+
+  const SCENES = { opening: sceneOpening, tekst: sceneTekst, lijst: sceneLijst, tabel: sceneTabel, slot: sceneSlot, bow: sceneBow, item: sceneItem, stick: sceneStick, foto: sceneFoto };
 
   /** Draws the frame at time t (seconds). sfx(name, atSceneTime) collects sound cues when given. */
   function drawFrame(ctx, video, fmt, tl, t, sfx) {
@@ -1157,5 +1326,5 @@ window.VideoArt = (() => {
 
   const canH264 = () => /avc1/.test(pickMime() || '') || typeof VideoEncoder !== 'undefined';
   // cues, SOUNDS and VOLUME are used by video/studio/render.mjs to mix the same sound in ffmpeg.
-  return { FORMATS, FPS, canH264, timeline, drawFrame, cues, SOUNDS, VOLUME, still, play, record, canRecord, writeMp4, thumbnail, thumbnailShort, thumbnailReel: (canvas, video) => thumbnailShort(canvas, video, true), pickMime, fontsReady, loadRaw, duration: (v, fmt) => timeline(v, fmt).total };
+  return { FORMATS, FPS, canH264, timeline, drawFrame, cues, SOUNDS, VOLUME, still, play, record, canRecord, writeMp4, thumbnail, thumbnailShort, thumbnailReel: (canvas, video) => thumbnailShort(canvas, video, true), pickMime, fontsReady, preload, rechtenOk, loadRaw, duration: (v, fmt) => timeline(v, fmt).total };
 })();

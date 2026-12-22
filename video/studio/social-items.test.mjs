@@ -82,7 +82,23 @@ test('decodeItem accepts every scene kind that videoart.js can draw (bow include
   const kinds = [...match[1].matchAll(/(\w+):/g)].map((m) => m[1]);
   assert.ok(kinds.includes('bow'));
   for (const soort of kinds) {
-    const item = { kind: 'video', id: '20270106-scene-kind', scenes: [{ soort }], kanalen: { youtube: 'overslaan' } };
+    const scene = soort === 'foto' ? { soort, beelden: [{ src: 'https://example.org/a.jpg', rechten: { bron: 'Eigen foto', toestemming: 'eigen opname' } }] } : { soort };
+    const item = { kind: 'video', id: '20270106-scene-kind', scenes: [scene], kanalen: { youtube: 'overslaan' } };
     assert.doesNotThrow(() => decodeItem(Buffer.from(JSON.stringify(item)).toString('base64')), soort);
   }
+});
+
+test('a photo scene is refused without a recorded source and permission, and accepted with them', () => {
+  const enc = (scene) => Buffer.from(JSON.stringify({ kind: 'video', id: '20270110-foto-proef', scenes: [scene], kanalen: { youtube: 'overslaan' } })).toString('base64');
+  const beeld = { src: 'https://example.org/stick.jpg', label: 'Eigen foto' };
+  assert.throws(() => decodeItem(enc({ soort: 'foto', beelden: [beeld] })), /toestemming/);
+  assert.throws(() => decodeItem(enc({ soort: 'foto', beelden: [{ ...beeld, rechten: { bron: 'Eigen foto', toestemming: ' ' } }] })), /toestemming/);
+  assert.throws(() => decodeItem(enc({ soort: 'foto', beelden: [{ ...beeld, src: 'http://example.org/a.jpg', rechten: { bron: 'Eigen foto', toestemming: 'eigen opname' } }] })), /https/);
+  assert.throws(() => decodeItem(enc({ soort: 'foto', beelden: [] })), /een of twee beelden/);
+  assert.doesNotThrow(() => decodeItem(enc({ soort: 'foto', beelden: [{ ...beeld, rechten: { bron: 'Eigen foto', toestemming: 'eigen opname, 2026-12-22' } }] })));
+});
+
+test('a stick scene needs no photo rights: it is our own drawing', () => {
+  const item = { kind: 'video', id: '20270110-stick-proef', scenes: [{ soort: 'stick', kop: 'Mid bow of low bow?', sticks: [{ profiel: 'midbow' }, { profiel: 'lowbow' }] }], kanalen: { youtube: 'overslaan' } };
+  assert.doesNotThrow(() => decodeItem(Buffer.from(JSON.stringify(item)).toString('base64')));
 });
