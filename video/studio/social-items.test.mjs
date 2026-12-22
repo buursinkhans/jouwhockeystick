@@ -73,3 +73,16 @@ test('running twice gives the same decision: nothing is added twice', () => {
   // After the upload GitHub lists the asset with its digest; the second run skips it.
   assert.deepEqual(uploadAction('b-1.png', sha, [{ id: 1, name: 'b-1.png', digest: `sha256:${sha}` }]), { kind: 'skip' });
 });
+
+test('decodeItem accepts every scene kind that videoart.js can draw (bow included)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('./videoart.js', import.meta.url), 'utf8');
+  const match = src.match(/const SCENES = \{([^}]*)\}/);
+  assert.ok(match, 'SCENES map not found in videoart.js');
+  const kinds = [...match[1].matchAll(/(\w+):/g)].map((m) => m[1]);
+  assert.ok(kinds.includes('bow'));
+  for (const soort of kinds) {
+    const item = { kind: 'video', id: '20270106-scene-kind', scenes: [{ soort }], kanalen: { youtube: 'overslaan' } };
+    assert.doesNotThrow(() => decodeItem(Buffer.from(JSON.stringify(item)).toString('base64')), soort);
+  }
+});
