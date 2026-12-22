@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { canStart, currentQuestion, pairProblem, testLabel, type TestPost } from './abtest';
 import { loadSiteConfig } from './siteConfig';
-import { controleer, hypotheseUitkomsten, indexOf, lessons, median, ripe, uitsluiting, vergelijkPaar, vervolledig, type Result } from './learning';
+import { controleer, gemetenNaDagen, hypotheseUitkomsten, indexOf, lessons, median, ripe, uitsluiting, vergelijkPaar, vervolledig, toetsDagen, type Result } from './learning';
 import { rankIdeas, scoreIdea, type IdeaFacts } from './research';
 
 const config = loadSiteConfig('jouwhockeystick');
@@ -151,13 +151,54 @@ describe('learning from incomplete measurements', () => {
     const base = [r('b1', '2026-09-01', 100), r('b2', '2026-09-08', 100), r('b3', '2026-09-15', 100)];
     const nieuw = { id: 'videos/nieuw', leerpoort: { hypothese: { tekst: 'Een spelersvraag houdt meer kijkers vast.', toets: '26 dagen na plaatsing' }, meting: { labels: { origineel: 'oud' } } } };
     it('ties a measured result to the hypothesis of the item and compares it with the original', () => {
-      const oud = r('o', '2026-10-01', 100, { meting: 'gemeten', item: 'videos/oud' });
-      const nw = r('n', '2026-10-08', 150, { meting: 'gemeten', item: 'videos/nieuw' });
+      const oud = r('o', '2026-10-01', 100, { meting: 'gemeten', item: 'videos/oud', gemetenOp: '2026-11-30' });
+      const nw = r('n', '2026-10-08', 150, { meting: 'gemeten', item: 'videos/nieuw', gemetenOp: '2026-11-30' });
       const [u] = hypotheseUitkomsten([nieuw], [...base, oud, nw], '2026-11-30');
       expect(u).toMatchObject({ item: 'videos/nieuw', origineel: 'videos/oud', status: 'aanwijzing', herkomst: 'gemeten' });
       expect(u?.kanalen[0]?.uitkomst).toEqual({ klaar: true, indexA: 1, indexB: 1.5, beter: 'B' });
       // The outcome is a pointer: it has no field that promotes it to knowledge.
       expect(Object.keys(u ?? {})).not.toContain('permanent');
+    });
+    it('judges a hypothesis at the term its own toets names, not earlier (7 and 30 days are the standard readings)', () => {
+      expect(toetsDagen(null)).toBe(7);
+      expect(toetsDagen('Gepaarde test, 7 dagen')).toBe(7);
+      expect(toetsDagen('7 en 30 dagen na publicatie')).toBe(30);
+      expect(toetsDagen('beide 26 dagen na plaatsing')).toBe(26);
+      expect(toetsDagen('binnen 3 dagen')).toBe(7);
+      // The reading date is the day the value was read: it moves along with `today` in this test.
+      const op = (today: string) => [
+        r('o', '2026-10-01', 100, { meting: 'gemeten', item: 'videos/oud', gemetenOp: today }),
+        r('n', '2026-10-08', 150, { meting: 'gemeten', item: 'videos/nieuw', gemetenOp: today }),
+      ];
+      // 22 days after the newest item: the toets asks for 26, so no outcome yet, with the reason.
+      const early = hypotheseUitkomsten([nieuw], [...base, ...op('2026-10-30')], '2026-10-30')[0];
+      expect(early).toMatchObject({ status: 'open', termijnDagen: 26, afwijkendeTermijn: true });
+      expect(early?.kanalen[0]?.uitkomst).toMatchObject({ klaar: false, reden: expect.stringContaining('26 dagen') });
+      // On day 26 it is judged.
+      expect(hypotheseUitkomsten([nieuw], [...base, ...op('2026-11-03')], '2026-11-03')[0]).toMatchObject({ status: 'aanwijzing', termijnDagen: 26 });
+      // A standard term is not flagged.
+      const dertig = { ...nieuw, leerpoort: { ...nieuw.leerpoort, hypothese: { ...nieuw.leerpoort.hypothese, toets: '7 en 30 dagen na publicatie' } } };
+      expect(hypotheseUitkomsten([dertig], [...base, ...op('2026-11-30')], '2026-11-30')[0]).toMatchObject({ termijnDagen: 30, afwijkendeTermijn: false, status: 'aanwijzing' });
+      expect(hypotheseUitkomsten([dertig], [...base, ...op('2026-11-06')], '2026-11-06')[0]).toMatchObject({ status: 'open' });
+      expect(hypotheseUitkomsten([dertig], [...base, ...op('2026-11-07')], '2026-11-07')[0]).toMatchObject({ status: 'aanwijzing', termijnDagen: 30 });
+    });
+    it('does not judge a 30-day hypothesis on a value that was read earlier', () => {
+      const dertig = { ...nieuw, leerpoort: { ...nieuw.leerpoort, hypothese: { ...nieuw.leerpoort.hypothese, toets: '7 en 30 dagen na publicatie' } } };
+      const oudNa7 = r('o', '2026-10-01', 100, { meting: 'gemeten', item: 'videos/oud', gemetenOp: '2026-10-08' });
+      const nwNa8 = r('n', '2026-10-08', 150, { meting: 'gemeten', item: 'videos/nieuw', gemetenOp: '2026-10-16' });
+      // Both posts are far older than 30 days today, but the values were read after 7 and 8 days.
+      const early = hypotheseUitkomsten([dertig], [...base, oudNa7, nwNa8], '2026-12-20')[0];
+      expect(early).toMatchObject({ status: 'open', termijnDagen: 30 });
+      expect(early?.kanalen[0]?.uitkomst).toMatchObject({ klaar: false, reden: expect.stringContaining('dekt die periode niet') });
+      // Without a reading date a 30-day outcome is not possible either.
+      const zonder = [r('o', '2026-10-01', 100, { meting: 'gemeten', item: 'videos/oud' }), r('n', '2026-10-08', 150, { meting: 'gemeten', item: 'videos/nieuw' })];
+      expect(hypotheseUitkomsten([dertig], [...base, ...zonder], '2026-12-20')[0]).toMatchObject({ status: 'open' });
+      // A 7-day reading counts only when it was read after 7 days.
+      const kort = { ...nieuw, leerpoort: { ...nieuw.leerpoort, hypothese: { ...nieuw.leerpoort.hypothese, toets: 'Gepaarde test, 7 dagen' } } };
+      const vroeg = [r('o', '2026-10-01', 100, { meting: 'gemeten', item: 'videos/oud', gemetenOp: '2026-10-05' }), r('n', '2026-10-08', 150, { meting: 'gemeten', item: 'videos/nieuw', gemetenOp: '2026-10-09' })];
+      expect(hypotheseUitkomsten([kort], [...base, ...vroeg], '2026-12-20')[0]).toMatchObject({ status: 'open' });
+      expect(ripe(vroeg, '2026-12-20')).toEqual([]);
+      expect(gemetenNaDagen(vroeg[0]!)).toBe(4);
     });
     it('stays open, with the reason, when a result is missing, too young or has no baseline', () => {
       const nw = r('n', '2026-10-08', 150, { meting: 'gemeten', item: 'videos/nieuw' });

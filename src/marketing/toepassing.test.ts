@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
-import { blocking, controleer, exportHash, formaatVan, inhoudsHash, isNieuw, laadInstructies, leesLeerpoort, parseExport, resolve, selecteer, type Instructie } from './toepassing';
+import { blocking, controleer, exportHash, formaatVan, inhoudsHash, isBeschermd, isNieuw, laadInstructies, leesLeerpoort, parseExport, resolve, selecteer, type Instructie } from './toepassing';
 
 const require = createRequire(import.meta.url);
 const file = readFileSync(new URL('../../docs/marketing/optimalisatie.md', import.meta.url), 'utf8');
@@ -202,6 +202,43 @@ describe('new items versus older items', () => {
     // A reminder at concept, a stop from approval on.
     expect(r(item, 'concept').blokkeert).toBe(false);
     expect(r(item, 'concept').findings[0]?.level).toBe('P1');
+  });
+
+  it('protects an item that was approved before the switch-on when only the gate is incomplete', () => {
+    const approved = { ...item, aangemaakt: '2026-12-10T09:00:00Z', metricoolAkkoord: { op: '2026-12-12T10:00:00Z', v: 2 } };
+    // A valid gate that skips instructions that apply: the coverage per channel is a gate-completeness finding.
+    const incomplete = { ...approved, leerpoort: gate({ toegepast: [{ h: H.alle, status: 'toegepast', hoe: 'Opening noemt de klantvraag en legt het jargon uit', waar: ['onderschrift'] }] }) };
+    expect(isBeschermd(approved, '2026-12-28')).toBe(true);
+    const open = controleer(incomplete, instructies, { ...opts, nieuw: false, fase: 'publicatie' });
+    expect(open.blokkeert).toBe(true);
+    const safe = controleer(incomplete, instructies, { ...opts, nieuw: false, beschermd: true, fase: 'publicatie' });
+    expect(safe.blokkeert).toBe(false);
+    expect(safe.findings.length).toBe(open.findings.length);
+    expect(safe.findings.every((f) => f.level === 'P1')).toBe(true);
+    expect(safe.findings.some((f) => f.detail.includes('beschermd'))).toBe(true);
+  });
+
+  it('keeps hard quality checks blocking for a protected item', () => {
+    const approved = { ...item, aangemaakt: '2026-12-10T09:00:00Z', metricoolAkkoord: { op: '2026-12-12T10:00:00Z', v: 2 } };
+    const claim = { ...approved, onderschrift: 'Dit levert 40% meer bereik op.', leerpoort: gate({ toegepast: [{ h: H.alle, status: 'toegepast', hoe: 'Opening noemt de klantvraag en legt het jargon uit', waar: ['onderschrift'] }] }) };
+    const r1 = controleer(claim, instructies, { ...opts, nieuw: false, beschermd: true, fase: 'publicatie' });
+    expect(r1.blokkeert).toBe(true);
+    expect(r1.findings.some((f) => f.level === 'P0' && f.rule === 'prestatieclaim')).toBe(true);
+    const unknown = { ...approved, leerpoort: gate({ toegepast: [{ h: 'deadbeefdeadbeef', status: 'toegepast', hoe: 'Opening noemt de klantvraag en legt het jargon uit', waar: ['onderschrift'] }] }) };
+    const r2 = controleer(unknown, instructies, { ...opts, nieuw: false, beschermd: true, fase: 'publicatie' });
+    expect(r2.blokkeert).toBe(true);
+    expect(r2.findings.some((f) => f.level === 'P0' && f.rule === 'instructie-onbekend')).toBe(true);
+  });
+
+  it('protects nothing before the switch-on, nothing that is new, and nothing approved on or after the date', () => {
+    const approved = { ...item, aangemaakt: '2026-12-10T09:00:00Z', metricoolAkkoord: { op: '2026-12-12T10:00:00Z', v: 2 } };
+    expect(isBeschermd(approved, null)).toBe(false);
+    expect(isBeschermd({ ...item, aangemaakt: '2026-12-29T09:00:00Z', metricoolAkkoord: { op: '2026-12-12T10:00:00Z' } }, '2026-12-28')).toBe(false);
+    expect(isBeschermd({ ...approved, metricoolAkkoord: { op: '2026-12-28T07:00:00Z', v: 2 } }, '2026-12-28')).toBe(false);
+    expect(isBeschermd({ ...approved, metricoolAkkoord: undefined }, '2026-12-28')).toBe(false);
+    // A new item is never softened, whatever the flag says.
+    const nieuwItem = { ...item, aangemaakt: '2026-12-29T09:00:00Z' };
+    expect(controleer(nieuwItem, instructies, { ...opts, nieuw: true, beschermd: true, fase: 'goedkeuring' }).blokkeert).toBe(true);
   });
 
   it('never lets a missing or failed knowledge selection pass for a new item', () => {
