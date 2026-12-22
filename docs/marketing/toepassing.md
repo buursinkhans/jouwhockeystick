@@ -65,3 +65,17 @@ De Studio bewaart extra velden al: items worden met `update` per veld bijgewerkt
 ## Grenzen
 
 Een regel met een eigen controle (`MECHANISCH`) is gekoppeld aan de hash van de goedgekeurde regel: wijzigt de tekst, dan vervalt die controle tot ze is nagekeken. Tegenstrijdigheid tussen instructies detecteert het systeem niet; de maker meldt ze als signaal.
+
+## Van observatie naar permanente kennis
+
+Een inzicht wordt nooit automatisch permanent. De route heeft vijf stappen en elke stap heeft een eigenaar.
+
+1. **Observatie.** De Onderzoeker of het Weekrapport ziet een patroon in eigen cijfers. Het staat als signaal in het rapport, met aantal uitingen en meetmoment. Een signaal is geen bewijs.
+2. **Hypothese.** Een signaal dat een vervolgtest verdient, wordt een hypothese met toets en termijn (7 of 30 dagen, zie Meetrijpheid). Status `open`; na een gepaarde test hooguit `aanwijzing`. Nooit `bewezen`.
+3. **Kandidaat.** Terugkerende aanwijzingen over meerdere meetmomenten kan de Onderzoeker voorstellen als kennisitem met status `kandidaat` in de privé-repo `marketing-motor` (`kennis/items/`). Dat gebeurt via een pull request daar.
+4. **Akkoord.** Alleen de eigenaar zet een item op `geaccordeerd`, door die pull request te mergen. Een hypothese kan nooit geaccordeerd of vrijgegeven worden; alleen een inzicht of kwaliteitsstandaard kan dat.
+5. **Vrijgave.** Alleen een geaccordeerd, vrijgegeven item komt in `docs/marketing/optimalisatie.md` en kan door routines worden toegepast. De exportcontrole in `marketing-motor` bewaakt dat er niets privés meekomt.
+
+**Terugkijken.** De maandelijkse Management Review (in een kwartaalreview vervangen door de kwartaalversie) bevestigt, vervangt of trekt elk geaccordeerd item in op basis van nieuwe cijfers en tegenbewijs. Een ingetrokken item verdwijnt bij de volgende export.
+
+**Wat niet mag.** Geen promotie door een routine, geen akkoord zonder eigenaar, geen vrijgave van een hypothese, en geen privécijfers in de publieke repo.
