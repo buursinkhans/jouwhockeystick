@@ -8,13 +8,28 @@ import { blocking, controleer, exportHash, formaatVan, inhoudsHash, isNieuw, laa
 
 const require = createRequire(import.meta.url);
 const file = readFileSync(new URL('../../docs/marketing/optimalisatie.md', import.meta.url), 'utf8');
-const instructies = parseExport(file);
+const alleInstructies = parseExport(file);
 
 const H = { alle: '13cbf28e1531fee3', data: 'c8804f730ff1432e', beeld: 'df0e009d228a8f42', tabel: 'a83c8079251065dd' };
+/** The first four instructions (2026-12-14): the gate tests below are written against these. */
+const instructies = alleInstructies.filter((i) => Object.values(H).includes(i.h));
 
 describe('selecteer', () => {
-  it('reads the instructions of the real export', () => {
-    expect(instructies.map((i) => i.h)).toEqual(Object.values(H));
+  it('reads the instructions of the real export: the first four and the nine video quality standards of 2026-12-22', () => {
+    expect(alleInstructies).toHaveLength(13);
+    expect(alleInstructies.slice(0, 0).concat(instructies).map((i) => i.h).sort()).toEqual(Object.values(H).sort());
+  });
+
+  it('selects the nine video quality standards where they apply, and nothing for the website or an article', () => {
+    const pick = (kanaal: string, formaat: string, merk = 'jouwhockeystick') => selecteer(alleInstructies, { merk, kanaal, formaat });
+    // Instagram video of this brand: the four first instructions, five generic standards and four brand standards.
+    expect(pick('instagram', 'video')).toHaveLength(13);
+    expect(pick('pinterest', 'beeld')).toHaveLength(13);
+    // Another brand only gets the five generic standards next to the first generic instruction.
+    expect(pick('instagram', 'video', 'heldernalaten')).toHaveLength(6);
+    // They are for pictures and video only; the brand standards skip the website.
+    expect(pick('website', 'artikel').map((i) => i.h)).toEqual([H.alle, H.data, H.tabel]);
+    expect(pick('website', 'video')).toHaveLength(4 - 1 + 5);
   });
 
   it('selects by brand, channel and format', () => {
@@ -300,7 +315,7 @@ describe('laadInstructies and the commands', () => {
     expect(r.code).toBe(0);
     expect(r.out.ok).toBe(true);
     expect((r.out.kennisselectie as { exportHash: string }).exportHash).toBe(exportHash(file));
-    expect((r.out.perKanaal as { instructies: unknown[] }[]).map((p) => p.instructies.length)).toEqual([4, 3]);
+    expect((r.out.perKanaal as { instructies: unknown[] }[]).map((p) => p.instructies.length)).toEqual([13, 8]);
   });
 
   it('stops with exit 4 on a changed export, and blocks a new item', () => {
