@@ -1263,3 +1263,14 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 **Besluit (eigenaar, 2026-12-23: "Ja, pas aan").** De geplande taak Dagbericht start de workflow Dagcijfers zelf (`workflow_dispatch`), wacht tot die klaar is en kopieert daarna. Hij mag daarvoor `buursinkhans/jouwhockeystick` toevoegen met push-toegang, en start alleen deze workflow. De cron blijft als vangnet. `dagcijfers.yml` kreeg een invoer `register` (standaard waar): de ochtendstart vraagt de netwerken om het transactieregister, de middagstart niet. De Studio meldt hoeveel uur geleden "Vandaag tot HH:MM" was bij meer dan 4 uur. `GSC_LAG_DAYS` blijft 3.
 
 **Betrokken bestanden:** `docs/marketing/dagbericht.md`, `.github/workflows/dagcijfers.yml`, `src/affiliate/workflow.test.ts`, `social/studio/index.html`, `docs/spec/dagcijfers-eigen-klok.md`.
+
+
+## 2026-12-23: Maat- en lengtevragen bundelen op de lengtetabel
+
+**Aanleiding.** Search Console (3 maanden t/m 21-12) toont de grootste onbenutte vraag bij de maat: "hockeystick junior maat" (185 vertoningen, pos. 46), "hockeystick maat" (169, pos. 67), "hockeystick maat kind" (159, pos. 45), "hockeystick maat tabel" (106, pos. 33), samen ±700 vertoningen zonder klik. De lengtetabel zelf staat op andere termen op pos. 14,5 (1.887 vertoningen, 15 klikken).
+
+**Besluit (eigenaar, 2026-12-23: "akkoord").** Die vragen worden op `/kennis/hockeystick-lengte-tabel` beantwoord, zonder nieuwe pagina en zonder wijziging van titel, intro of URL (rankingsignalen blijven). Toegevoegd: een sectie "Hockeystick maat voor kinderen en junioren" en drie veelgestelde vragen (kind, hoe lang, junior naar senior). De getallen komen uit `LENGTH_GUIDE` (`ADULT_MIN_CM`), dus ze kunnen niet afwijken van de tabel of de stickwijzer. De bestaande interne links naar de tabel (kennisartikelen, blog, stickpagina's) blijven ongewijzigd.
+
+**Meetmoment.** 14 dagen na livegang: posities en vertoningen van de vier maat-zoektermen in Search Console (basislijn hierboven), plus de klikken op de lengtetabel.
+
+**Betrokken bestanden:** `src/content/articles/hockeystick-lengte-tabel.ts`, `src/content/lengthTable.test.ts`.
