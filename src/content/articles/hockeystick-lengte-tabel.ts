@@ -244,7 +244,7 @@ export const hockeystickLengteTabel: Article = {
       heading: 'Vanaf welke lengte past een senior hockeystick?',
       level: 3,
       body: [
-        `Vanaf ${ADULT_MIN_CM} cm is de eerste maat in onze tabel een seniormaat van ${formatInch(BAND_163.sizes[0] ?? 0)} inch. Daaronder past een juniormaat: bij ${BAND_160.minCm} tot ${BAND_160.maxCm} cm is dat ${BAND_160.sizes.map(formatInch).join(' of ')} inch, de grootste juniormaat. In de catalogus komt ${formatInch(LARGEST_JUNIOR_INCH)} inch alleen voor bij juniormodellen.`,
+        `Vanaf ${ADULT_MIN_CM} cm is de eerste maat in onze tabel een seniormaat van ${formatInch(BAND_163.sizes[0] ?? 0)} inch. Daaronder past een juniormaat: bij ${BAND_160.minCm} tot ${BAND_160.maxCm} cm is dat ${BAND_160.sizes.map(formatInch).join(' of ')} inch, de grootste juniormaat.`,
       ],
     },
     {
