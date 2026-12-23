@@ -1263,3 +1263,12 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 **Besluit (eigenaar, 2026-12-23: "Ja, pas aan").** De geplande taak Dagbericht start de workflow Dagcijfers zelf (`workflow_dispatch`), wacht tot die klaar is en kopieert daarna. Hij mag daarvoor `buursinkhans/jouwhockeystick` toevoegen met push-toegang, en start alleen deze workflow. De cron blijft als vangnet. `dagcijfers.yml` kreeg een invoer `register` (standaard waar): de ochtendstart vraagt de netwerken om het transactieregister, de middagstart niet. De Studio meldt hoeveel uur geleden "Vandaag tot HH:MM" was bij meer dan 4 uur. `GSC_LAG_DAYS` blijft 3.
 
 **Betrokken bestanden:** `docs/marketing/dagbericht.md`, `.github/workflows/dagcijfers.yml`, `src/affiliate/workflow.test.ts`, `social/studio/index.html`, `docs/spec/dagcijfers-eigen-klok.md`.
+
+
+## 2026-12-23: Interne links naar de nieuwe schoenpagina's en schoenartikelen
+
+**Aanleiding.** Search Console (export 23-12) toont 39 pagina's op "Gevonden - momenteel niet geïndexeerd" (was 8): Google heeft ze nog nooit gecrawld. Het zijn bijna alle pagina's die op 9 en 10 december zijn toegevoegd (29 stickpagina's, 7 schoenmerkpagina's, 2 schoenartikelen, `/merken/balling`). Dat is een crawlachterstand, geen kwaliteitsoordeel.
+
+**Besluit (eigenaar, 2026-12-23: "zet de interne links erin").** Alleen interne links, geen wijziging aan indexering, sitemap of de lijst `INDEXED_SHOE_BRANDS`. De twee nieuwe schoenartikelen kregen een inhoudelijke link vanuit `welke-hockeyschoenen-heb-je-nodig`, `hockeyschoenen-kinderen-maat` en `veldstick-zaalhockey`. De acht geïndexeerde schoenmerkpagina's staan nu in één zin onder "Welke modellen kijken we naar?" van `welke-hockeyschoenen-heb-je-nodig`. De linkcontrole in `articles.test.ts` kent nu ook `/hockeyschoenen/merk/<merk>` en laat alleen geïndexeerde merken toe. De 29 stickpagina's en `/merken/balling` zijn al bereikbaar via `/merken`, de stickpagina's zelf en de sitemap; daar is niets toegevoegd. Herbeoordelen over 3 tot 4 weken: pagina's die dan "gecrawld, niet geïndexeerd" zijn, zijn dun en worden verrijkt.
+
+**Betrokken bestanden:** `src/content/articles/{welke-hockeyschoenen-heb-je-nodig,hockeyschoenen-kinderen-maat,veldstick-zaalhockey}.ts`, `src/content/articles.test.ts`.

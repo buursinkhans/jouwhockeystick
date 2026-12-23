@@ -50,7 +50,7 @@ export const hockeyschoenenKinderenMaat: Article = {
       heading: 'Veld of zaal, en welke ondergrond?',
       level: 2,
       body: [
-        'Eerst bepaal je waar je dochter of zoon speelt. Een veldschoen is voor kunstgras, een zaalschoen heeft een vlakkere zool die geen strepen op de vloer achterlaat. Speelt je kind allebei, dan zijn dat twee paar.',
+        'Eerst bepaal je waar je dochter of zoon speelt. Een veldschoen is voor kunstgras, een zaalschoen heeft een vlakkere zool die geen strepen op de vloer achterlaat. Speelt je kind allebei, dan zijn dat twee paar. Of een gewone indoorschoen in de zaal volstaat, lees je in [zaalhockeyschoenen of gewone indoorschoenen](/kennis/zaalhockeyschoenen-of-indoorschoenen).',
         'Op het veld maakt het uit of het water-, zand- of semi-waterveld is. Vraag het aan de trainer, ook voor uitwedstrijden. Een schoen die volgens het merk voor allebei bedoeld is, kan handig zijn als je kind op verschillende velden speelt. Wat een merk over één model zegt, geldt niet automatisch voor een ander model.',
       ],
     },
