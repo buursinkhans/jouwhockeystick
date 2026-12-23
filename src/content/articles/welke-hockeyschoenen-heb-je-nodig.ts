@@ -17,7 +17,7 @@ export const welkeHockeyschoenenHebJeNodig: Article = {
       level: 2,
       body: [
         'Dit is de eerste vraag, want hij sluit de meeste schoenen meteen uit. Een veldschoen is gemaakt voor kunstgras en heeft een zool met profiel of noppen. Een zaalschoen heeft een vlakkere zool die geen strepen op de zaalvloer achterlaat (non-marking).',
-        'Speel je allebei, dan zijn dat twee paar. Wij raden geen "compromisschoen" aan: een veldschoen hoort niet de zaal in en een zaalschoen niet het veld op.',
+        'Speel je allebei, dan zijn dat twee paar. Wij raden geen "compromisschoen" aan: een veldschoen hoort niet de zaal in en een zaalschoen niet het veld op. Of je voor de zaal een echte zaalhockeyschoen nodig hebt, lees je in [zaalhockeyschoenen of gewone indoorschoenen](/kennis/zaalhockeyschoenen-of-indoorschoenen).',
         {
           type: 'note',
           text: 'Staat bij een schoen alleen "hockeyschoen" in de winkelcategorie? Dat zegt nog niet of het een veld- of zaalmodel is. Bij ons staat zo’n model op "onbekend" tot een bron het bevestigt.',
@@ -54,7 +54,7 @@ export const welkeHockeyschoenenHebJeNodig: Article = {
       heading: 'Stap 4: hoe vaak en hoe lang draag je ze?',
       level: 2,
       body: [
-        'Eén keer per week een training is iets anders dan vier keer per week trainen én wedstrijden van een uur of langer. Hoe vaker je ze draagt, hoe belangrijker comfort en slijtage worden. Die grenzen zijn onze eigen indeling, geen wetenschappelijk omslagpunt.',
+        'Eén keer per week een training is iets anders dan vier keer per week trainen én wedstrijden van een uur of langer. Hoe vaker je ze draagt, hoe belangrijker comfort en slijtage worden. Die grenzen zijn onze eigen indeling, geen wetenschappelijk omslagpunt. Hoe je ziet dat een paar aan vervanging toe is, staat in [wanneer zijn je hockeyschoenen versleten?](/kennis/hockeyschoenen-versleten).',
         'Een duurdere schoen is daarom niet vanzelf beter voor jou. Bij kinderen sturen we niet automatisch naar premiummodellen: een passend basispaar voor het veld waar ze spelen is een prima begin.',
       ],
     },
@@ -95,7 +95,7 @@ export const welkeHockeyschoenenHebJeNodig: Article = {
       heading: 'Welke modellen kijken we naar?',
       level: 2,
       body: [
-        `In onze catalogus hebben we ${fieldCount} veldmodellen en ${indoorCount} zaalmodellen met de hand nagelopen. Bij elk model staat wat het merk of de winkel bevestigt en wat nog onbekend is. Onbekend is bij ons nooit "waarschijnlijk wel goed".`,
+        `In onze catalogus hebben we ${fieldCount} veldmodellen en ${indoorCount} zaalmodellen met de hand nagelopen. Bij elk model staat wat het merk of de winkel bevestigt en wat nog onbekend is. Onbekend is bij ons nooit "waarschijnlijk wel goed". Per merk kijk je bij [adidas](/hockeyschoenen/merk/adidas), [ASICS](/hockeyschoenen/merk/asics), [Brabo](/hockeyschoenen/merk/brabo), [Grays](/hockeyschoenen/merk/grays), [Mizuno](/hockeyschoenen/merk/mizuno), [Nike](/hockeyschoenen/merk/nike), [Osaka](/hockeyschoenen/merk/osaka) en [The Indian Maharadja](/hockeyschoenen/merk/the-indian-maharadja).`,
         'Bekijk alle modellen op [hockeyschoenen](/hockeyschoenen), of doe de [schoenwijzer](/hockeyschoenen/wijzer): een paar vragen en je krijgt maximaal drie modellen, met de reden erbij. Past er geen enkel model, dan zeggen we dat eerlijk.',
         'Zoek je ook een stick? De [stickwijzer](/stickwijzer) werkt op dezelfde manier.',
       ],

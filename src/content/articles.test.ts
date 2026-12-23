@@ -4,6 +4,7 @@ import { getAllProducts } from '@/catalog';
 import { indexableBrandPages } from '@/catalog/brandPages';
 import { indexableSeries } from '@/catalog/series';
 import { getShoes } from '@/catalog/shoes';
+import { isShoeBrandIndexed } from '@/catalog/shoes/brands';
 import { getArticlesIncludingScheduled } from './index';
 import { getBlogPostsIncludingScheduled } from './blog';
 import { todayInSiteTimeZone } from './schedule';
@@ -39,7 +40,7 @@ function internalPathExists(path: string, liveFrom: string): boolean {
     return BRAND_ANCHORS.has(hash);
   }
   const [pathname = ''] = withoutHash.split('?');
-  const [, section, slug] = pathname.split('/');
+  const [, section, slug, brandSlug] = pathname.split('/');
   if (slug === undefined) {
     return existsSync(`src/app/${section}/page.tsx`);
   }
@@ -56,6 +57,8 @@ function internalPathExists(path: string, liveFrom: string): boolean {
   // The series comparisons (wave 1, 2026-11-22): an article may only link to one that is indexed.
   if (section === 'vergelijk') return indexableSeries().some((e) => e.series.slug === slug);
   // The shoe section (#100): the schoenwijzer and every shoe model page.
+  // A shoe brand page (decision log 2026-12-04): an article may only link to one that is indexed.
+  if (section === 'hockeyschoenen' && slug === 'merk') return brandSlug !== undefined && isShoeBrandIndexed({ slug: brandSlug });
   if (section === 'hockeyschoenen')
     return slug === 'wijzer' || getShoes({ includeImported: true }).some((s) => s.slug === slug);
   return false;
