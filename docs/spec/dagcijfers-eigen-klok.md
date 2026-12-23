@@ -1,6 +1,6 @@
 # Dagcijfers: waarom de Studio achterloopt, en een eigen klok
 
-Status: onderzoek en voorstel van 2026-12-23. Er is nog geen besluit. De instructie van de geplande taak Dagbericht (`docs/marketing/dagbericht.md`, "Instructie voor de geplande taak") en de rechten van die taak zijn niet gewijzigd.
+Status: onderzoek van 2026-12-23. Voorstel A is op 2026-12-23 door de eigenaar goedgekeurd ("Ja, pas aan") en verwerkt in `docs/marketing/dagbericht.md` (stap 0) en in `dagcijfers.yml` (invoer `register`). B is gebouwd.
 
 ## Aanleiding
 
@@ -15,7 +15,7 @@ Op 2026-12-23 om ongeveer 19:30 Nederlandse tijd toonde het tabblad Vandaag "Van
 
 De aanname van 2026-12-07 ("vroeg genoeg om een late GitHub-start op te vangen") ging uit van enkele uren vertraging.
 
-## Voorstel A: één klok
+## A: één klok (goedgekeurd en verwerkt)
 
 Laat de taak Dagbericht eerst zelf de workflow starten en pas daarna kopiëren, in plaats van op een cron te wachten die niet op tijd is:
 
@@ -26,7 +26,7 @@ Laat de taak Dagbericht eerst zelf de workflow starten en pas daarna kopiëren, 
 
 De cron van Dagcijfers blijft staan als vangnet. De workflow gebruikt al een `concurrency`-groep, dus een late cron-run en een start door de taak botsen niet. Let op: de netwerken (`AFFILIATE_REGISTER`) worden nu één keer per dag gevraagd, in de cron van 03:17 UTC of bij `workflow_dispatch`. Start de taak de workflow twee keer per dag met de hand, dan vraagt hij de netwerken twee keer.
 
-Nodig voor A (besluit van de eigenaar): de taakinstructie aanpassen, de taak laten klonen met `add_repo` en `push`-toegang (workflows starten), en `AFFILIATE_REGISTER` laten volgen op een invoer (bijvoorbeeld `register`) op `workflow_dispatch`.
+Verwerkt: de taakinstructie (stap 0), de toestemming om met `add_repo` (access `push`) alleen deze workflow te starten, en een invoer `register` op `workflow_dispatch` (standaard waar). De ochtendstart zet hem aan, de middagstart uit. De cron van 03:17 UTC vraagt de netwerken ook nog; het register is idempotent, dus een tweede vraag kost alleen API-verkeer.
 
 ## Gebouwd: B, zichtbaar als het toch oud is
 
@@ -34,5 +34,6 @@ Het tabblad Vandaag (`social/studio/index.html`) zegt bij "Vandaag tot HH:MM" ho
 
 ## Niet gedaan
 
-- Geen wijziging aan `dagcijfers.yml`, de cron-tijden of de taakinstructie.
+- De cron-tijden van `dagcijfers.yml` blijven staan, als vangnet.
+- De tekst van de taak zelf (de prompt van de geplande taak) is niet aangepast: die verwijst naar de instructie in de repo, en stap 0 staat daar.
 - `GSC_LAG_DAYS` blijft 3.
