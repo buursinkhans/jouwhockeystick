@@ -1,4 +1,4 @@
-import { LENGTH_GUIDE, alsoFitsInch, getSizeAdvice } from '@/advice-engine/sizeAdvice';
+import { ADULT_MIN_CM, LENGTH_GUIDE, alsoFitsInch, getSizeAdvice } from '@/advice-engine/sizeAdvice';
 import type { Article } from '../types';
 import { productTargetHref } from '@/catalog/productLinks';
 import { ZAAL_SOURCES } from '../zaal';
@@ -69,6 +69,22 @@ const ADVICE_175 = getSizeAdvice(175);
 /** The bands behind the answer in the intro and the meta description: around 1,40 m and from 1,63 m. */
 const BAND_140 = LENGTH_GUIDE.find((band) => 140 >= band.minCm && 140 <= band.maxCm)!;
 const BAND_163 = LENGTH_GUIDE.find((band) => band.minCm === 163)!;
+
+/**
+ * The junior part of the guide, for the "hockeystick maat kind/junior" questions (search data 2026-12-23).
+ * Everything comes from LENGTH_GUIDE, so these answers follow the table and the stickwijzer.
+ */
+const JUNIOR_BANDS = LENGTH_GUIDE.filter((band) => band.minCm < ADULT_MIN_CM);
+const SMALLEST_JUNIOR_INCH = JUNIOR_BANDS[0]!.sizes[0];
+const LARGEST_JUNIOR_INCH = JUNIOR_BANDS.at(-1)!.sizes.at(-1)!;
+const LAST_JUNIOR_CM = ADULT_MIN_CM - 1;
+const BAND_160 = LENGTH_GUIDE.find((band) => 160 >= band.minCm && 160 <= band.maxCm)!;
+const bandAt = (cm: number) => LENGTH_GUIDE.find((band) => cm >= band.minCm && cm <= band.maxCm)!;
+/** "1,30 meter: 30 inch", one example for a child's height. */
+const childExample = (cm: number) => {
+  const band = bandAt(cm);
+  return `bij ${(cm / 100).toFixed(2).replace('.', ',')} meter ${band.sizes.map(formatInch).join(' of ')} inch`;
+};
 
 export const hockeystickLengteTabel: Article = {
   slug: 'hockeystick-lengte-tabel',
@@ -154,6 +170,14 @@ export const hockeystickLengteTabel: Article = {
       ],
     },
     {
+      heading: 'Hockeystick maat voor kinderen en junioren',
+      level: 2,
+      body: [
+        `Voor een kind of junior hoort bij elke lichaamslengte tot ${LAST_JUNIOR_CM} cm een juniormaat, van ${formatInch(SMALLEST_JUNIOR_INCH)} tot ${formatInch(LARGEST_JUNIOR_INCH)} inch. Een paar voorbeelden uit de tabel: ${childExample(120)}, ${childExample(130)}, ${childExample(140)} en ${childExample(150)}. Bij twijfel kies je de kortere maat, en een maat groter voor de groei raden we af.`,
+        'Zoek je sticks in een juniormaat? Kies je maat in de filters van [alle veldsticks](/sticks) of in de [zaalsticks](/zaalsticks), of laat de [stickwijzer](/stickwijzer) de sticks in jouw maat tonen. Meer over de eerste stick vind je bij [hockeysticks voor kinderen en beginners](/kennis/hockeystick-kinderen-en-beginners).',
+      ],
+    },
+    {
       id: 'maattabellen-vergeleken',
       heading: 'Wat zeggen de maattabellen van merken?',
       level: 2,
@@ -203,6 +227,27 @@ export const hockeystickLengteTabel: Article = {
       ],
     },
     {
+      heading: 'Welke maat hockeystick heeft een kind nodig?',
+      level: 3,
+      body: [
+        `Dat hangt af van de lichaamslengte, zonder schoenen gemeten. Een paar voorbeelden: ${childExample(130)}, ${childExample(140)} en ${childExample(150)}. Zit je kind tussen twee maten, kies dan de kortere. Wil je het per leeftijd weten, kijk dan bij [de indicatie op leeftijd](/kennis/hockeystick-lengte-tabel#leeftijd).`,
+      ],
+    },
+    {
+      heading: 'Hoe lang moet een hockeystick zijn?',
+      level: 3,
+      body: [
+        `Een volwassene begint meestal op ${formatInch(BAND_163.sizes[0] ?? 0)} inch, een kind op een juniormaat tussen ${formatInch(SMALLEST_JUNIOR_INCH)} en ${formatInch(LARGEST_JUNIOR_INCH)} inch. De spelregels leggen de grens bij 105 cm voor elke stick, op het veld en in de zaal. Welke maat bij jou past, zie je in de tabel hierboven.`,
+      ],
+    },
+    {
+      heading: 'Vanaf welke lengte past een senior hockeystick?',
+      level: 3,
+      body: [
+        `Vanaf ${ADULT_MIN_CM} cm is de eerste maat in onze tabel een seniormaat van ${formatInch(BAND_163.sizes[0] ?? 0)} inch. Daaronder past een juniormaat: bij ${BAND_160.minCm} tot ${BAND_160.maxCm} cm is dat ${BAND_160.sizes.map(formatInch).join(' of ')} inch, de grootste juniormaat. In de catalogus komt ${formatInch(LARGEST_JUNIOR_INCH)} inch alleen voor bij juniormodellen.`,
+      ],
+    },
+    {
       heading: 'Liever sticks in jouw maat zien?',
       level: 2,
       body: [
@@ -213,7 +258,7 @@ export const hockeystickLengteTabel: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-10-08',
-  updatedAt: '2026-12-05',
+  updatedAt: '2026-12-23',
   sources: [
     {
       label:
