@@ -1272,3 +1272,14 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 **Besluit (eigenaar, 2026-12-23: "zet de interne links erin").** Alleen interne links, geen wijziging aan indexering, sitemap of de lijst `INDEXED_SHOE_BRANDS`. De twee nieuwe schoenartikelen kregen een inhoudelijke link vanuit `welke-hockeyschoenen-heb-je-nodig`, `hockeyschoenen-kinderen-maat` en `veldstick-zaalhockey`. De acht geïndexeerde schoenmerkpagina's staan nu in één zin onder "Welke modellen kijken we naar?" van `welke-hockeyschoenen-heb-je-nodig`. De linkcontrole in `articles.test.ts` kent nu ook `/hockeyschoenen/merk/<merk>` en laat alleen geïndexeerde merken toe. De 29 stickpagina's en `/merken/balling` zijn al bereikbaar via `/merken`, de stickpagina's zelf en de sitemap; daar is niets toegevoegd. Herbeoordelen over 3 tot 4 weken: pagina's die dan "gecrawld, niet geïndexeerd" zijn, zijn dun en worden verrijkt.
 
 **Betrokken bestanden:** `src/content/articles/{welke-hockeyschoenen-heb-je-nodig,hockeyschoenen-kinderen-maat,veldstick-zaalhockey}.ts`, `src/content/articles.test.ts`.
+
+
+## 2026-12-23: Maat- en lengtevragen bundelen op de lengtetabel
+
+**Aanleiding.** Search Console (3 maanden t/m 21-12) toont de grootste onbenutte vraag bij de maat: "hockeystick junior maat" (185 vertoningen, pos. 46), "hockeystick maat" (169, pos. 67), "hockeystick maat kind" (159, pos. 45), "hockeystick maat tabel" (106, pos. 33), samen ±700 vertoningen zonder klik. De lengtetabel zelf staat op andere termen op pos. 14,5 (1.887 vertoningen, 15 klikken).
+
+**Besluit (eigenaar, 2026-12-23: "akkoord").** Die vragen worden op `/kennis/hockeystick-lengte-tabel` beantwoord, zonder nieuwe pagina en zonder wijziging van titel, intro of URL (rankingsignalen blijven). Toegevoegd: een sectie "Hockeystick maat voor kinderen en junioren" en drie veelgestelde vragen (kind, hoe lang, junior naar senior). De getallen komen uit `LENGTH_GUIDE` (`ADULT_MIN_CM`), dus ze kunnen niet afwijken van de tabel of de stickwijzer. De bestaande interne links naar de tabel (kennisartikelen, blog, stickpagina's) blijven ongewijzigd.
+
+**Meetmoment.** 14 dagen na livegang: posities en vertoningen van de vier maat-zoektermen in Search Console (basislijn hierboven), plus de klikken op de lengtetabel.
+
+**Betrokken bestanden:** `src/content/articles/hockeystick-lengte-tabel.ts`, `src/content/lengthTable.test.ts`.

@@ -153,15 +153,32 @@ describe('size sprint (2026-11-11): from a size to the sticks, ranking signals k
       'Koop een kinderstick niet op de groei',
       'En op leeftijd? Een indicatie',
       'Volwassenen: 36,5 inch of langer?',
+      'Hockeystick maat voor kinderen en junioren',
       'Wat zeggen de maattabellen van merken?',
       'Waarom verschillen de tabellen?',
       'Tussen twee maten: 36,5 of 37,5 inch?',
       'Geldt dezelfde lengte in de zaal?',
       'Veelgestelde vragen',
       'Ik ben 175 cm, welke sticklengte?',
+      'Welke maat hockeystick heeft een kind nodig?',
+      'Hoe lang moet een hockeystick zijn?',
+      'Vanaf welke lengte past een senior hockeystick?',
       'Liever sticks in jouw maat zien?',
     ]);
     expect(LENGTH_ROWS).toHaveLength(LENGTH_GUIDE.length);
+  });
+
+  it('answers the junior size questions from LENGTH_GUIDE, so the numbers cannot drift from the table', () => {
+    const text = JSON.stringify(article.sections);
+    const junior = LENGTH_GUIDE.filter((band) => band.minCm < 163);
+    expect(text).toContain(`van ${String(junior[0]!.sizes[0])} tot ${junior.at(-1)!.sizes.at(-1)} inch`.replace('.', ','));
+    expect(text).toContain('bij 1,30 meter 30 inch');
+    expect(text).toContain('Vanaf 163 cm is de eerste maat in onze tabel een seniormaat van 36,5 inch');
+    const added = article.sections
+      .filter((s) => ['Hockeystick maat voor kinderen en junioren', 'Welke maat hockeystick heeft een kind nodig?', 'Hoe lang moet een hockeystick zijn?', 'Vanaf welke lengte past een senior hockeystick?'].includes(s.heading))
+      .flatMap((s) => s.body);
+    expect(added).toHaveLength(5);
+    expect(JSON.stringify(added)).not.toMatch(/[—–!]/);
   });
 
   it('sends the length table reader to the sticks in a size that exists, and still to the stickwijzer', () => {
