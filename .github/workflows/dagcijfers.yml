@@ -15,6 +15,11 @@ on:
     - cron: '17 3 * * *'
     - cron: '17 13 * * *'
   workflow_dispatch:
+    inputs:
+      register:
+        description: 'De netwerken vragen om het transactieregister (één keer per dag; de middagstart van het Dagbericht zet dit uit)'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -113,8 +118,8 @@ jobs:
           ODYSSEY_API_TOKEN: ${{ secrets.ODYSSEY_API_TOKEN }}
           # Days of look-back for the transaction register (30 to 730; 120 by default).
           AFFILIATE_LOOKBACK_DAYS: ${{ vars.AFFILIATE_LOOKBACK_DAYS }}
-          # The networks are asked once a day: in the morning run and by hand, not in the two afternoon runs.
-          AFFILIATE_REGISTER: ${{ (github.event_name == 'workflow_dispatch' || github.event.schedule == '17 3 * * *') && '1' || '0' }}
+          # The networks are asked once a day: in the 03:17 cron run and in a start by hand or by the Dagbericht with register=true (the default), not in the afternoon runs.
+          AFFILIATE_REGISTER: ${{ ((github.event_name == 'workflow_dispatch' && inputs.register) || github.event.schedule == '17 3 * * *') && '1' || '0' }}
         run: |
           set +e
           npm run --silent sales:daily -- "$RUNNER_TEMP/verkoop.json"

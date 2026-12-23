@@ -1254,3 +1254,12 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 **Besluit (voorstel, wacht op akkoord van de eigenaar via de PR).** Exit 3 stopt een nieuwe uiting bij elke blokkerende bevinding. Een oudere uiting stopt alleen op een harde kwaliteitscontrole (prestatieclaim, tegenstrijdige kennis, ongeldige verwijzing, mechanische regel, wijziging na de controle); bij alleen een onvolledige gate is het exit 4: melden en doorgaan. `exitCodeVoor` in `src/marketing/toepassing.ts`.
 
 **Betrokken bestanden:** `src/marketing/toepassing.ts`, `scripts/kennis.ts`, `src/marketing/toepassing.test.ts`.
+
+
+## 2026-12-23: Het Dagbericht start Dagcijfers zelf
+
+**Aanleiding.** Geplande GitHub-workflows starten 4 tot 10 uur te laat (Dagcijfers gemiddeld rond 10:00 en 19:30 UTC in plaats van 03:17 en 13:17). De kopie van het Dagbericht (07:03 en 17:03) pakte daardoor een oud bestand en de middagupdate kwam nooit dezelfde dag in de Studio. Onderzoek: `docs/spec/dagcijfers-eigen-klok.md`.
+
+**Besluit (eigenaar, 2026-12-23: "Ja, pas aan").** De geplande taak Dagbericht start de workflow Dagcijfers zelf (`workflow_dispatch`), wacht tot die klaar is en kopieert daarna. Hij mag daarvoor `buursinkhans/jouwhockeystick` toevoegen met push-toegang, en start alleen deze workflow. De cron blijft als vangnet. `dagcijfers.yml` kreeg een invoer `register` (standaard waar): de ochtendstart vraagt de netwerken om het transactieregister, de middagstart niet. De Studio meldt hoeveel uur geleden "Vandaag tot HH:MM" was bij meer dan 4 uur. `GSC_LAG_DAYS` blijft 3.
+
+**Betrokken bestanden:** `docs/marketing/dagbericht.md`, `.github/workflows/dagcijfers.yml`, `src/affiliate/workflow.test.ts`, `social/studio/index.html`, `docs/spec/dagcijfers-eigen-klok.md`.
