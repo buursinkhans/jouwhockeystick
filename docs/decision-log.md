@@ -1298,3 +1298,11 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 **Meetmoment.** 14 dagen na livegang: aantal `size_card_share` per `length_calculator_used`, en of er verkeer binnenkomt op de lengtetabel via de gedeelde link (verwijzers).
 
 **Betrokken bestanden:** `src/components/length/{SizeCardShare.tsx,sizeCard.ts,sizeCard.test.ts,HeightAdvice.tsx,LengthCalculator.tsx}`, `src/lib/analytics/events.ts`, `docs/analytics.md`.
+
+## 2026-12-24: Pinterest-pins met eigen zoektitel (voorstel, nog niet gemerged)
+
+**Aanleiding.** Opdracht van de eigenaar: Pinterest zwaarder inzetten, met een werkende link naar de site. Controle van de 3 bestaande pins: de link staat er en draagt `utm_source=pinterest`. Het knelpunt is volume en vindbaarheid (3 pins in 12 dagen, titels zijn Instagram-hooks).
+
+**Wat.** `social-pin.mjs` leest een optioneel veld `pin: {titel, tekst}` op een post. Dat vervangt pintitel en beschrijving; link, bord, beeld en partnervermelding blijven zoals ze waren. Zonder het veld verandert niets.
+
+**Niet.** Geen wijziging aan de goedkeuringsketen, de Publiceerder of de planning; er wordt niets geplaatst zonder goedkeuring van de eigenaar.

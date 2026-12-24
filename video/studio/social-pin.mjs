@@ -42,11 +42,16 @@ export function pinFor(doc, { board, partnerZin, test = false }) {
   const pagina = typeof d.pagina === 'string' ? d.pagina : '';
   if (!/^\/[a-z0-9/-]*$/.test(pagina)) return { ok: false, reden: 'De post heeft geen geldige pagina; een pin linkt altijd naar een pagina.' };
   const opening = item.slides[0] ?? {};
-  const pinTitle = clip(plain(opening.kop || d.titel || ''), TITLE_MAX);
+  // A post may carry its own pin text ({pin: {titel, tekst}}): a search question for Pinterest
+  // instead of the Instagram hook. Without it the pin uses the opening slide and the caption.
+  const own = d.pin && typeof d.pin === 'object' ? d.pin : {};
+  const ownTitle = typeof own.titel === 'string' ? own.titel : '';
+  const ownText = typeof own.tekst === 'string' ? own.tekst : '';
+  const pinTitle = clip(plain(ownTitle || opening.kop || d.titel || ''), TITLE_MAX);
   if (!pinTitle) return { ok: false, reden: 'De post heeft geen kop voor de pin.' };
   // The caption without "Link in bio" (a pin links itself) and without the partner sentence, which goes last, whole.
   const zin = String(partnerZin ?? '').trim();
-  const core = plain(d.onderschrift)
+  const core = plain(ownText || d.onderschrift)
     .split('\n')
     .map((l) => l.trim())
     .filter((l) => l && !/link in (de )?bio/i.test(l) && !(zin && l.includes(zin)) && !/^#/.test(l))
