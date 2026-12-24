@@ -1326,3 +1326,7 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 **Bewust niet.** Geen platform, geen gegevensopslag, geen outreach naar clubs of diensten, geen nieuw analytics-event. De controlepunten bij stick en schoen komen uit onze bestaande artikelen (`hockeystick-vervangen`, `hockeyschoenen-versleten`, `hockeyschoenen-kinderen-maat`, `zaalhockeyschoenen-of-indoorschoenen`).
 
 **Meten.** Bezoeken aan beide pagina's en doorkliks vanaf het artikel naar de stickwijzer. Of een club het draaiboek gebruikt, meten we nu niet.
+
+## 2026-12-24: Proef van vier weken "minder zenden, meer vragen" in de openbare export
+
+**Besluit (eigenaar, 2026-12-24).** De eigenaar heeft in `marketing-motor` (PR 7) een werkafspraak voor een proef van vier weken vrijgegeven door te mergen: bij nieuwe uitingen op Instagram, Facebook, TikTok en YouTube, waar het inhoudelijk past, een echte vraag aan de kijker. Het is geen bewezen verbetering; de toets op reacties volgt rond 2027-01-25 en zonder nieuw besluit vervalt de afspraak. Goedgekeurde uitingen blijven ongemoeid. `docs/marketing/optimalisatie.md` is byte voor byte de nieuwe export (veertien regels, hash `8bbf51ed...2680`).
