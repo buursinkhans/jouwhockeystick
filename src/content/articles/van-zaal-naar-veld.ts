@@ -5,7 +5,7 @@ export const vanZaalNaarVeld: Article = {
   title: 'Van zaal naar veld: checklist voor je hockeyspullen',
   seoTitle: 'Van zaal naar veld: checklist voor je hockeyspullen',
   intro:
-    'Check voor de terugkeer op het veld vier dingen: of je kind uit de stick is gegroeid, of de veldstick nog heel is, of de veldschoenen nog passen en bij het kunstgras van jullie club horen, en of je iets nodig hebt dat je niet al hebt. Dat kost ongeveer twee minuten per speler. Hieronder staat per punt wat je kijkt en waar je meer leest.',
+    'Check voor de terugkeer op het veld vier dingen: of je kind uit de stick is gegroeid, of de veldstick nog heel is, of de veldschoenen nog passen en bij het kunstgras van jullie club horen, en of je iets nodig hebt dat je niet al hebt. Hieronder staat per punt wat je kijkt en waar je meer leest.',
   sections: [
     {
       id: 'checklist',
@@ -32,7 +32,7 @@ export const vanZaalNaarVeld: Article = {
       body: [
         'Een kind kan in een paar maanden een of twee maten opschuiven. Een stick die in het najaar goed paste, kan nu te kort zijn. Dan buigt je kind verder voorover en heeft het minder bereik.',
         'Meet de lichaamslengte zonder schoenen, tegen een muur, en zoek die op in de [lengtetabel](/kennis/hockeystick-lengte-tabel). Kijk naar de lengte van je kind en niet naar de leeftijd: kinderen van dezelfde leeftijd verschillen veel. Valt de uitkomst in een andere maat dan de stick die je kind nu heeft, dan is dat het moment om verder te kijken.',
-        'Een zaalstick heeft dezelfde lengte nodig als een veldstick. Is je kind gegroeid, dan geldt dat dus voor beide sticks.',
+        'Als startpunt geldt voor een zaalstick dezelfde lengte als voor een veldstick. Is je kind gegroeid, dan kan dat dus voor beide sticks gelden.',
       ],
     },
     {
@@ -84,8 +84,8 @@ export const vanZaalNaarVeld: Article = {
       heading: 'Wanneer doe je deze check?',
       level: 2,
       body: [
-        'Het liefst voordat de eerste veldtraining weer begint, en niet pas op het veld zelf. Dan is er tijd om iets te vervangen en te zien welke maat er nog te krijgen is. De veldcompetitie hervat na het zaalseizoen in het voorjaar, meestal in de eerste helft van maart. De exacte datum staat per district en leeftijdsgroep in de speeldagenkalender van de KNHB, en wanneer de eerste training is hoor je van je club of team.',
-        'Nieuwe spullen bestel je op voorraad en lengte. In de zomer en bij de start van het seizoen is niet elke maat altijd leverbaar, dus bekijk de voorraad bij de winkel zelf.',
+        'Het liefst voordat de eerste veldtraining weer begint, en niet pas op het veld zelf. Dan is er tijd om iets te vervangen en te zien welke maat er nog te krijgen is. Wanneer de veldcompetitie weer begint, staat per district en leeftijdsgroep in de speeldagenkalender van de KNHB. Wanneer de eerste training is, hoor je van je club of team.',
+        'Bij nieuwe spullen staat op de pagina van de winkel welke maat op voorraad is, dus kijk daar voordat je bestelt.',
       ],
     },
     {
@@ -140,7 +140,7 @@ export const vanZaalNaarVeld: Article = {
       label: 'Redactioneel uitgangspunt jouwhockeystick.nl: checklist op basis van de artikelen over lengte, slijtage, schoenmaat en ondergrond (geen testresultaat)',
     },
     {
-      label: 'KNHB: Speeldagenkalender seizoen 2026-2027',
+      label: 'KNHB: Speeldagenkalender seizoen 2026-2027 (per district en leeftijdsgroep, bekeken op 24 december 2026)',
       url: 'https://www.knhb.nl/competitie/speeldagenkalender',
     },
     {
