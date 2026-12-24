@@ -9,7 +9,7 @@ export const CLUBS_RUILEN = {
   path: '/clubs/ruilen',
   title: 'Tweedehands hockeymateriaal ruilen op je club',
   metaDescription:
-    'Kinderen groeien snel uit sticks, schoenen en kleding. Een gratis draaiboek voor een ruildag op je hockeyclub, plus waar ouders op letten bij tweedehands spullen.',
+    'Kinderen groeien snel uit sticks en schoenen. Gratis draaiboek voor een ruildag op je club, plus waar ouders op letten bij tweedehands hockeyspullen.',
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-12-24',
   updatedAt: '2026-12-24',
