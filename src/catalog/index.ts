@@ -157,6 +157,16 @@ import { osakaMidbowWdJuniorStk00407Hotpink } from './products/osaka-midbow-wd-j
 import { y1Adb30StAdb3026 } from './products/y1-adb-30-st-adb-30-26';
 import { y1Ah16LtdLb10StAh11026 } from './products/y1-ah16-ltd-lb-10-st-ah1-10-26';
 import { y1Jlb10StJlb1026 } from './products/y1-jlb-10-st-jlb-10-26';
+import { princessCompetition3StarSg9Lowbow33052042010 } from './products/princess-competition-3-star-sg9-lowbow-33052042010';
+import { adidasChaosfury40Km1342 } from './products/adidas-chaosfury-40-km1342';
+import { graysAc400DynabowS23247 } from './products/grays-ac400-dynabow-s-23247';
+import { graysAc400DynabowSJunior23247 } from './products/grays-ac400-dynabow-s-junior-23247';
+import { adidasYoungstar20Km1355 } from './products/adidas-youngstar-20-km1355';
+import { adidasEstro20JuniorKm1347 } from './products/adidas-estro-20-junior-km1347';
+import { graysProbow923260 } from './products/grays-probow-9-23260';
+import { graysUltrabow5Junior23278 } from './products/grays-ultrabow-5-junior-23278';
+import { graysMidbow423279 } from './products/grays-midbow-4-23279';
+import { osakaProbow25JuniorStk00415Orangetiger } from './products/osaka-probow-25-junior-stk00415-orangetiger';
 
 const ALL_PRODUCTS: Product[] = [
   graysJb6Composite,
@@ -300,6 +310,16 @@ const ALL_PRODUCTS: Product[] = [
   y1Ah16LtdLb10StAh11026,
   y1Jlb10StJlb1026,
   graysJb7iIndoor,
+  princessCompetition3StarSg9Lowbow33052042010,
+  adidasChaosfury40Km1342,
+  graysAc400DynabowS23247,
+  graysAc400DynabowSJunior23247,
+  adidasYoungstar20Km1355,
+  adidasEstro20JuniorKm1347,
+  graysProbow923260,
+  graysUltrabow5Junior23278,
+  graysMidbow423279,
+  osakaProbow25JuniorStk00415Orangetiger,
 ];
 
 /**
