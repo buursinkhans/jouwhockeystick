@@ -26,6 +26,15 @@ test('a post becomes a pin: first slide, title, link with utm, partner sentence 
   assert.doesNotMatch(p.text, /link in bio/i);
 });
 
+test('own pin text replaces the hook and the caption; link and partner sentence stay', () => {
+  const p = pinFor(post({ pin: { titel: 'Welke maat hockeystick past bij mijn kind?', tekst: 'Zoek je lengte op in de tabel.\nLink in bio.' } }), { board: '1', partnerZin: zin });
+  assert.equal(p.pinTitle, 'Welke maat hockeystick past bij mijn kind?');
+  assert.equal(p.text, `Zoek je lengte op in de tabel.\n\n${zin}`);
+  assert.match(p.pinLink, /^https:\/\/jouwhockeystick\.nl\/kennis\/hockeystick-lengte-tabel\?utm_source=pinterest/);
+  // A non-string pin field is ignored.
+  assert.equal(pinFor(post({ pin: { titel: 5 } }), { board: '1', partnerZin: zin }).pinTitle, 'Welke maat stick past?');
+});
+
 test('long texts are clipped on a word, and the partner sentence stays whole', () => {
   const long = 'woord '.repeat(300);
   const p = pinFor(post({ onderschrift: long, slides: [{ soort: 'opening', kop: 'kop '.repeat(60) }] }), { board: '1', partnerZin: zin });
