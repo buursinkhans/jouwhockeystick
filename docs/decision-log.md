@@ -1306,3 +1306,13 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 **Wat.** `social-pin.mjs` leest een optioneel veld `pin: {titel, tekst}` op een post. Dat vervangt pintitel en beschrijving; link, bord, beeld en partnervermelding blijven zoals ze waren. Zonder het veld verandert niets.
 
 **Niet.** Geen wijziging aan de goedkeuringsketen, de Publiceerder of de planning; er wordt niets geplaatst zonder goedkeuring van de eigenaar.
+
+## 2026-12-24: Checklist "Van zaal naar veld"
+
+**Wat.** Nieuw kennisartikel `/kennis/van-zaal-naar-veld` (thema Zaalhockey): vier vragen voor de terugkeer op het veld, met links naar bestaande artikelen, de stickwijzer en de schoenwijzer. Zes bestaande artikelen en de FAQ van `/zaalsticks` krijgen één zin met een link naar de checklist.
+
+**Waarom.** Seizoensmoment met een duidelijke vraag, bijna volledig hergebruik van bestaande uitleg, en meer interne links naar een trage crawl van nieuwe pagina's.
+
+**Bewust niet.** `hockeystick-lengte-tabel` en `hoe-kies-je-de-juiste-hockeystick` zijn niet aangepast en het artikel richt zich niet op hun zoektermen (meting 4 januari). Er staat geen startdatum van de veldcompetitie in de tekst: die verschilt per district en leeftijdsgroep, en het artikel verwijst naar de KNHB-speeldagenkalender. In de conceptkalender 2026-2027 hervatten senioren in Noord-Holland en Midden op 7 maart 2027; jeugd is niet gecontroleerd.
+
+**Meten.** Bezoeken aan de checklist, doorkliks naar de stickwijzer en `retailer_click` vanaf de pagina. De socialplanning is een voorstel en staat niet ingepland.
