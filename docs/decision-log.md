@@ -1242,6 +1242,17 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 
 **Betrokken bestanden:** `src/marketing/toepassing.ts`, `src/marketing/learning.ts`, `scripts/marketing-research.ts`, `social/studio/leerpoort.js`, `social/studio/index.html`, `social/studio/README.md`, `docs/marketing/{social-planner,onderzoeker,weekrapport,toepassing,publiceerder}.md` (+ tests).
 
+
+## 2026-12-22: Learning Gate verplicht vanaf 28 december 2026 (voorbereiding)
+
+**Besluit eigenaar.** Beoogde activering 28 december 2026, uitsluitend na succesvolle publicatie en validatie van de Studio. Peak valt buiten de operationele pilot. Weekrapport verhuist naar dinsdag.
+
+**Voorwaarde vóór merge.** De eigenaar keurt één echte uiting goed in de gepubliceerde Studio en controleert dat `leerpoortControle` met `inhoud` is bewaard. Merge deze PR pas daarna, en uiterlijk voor 28 december. Wordt de datum niet gehaald, pas dan alleen `leerpoortVerplichtVanaf` aan.
+
+**Bescherming.** Uitingen die vóór 28 december zijn goedgekeurd blijven publiceerbaar: bij ontbrekende of verouderde gate is de bevinding een advies, geen blokkade (zie de PR over gate-bescherming). Nieuwe uitingen na de datum kennen een volledige gate; een ontbrekende gate blokkeert dan.
+
+**Betrokken bestanden:** `marketing/sites/jouwhockeystick.json`.
+
 ## 2026-12-22: Negen kwaliteitsstandaarden voor video en beeld in de openbare export
 
 **Besluit (eigenaar, 2026-12-22).** De eigenaar heeft in `marketing-motor` (PR 6) negen kwaliteitsstandaarden vrijgegeven door te mergen: vijf voor alle merken (creativiteit in het concept, authenticiteit boven spektakel, realistische en correcte productvisualisaties, beweging ondersteunt de boodschap, sterke elementen bewust behouden) en vier voor jouwhockeystick (professioneel en betrouwbaar, herkenbare huisstijl met vrije opbouw, geen overdreven effecten of onrealistische sticks, echte productbeelden alleen met schriftelijk geregelde rechten). Het zijn keuzes voor vakmanschap en geen bewezen prestatieverbeteringen. `docs/marketing/optimalisatie.md` is byte voor byte de nieuwe export (dertien regels, hash `e47ea6df...2210`). Geen routine gebruikt de export automatisch; de Social-planner leest hem via `npm run --silent kennis -- selecteer`.
