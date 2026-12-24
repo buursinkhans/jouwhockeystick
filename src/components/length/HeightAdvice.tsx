@@ -8,6 +8,7 @@ import { inch } from '@/content/offers';
 import { sizeAdviceText } from '@/content/stickwijzer/sizeCopy';
 import { filterQuery } from '@/catalog/filterQuery';
 import { trackEvent } from '@/lib/analytics/track';
+import { SizeCardShare } from './SizeCardShare';
 
 export type HeightTarget = {
   category: 'veld' | 'zaal';
@@ -22,7 +23,18 @@ export type HeightTarget = {
  * filtered on that stick length. The height stays in this component: not in the
  * address, not in an event (ph-no-capture keeps autocapture out).
  */
-export function HeightAdvice({ inputId, sourcePage, targets }: { inputId: string; sourcePage: string; targets: readonly HeightTarget[] }) {
+export function HeightAdvice({
+  inputId,
+  sourcePage,
+  targets,
+  shareCard = false,
+}: {
+  inputId: string;
+  sourcePage: string;
+  targets: readonly HeightTarget[];
+  /** Offer the shareable size card under the advice (decision log 2026-12-24). */
+  shareCard?: boolean;
+}) {
   const [height, setHeight] = useState('');
   const advice = sizeAdviceFor(height === '' ? NaN : Number(height));
   const advised = advice ? String(advice.primaryInch) : '';
@@ -108,6 +120,7 @@ export function HeightAdvice({ inputId, sourcePage, targets }: { inputId: string
                 </ul>
               );
             })}
+            {shareCard && <SizeCardShare advice={advice} heightCm={Number(height)} sourcePage={sourcePage} />}
           </>
         ) : height.length >= 3 ? (
           <p className="text-red-700">{TEXT.invalid(MIN_HEIGHT_CM, MAX_HEIGHT_CM)}</p>
