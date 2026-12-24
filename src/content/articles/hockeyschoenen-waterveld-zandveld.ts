@@ -86,7 +86,7 @@ export const hockeyschoenenWaterveldZandveld: Article = {
           ],
         },
         'Lees ook [welke hockeyschoenen je nodig hebt](/kennis/welke-hockeyschoenen-heb-je-nodig), of doe de [schoenwijzer](/hockeyschoenen/wijzer): een paar vragen en je krijgt maximaal drie modellen, met de reden erbij. Past er geen enkel model, dan zeggen we dat eerlijk.',
-        'Zoek je ook een stick? De [stickwijzer](/stickwijzer) werkt op dezelfde manier.',
+        'Zoek je ook een stick? De [stickwijzer](/stickwijzer) werkt op dezelfde manier. Ga je na het zaalseizoen terug naar het veld? Loop dan alles langs met de [van zaal naar veld: checklist voor je hockeyspullen](/kennis/van-zaal-naar-veld).',
       ],
     },
     {
@@ -102,7 +102,7 @@ export const hockeyschoenenWaterveldZandveld: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-11-02',
-  updatedAt: '2026-12-05',
+  updatedAt: '2026-12-24',
   sources: [
     {
       label: 'Redactioneel uitgangspunt jouwhockeystick.nl: keuzemodel hockeyschoenen (ondergrond meenemen, geen kunstmatige scheiding)',

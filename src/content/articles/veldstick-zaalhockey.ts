@@ -120,13 +120,13 @@ export const veldstickZaalhockey: Article = {
       heading: 'Hulp bij je keuze',
       level: 2,
       body: [
-        'Bij de [zaalsticks](/zaalsticks) filter je op niveau, lengte en budget voor een eerste selectie. Voor een advies over een veldstick gebruik je de [stickwijzer](/stickwijzer).',
+        'Bij de [zaalsticks](/zaalsticks) filter je op niveau, lengte en budget voor een eerste selectie. Voor een advies over een veldstick gebruik je de [stickwijzer](/stickwijzer). Ga je na het zaalseizoen terug naar het veld? Loop dan je spullen langs met de [van zaal naar veld: checklist voor je hockeyspullen](/kennis/van-zaal-naar-veld).',
       ],
     },
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-10-11',
-  updatedAt: '2026-12-05',
+  updatedAt: '2026-12-24',
   sources: [
     {
       label: ZAAL_SOURCES.indoorRules.label,

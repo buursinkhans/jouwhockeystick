@@ -17,6 +17,7 @@ import { hockeyschoenenWaterveldZandveld } from './articles/hockeyschoenen-water
 import { hockeyschoenenKinderenMaat } from './articles/hockeyschoenen-kinderen-maat';
 import { hockeyschoenenVersleten } from './articles/hockeyschoenen-versleten';
 import { zaalhockeyschoenenOfIndoorschoenen } from './articles/zaalhockeyschoenen-of-indoorschoenen';
+import { vanZaalNaarVeld } from './articles/van-zaal-naar-veld';
 
 /** Listed on /kennis in this order. */
 const ALL_ARTICLES: Article[] = [
@@ -37,6 +38,7 @@ const ALL_ARTICLES: Article[] = [
   hockeyschoenenKinderenMaat,
   hockeyschoenenVersleten,
   zaalhockeyschoenenOfIndoorschoenen,
+  vanZaalNaarVeld,
 ];
 
 /** Articles a visitor may see now (scheduled ones only on previews). */

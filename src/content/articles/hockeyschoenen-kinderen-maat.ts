@@ -81,7 +81,7 @@ export const hockeyschoenenKinderenMaat: Article = {
           ],
         },
         'Bekijk alle modellen op [hockeyschoenen](/hockeyschoenen), of doe de [schoenwijzer](/hockeyschoenen/wijzer): een paar vragen en je krijgt maximaal drie modellen, met de reden erbij. Past er geen enkel model, dan zeggen we dat eerlijk. Een maat vinden we daarmee nog niet voor je: dat doe je met passen.',
-        'Heeft je dochter of zoon ook een stick nodig? Het [snelle advies](/stickwijzer?snel) vraagt alleen naar leeftijd, lengte, ervaring en budget; de [stickwijzer](/stickwijzer) werkt verder op dezelfde manier.',
+        'Heeft je dochter of zoon ook een stick nodig? Het [snelle advies](/stickwijzer?snel) vraagt alleen naar leeftijd, lengte, ervaring en budget; de [stickwijzer](/stickwijzer) werkt verder op dezelfde manier. Na het zaalseizoen loop je al hun spullen langs met de [van zaal naar veld: checklist voor je hockeyspullen](/kennis/van-zaal-naar-veld).',
       ],
     },
     {
@@ -97,7 +97,7 @@ export const hockeyschoenenKinderenMaat: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-11-03',
-  updatedAt: '2026-12-05',
+  updatedAt: '2026-12-24',
   sources: [
     {
       label: 'Redactioneel uitgangspunt jouwhockeystick.nl: keuzemodel hockeyschoenen (pascontrole, beginnend kind, EU-maat is geen volledige pasvorm)',
