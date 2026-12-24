@@ -1283,3 +1283,18 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 **Meetmoment.** 14 dagen na livegang: posities en vertoningen van de vier maat-zoektermen in Search Console (basislijn hierboven), plus de klikken op de lengtetabel.
 
 **Betrokken bestanden:** `src/content/articles/hockeystick-lengte-tabel.ts`, `src/content/lengthTable.test.ts`.
+
+
+## 2026-12-24: Deelbare maatkaart onder de rekenhulp
+
+**Aanleiding.** De maat- en lengtevragen vormen de grootste zoekkans (besluit 2026-12-23). Een ouder die de maat heeft gevonden, wil die vaak delen met het team of een andere ouder. Zo komt verkeer binnen buiten Google om, naar dezelfde lengtetabel.
+
+**Besluit.** Onder het advies van de rekenhulp op `/kennis/hockeystick-lengte-tabel` staat een blok "Deel de maat met je team": een afbeelding (1080 x 1350, PNG) met de maat, de eventuele tweede maat, de lengtegroep uit de tabel (bijvoorbeeld "128 tot en met 132 cm") en de link naar de lengtetabel. Geen nieuwe pagina, dus geen concurrentie met de tabel in Google. De maten komen uit `LENGTH_GUIDE` en `getSizeAdvice`, dezelfde bron als tabel en stickwijzer.
+
+**Privacy (kindergegevens).** De afbeelding wordt in de browser getekend en gaat nergens heen tot de bezoeker deelt of bewaart. Op de kaart staat de lengtegroep en nooit de ingevulde lengte; er is geen naam. De lengte staat niet in de URL, de afbeelding of een event. Er is geen server, geen opslag en geen nieuwe verwerking, dus de privacytekst is niet aangepast.
+
+**Analytics.** Nieuw event `size_card_share` (`sourcePage`, `lengthInch`, `method`: `share` of `download`). Een gesloten deelmenu telt niet. Zie `docs/analytics.md`.
+
+**Meetmoment.** 14 dagen na livegang: aantal `size_card_share` per `length_calculator_used`, en of er verkeer binnenkomt op de lengtetabel via de gedeelde link (verwijzers).
+
+**Betrokken bestanden:** `src/components/length/{SizeCardShare.tsx,sizeCard.ts,sizeCard.test.ts,HeightAdvice.tsx,LengthCalculator.tsx}`, `src/lib/analytics/events.ts`, `docs/analytics.md`.

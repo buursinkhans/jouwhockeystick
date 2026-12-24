@@ -220,6 +220,16 @@ export type AnalyticsEvent =
       productCategory: 'veld' | 'zaal';
     }
   | {
+      /**
+       * The size card (2026-12-24) was shared through the share sheet or saved as an image.
+       * `lengthInch` is the advised stick length, never the body height; the card has no name.
+       */
+      name: 'size_card_share';
+      sourcePage: string;
+      lengthInch: string;
+      method: 'share' | 'download';
+    }
+  | {
       /** A link from the calculator's advice to the sticks in that length. */
       name: 'length_calculator_product_click';
       sourcePage: string;

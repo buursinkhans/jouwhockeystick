@@ -16,7 +16,7 @@ export function LengthCalculator() {
   return (
     <div className="card mt-6 p-4 sm:p-5">
       <p className="mb-3 text-lg font-bold text-inkt">{LENGTH_HELP.title}</p>
-      <HeightAdvice inputId="rekenhulp-lengte" sourcePage={LENGTH_TABLE_PATH} targets={targets} />
+      <HeightAdvice inputId="rekenhulp-lengte" sourcePage={LENGTH_TABLE_PATH} targets={targets} shareCard />
     </div>
   );
 }
