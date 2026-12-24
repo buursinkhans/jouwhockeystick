@@ -32,6 +32,12 @@ export type Result = {
   meting?: Meting;
   /** YYYY-MM-DD on which `waarde` was read from the source. The period measured is `gemetenOp` minus `datum`. Absent on older results. */
   gemetenOp?: string;
+  /**
+   * A later reading for hypotheses that ask for more than 7 days. It is kept
+   * next to `waarde`, which stays the first reading: baselines and lessons must
+   * not mix periods.
+   */
+  bevestiging?: { waarde: number; gemetenOp: string };
   /** Partial measurements, kept even when `waarde` is missing. */
   bewaard?: number | null;
   gedeeld?: number | null;
@@ -185,7 +191,12 @@ export function vervolledig(bestaand: Readonly<Record<string, Result>>, nieuw: R
     if (!oldCounts && freshCounts) {
       merged.waarde = fresh.waarde;
       merged.meting = fresh.meting ?? 'gemeten';
+      // The reading date belongs to the value it was read with.
+      if (fresh.gemetenOp) merged.gemetenOp = fresh.gemetenOp;
+      else delete merged.gemetenOp;
     }
+    // A confirmation reading is only replaced by a later one.
+    if (fresh.bevestiging && (!merged.bevestiging || fresh.bevestiging.gemetenOp > merged.bevestiging.gemetenOp)) merged.bevestiging = fresh.bevestiging;
     for (const part of ['bewaard', 'gedeeld', 'blijven'] as const) {
       if ((merged[part] === undefined || merged[part] === null) && typeof fresh[part] === 'number') merged[part] = fresh[part];
     }
@@ -252,6 +263,19 @@ export function toetsDagen(toets: string | null | undefined): number {
   return Math.max(RESULT_AFTER_DAYS, ...found);
 }
 
+/**
+ * The reading of a result that covers a term of `termijn` days: the first
+ * reading when it was taken late enough, otherwise the confirmation reading.
+ * Null when neither covers it.
+ */
+export function lezingVoorTermijn(r: Result, termijn: number): Result | null {
+  const eerste = gemetenNaDagen(r);
+  if (eerste !== null && eerste >= termijn) return r;
+  if (!r.bevestiging) return null;
+  const later: Result = { ...r, waarde: r.bevestiging.waarde, gemetenOp: r.bevestiging.gemetenOp, meting: 'gemeten' };
+  return (gemetenNaDagen(later) ?? 0) >= termijn ? later : null;
+}
+
 const QUALIFIED = (collection: string, id: string) => (id.includes('/') ? id : `${collection}/${id}`);
 
 /**
@@ -267,7 +291,8 @@ export function hypotheseUitkomsten(items: readonly ItemMetHypothese[], results:
     const h = item.leerpoort?.hypothese;
     if (!h || typeof h.tekst !== 'string' || !h.tekst.trim()) continue;
     const collection = item.id.split('/')[0] ?? 'videos';
-    const orig = item.leerpoort?.meting?.labels?.origineel;
+    // The planner has written both names for the item it compares with.
+    const orig = item.leerpoort?.meting?.labels?.origineel ?? item.leerpoort?.meting?.labels?.vergelijk;
     const origineel = orig ? QUALIFIED(collection, orig) : null;
     const termijnDagen = toetsDagen(h.toets);
     const base: Omit<HypotheseUitkomst, 'kanalen' | 'status' | 'reden'> = { item: item.id, origineel, hypothese: h.tekst, toets: typeof h.toets === 'string' ? h.toets : null, herkomst: 'gemeten', termijnDagen, afwijkendeTermijn: termijnDagen !== RESULT_AFTER_DAYS && termijnDagen !== CONFIRM_AFTER_DAYS };
@@ -288,13 +313,17 @@ export function hypotheseUitkomsten(items: readonly ItemMetHypothese[], results:
       // The hypothesis is judged at the moment its own toets names, for both items.
       const online = Math.min(day(today) - day(a.datum), day(today) - day(b.datum));
       // The reading itself must cover the term: a value read after 8 days is not a 30-day result. Unknown reading date is accepted only at 7 days.
-      const gelezen = [a, b].map(gemetenNaDagen);
-      const tekort = termijnDagen > RESULT_AFTER_DAYS ? gelezen.some((g) => g === null || g < termijnDagen) : gelezen.some((g) => g !== null && g < termijnDagen);
-      if (tekort) {
-        kanalen.push({ kanaal: a.kanaal, uitkomst: { klaar: false, reden: `De toets vraagt ${termijnDagen} dagen; het resultaat is ${gelezen.some((g) => g === null) ? 'zonder bekende leesdatum (gemetenOp)' : 'eerder gelezen'} bewaard en dekt die periode niet. Lees het opnieuw.` } });
+      const lang = termijnDagen > RESULT_AFTER_DAYS;
+      const la = lang ? lezingVoorTermijn(a, termijnDagen) : a;
+      const lb = lang ? lezingVoorTermijn(b, termijnDagen) : b;
+      // At 7 days an unknown reading date is accepted; a known date that is too early is not.
+      const teVroeg = !lang && [a, b].some((r) => (gemetenNaDagen(r) ?? termijnDagen) < termijnDagen);
+      if (!la || !lb || teVroeg) {
+        const onbekend = [a, b].some((r) => gemetenNaDagen(r) === null);
+        kanalen.push({ kanaal: a.kanaal, uitkomst: { klaar: false, reden: `De toets vraagt ${termijnDagen} dagen; het resultaat is ${onbekend ? 'zonder bekende leesdatum (gemetenOp)' : 'eerder gelezen'} bewaard en dekt die periode niet. Lees het opnieuw.` } });
         continue;
       }
-      kanalen.push({ kanaal: a.kanaal, uitkomst: online < termijnDagen ? { klaar: false, reden: `De toets vraagt ${termijnDagen} dagen; de jongste uiting staat ${online} dagen online.` } : vergelijkPaar(b, a, results, today) });
+      kanalen.push({ kanaal: a.kanaal, uitkomst: online < termijnDagen ? { klaar: false, reden: `De toets vraagt ${termijnDagen} dagen; de jongste uiting staat ${online} dagen online.` } : vergelijkPaar(lb, la, results, today) });
     }
     const klaar = kanalen.some((k) => k.uitkomst.klaar);
     out.push({ ...base, kanalen, status: klaar ? 'aanwijzing' : 'open', reden: kanalen.length === 0 ? 'Het origineel heeft in geen enkel kanaal van deze uiting een resultaat.' : klaar ? null : 'Geen enkel kanaal is vergelijkbaar: zie de reden per kanaal.' });
