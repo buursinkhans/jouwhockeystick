@@ -2,7 +2,7 @@
  * Content for /clubs/ruilen: a free swap kit for hockey clubs and a guide for
  * parents of growing children who consider second-hand sticks, shoes and
  * clothing. jouwhockeystick.nl runs no marketplace and stores no personal
- * data here (decision thread 2026-12-24, research in onderzoek/tweedehands-hockey-per-club).
+ * data here (decision log 2026-12-24).
  * Platforms are named neutrally, without partner links.
  */
 export const CLUBS_RUILEN = {
@@ -45,21 +45,26 @@ export const CLUBS_RUILEN = {
   platformsHeading: 'Liever digitaal of een vaste inzameling?',
   platformsIntro:
     'Een ruildag is de kleinste opzet. Clubs die verder willen, kunnen kijken naar bestaande diensten. We hebben niet getest hoe ze werken, dus lees zelf hun voorwaarden en privacyverklaring.',
+  platformsChecked: 'Gelezen op 24 december 2026 op de openbare sites van de diensten en van HC Haarlem.',
   platforms: [
     {
       name: 'SWOP ON',
       url: 'https://www.swop-on.com/',
-      text: 'Een platform voor tweedehands sport- en clubkleding met een filter per club. Hockeyclubs als HC Haarlem en BVC Bloemendaal staan erop. Wat het voor een club kost en hoe het met privacy zit, is op hun site niet makkelijk te vinden.',
+      text: 'Een platform voor tweedehands sport- en clubkleding waar leden kopen, verkopen en swappen. Er staan hockeyartikelen op en HC Haarlem verwijst er op haar site naar voor tweedehands tenue. Kosten voor clubs en de privacyvoorwaarden vind je bij SWOP ON zelf.',
+      sourceLabel: 'HC Haarlem: ons tenue',
+      sourceUrl: 'https://www.hchaarlem.nl/ons-tenue',
     },
     {
       name: 'ClubHub',
       url: 'https://www.rabobank.nl/over-ons/impact/article/011541944/rabobank-en-clubhub-geven-sportkleding-een-tweede-leven',
-      text: 'Een gratis inzamelpunt in het clubhuis voor versleten sportspullen, dat wordt gesorteerd, hergebruikt of gerecycled. Het past bij spullen die niet meer te ruilen zijn.',
+      text: 'Volgens Rabobank kunnen verenigingen zich gratis aanmelden en krijgen ze een inzamelpunt in het clubhuis. De spullen worden gesorteerd, waar mogelijk hergebruikt, en de rest gaat naar recycling. Het past bij spullen die niet meer te ruilen zijn.',
+      sourceLabel: 'Rabobank over ClubHub',
+      sourceUrl: 'https://www.rabobank.nl/over-ons/impact/article/011541944/rabobank-en-clubhub-geven-sportkleding-een-tweede-leven',
     },
   ],
   nextHeading: 'Kind groeit of past niets meer?',
   nextText:
     'Is er op de ruildag niets dat past, of heeft je kind een nieuwe stick nodig, dan helpt de stickwijzer je met een lengte en een richting. De winkels waar je een nieuwe koopt staan bij elk advies, met de prijs van dat moment.',
   honesty:
-    'Kopen via de links op deze site kan ons een vergoeding opleveren, ook als je daarna een tweedehands stick naast een nieuwe zet. Die vergoeding speelt geen rol in het advies.',
+    'Koop je een nieuwe stick via de links op deze site, dan kan de winkel ons een vergoeding geven. Die vergoeding speelt geen rol in het advies.',
 } as const;

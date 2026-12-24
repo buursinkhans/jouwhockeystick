@@ -64,7 +64,7 @@ export const tweedehandsHockeymateriaalKinderen: Article = {
       heading: 'Past er niets, of wil je liever nieuw?',
       level: 2,
       body: [
-        'Dan kies je nieuw, en dat is een prima keuze. De [stickwijzer](/stickwijzer) vraagt naar lengte, ervaring en budget en laat zien welke sticks daarbij kunnen passen, met de reden erbij. Voor schoenen helpt de [schoenwijzer](/hockeyschoenen/wijzer). Bij elk advies staat bij welke winkel je iets koopt. Koop je via zo\'n link, dan krijgen wij een vergoeding van die winkel. Die vergoeding speelt geen rol in het advies.',
+        'Dan kies je nieuw, en dat is een prima keuze. De [stickwijzer](/stickwijzer) vraagt naar lengte, ervaring en budget en laat zien welke sticks daarbij kunnen passen, met de reden erbij. Voor schoenen helpt de [schoenwijzer](/hockeyschoenen/wijzer). Bij elk advies staat bij welke winkel je iets koopt. Koop je via zo\'n link, dan kan de winkel ons een vergoeding geven. Die vergoeding speelt geen rol in het advies.',
       ],
     },
   ],

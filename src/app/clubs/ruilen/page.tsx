@@ -80,13 +80,17 @@ export default function ClubsRuilenPage() {
           {c.platformsHeading}
         </h2>
         <p className="mt-3 text-inkt/80">{c.platformsIntro}</p>
+        <p className="mt-2 text-sm text-inkt/80">{c.platformsChecked}</p>
         <ul className="mt-4 space-y-3 text-inkt/80">
           {c.platforms.map((p) => (
             <li key={p.name}>
               <a href={p.url} rel="noopener noreferrer" target="_blank" className="font-semibold text-veld underline">
                 {p.name}
               </a>
-              : {p.text}
+              : {p.text}{' '}
+              <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank" className="text-sm underline">
+                Bron: {p.sourceLabel}
+              </a>
             </li>
           ))}
         </ul>
