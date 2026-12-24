@@ -1341,3 +1341,11 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 ## 2026-12-24: Proef van vier weken "minder zenden, meer vragen" in de openbare export
 
 **Besluit (eigenaar, 2026-12-24).** De eigenaar heeft in `marketing-motor` (PR 7) een werkafspraak voor een proef van vier weken vrijgegeven door te mergen: bij nieuwe uitingen op Instagram, Facebook, TikTok en YouTube, waar het inhoudelijk past, een echte vraag aan de kijker. Het is geen bewezen verbetering; de toets op reacties volgt rond 2027-01-25 en zonder nieuw besluit vervalt de afspraak. Goedgekeurde uitingen blijven ongemoeid. `docs/marketing/optimalisatie.md` is byte voor byte de nieuwe export (veertien regels, hash `8bbf51ed...2680`).
+
+## 2026-12-24: Leesdatum en bevestigende lezing per social-resultaat (voorbereid)
+
+**Wat.** De Onderzoeker vult `gemetenOp` bij elk resultaat dat hij leest. Voor hypothesen met een termijn boven 7 dagen bewaart hij een tweede lezing in `bevestiging`; de eerste lezing blijft de basis voor basislijnen en lessen. De code leest als origineel zowel `labels.origineel` als `labels.vergelijk`, en `vervolledig` neemt de leesdatum mee.
+
+**Waarom.** Zonder leesdatum blijft elke toets op 30 dagen open, en recente uitingen noemen het origineel `vergelijk`, waardoor hun toets ook bij 7 dagen open bleef.
+
+**Invoering.** De eigenaar merget pas als de pilot stabiel loopt. Oudere resultaten krijgen geen leesdatum achteraf.

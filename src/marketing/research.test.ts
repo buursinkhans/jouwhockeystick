@@ -227,7 +227,26 @@ describe('learning from incomplete measurements', () => {
     const base = [r('b1', '2026-09-01', 100), r('b2', '2026-09-08', 100), r('b3', '2026-09-15', 100)];
     const posts = [...base, ...['10-01', '10-03', '10-05', '10-07', '10-09'].map((d, i) => r(`v${i}`, `2026-${d}`, 140, { labels: { hook: 'vraag' } }))];
     expect(lessons(posts, '2026-10-30').every((l) => l.niveau === 'signaal')).toBe(true);
+
   });
+
+    it('judges a 30-day term on the confirmation reading and leaves the first reading alone', () => {
+      const basis = ['2026-09-01', '2026-09-08', '2026-09-15'].map((d, i) => r(`b${i}`, d, 100, { meting: 'gemeten' }));
+      const oud = r('o', '2026-10-01', 100, { meting: 'gemeten', item: 'videos/oud', gemetenOp: '2026-10-08', bevestiging: { waarde: 200, gemetenOp: '2026-10-31' } });
+      const nw = r('n', '2026-10-08', 150, { meting: 'gemeten', item: 'videos/nieuw', gemetenOp: '2026-10-15', bevestiging: { waarde: 100, gemetenOp: '2026-11-07' } });
+      const item = { id: 'videos/nieuw', leerpoort: { hypothese: { tekst: 'x', toets: '30 dagen na publicatie' }, meting: { labels: { vergelijk: 'oud' } } } };
+      const [uit] = hypotheseUitkomsten([item], [...basis, oud, nw], '2026-11-30');
+      expect(uit!.status).toBe('aanwijzing');
+      expect(uit!.origineel).toBe('videos/oud');
+      expect(uit!.kanalen[0]!.uitkomst).toMatchObject({ klaar: true, beter: 'A' });
+      expect(nw.waarde).toBe(150);
+    });
+
+    it('keeps the reading date with a supplemented value and only takes a later confirmation', () => {
+      const oud = { 'instagram/a': r('a', '2026-10-01', null, { meting: 'ontbreekt', bevestiging: { waarde: 9, gemetenOp: '2026-11-05' } }) };
+      const nieuw = { 'instagram/a': r('a', '2026-10-01', 40, { meting: 'gemeten', gemetenOp: '2026-10-22', bevestiging: { waarde: 5, gemetenOp: '2026-11-01' } }) };
+      expect(vervolledig(oud, nieuw)['instagram/a']).toMatchObject({ waarde: 40, gemetenOp: '2026-10-22', bevestiging: { waarde: 9, gemetenOp: '2026-11-05' } });
+    });
 });
 
 describe('paired tests', () => {
