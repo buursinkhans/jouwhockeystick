@@ -155,7 +155,7 @@ export const ZAAL = {
       {
         question: 'Kun je met je veldstick zaalhockeyen?',
         answer:
-          'Ja, dat mag volgens de spelregels. Een aparte zaalstick is een keuze, geen verplichting. Wat je wint en wat je inlevert lees je in [kun je met een veldstick zaalhockeyen?](/kennis/veldstick-zaalhockey).',
+          'Ja, dat mag volgens de spelregels. Een aparte zaalstick is een keuze, geen verplichting. Wat je wint en wat je inlevert lees je in [kun je met een veldstick zaalhockeyen?](/kennis/veldstick-zaalhockey). Ga je na het zaalseizoen terug naar het veld? Loop dan je spullen langs met de [checklist van zaal naar veld](/kennis/van-zaal-naar-veld).',
       },
       {
         question: 'Welke zaalhockeystick past bij een kind of beginner?',

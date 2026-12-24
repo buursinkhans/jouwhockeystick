@@ -25,7 +25,7 @@ export const KENNIS_THEMES: ReadonlyArray<{ id: string; heading: string; intro: 
     id: 'zaalhockey',
     heading: 'Zaalhockey',
     intro: 'Ontdek de verschillen tussen veld- en zaalhockey en waar je op moet letten bij het kiezen van je materiaal.',
-    slugs: ['veldstick-zaalhockey', 'zaalstick-voor-kinderen', 'zaalstick-budget'],
+    slugs: ['van-zaal-naar-veld', 'veldstick-zaalhockey', 'zaalstick-voor-kinderen', 'zaalstick-budget'],
   },
   {
     id: 'hockeyschoenen',

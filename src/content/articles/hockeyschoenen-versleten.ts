@@ -77,7 +77,7 @@ export const hockeyschoenenVersleten: Article = {
       body: [
         'Kies dan opnieuw eerst op veld of zaal en op de ondergrond waar je speelt. Een schoen voor zaal heeft een vlakkere zool die geen strepen achterlaat en is niet bedoeld voor kunstgras buiten. Meer over die keuze staat in [welke hockeyschoenen heb je nodig](/kennis/welke-hockeyschoenen-heb-je-nodig).',
         'Bekijk alle modellen op [hockeyschoenen](/hockeyschoenen), of doe de [schoenwijzer](/hockeyschoenen/wijzer): een paar vragen en je krijgt maximaal drie modellen, met de reden erbij. Past er geen enkel model, dan zeggen we dat eerlijk. Per model staat wat het merk of de winkel bevestigt en wat nog onbekend is.',
-        'Heb je ook een nieuwe stick nodig? De [stickwijzer](/stickwijzer) werkt op dezelfde manier: je krijgt een richting, met de redenen erbij.',
+        'Heb je ook een nieuwe stick nodig? De [stickwijzer](/stickwijzer) werkt op dezelfde manier: je krijgt een richting, met de redenen erbij. Na het zaalseizoen loop je al je spullen langs met de [van zaal naar veld: checklist voor je hockeyspullen](/kennis/van-zaal-naar-veld).',
       ],
     },
     {
@@ -93,7 +93,7 @@ export const hockeyschoenenVersleten: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-11-06',
-  updatedAt: '2026-11-06',
+  updatedAt: '2026-12-24',
   sources: [
     {
       label: 'Redactioneel uitgangspunt jouwhockeystick.nl: keuzemodel hockeyschoenen (geen vaste levensduur, geen slijtagescores, geen diagnose bij pijn)',

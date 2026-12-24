@@ -93,7 +93,7 @@ export const zaalhockeyschoenenOfIndoorschoenen: Article = {
           ],
         },
         'Lees ook [welke hockeyschoenen je nodig hebt](/kennis/welke-hockeyschoenen-heb-je-nodig), of doe de [schoenwijzer](/hockeyschoenen/wijzer): een paar vragen en je krijgt maximaal drie modellen, met de reden erbij. Past er geen enkel model, dan zeggen we dat eerlijk.',
-        'Zoek je ook een stick? De [stickwijzer](/stickwijzer) werkt op dezelfde manier.',
+        'Zoek je ook een stick? De [stickwijzer](/stickwijzer) werkt op dezelfde manier. Na het zaalseizoen loop je al je spullen langs met de [van zaal naar veld: checklist voor je hockeyspullen](/kennis/van-zaal-naar-veld).',
       ],
     },
     {
@@ -109,7 +109,7 @@ export const zaalhockeyschoenenOfIndoorschoenen: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-11-05',
-  updatedAt: '2026-11-05',
+  updatedAt: '2026-12-24',
   sources: [
     {
       label: 'Redactioneel uitgangspunt jouwhockeystick.nl: keuzemodel hockeyschoenen (voor de zaal zijn een indoorzool en een non-marking zool voorwaarden)',

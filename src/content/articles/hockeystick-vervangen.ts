@@ -46,7 +46,7 @@ export const hockeystickVervangen: Article = {
             'Controleer of de grip nog houvast geeft en de einddop vastzit. Kijk ook naar de plek waar de stick een harde klap kreeg, en haal daar eventuele tape weg.',
           ],
         },
-        'Wij zouden dit doen aan het begin van het seizoen, na de winterstop en na elke harde botsing met een andere stick. Een controle thuis sluit verborgen schade niet uit.',
+        'Wij zouden dit doen aan het begin van het seizoen, na de winterstop en na elke harde botsing met een andere stick. Na het zaalseizoen loop je ook de rest van je spullen langs met de [van zaal naar veld: checklist voor je hockeyspullen](/kennis/van-zaal-naar-veld). Een controle thuis sluit verborgen schade niet uit.',
       ],
     },
     {
@@ -175,7 +175,7 @@ export const hockeystickVervangen: Article = {
   ],
   author: 'Redactie jouwhockeystick.nl',
   publishedAt: '2026-12-10',
-  updatedAt: '2026-12-10',
+  updatedAt: '2026-12-24',
   sources: [
     { label: 'Field Hockey Shack: Is my stick broken?', url: 'https://fieldhockeyshack.com/pages/is-my-stick-broken' },
     { label: 'Field Hockey Shack: When should I replace my stick?', url: 'https://fieldhockeyshack.com/pages/answers/when-should-i-replace-my-stick' },
