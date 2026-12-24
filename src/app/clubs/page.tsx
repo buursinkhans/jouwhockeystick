@@ -106,6 +106,19 @@ export default function ClubsPage() {
         </p>
       </section>
 
+      <section aria-labelledby="ruilen" className="mt-10 print:hidden">
+        <h2 id="ruilen" className="text-xl font-bold">
+          Spullen laten doorgaan
+        </h2>
+        <p className="mt-3 text-inkt/80">
+          Kinderen groeien snel uit sticks en schoenen. Met een ruildag blijven ze binnen de club.{' '}
+          <Link href="/clubs/ruilen" className="text-veld underline">
+            Bekijk het draaiboek en de labels voor een ruildag
+          </Link>
+          .
+        </p>
+      </section>
+
       <section aria-labelledby="wie" className="mt-10 print:hidden">
         <h2 id="wie" className="text-xl font-bold">
           {CLUBS_PAGE.honestyHeading}

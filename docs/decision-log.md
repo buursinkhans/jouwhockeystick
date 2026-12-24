@@ -1316,3 +1316,13 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 **Bewust niet.** `hockeystick-lengte-tabel` en `hoe-kies-je-de-juiste-hockeystick` zijn niet aangepast en het artikel richt zich niet op hun zoektermen (meting 4 januari). Er staat geen startdatum van de veldcompetitie in de tekst: die verschilt per district en leeftijdsgroep, en het artikel verwijst naar de KNHB-speeldagenkalender. In de conceptkalender 2026-2027 hervatten senioren in Noord-Holland en Midden op 7 maart 2027; jeugd is niet gecontroleerd.
 
 **Meten.** Bezoeken aan de checklist, doorkliks naar de stickwijzer en `retailer_click` vanaf de pagina. De socialplanning is een voorstel en staat niet ingepland.
+
+## 2026-12-24: Tweedehands hockeymateriaal voor kinderen en clubs
+
+**Wat.** Nieuw kennisartikel `/kennis/tweedehands-hockeymateriaal-kinderen` (thema Kopen & vergelijken) voor ouders, en een clubpagina `/clubs/ruilen` met draaiboek voor een ruildag en een printbaar labelblad. `/clubs` linkt ernaar.
+
+**Waarom.** Kinderen groeien snel uit sticks, schoenen en tenue, in de zaalperiode extra. Een eigen marktplaats is er niet gekomen: dat zou accounts, gegevens van kinderen en moderatie vragen en past niet bij de afspraak geen eigen verkoop. SWOP ON en ClubHub staan neutraal als opties, zonder partnerlink, met bron en leesdatum. Het onderzoek zit in de projectbestanden (`onderzoek/tweedehands-hockey-per-club-2026-12-24.md`), niet in de repository.
+
+**Bewust niet.** Geen platform, geen gegevensopslag, geen outreach naar clubs of diensten, geen nieuw analytics-event. De controlepunten bij stick en schoen komen uit onze bestaande artikelen (`hockeystick-vervangen`, `hockeyschoenen-versleten`, `hockeyschoenen-kinderen-maat`, `zaalhockeyschoenen-of-indoorschoenen`).
+
+**Meten.** Bezoeken aan beide pagina's en doorkliks vanaf het artikel naar de stickwijzer. Of een club het draaiboek gebruikt, meten we nu niet.
