@@ -50,6 +50,8 @@ function internalPathExists(path: string, liveFrom: string): boolean {
     return getArticlesIncludingScheduled().some(liveInTime);
   if (section === 'blog')
     return getBlogPostsIncludingScheduled().some(liveInTime);
+  // The club swap kit (2026-12-24).
+  if (section === 'clubs') return slug === 'ruilen' && existsSync('src/app/clubs/ruilen/page.tsx');
   if (section === 'sticks')
     return getAllProducts().some((p) => p.slug === slug);
   // The brand pages (decision log 2026-11-23): an article may only link to one that is indexed.

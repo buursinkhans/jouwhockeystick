@@ -37,7 +37,7 @@ export const KENNIS_THEMES: ReadonlyArray<{ id: string; heading: string; intro: 
     id: 'kopen',
     heading: 'Kopen & vergelijken',
     intro: 'Praktische tips voor het kopen en vergelijken van hockeymateriaal. Weet waar je op moet letten voordat je iets koopt.',
-    slugs: ['wat-kost-een-hockeystick', 'waar-koop-je-een-hockeystick'],
+    slugs: ['wat-kost-een-hockeystick', 'waar-koop-je-een-hockeystick', 'tweedehands-hockeymateriaal-kinderen'],
   },
 ];
 

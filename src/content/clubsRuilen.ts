@@ -14,43 +14,14 @@ export const CLUBS_RUILEN = {
   publishedAt: '2026-12-24',
   updatedAt: '2026-12-24',
   intro: [
-    'Een kind van acht heeft vaak binnen een jaar een andere sticklengte en een grotere schoenmaat nodig. Een ruildag op de club laat die spullen een tweede seizoen meegaan, kost ouders minder en scheelt afval. Op deze pagina staat een draaiboek dat een jeugdcommissie in een middag kan opzetten, met labels om uit te printen. Ouders vinden verderop waar ze op letten bij een gebruikte stick, schoen of tenue, ook voor de zaal.',
+    'Een kind van acht heeft vaak binnen een jaar een andere sticklengte en een grotere schoenmaat nodig. Een ruildag op de club laat die spullen een tweede seizoen meegaan, kost ouders minder en scheelt afval. Op deze pagina staat een draaiboek dat een jeugdcommissie in een middag kan opzetten, met labels om uit te printen. Kinderen groeien ook in de zaalperiode uit sticks en schoenen, dus een ruildag kan voor het zaalseizoen net zo goed.',
     'We verkopen zelf niets en bewaren geen gegevens van clubs, ouders of kinderen. Alles wat je hier vindt regel je op je eigen club.',
   ],
-  parentsHeading: 'Voor ouders: waar let je op bij tweedehands?',
-  parentsIntro:
-    'Een gebruikte stick of schoen is een volwaardige keuze, mits hij past en nog heel is. Loop deze punten door voordat je iets meeneemt.',
-  stick: {
-    heading: 'Een gebruikte stick',
-    points: [
-      'Lengte: pas de stick bij je kind, ook als hij tweedehands is. Gebruik de lengtetabel op deze site en koop geen stick om in te groeien.',
-      'Scheuren: kijk langs de hele stick, vooral rond de kop en de overgang van schacht naar kop. Een barst in carbon of een losse laag kan verder scheuren, dus laat zo\'n stick liggen.',
-      'Grip en kop: een versleten grip vervang je goedkoop. Een kop met diepe krassen of een gat in de afwerking is een reden om te twijfelen.',
-      'Veld of zaal: een zaalstick is gemaakt voor de zaal en een veldstick voor het veld. Kijk wat erop staat en vraag het na.',
-      'Het merk en model zijn terug te vinden op de stick. Staan ze er niet meer op, vraag dan om de originele naam voordat je de eigenschappen aanneemt.',
-    ],
-  },
-  shoes: {
-    heading: 'Gebruikte schoenen',
-    points: [
-      'Maat: laat je kind de schoen aantrekken met de sokken die hij of zij bij hockey draagt. Voor een tweedehands schoen telt de pasvorm op dat moment, niet het maatnummer in de schoen.',
-      'Zool: een gladde of ingelopen zool geeft minder grip. Bij noppen of profiel dat bijna weg is, kies je een andere schoen.',
-      'Zaal: zaalschoenen hebben een zool die geen strepen op de vloer achterlaat. Staat dat niet in de schoen of op de verpakking, vraag dan na of de hal hem toestaat.',
-      'Veld: een zaalschoen is niet automatisch een veldschoen en andersom. Check wat de schoen is voordat je hem koopt.',
-      'Binnenkant: een schoen met een doorgelopen binnenzool of losse stiksels is eerder aan vervanging toe dan hij van buiten lijkt.',
-    ],
-  },
-  clothing: {
-    heading: 'Kleding en tenue',
-    points: [
-      'Clubtenue gaat vaak makkelijk door: kijk of je het juiste seizoen en de juiste maat hebt, want clubs wisselen soms van kleur of sponsor.',
-      'Scheen- en mondbeschermers ruil je niet: die zijn persoonlijk en moeten goed passen.',
-    ],
-  },
-  growthHeading: 'Waarom dit juist voor kinderen werkt',
-  growth: [
-    'Kinderen groeien in een paar maanden uit een stick of schoen, terwijl het materiaal nog bruikbaar is. Een ruildag houdt dat materiaal in de club. De zaal maakt het extra relevant: een kind heeft in de winter vaak een aparte zaalstick en zaalschoen nodig, die maar een paar maanden per jaar in gebruik zijn.',
-  ],
+  parentsHeading: 'Voor ouders',
+  parentsText:
+    'Wat ouders kunnen controleren bij een gebruikte stick of schoen, staat in een eigen artikel. Handig om door te sturen in de ouder-app.',
+  parentsLinkLabel: 'Tweedehands hockeystick en schoenen voor je kind: waar let je op?',
+  parentsLinkHref: '/kennis/tweedehands-hockeymateriaal-kinderen',
   kitHeading: 'Draaiboek voor een ruildag',
   kitIntro:
     'Dit kost een jeugdcommissie ongeveer een middag voorbereiding. Je hebt tafels, stiften en het labelblad onderaan nodig.',

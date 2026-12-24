@@ -12,21 +12,6 @@ export const metadata = pageMetadata({
 
 const LABEL_COUNT = 8;
 
-function PointList({ heading, points, id }: { heading: string; points: readonly string[]; id: string }) {
-  return (
-    <section aria-labelledby={id} className="mt-8 print:hidden">
-      <h3 id={id} className="text-lg font-bold">
-        {heading}
-      </h3>
-      <ul className="mt-3 list-disc space-y-2 pl-5 text-inkt/80">
-        {points.map((point) => (
-          <li key={point}>{point}</li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 export default function ClubsRuilenPage() {
   const c = CLUBS_RUILEN;
   return (
@@ -52,16 +37,12 @@ export default function ClubsRuilenPage() {
         <h2 id="ouders" className="text-xl font-bold">
           {c.parentsHeading}
         </h2>
-        <p className="mt-3 text-inkt/80">{c.parentsIntro}</p>
-        <PointList id="stick" heading={c.stick.heading} points={c.stick.points} />
-        <PointList id="schoenen" heading={c.shoes.heading} points={c.shoes.points} />
-        <PointList id="kleding" heading={c.clothing.heading} points={c.clothing.points} />
-        <h3 className="mt-8 text-lg font-bold">{c.growthHeading}</h3>
-        {c.growth.map((paragraph) => (
-          <p key={paragraph} className="mt-3 text-inkt/80">
-            {paragraph}
-          </p>
-        ))}
+        <p className="mt-3 text-inkt/80">{c.parentsText}</p>
+        <p className="mt-3">
+          <Link href={c.parentsLinkHref} className="font-semibold text-veld underline">
+            {c.parentsLinkLabel}
+          </Link>
+        </p>
       </section>
 
       <section aria-labelledby="draaiboek" className="mt-10 print:hidden">
