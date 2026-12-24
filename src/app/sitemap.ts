@@ -33,6 +33,7 @@ const STATIC_PATHS = [
   '/blog',
   '/over-ons',
   '/clubs',
+  '/clubs/ruilen',
   '/privacy',
   '/black-friday-hockey',
 ];
