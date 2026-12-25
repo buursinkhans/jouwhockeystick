@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { SHOES_PATH, shoePath } from '@/catalog/shoes';
 import {
   brandFacts,
@@ -16,6 +16,7 @@ import {
   shoeBrandPath,
   type FilterKey,
 } from '@/catalog/shoes/brands';
+import { formerShoeBrandSlugs } from '@/catalog/shoes/formerBrands';
 import { SEGMENTS } from '@/catalog/shoes/segments';
 import { ShoeFinder } from '@/components/shoes/ShoeFinder';
 import { ShoeResults } from '@/components/shoes/ShoeResults';
@@ -26,10 +27,13 @@ import { SHOE_BRAND_TEXT, brandLead, brandMetaDescription, brandMetaLine, brandP
 import { itemListJsonLd, jsonLdHtml } from '@/lib/jsonLd';
 import { absoluteUrl, pageMetadata } from '@/lib/site';
 
-/** One page per brand with shoe lines; any other address is a 404. The choices are query strings, the canonical is the brand page without them. */
+/**
+ * One page per brand with shoe lines. A brand that lost its last line redirects to the shoe section; any
+ * other address is a 404. The choices are query strings, the canonical is the brand page without them.
+ */
 
 export function generateStaticParams() {
-  return getShoeBrands().map((b) => ({ merk: b.slug }));
+  return [...getShoeBrands().map((b) => b.slug), ...formerShoeBrandSlugs()].map((merk) => ({ merk }));
 }
 
 type Params = { params: Promise<{ merk: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -47,8 +51,13 @@ export async function generateMetadata({ params }: Pick<Params, 'params'>): Prom
 }
 
 export default async function ShoeBrandPage({ params, searchParams }: Params) {
-  const brand = getShoeBrand((await params).merk);
-  if (!brand) notFound();
+  const { merk } = await params;
+  const brand = getShoeBrand(merk);
+  if (!brand) {
+    // Temporary: the brand can return with the next feed update.
+    if (formerShoeBrandSlugs().includes(merk)) redirect(SHOES_PATH);
+    notFound();
+  }
   const brands = getShoeBrands();
   // The brand is the page itself, never a choice in the address.
   const filters = parseShoeFilters(await searchParams, brands.map((b) => b.slug));
