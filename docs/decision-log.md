@@ -1341,3 +1341,7 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 ## 2026-12-24: Proef van vier weken "minder zenden, meer vragen" in de openbare export
 
 **Besluit (eigenaar, 2026-12-24).** De eigenaar heeft in `marketing-motor` (PR 7) een werkafspraak voor een proef van vier weken vrijgegeven door te mergen: bij nieuwe uitingen op Instagram, Facebook, TikTok en YouTube, waar het inhoudelijk past, een echte vraag aan de kijker. Het is geen bewezen verbetering; de toets op reacties volgt rond 2027-01-25 en zonder nieuw besluit vervalt de afspraak. Goedgekeurde uitingen blijven ongemoeid. `docs/marketing/optimalisatie.md` is byte voor byte de nieuwe export (veertien regels, hash `8bbf51ed...2680`).
+
+## 2026-12-25: merkpagina zonder schoenen verwijst door
+
+Een schoenmerk verliest zijn pagina als de feed het laatste model schrapt (Cruyff bij de sync van 2026-12-23), waarna het oude adres een 404 gaf. Zo'n adres verwijst nu tijdelijk (307) door naar `/hockeyschoenen`. De lijst komt uit de prijshistorie (hoogstens 8 weken terug, `src/catalog/shoes/formerBrands.ts`); komt het merk terug, dan komt de pagina terug.
