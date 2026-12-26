@@ -50,6 +50,7 @@ export function SimilarSticks({
               <p className="mt-1 text-sm text-inkt/80">{comparison}</p>
               <Link
                 href={`/vergelijk?a=${current.slug}&b=${product.slug}`}
+                rel="nofollow"
                 className="mt-1 inline-block text-sm font-semibold text-veld hover:underline"
               >
                 Vergelijk naast elkaar

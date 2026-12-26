@@ -360,6 +360,7 @@ export function RecommendationCard({
         {' · '}
         <Link
           href={`/vergelijk?a=${product.slug}`}
+          rel="nofollow"
           className="font-semibold text-veld hover:underline"
         >
           Vergelijk met een andere stick
