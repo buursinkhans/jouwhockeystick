@@ -1,5 +1,5 @@
 import { productPath } from '@/catalog/paths';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import type { ProductFamily } from '@/catalog/family';
 import { EXPERIENCE_LABELS } from '@/catalog/labels';
 import type { Product } from '@/catalog/types';

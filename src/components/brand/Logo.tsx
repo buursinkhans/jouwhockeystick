@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { BRAND_PAYOFF } from '@/lib/site';
 import {
   BRAND_HEX,

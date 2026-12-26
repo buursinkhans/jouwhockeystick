@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { pageMetadata, CONTACT_EMAIL, LENGTH_TABLE_PATH } from '@/lib/site';
 import { CLUBS_RUILEN } from '@/content/clubsRuilen';
 import { ButtonLink } from '@/components/ui/Button';

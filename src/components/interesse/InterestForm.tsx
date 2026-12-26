@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { submitInterestAction } from '@/app/interesse/actions';
 import { sendInterestToNetlify } from '@/interest/netlifyForm';
 import type { InterestSource } from '@/interest/types';

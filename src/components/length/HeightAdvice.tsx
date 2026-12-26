@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { useEffect, useRef, useState } from 'react';
 import { MAX_HEIGHT_CM, MIN_HEIGHT_CM, sizeAdviceFor, sizeOptions } from '@/catalog/indoorFinder';
 import { LENGTH_HELP as TEXT } from '@/content/lengthHelp';

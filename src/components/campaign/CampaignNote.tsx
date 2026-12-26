@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { BLACK_FRIDAY, BLACK_FRIDAY_EDITION } from '@/content/blackFriday';
 import { TrackedBlock } from '@/components/catalog/TrackedBlock';
 import { amsterdamDate, showCampaignNote } from '@/lib/campaign';

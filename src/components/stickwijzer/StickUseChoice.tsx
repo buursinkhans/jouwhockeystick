@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { ButtonLink } from '@/components/ui/Button';
 import { trackEvent } from '@/lib/analytics/track';
 import { STICK_USE_TEXT, type StickUse } from '@/content/stickwijzer/stickUse';

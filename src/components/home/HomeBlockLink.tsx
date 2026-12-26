@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import type { ComponentPropsWithoutRef } from 'react';
 import { trackEvent } from '@/lib/analytics/track';
 

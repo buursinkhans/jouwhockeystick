@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { getAllBrands, getIndoorProducts, isFeedImport } from '@/catalog';
 import { getFeedReadDates } from '@/catalog/feedDates';
 import { applyCatalogFilters, hasFilters, isUntouched, parseCatalogFilters, shownPrice } from '@/catalog/filters';

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { getFieldProducts, getIndoorProducts } from '@/catalog';
 import { comparableSticks, pricedShoes } from '@/catalog/comparable';
 import { productPath } from '@/catalog/paths';

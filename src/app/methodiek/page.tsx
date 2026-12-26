@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { pageMetadata } from '@/lib/site';
 import { CATALOG_VERSION } from '@/catalog';
 import {
