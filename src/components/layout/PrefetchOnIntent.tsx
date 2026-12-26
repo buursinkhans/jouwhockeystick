@@ -41,6 +41,8 @@ export function PrefetchOnIntent() {
     document.addEventListener('focusout', timer.cancel);
     // A click is coming: the navigation fetches the page itself.
     document.addEventListener('pointerdown', timer.cancel);
+    // Scrolling moves links under a resting mouse; only where it comes to rest counts.
+    document.addEventListener('wheel', timer.cancel, { passive: true });
     return () => {
       timer.cancel();
       document.removeEventListener('pointerover', onPointerOver);
@@ -48,6 +50,7 @@ export function PrefetchOnIntent() {
       document.removeEventListener('focusin', onFocusIn);
       document.removeEventListener('focusout', timer.cancel);
       document.removeEventListener('pointerdown', timer.cancel);
+      document.removeEventListener('wheel', timer.cancel);
     };
   }, [router]);
   return null;
