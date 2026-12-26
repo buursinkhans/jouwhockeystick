@@ -7,25 +7,6 @@ import { RetailerLink } from '@/components/ui/RetailerLink';
 import { clickPriceFor, type ClickProduct } from '@/lib/analytics/retailerClick';
 import { CompareLink } from './CompareLink';
 
-function Arrow({ external = false }: { external?: boolean }) {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      {external ? <path d="M7 17L17 7M8 7h9v9" /> : <path d="M5 12h14M13 6l6 6-6 6" />}
-    </svg>
-  );
-}
-
 /**
  * The bottom of every product card (2026-11-05): the comparison is the hero,
  * not the shop. The lowest current total of the shops in stock, who the shops are
@@ -79,26 +60,26 @@ export function OfferCardSummary({
 
   return (
     <div className={alignActions ? 'flex h-full flex-col' : undefined}>
-      <p className="text-xs font-semibold tracking-[0.04em] text-lijngrijs uppercase">{label}</p>
+      <p className="pc-kicker">{label}</p>
       {lowest ? (
         <>
-          <p className="mt-1 font-heading text-[1.75rem] leading-tight font-extrabold text-inkt tabular-nums">
+          <p className="pc-price">
             {euro(price.totalEur ?? 0)}
           </p>
-          <p className="text-sm text-inkt/75">{shippingAt(lowest.shippingEur, RETAILERS[lowest.retailer].label)}</p>
-          {names.length >= 2 && <p className="mt-0.5 text-sm text-inkt/75">{OFFER_TEXT.cardAtShops(names)}</p>}
+          <p className="pc-ship">{shippingAt(lowest.shippingEur, RETAILERS[lowest.retailer].label)}</p>
+          {names.length >= 2 && <p className="pc-shops">{OFFER_TEXT.cardAtShops(names)}</p>}
         </>
       ) : (
         <>
-          <p className="mt-1 font-heading text-[1.75rem] leading-tight font-extrabold text-inkt/70 tabular-nums">
+          <p className="pc-price-old">
             {indicativeEur !== null ? euro(indicativeEur) : '–'}
           </p>
-          <p className="text-sm text-inkt/75">{count === 0 ? OFFER_TEXT.cardNoShop : OFFER_TEXT.cardNoCurrentPrice}</p>
+          <p className="pc-ship">{count === 0 ? OFFER_TEXT.cardNoShop : OFFER_TEXT.cardNoCurrentPrice}</p>
         </>
       )}
 
       {direct && (
-        <div className={`${alignActions ? 'mt-auto pt-4' : 'mt-4'} flex flex-col gap-1`}>
+        <div className={alignActions ? 'mt-auto flex flex-col gap-1 pt-4' : 'pc-actions'}>
           {count > 1 ? (
             <>
               <CompareLink href={compareHref} placement={placement} offerCount={count}>
@@ -106,8 +87,7 @@ export function OfferCardSummary({
                   "Bekijk maten en prijzen" (2026-11-09): "Vergelijk" is the tick box that puts
                   sticks side by side; two different actions no longer share one word.
                 */}
-                <span>{OFFER_TEXT.cardCompareShops}</span>
-                <Arrow />
+                {OFFER_TEXT.cardCompareShops}
               </CompareLink>
               <RetailerLink
                 retailer={direct.retailer}
@@ -118,10 +98,9 @@ export function OfferCardSummary({
                 offer={{ position: 1, offerCount: count, presentedCount: 1, pricedCount: comparable.length, priceShown: lowest !== null }}
                 product={item}
                 price={directPrice}
-                className="mx-auto inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-sm font-semibold text-veld hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-veld"
+                className="pc-direct pc-out"
               >
                 {strictLowest ? OFFER_TEXT.cardLowestAt(RETAILERS[direct.retailer].label) : OFFER_TEXT.cardDirect(RETAILERS[direct.retailer].label)}
-                <Arrow external />
               </RetailerLink>
             </>
           ) : (
@@ -135,13 +114,11 @@ export function OfferCardSummary({
                 offer={{ position: 1, offerCount: 1, presentedCount: 1, pricedCount: comparable.length, priceShown: lowest !== null }}
                 product={item}
                 price={directPrice}
-                variant="primary"
-                className="w-full"
+                className="pc-cta pc-out"
               >
                 Bekijk bij {RETAILERS[direct.retailer].label}
-                <Arrow external />
               </RetailerLink>
-              <p className="flex min-h-11 items-center justify-center text-sm text-lijngrijs">
+              <p className="pc-only">
                 {/*
                   Shoes are linked between shops on EAN alone, so one offer does not show that no
                   other shop has this version: the shoe card says where we found it, not "alleen".
@@ -150,7 +127,7 @@ export function OfferCardSummary({
               </p>
             </>
           )}
-          <p className="mt-1 text-center text-xs text-lijngrijs">
+          <p className="pc-note">
             <Link href={PARTNER_LINK_URL} className="underline hover:text-veld">
               {PARTNER_LINK_LABEL}
             </Link>

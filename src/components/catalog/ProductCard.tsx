@@ -28,20 +28,17 @@ export function ProductCard({
   return (
     // Fase 7: the whole card opens the stick page (the name's link is stretched
     // over it); the shop row sits above that layer so it stays its own link.
-    <article className="card card-link group relative flex h-full flex-col p-5">
-      <div className="flex h-48 items-center justify-center">
-        <ProductImage
-          product={product}
-          className="h-44 w-44 transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-        />
+    <article className="group pc">
+      <div className="pc-media">
+        <ProductImage product={product} className="pc-img" />
       </div>
-      <p className="mt-4 text-xs font-semibold tracking-[0.06em] text-veld uppercase">
+      <p className="pc-brand">
         {product.brand}
       </p>
-      <h3 className="mt-1 text-[1.0625rem] leading-snug font-bold text-inkt">
+      <h3 className="pc-name">
         <Link
           href={productPath(product)}
-          className="after:absolute after:inset-0 after:rounded-[1.25rem]"
+          className="pc-link"
         >
           {product.name}
         </Link>
@@ -52,15 +49,15 @@ export function ProductCard({
           <span className="font-semibold text-inkt">Maten:</span> {lengths.map(inch).join(', ')}
         </p>
       )}
-      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-lijngrijs">
+      <p className="pc-summary">
         {product.summary}
       </p>
-      <div className="mt-4 border-t border-rand/70 pt-4">
+      <div className="pc-split">
         <ProductProsAndCons product={product} limit={1} stacked compact />
       </div>
-      <div className="relative z-10 mt-auto pt-5">
+      <div className="pc-foot">
         <OfferSummary product={product} placement={placement} />
-        <div className="mt-1 flex justify-center">
+        <div className="pc-compare">
           <CompareToggle slug={product.slug} name={product.name} />
         </div>
       </div>

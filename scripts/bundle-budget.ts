@@ -26,7 +26,7 @@ const pages: PageSize[] = files(APP, '.html')
   .map((file) => {
     const route = '/' + relative(APP, file).replace(/\.html$/, '').replace(/^index$/, '');
     const html = readFileSync(file, 'utf8');
-    return { route, jsBytes: scriptSources(html).reduce((n, src) => n + sizeOf(src), 0), htmlBytes: gzipSync(html).length };
+    return { route, jsBytes: scriptSources(html).reduce((n, src) => n + sizeOf(src), 0), htmlBytes: gzipSync(html).length, htmlRawBytes: Buffer.byteLength(html) };
   });
 
 const chunks: ChunkSize[] = files(join(NEXT, 'static'), '.js').map((file) => ({ file: relative(NEXT, file), bytes: gzip(file) }));

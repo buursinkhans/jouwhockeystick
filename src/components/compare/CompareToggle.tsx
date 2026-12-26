@@ -10,7 +10,7 @@ export function CompareToggle({ slug, name }: { slug: string; name: string }) {
   const full = !checked && selection.length >= MAX_COMPARE;
   return (
     <label
-      className={`relative z-10 inline-flex min-h-11 items-center gap-2 text-sm ${full ? 'cursor-not-allowed text-lijngrijs' : 'cursor-pointer text-inkt'}`}
+      className={`pc-check ${full ? 'cursor-not-allowed text-lijngrijs' : 'cursor-pointer text-inkt'}`}
       title={full ? `Je kunt maximaal ${MAX_COMPARE} sticks vergelijken` : undefined}
     >
       <input
