@@ -61,7 +61,7 @@ jobs:
         run: |
           paused=""
           for wf in $WRITERS; do
-            state=$(gh workflow view "$wf" --json state --jq .state)
+            state=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$wf" --jq .state)
             if [ "$state" = "active" ]; then
               gh workflow disable "$wf"
               paused="$paused $wf"
