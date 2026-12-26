@@ -10,8 +10,11 @@
  */
 
 export const BUDGET = {
-  /** JavaScript a prerendered page loads at once (its script tags). Was at most 242 KB on 2026-12-12. */
-  pageJs: 300 * 1024,
+  /**
+   * JavaScript a modern browser loads at once (the script tags without noModule). Was at most 216 KB
+   * on 2026-12-26; the limit leaves about 10% room.
+   */
+  pageJs: 240 * 1024,
   /** Any single JavaScript chunk, also one loaded later. The catalog chunk was 2.3 MB before 2026-12-12; now at most 128 KB. */
   chunk: 200 * 1024,
   /** The HTML of a prerendered page. /sticks was the largest at 98 KB on 2026-12-12. */
@@ -24,9 +27,10 @@ export type PageSize = { route: string; jsBytes: number; htmlBytes: number; html
 export type ChunkSize = { file: string; bytes: number };
 export type Finding = { kind: 'pageJs' | 'chunk' | 'html' | 'htmlRaw'; name: string; bytes: number; budget: number };
 
-/** The same-origin script files a page's HTML loads. */
+/** The same-origin script files a modern browser loads for a page: without the noModule polyfills. */
 export function scriptSources(html: string): string[] {
-  return [...new Set([...html.matchAll(/<script[^>]+src="(\/_next\/static\/[^"]+\.js)"/g)].map((m) => m[1]!))];
+  const tags = [...html.matchAll(/<script[^>]+src="(\/_next\/static\/[^"]+\.js)"[^>]*>/g)];
+  return [...new Set(tags.filter((m) => !/\snomodule\b/i.test(m[0])).map((m) => m[1]!))];
 }
 
 export function overBudget(pages: readonly PageSize[], chunks: readonly ChunkSize[]): Finding[] {
