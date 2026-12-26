@@ -20,7 +20,7 @@ export function InlineText({ text }: { text: string }) {
           case 'link':
             // Internal paths stay in the same tab; sources open in a new one.
             return node.href.startsWith('/') ? (
-              <Link key={index} href={node.href} className={LINK_CLASS}>
+              <Link key={index} href={node.href} rel={node.href.startsWith('/vergelijk?') ? 'nofollow' : undefined} className={LINK_CLASS}>
                 {node.text}
               </Link>
             ) : (
