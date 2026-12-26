@@ -15,16 +15,13 @@ import { ShoeOfferSummary } from './ShoeWhereToBuy';
 export function ShoeCard({ shoe, placement }: { shoe: Shoe; placement?: RetailerPlacement }) {
   return (
     // Same treatment as ProductCard (fase 7): the whole card opens the model page.
-    <article className="card card-link group relative flex h-full flex-col p-5">
-      <div className="flex h-48 items-center justify-center">
-        <ShoeImage
-          shoe={shoe}
-          className="h-44 w-44 transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-        />
+    <article className="group pc">
+      <div className="pc-media">
+        <ShoeImage shoe={shoe} className="pc-img" />
       </div>
-      <p className="mt-4 text-xs font-semibold tracking-[0.06em] text-veld uppercase">{shoe.brand}</p>
-      <h3 className="mt-1 text-[1.0625rem] leading-snug font-bold text-inkt">
-        <Link href={shoePath(shoe)} className="after:absolute after:inset-0 after:rounded-[1.25rem]">
+      <p className="pc-brand">{shoe.brand}</p>
+      <h3 className="pc-name">
+        <Link href={shoePath(shoe)} className="pc-link">
           {shoe.model}
         </Link>
       </h3>
@@ -40,7 +37,7 @@ export function ShoeCard({ shoe, placement }: { shoe: Shoe; placement?: Retailer
         <ShoeStatus shoe={shoe} compact />
         <NonMarkingWarning shoe={shoe} compact />
       </div>
-      <div className="relative z-10 mt-auto pt-5">
+      <div className="pc-foot">
         <ShoeSegmentProvider value={segmentOfShoe(shoe.slug)}>
           <ShoeOfferSummary shoe={shoe} placement={placement} />
         </ShoeSegmentProvider>

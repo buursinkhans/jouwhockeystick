@@ -26,9 +26,9 @@ export function ProductFacts({ product }: { product: Product }) {
   const facts = productFacts(product);
   if (facts.length === 0) return null;
   return (
-    <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Kenmerken">
+    <ul className="pc-facts" aria-label="Kenmerken">
       {facts.map((fact) => (
-        <li key={fact} className="rounded-full bg-mist px-2.5 py-0.5 text-xs font-semibold text-veld">
+        <li key={fact} className="pc-fact">
           {fact}
         </li>
       ))}

@@ -1373,3 +1373,13 @@ Een schoenmerk verliest zijn pagina als de feed het laatste model schrapt (Cruyf
 - **Indexatiecontrole** (`indexatie.yml`, wekelijks): Google per sitemappagina via de URL Inspection API, Bing als aantal via GetCrawlStats plus de acht belangrijkste pagina's. Alarm onder 80% van de sitemap of bij een belangrijke pagina die ontbreekt of geblokkeerd is. Het issue bevat alleen aantallen en openbare adressen.
 - **Storingsmelder** (`storingen.yml`, twee keer per dag): de laatste run op main van elke workflow; PR-controles tellen niet mee. Ook een door GitHub uitgezette planning wordt gemeld.
 - **Werkregel** in `CLAUDE.md`: klaar is pas klaar na een resultaatcheck 1 tot 2 weken na livegang.
+
+## 2026-12-26 — Productkaarten: opmaak als eigen klassen, iconen in CSS
+
+**Aanleiding.** Bing meldde "HTML size is too long" voor /sticks (1,4 MB). Een groot deel was opmaak: elke kaart herhaalde dezelfde lange klassenreeksen en iconen, en alles staat er door de React-gegevens twee keer in.
+
+- De kaartopmaak staat als klassen `pc-*` in `src/app/cards.css` (dezelfde regels, één keer geschreven). Geldt voor stick- en schoenkaarten.
+- De vinkjes, uitroeptekens en pijlen op de kaarten zijn CSS-maskers in plaats van SVG-elementen. Beeld is gelijk; inhoud, links, structured data en tracking zijn niet gewijzigd.
+- `npm run perf:budget` heeft een extra grens: geen pagina boven 1.200 KB ongecomprimeerde HTML.
+
+**Verwacht resultaat.** /sticks ongeveer 830 KB en de Bing-melding kleiner of weg. Controle 1 tot 2 weken na livegang in Bing Webmaster Tools → URL Inspection → /sticks. Bing noemt zelf rond 125 KB als grens; dat halen we niet zonder producten van de pagina te halen, dus de melding kan blijven staan.

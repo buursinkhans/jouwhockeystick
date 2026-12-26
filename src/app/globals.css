@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './cards.css';
 
 /*
  * Brand tokens from the logo and brand guideline (merkinstructie §2.1).

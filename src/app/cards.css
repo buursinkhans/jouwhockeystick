@@ -1,0 +1,138 @@
+/*
+ * The product cards, as named classes (2026-12-26). A list repeats every card a hundred times or more, and
+ * each one is also sent a second time in the React data, so the long utility strings were over a third of
+ * /sticks. The rules are the same utilities as before, only written once. In the components layer, so a
+ * utility added where a card is used still wins. Names are short on purpose: `pc` is "product card".
+ */
+@layer components {
+  .pc {
+    @apply card card-link relative flex h-full flex-col p-5;
+  }
+  .pc-media {
+    @apply flex h-48 items-center justify-center;
+  }
+  .pc-img {
+    @apply h-44 w-44 transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100;
+  }
+  .pc-brand {
+    @apply mt-4 text-xs font-semibold tracking-[0.06em] text-veld uppercase;
+  }
+  .pc-name {
+    @apply mt-1 text-[1.0625rem] leading-snug font-bold text-inkt;
+  }
+  .pc-link {
+    @apply after:absolute after:inset-0 after:rounded-[1.25rem];
+  }
+  .pc-facts {
+    @apply mt-2 flex flex-wrap gap-1.5;
+  }
+  .pc-fact {
+    @apply rounded-full bg-mist px-2.5 py-0.5 text-xs font-semibold text-veld;
+  }
+  .pc-summary {
+    @apply mt-2 line-clamp-2 text-sm leading-relaxed text-lijngrijs;
+  }
+  .pc-split {
+    @apply mt-4 border-t border-rand/70 pt-4;
+  }
+  .pc-label {
+    @apply text-[0.6875rem] font-semibold tracking-[0.06em] text-lijngrijs uppercase;
+  }
+  .pc-list {
+    @apply mt-2 space-y-1.5;
+  }
+  .pc-item {
+    @apply flex items-start gap-1.5 text-[0.8125rem] leading-snug text-inkt/80;
+  }
+  .pc-foot {
+    @apply relative z-10 mt-auto pt-5;
+  }
+  .pc-kicker {
+    @apply text-xs font-semibold tracking-[0.04em] text-lijngrijs uppercase;
+  }
+  .pc-price {
+    @apply mt-1 font-heading text-[1.75rem] leading-tight font-extrabold text-inkt tabular-nums;
+  }
+  .pc-price-old {
+    @apply mt-1 font-heading text-[1.75rem] leading-tight font-extrabold text-inkt/70 tabular-nums;
+  }
+  .pc-ship {
+    @apply text-sm text-inkt/75;
+  }
+  .pc-shops {
+    @apply mt-0.5 text-sm text-inkt/75;
+  }
+  /* The main button of a card: the primary button (components/ui/Button.tsx) at full width. */
+  .pc-cta {
+    @apply inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-veld px-5 py-2.5 text-[0.9375rem] font-semibold tracking-[-0.005em] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_rgb(13_27_46/0.18)] transition-[background-color,border-color,color,box-shadow,transform] duration-150 hover:bg-veld-donker focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-veld active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:translate-y-0;
+  }
+  .pc-direct {
+    @apply mx-auto inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-sm font-semibold text-veld hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-veld;
+  }
+  .pc-only {
+    @apply flex min-h-11 items-center justify-center text-sm text-lijngrijs;
+  }
+  .pc-note {
+    @apply mt-1 text-center text-xs text-lijngrijs;
+  }
+  .pc-check {
+    @apply relative z-10 inline-flex min-h-11 items-center gap-2 text-sm;
+  }
+  /*
+   * The repeated icons as masks on a pseudo-element, so a list of a hundred cards carries no SVG at all.
+   * The drawings are those of CheckIcon and AlertIcon (components/ui/icons.tsx) and two arrows. They are
+   * decoration; the text next to them says what they mean.
+   */
+  .pc-yes::before,
+  .pc-no::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    margin-top: calc(var(--spacing) * 0.5);
+    flex-shrink: 0;
+    mask: var(--pc-icon) center / contain no-repeat;
+  }
+  .pc-next::after,
+  .pc-out::after {
+    content: '';
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask: var(--pc-icon) center / contain no-repeat;
+  }
+  .pc-yes::before {
+    @apply bg-veld;
+    --pc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E");
+  }
+  .pc-no::before {
+    @apply bg-amber-700;
+    --pc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5 21.5 20h-19L12 3.5Z'/%3E%3Cpath d='M12 10v4'/%3E%3Ccircle cx='12' cy='16.7' r='.75' fill='black' stroke='none'/%3E%3C/svg%3E");
+  }
+  .pc-next::after {
+    --pc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  }
+  .pc-out::after {
+    --pc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E");
+  }
+  /* Windows high contrast would drop the background that draws the icon; keep the colour, as the SVGs did. */
+  .pc-yes::before,
+  .pc-no::before,
+  .pc-next::after,
+  .pc-out::after {
+    forced-color-adjust: none;
+  }
+  /* The arrows sit in a link and take the link colour there, not the white of the normal button. */
+  @media (forced-colors: active) {
+    .pc-next::after,
+    .pc-out::after {
+      background-color: LinkText;
+    }
+  }
+  .pc-actions {
+    @apply mt-4 flex flex-col gap-1;
+  }
+  .pc-compare {
+    @apply mt-1 flex justify-center;
+  }
+}
