@@ -13,7 +13,7 @@
  * numbers, never from request data.
  */
 
-export const RULE_SET_VERSION = 'verkeer-v1.0';
+export const RULE_SET_VERSION = 'verkeer-v1.1';
 
 export type Niveau = 'groen' | 'oranje' | 'rood';
 export type Categorie = 'security' | 'beschikbaarheid' | 'seo-geo';
@@ -112,6 +112,8 @@ export const THRESHOLDS = {
   onbekendeBotMinimum: 100,
   minimaalVolleUren: 20,
   maxStringLengte: 120,
+  // Crawler tokens sit near the end of a user agent (past 120 characters for Applebot, OAI-SearchBot, mobile Googlebot).
+  maxUserAgentLengte: 512,
 } as const;
 
 const HOUR_MS = 3_600_000;
@@ -188,14 +190,14 @@ function isRecord(v: unknown): v is Record<string, unknown> {
 }
 const isCount = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 
-function items(raw: unknown, name: string): Item[] | string {
+function items(raw: unknown, name: string, maxLengte: number): Item[] | string {
   if (!Array.isArray(raw)) return `${name}: lijst ontbreekt`;
   const out: Item[] = [];
   for (const entry of raw) {
     if (!isRecord(entry) || typeof entry.key !== 'string' || !isCount(entry.count)) {
       return `${name}: ongeldig item`;
     }
-    out.push({ key: entry.key.slice(0, THRESHOLDS.maxStringLengte), count: entry.count });
+    out.push({ key: entry.key.slice(0, maxLengte), count: entry.count });
   }
   return out;
 }
@@ -225,7 +227,8 @@ export function parseSnapshot(raw: unknown): ParseResult {
     'userAgents',
     'userAgentsErrors',
   ]) {
-    const parsed = items(raw[name], name);
+    const isUserAgents = name === 'userAgents' || name === 'userAgentsErrors';
+    const parsed = items(raw[name], name, isUserAgents ? THRESHOLDS.maxUserAgentLengte : THRESHOLDS.maxStringLengte);
     if (typeof parsed === 'string') return { ok: false, fout: parsed };
     lists[name] = parsed;
   }
