@@ -1,0 +1,173 @@
+'use client';
+
+import { useId, useState } from 'react';
+import {
+  BOW_FIGURE_OPTIONS,
+  MAX_BOW_DEPTH_MM,
+  type BowFigureOption,
+} from '@/content/bowProfiles';
+import { BASE_Y, DEPTH, GRIP_X, HOOK_PATH, HOOK_X, bowPath, peakX } from './bowGeometry';
+import { trackEvent } from '@/lib/analytics/track';
+
+/** `initial`: the profile shown first (a stick page opens on the stick's own bow). */
+export function BowProfileFigure({ initial = 'midbow' }: { initial?: BowFigureOption['id'] } = {}) {
+  const [selectedId, setSelectedId] =
+    useState<BowFigureOption['id']>(initial);
+  const groupName = useId();
+  const captionId = useId();
+  const selected =
+    BOW_FIGURE_OPTIONS.find((option) => option.id === selectedId) ??
+    BOW_FIGURE_OPTIONS[1]!;
+  const x = peakX(selected);
+
+  function select(option: BowFigureOption) {
+    setSelectedId(option.id);
+    trackEvent({
+      name: 'figure_interaction',
+      figure: 'bow-profiles',
+      option: option.id,
+    });
+  }
+
+  return (
+    <figure className="mt-5 rounded-2xl border border-rand bg-white p-4">
+      <fieldset>
+        <legend className="text-sm font-semibold text-inkt">
+          Kies een profiel
+        </legend>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {BOW_FIGURE_OPTIONS.map((option) => (
+            <label
+              key={option.id}
+              className="flex min-h-11 cursor-pointer items-center rounded-xl border border-lijngrijs bg-white px-3 py-2 text-sm font-semibold has-[:checked]:border-veld has-[:checked]:bg-krijt has-[:checked]:text-veld has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-veld"
+            >
+              <input
+                type="radio"
+                name={groupName}
+                value={option.id}
+                checked={option.id === selectedId}
+                onChange={() => select(option)}
+                className="sr-only"
+              />
+              {option.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <svg
+        viewBox="0 0 600 170"
+        className="mt-4 h-auto w-full"
+        role="img"
+        aria-labelledby={captionId}
+        aria-describedby={`${captionId}-desc`}
+      >
+        <title id={captionId}>
+          {`Schematisch zijaanzicht van een stick met profiel ${selected.label}`}
+        </title>
+        <desc id={`${captionId}-desc`}>{selected.description}</desc>
+
+        {/* The other profiles, faint, for comparison. */}
+        {BOW_FIGURE_OPTIONS.filter((o) => o.id !== selected.id).map((o) => (
+          <path
+            key={o.id}
+            d={bowPath(o.peak)}
+            fill="none"
+            stroke="var(--color-rand)"
+            strokeWidth={3}
+            strokeLinecap="round"
+          />
+        ))}
+
+        {/* Straight reference line and the FIH depth limit. */}
+        <line
+          x1={GRIP_X}
+          y1={BASE_Y}
+          x2={HOOK_X}
+          y2={BASE_Y}
+          stroke="var(--color-lijngrijs)"
+          strokeWidth={1}
+          strokeDasharray="4 4"
+        />
+        <line
+          x1={GRIP_X}
+          y1={BASE_Y - DEPTH}
+          x2={HOOK_X}
+          y2={BASE_Y - DEPTH}
+          stroke="var(--color-bal)"
+          strokeWidth={1}
+          strokeDasharray="6 4"
+        />
+        <text
+          x={GRIP_X}
+          y={BASE_Y - DEPTH - 8}
+          fontSize={12}
+          fill="var(--color-lijngrijs)"
+        >
+          {`Grens: max. ${MAX_BOW_DEPTH_MM} mm kromming (FIH)`}
+        </text>
+
+        {/* The selected stick: shaft and hook. */}
+        <path
+          d={bowPath(selected.peak)}
+          fill="none"
+          stroke="var(--color-veld)"
+          strokeWidth={7}
+          strokeLinecap="round"
+        />
+        <path
+          d={HOOK_PATH}
+          fill="none"
+          stroke="var(--color-veld)"
+          strokeWidth={7}
+          strokeLinecap="round"
+        />
+
+        {/* Deepest point. */}
+        <line
+          x1={x}
+          y1={BASE_Y}
+          x2={x}
+          y2={BASE_Y - DEPTH}
+          stroke="var(--color-bal)"
+          strokeWidth={2}
+        />
+        <circle cx={x} cy={BASE_Y - DEPTH} r={5} fill="var(--color-bal)" />
+        <text
+          x={x}
+          y={BASE_Y + 22}
+          fontSize={12}
+          textAnchor="middle"
+          fill="var(--color-inkt)"
+          fontWeight={600}
+        >
+          Diepste punt
+        </text>
+
+        <text x={GRIP_X} y={BASE_Y + 50} fontSize={12} fill="var(--color-lijngrijs)">
+          ← greep
+        </text>
+        <text
+          x={HOOK_X - 10}
+          y={BASE_Y + 66}
+          fontSize={12}
+          textAnchor="end"
+          fill="var(--color-lijngrijs)"
+        >
+          krul →
+        </text>
+      </svg>
+
+      <p className="mt-2 text-sm leading-relaxed text-inkt/80" aria-live="polite">
+        <strong>{selected.label}:</strong> {selected.description}
+      </p>
+      <figcaption className="mt-3 text-xs leading-relaxed text-lijngrijs">
+        Schematische illustratie, niet op schaal: de kromming is overdreven
+        getekend en elk profiel is even diep getekend, tot de grens van{' '}
+        {MAX_BOW_DEPTH_MM} mm uit de FIH-spelregels. Waar het diepste punt
+        precies ligt, verschilt per merk en model; dit is onze redactionele
+        weergave, geen meting.
+      </figcaption>
+    </figure>
+  );
+}

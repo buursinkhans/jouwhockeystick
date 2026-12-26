@@ -1,0 +1,3448 @@
+{
+  "versie": 1,
+  "items": {
+    "posts/20261128-proef-publiceerder": {
+      "render": {
+        "klaar": "2026-11-10T13:30:56Z"
+      },
+      "media": {
+        "slides": [
+          {
+            "name": "test-20261128-proef-publiceerder-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/test-20261128-proef-publiceerder-1.png"
+          },
+          {
+            "name": "test-20261128-proef-publiceerder-2.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/test-20261128-proef-publiceerder-2.png"
+          },
+          {
+            "name": "test-20261128-proef-publiceerder-3.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/test-20261128-proef-publiceerder-3.png"
+          }
+        ]
+      },
+      "kanalen": {
+        "insta": {
+          "id": 423137853,
+          "uuid": "3225526408490271173",
+          "moment": "2026-11-28T19:30:00",
+          "op": "2026-11-10T13:31:29Z",
+          "test": true
+        }
+      },
+      "fout": null
+    },
+    "posts/20261110-schoenmaat-kind": {
+      "render": {
+        "gestart": "2026-11-10T14:06:04Z",
+        "klaar": "2026-11-10T14:06:57Z"
+      },
+      "media": {
+        "slides": [
+          {
+            "name": "20261110-schoenmaat-kind-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261110-schoenmaat-kind-1.png"
+          },
+          {
+            "name": "20261110-schoenmaat-kind-2.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261110-schoenmaat-kind-2.png"
+          },
+          {
+            "name": "20261110-schoenmaat-kind-3.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261110-schoenmaat-kind-3.png"
+          },
+          {
+            "name": "20261110-schoenmaat-kind-4.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261110-schoenmaat-kind-4.png"
+          },
+          {
+            "name": "20261110-schoenmaat-kind-5.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261110-schoenmaat-kind-5.png"
+          }
+        ]
+      },
+      "fout": null,
+      "kanalen": {
+        "insta": {
+          "id": 423201700,
+          "uuid": "7481316443998604276",
+          "moment": "2026-11-10T19:30:00",
+          "op": "2026-11-10T14:07:55Z"
+        }
+      }
+    },
+    "videos/20261106-zaal-is-geen-veld": {
+      "render": {
+        "gestart": "2026-11-10T15:17:41Z",
+        "klaar": "2026-11-10T15:21:16Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261106-zaal-is-geen-veld-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261106-zaal-is-geen-veld-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261106-zaal-is-geen-veld-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261106-zaal-is-geen-veld-reel-cover.png"
+        },
+        "short": {
+          "name": "20261106-zaal-is-geen-veld-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261106-zaal-is-geen-veld-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261106-zaal-is-geen-veld-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261106-zaal-is-geen-veld-short-cover.png"
+        }
+      },
+      "kanalen": {
+        "reels": {
+          "id": 423296030,
+          "uuid": "1276885417256634051",
+          "moment": "2026-11-11T19:30:00",
+          "op": "2026-11-10T15:22:35Z"
+        },
+        "shorts": {
+          "id": 423296108,
+          "uuid": "3750979919208268563",
+          "moment": "2026-11-11T19:30:00",
+          "op": "2026-11-10T15:22:35Z"
+        },
+        "tiktok": {
+          "id": 423754336,
+          "uuid": "2936496184597364903",
+          "moment": "2026-11-11T19:30:00",
+          "op": "2026-11-10T22:15:00Z"
+        }
+      },
+      "fout": null
+    },
+    "posts/20261112-schoenen-ondergrond": {
+      "render": {
+        "gestart": "2026-11-10T21:45:07Z",
+        "klaar": "2026-11-10T21:45:56Z"
+      },
+      "media": {
+        "slides": [
+          {
+            "name": "20261112-schoenen-ondergrond-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261112-schoenen-ondergrond-1.png"
+          }
+        ]
+      },
+      "fout": null,
+      "kanalen": {
+        "insta": {
+          "id": 423733290,
+          "uuid": "7262225222097453236",
+          "moment": "2026-11-12T19:30:00",
+          "op": "2026-11-10T21:53:27Z"
+        }
+      }
+    },
+    "posts/20261114-stickbegrippen": {
+      "render": {
+        "gestart": "2026-11-10T21:47:42Z",
+        "klaar": "2026-11-10T21:48:58Z"
+      },
+      "fout": null,
+      "media": {
+        "slides": [
+          {
+            "name": "20261114-stickbegrippen-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261114-stickbegrippen-1.png"
+          },
+          {
+            "name": "20261114-stickbegrippen-2.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261114-stickbegrippen-2.png"
+          },
+          {
+            "name": "20261114-stickbegrippen-3.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261114-stickbegrippen-3.png"
+          },
+          {
+            "name": "20261114-stickbegrippen-4.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261114-stickbegrippen-4.png"
+          },
+          {
+            "name": "20261114-stickbegrippen-5.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261114-stickbegrippen-5.png"
+          },
+          {
+            "name": "20261114-stickbegrippen-6.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261114-stickbegrippen-6.png"
+          }
+        ]
+      },
+      "kanalen": {
+        "insta": {
+          "id": 423734326,
+          "uuid": "4713205353937784384",
+          "moment": "2026-11-14T19:30:00",
+          "op": "2026-11-10T21:54:33Z"
+        }
+      }
+    },
+    "videos/20261113-lengte-volwassenen": {
+      "render": {
+        "gestart": "2026-11-10T15:20:06Z",
+        "klaar": "2026-11-10T15:33:21Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261113-lengte-volwassenen-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261113-lengte-volwassenen-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261113-lengte-volwassenen-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261113-lengte-volwassenen-reel-cover.png"
+        },
+        "short": {
+          "name": "20261113-lengte-volwassenen-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261113-lengte-volwassenen-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261113-lengte-volwassenen-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261113-lengte-volwassenen-short-cover.png"
+        }
+      },
+      "fout": null,
+      "kanalen": {
+        "reels": {
+          "id": 423309950,
+          "uuid": "-780598427679373823",
+          "moment": "2026-11-13T19:30:00",
+          "op": "2026-11-10T15:33:37Z"
+        },
+        "shorts": {
+          "id": 423310031,
+          "uuid": "2802607227839596671",
+          "moment": "2026-11-13T19:30:00",
+          "op": "2026-11-10T15:33:37Z"
+        },
+        "tiktok": {
+          "id": 423754369,
+          "uuid": "-4145196506843362231",
+          "moment": "2026-11-13T19:30:00",
+          "op": "2026-11-10T22:15:00Z"
+        }
+      }
+    },
+    "videos/20261120-stick-op-de-groei": {
+      "render": {
+        "gestart": "2026-11-10T15:22:21Z",
+        "klaar": "2026-11-10T15:33:21Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261120-stick-op-de-groei-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261120-stick-op-de-groei-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261120-stick-op-de-groei-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261120-stick-op-de-groei-reel-cover.png"
+        },
+        "short": {
+          "name": "20261120-stick-op-de-groei-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261120-stick-op-de-groei-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261120-stick-op-de-groei-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261120-stick-op-de-groei-short-cover.png"
+        }
+      },
+      "kanalen": {
+        "reels": {
+          "id": 423301468,
+          "uuid": "-3642801494354342450",
+          "moment": "2026-11-20T19:30:00",
+          "op": "2026-11-10T15:34:53Z"
+        },
+        "shorts": {
+          "id": 423301553,
+          "uuid": "2559234727153256569",
+          "moment": "2026-11-20T19:30:00",
+          "op": "2026-11-10T15:34:53Z"
+        },
+        "tiktok": {
+          "id": 423754411,
+          "uuid": "7150096310724086510",
+          "moment": "2026-11-20T19:30:00",
+          "op": "2026-11-10T22:15:00Z"
+        }
+      },
+      "fout": null
+    },
+    "posts/20261113-veld-of-zaalstick": {
+      "render": {
+        "gestart": "2026-11-10T21:46:10Z",
+        "klaar": "2026-11-10T21:47:27Z"
+      },
+      "fout": null,
+      "media": {
+        "slides": [
+          {
+            "name": "20261113-veld-of-zaalstick-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261113-veld-of-zaalstick-1.png"
+          },
+          {
+            "name": "20261113-veld-of-zaalstick-2.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261113-veld-of-zaalstick-2.png"
+          },
+          {
+            "name": "20261113-veld-of-zaalstick-3.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261113-veld-of-zaalstick-3.png"
+          },
+          {
+            "name": "20261113-veld-of-zaalstick-4.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261113-veld-of-zaalstick-4.png"
+          },
+          {
+            "name": "20261113-veld-of-zaalstick-5.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261113-veld-of-zaalstick-5.png"
+          },
+          {
+            "name": "20261113-veld-of-zaalstick-6.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261113-veld-of-zaalstick-6.png"
+          }
+        ]
+      },
+      "kanalen": {
+        "insta": {
+          "id": 423733727,
+          "uuid": "6750081343933336891",
+          "moment": "2026-11-13T19:30:00",
+          "op": "2026-11-10T21:53:54Z"
+        }
+      }
+    },
+    "posts/20261119-nieuw-black-spark-wood": {
+      "render": {
+        "gestart": "2026-11-10T21:49:15Z",
+        "klaar": "2026-11-10T21:49:58Z"
+      },
+      "fout": null,
+      "media": {
+        "slides": [
+          {
+            "name": "20261119-nieuw-black-spark-wood-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261119-nieuw-black-spark-wood-1.png"
+          }
+        ]
+      },
+      "kanalen": {
+        "insta": {
+          "id": 423734726,
+          "uuid": "5172925245144910325",
+          "moment": "2026-11-19T19:30:00",
+          "op": "2026-11-10T21:54:57Z"
+        }
+      }
+    },
+    "videos/20261101-zaal-carbon": {
+      "render": {
+        "gestart": "2026-11-10T21:50:13Z",
+        "klaar": "2026-11-10T21:51:59Z"
+      },
+      "fout": null,
+      "media": {
+        "reel": {
+          "name": "20261101-zaal-carbon-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261101-zaal-carbon-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261101-zaal-carbon-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261101-zaal-carbon-reel-cover.png"
+        },
+        "short": {
+          "name": "20261101-zaal-carbon-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261101-zaal-carbon-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261101-zaal-carbon-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261101-zaal-carbon-short-cover.png"
+        }
+      },
+      "kanalen": {
+        "reels": {
+          "id": 423735111,
+          "uuid": "4442223241926299202",
+          "moment": "2026-11-18T19:30:00",
+          "op": "2026-11-10T21:55:21Z"
+        },
+        "shorts": {
+          "id": 423735484,
+          "uuid": "-8176426651049507795",
+          "moment": "2026-11-18T19:30:00",
+          "op": "2026-11-10T21:55:43Z"
+        },
+        "tiktok": {
+          "id": 423754453,
+          "uuid": "1384797643167059592",
+          "moment": "2026-11-18T19:30:00",
+          "op": "2026-11-10T22:15:00Z"
+        }
+      }
+    },
+    "videos/20261116-zaalsticks-zonder-carbon": {
+      "render": {
+        "gestart": "2026-11-12T13:21:55Z",
+        "klaar": "2026-11-12T13:23:57Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261116-zaalsticks-zonder-carbon-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261116-zaalsticks-zonder-carbon-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261116-zaalsticks-zonder-carbon-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261116-zaalsticks-zonder-carbon-reel-cover.png"
+        },
+        "short": {
+          "name": "20261116-zaalsticks-zonder-carbon-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261116-zaalsticks-zonder-carbon-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261116-zaalsticks-zonder-carbon-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261116-zaalsticks-zonder-carbon-short-cover.png"
+        }
+      },
+      "kanalen": {
+        "reels": {
+          "id": 425684370,
+          "uuid": "-5478336064879048843",
+          "moment": "2026-11-16T19:30:00",
+          "op": "2026-11-12T13:24:30Z"
+        },
+        "shorts": {
+          "id": 425684844,
+          "uuid": "8836199211605773539",
+          "moment": "2026-11-16T19:30:00",
+          "op": "2026-11-12T13:25:10Z"
+        },
+        "tiktok": {
+          "id": 429128970,
+          "uuid": "-6833373053095100125",
+          "moment": "2026-11-16T19:30:00",
+          "op": "2026-11-15T18:09:24Z"
+        }
+      },
+      "fout": null
+    },
+    "posts/20261117-low-of-mid-bow": {
+      "render": {
+        "gestart": "2026-11-13T07:40:27Z",
+        "klaar": "2026-11-13T07:41:28Z"
+      },
+      "media": {
+        "slides": [
+          {
+            "name": "20261117-low-of-mid-bow-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261117-low-of-mid-bow-1.png"
+          },
+          {
+            "name": "20261117-low-of-mid-bow-2.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261117-low-of-mid-bow-2.png"
+          },
+          {
+            "name": "20261117-low-of-mid-bow-3.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261117-low-of-mid-bow-3.png"
+          },
+          {
+            "name": "20261117-low-of-mid-bow-4.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261117-low-of-mid-bow-4.png"
+          },
+          {
+            "name": "20261117-low-of-mid-bow-5.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261117-low-of-mid-bow-5.png"
+          }
+        ]
+      },
+      "fout": null,
+      "kanalen": {
+        "insta": {
+          "id": 429129134,
+          "uuid": "4059740146155407167",
+          "moment": "2026-11-17T19:30:00",
+          "op": "2026-11-15T18:09:24Z"
+        }
+      }
+    },
+    "posts/20261029-zaalstick-budget": {
+      "render": {
+        "gestart": "2026-11-16T17:12:18Z",
+        "klaar": "2026-11-16T17:13:39Z"
+      },
+      "media": {
+        "slides": [
+          {
+            "name": "20261029-zaalstick-budget-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261029-zaalstick-budget-1.png"
+          },
+          {
+            "name": "20261029-zaalstick-budget-2.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261029-zaalstick-budget-2.png"
+          },
+          {
+            "name": "20261029-zaalstick-budget-3.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261029-zaalstick-budget-3.png"
+          },
+          {
+            "name": "20261029-zaalstick-budget-4.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261029-zaalstick-budget-4.png"
+          },
+          {
+            "name": "20261029-zaalstick-budget-5.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261029-zaalstick-budget-5.png"
+          }
+        ]
+      },
+      "kanalen": {
+        "insta": {
+          "id": 430388238,
+          "uuid": "-1331423009754364848",
+          "moment": "2026-11-20T19:30:00",
+          "op": "2026-11-16T17:14:42Z"
+        }
+      },
+      "fout": null
+    },
+    "posts/20261124-checklist-stick-kopen": {
+      "render": {
+        "gestart": "2026-11-16T17:13:13Z",
+        "klaar": "2026-11-16T17:14:33Z"
+      },
+      "media": {
+        "slides": [
+          {
+            "name": "20261124-checklist-stick-kopen-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261124-checklist-stick-kopen-1.png"
+          },
+          {
+            "name": "20261124-checklist-stick-kopen-2.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261124-checklist-stick-kopen-2.png"
+          },
+          {
+            "name": "20261124-checklist-stick-kopen-3.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261124-checklist-stick-kopen-3.png"
+          },
+          {
+            "name": "20261124-checklist-stick-kopen-4.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261124-checklist-stick-kopen-4.png"
+          },
+          {
+            "name": "20261124-checklist-stick-kopen-5.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261124-checklist-stick-kopen-5.png"
+          }
+        ]
+      },
+      "kanalen": {
+        "insta": {
+          "id": 430389822,
+          "uuid": "4554228942122143631",
+          "moment": "2026-11-24T19:30:00",
+          "op": "2026-11-16T17:15:54Z"
+        }
+      },
+      "fout": null
+    },
+    "posts/20261125-zaalstick-maat-kind": {
+      "render": {
+        "klaar": "2026-11-25T18:10:41Z"
+      },
+      "media": {
+        "slides": [
+          {
+            "name": "20261125-zaalstick-maat-kind-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261125-zaalstick-maat-kind-1.png"
+          }
+        ]
+      },
+      "kanalen": {
+        "insta": {
+          "id": 430407642,
+          "uuid": "3773287104304267464",
+          "moment": "2026-11-25T19:30:00",
+          "op": "2026-11-25T18:10:41Z"
+        }
+      },
+      "fout": null
+    },
+    "posts/20261126-zaalstick-kind-letten": {
+      "render": {
+        "klaar": "2026-11-25T18:10:41Z"
+      },
+      "media": {
+        "slides": [
+          {
+            "name": "20261126-zaalstick-kind-letten-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261126-zaalstick-kind-letten-1.png"
+          },
+          {
+            "name": "20261126-zaalstick-kind-letten-2.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261126-zaalstick-kind-letten-2.png"
+          },
+          {
+            "name": "20261126-zaalstick-kind-letten-3.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261126-zaalstick-kind-letten-3.png"
+          },
+          {
+            "name": "20261126-zaalstick-kind-letten-4.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261126-zaalstick-kind-letten-4.png"
+          },
+          {
+            "name": "20261126-zaalstick-kind-letten-5.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261126-zaalstick-kind-letten-5.png"
+          }
+        ]
+      },
+      "kanalen": {
+        "insta": {
+          "id": 430532591,
+          "uuid": "8930426838779317706",
+          "moment": "2026-11-26T19:30:00",
+          "op": "2026-11-25T18:10:41Z"
+        }
+      },
+      "fout": null
+    },
+    "videos/20261125-bow-profielen": {
+      "render": {
+        "klaar": "2026-11-25T18:10:41Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261125-bow-profielen-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261125-bow-profielen-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261125-bow-profielen-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261125-bow-profielen-reel-cover.png"
+        },
+        "short": {
+          "name": "20261125-bow-profielen-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261125-bow-profielen-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261125-bow-profielen-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261125-bow-profielen-short-cover.png"
+        },
+        "uitleg": {
+          "name": "20261125-bow-profielen-youtube.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261125-bow-profielen-youtube.mp4"
+        },
+        "uitlegCover": {
+          "name": "20261125-bow-profielen-youtube-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261125-bow-profielen-youtube-cover.png"
+        }
+      },
+      "kanalen": {
+        "reels": {
+          "id": 430405817,
+          "uuid": "-6326328093954783273",
+          "moment": "2026-11-25T19:30:00",
+          "op": "2026-11-25T18:10:41Z"
+        },
+        "shorts": {
+          "id": 430405898,
+          "uuid": "8539620208179236233",
+          "moment": "2026-11-25T19:30:00",
+          "op": "2026-11-25T18:10:41Z"
+        },
+        "tiktok": {
+          "id": 430406102,
+          "uuid": "-4969368842095079784",
+          "moment": "2026-11-25T19:30:00",
+          "op": "2026-11-25T18:10:41Z"
+        },
+        "youtube": {
+          "id": 430406203,
+          "uuid": "-5038835550795578182",
+          "moment": "2026-11-25T17:00:00",
+          "op": "2026-11-25T18:10:41Z"
+        }
+      },
+      "fout": null
+    },
+    "posts/20261121-zes-keuzefouten": {
+      "render": {
+        "gestart": "2026-11-16T18:09:37Z",
+        "klaar": "2026-11-16T18:19:14Z"
+      },
+      "fout": null,
+      "media": {
+        "slides": [
+          {
+            "name": "20261121-zes-keuzefouten-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261121-zes-keuzefouten-1.png"
+          },
+          {
+            "name": "20261121-zes-keuzefouten-2.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261121-zes-keuzefouten-2.png"
+          },
+          {
+            "name": "20261121-zes-keuzefouten-3.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261121-zes-keuzefouten-3.png"
+          },
+          {
+            "name": "20261121-zes-keuzefouten-4.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261121-zes-keuzefouten-4.png"
+          },
+          {
+            "name": "20261121-zes-keuzefouten-5.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261121-zes-keuzefouten-5.png"
+          }
+        ]
+      },
+      "kanalen": {
+        "insta": {
+          "id": 430469744,
+          "uuid": "4355413803060448519",
+          "moment": "2026-11-21T19:30:00",
+          "op": "2026-11-16T18:20:41Z"
+        }
+      }
+    },
+    "videos/20261123-vind-je-zaalstick": {
+      "render": {
+        "gestart": "2026-11-16T18:19:34Z",
+        "klaar": "2026-11-16T18:21:01Z"
+      },
+      "fout": null,
+      "media": {
+        "reel": {
+          "name": "20261123-vind-je-zaalstick-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261123-vind-je-zaalstick-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261123-vind-je-zaalstick-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261123-vind-je-zaalstick-reel-cover.png"
+        },
+        "short": {
+          "name": "20261123-vind-je-zaalstick-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261123-vind-je-zaalstick-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261123-vind-je-zaalstick-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261123-vind-je-zaalstick-short-cover.png"
+        }
+      },
+      "kanalen": {
+        "reels": {
+          "id": 430471162,
+          "uuid": "-341610771681163544",
+          "moment": "2026-11-23T19:30:00",
+          "op": "2026-11-16T18:22:01Z"
+        },
+        "shorts": {
+          "id": 430471215,
+          "uuid": "4454438350433308458",
+          "moment": "2026-11-23T19:30:00",
+          "op": "2026-11-16T18:22:01Z"
+        },
+        "tiktok": {
+          "id": 430471282,
+          "uuid": "-6645801265158405668",
+          "moment": "2026-11-23T19:30:00",
+          "op": "2026-11-16T18:22:01Z"
+        }
+      }
+    },
+    "videos/20261030-stickregels-fih": {
+      "render": {
+        "klaar": "2026-11-25T18:10:41Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261030-stickregels-fih-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261030-stickregels-fih-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261030-stickregels-fih-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261030-stickregels-fih-reel-cover.png"
+        },
+        "short": {
+          "name": "20261030-stickregels-fih-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261030-stickregels-fih-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261030-stickregels-fih-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261030-stickregels-fih-short-cover.png"
+        }
+      },
+      "kanalen": {
+        "reels": {
+          "id": 430407046,
+          "uuid": "-3765608390043350676",
+          "moment": "2026-11-27T19:30:00",
+          "op": "2026-11-25T18:10:41Z"
+        },
+        "shorts": {
+          "id": 430407127,
+          "uuid": "5097022932725417546",
+          "moment": "2026-11-27T19:30:00",
+          "op": "2026-11-25T18:10:41Z"
+        },
+        "tiktok": {
+          "id": 430407188,
+          "uuid": "102773457834426593",
+          "moment": "2026-11-27T19:30:00",
+          "op": "2026-11-25T18:10:41Z"
+        }
+      },
+      "fout": null
+    },
+    "posts/20261201-geschiedenis-tijdlijn": {
+      "render": {
+        "klaar": "2026-11-29T01:08:27Z"
+      },
+      "media": {
+        "slides": [
+          {
+            "name": "20261201-geschiedenis-tijdlijn-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261201-geschiedenis-tijdlijn-1.png"
+          },
+          {
+            "name": "20261201-geschiedenis-tijdlijn-2.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261201-geschiedenis-tijdlijn-2.png"
+          },
+          {
+            "name": "20261201-geschiedenis-tijdlijn-3.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261201-geschiedenis-tijdlijn-3.png"
+          },
+          {
+            "name": "20261201-geschiedenis-tijdlijn-4.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261201-geschiedenis-tijdlijn-4.png"
+          },
+          {
+            "name": "20261201-geschiedenis-tijdlijn-5.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261201-geschiedenis-tijdlijn-5.png"
+          }
+        ]
+      },
+      "fout": null,
+      "kanalen": {
+        "insta": {
+          "id": 433428082,
+          "uuid": "-5324752117399535049",
+          "moment": "2026-12-01T19:30:00"
+        }
+      }
+    },
+    "posts/20261130-eerste-zaalseizoen": {
+      "render": {
+        "klaar": "2026-11-29T01:08:27Z"
+      },
+      "media": {
+        "slides": [
+          {
+            "name": "20261130-eerste-zaalseizoen-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261130-eerste-zaalseizoen-1.png"
+          }
+        ]
+      },
+      "fout": null,
+      "kanalen": {
+        "insta": {
+          "id": 433430094,
+          "uuid": "1191844933249027604",
+          "moment": "2026-11-30T19:30:00"
+        }
+      }
+    },
+    "posts/20261208-geschiedenis-bow-regels": {
+      "render": {
+        "klaar": "2026-12-06T04:09:05Z"
+      },
+      "media": {
+        "slides": [
+          {
+            "name": "20261208-geschiedenis-bow-regels-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261208-geschiedenis-bow-regels-1.png"
+          },
+          {
+            "name": "20261208-geschiedenis-bow-regels-2.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261208-geschiedenis-bow-regels-2.png"
+          },
+          {
+            "name": "20261208-geschiedenis-bow-regels-3.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261208-geschiedenis-bow-regels-3.png"
+          },
+          {
+            "name": "20261208-geschiedenis-bow-regels-4.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261208-geschiedenis-bow-regels-4.png"
+          },
+          {
+            "name": "20261208-geschiedenis-bow-regels-5.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261208-geschiedenis-bow-regels-5.png"
+          }
+        ]
+      },
+      "fout": null,
+      "kanalen": {
+        "insta": {
+          "id": 443549594,
+          "uuid": "-2361942060607586168",
+          "moment": "2026-12-08T19:30:00"
+        }
+      }
+    },
+    "posts/20261215-geschiedenis-kunstgras-1976": {
+      "render": {
+        "klaar": "2026-11-30T23:09:03Z"
+      },
+      "media": {
+        "slides": [
+          {
+            "name": "20261215-geschiedenis-kunstgras-1976-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261215-geschiedenis-kunstgras-1976-1.png"
+          }
+        ]
+      },
+      "kanalen": {
+        "insta": {
+          "id": 456499470,
+          "uuid": "8494852462337740520",
+          "moment": "2026-12-15T19:30:00",
+          "op": "2026-12-06T15:27:34Z"
+        },
+        "pinterest": {
+          "id": 465168054,
+          "uuid": "-1602952866154852714",
+          "moment": "2026-12-15T20:30:00",
+          "op": "2026-12-12T13:10:16.259Z"
+        }
+      },
+      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen."
+    },
+    "posts/20261210-geschiedenis-winkeltermen": {
+      "render": {
+        "gestart": "2026-12-08T04:08:40Z",
+        "klaar": "2026-12-08T04:10:00Z"
+      },
+      "media": {
+        "slides": [
+          {
+            "name": "20261210-geschiedenis-winkeltermen-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261210-geschiedenis-winkeltermen-1.png"
+          }
+        ]
+      },
+      "fout": null,
+      "kanalen": {
+        "insta": {
+          "id": 458812676,
+          "uuid": "107395425272221290",
+          "moment": "2026-12-10T19:30:00",
+          "op": "2026-12-08T04:12:00Z"
+        }
+      }
+    },
+    "videos/20261108-zaalstick-3-dingen": {
+      "render": {
+        "klaar": "2026-11-29T01:08:27Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261108-zaalstick-3-dingen-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261108-zaalstick-3-dingen-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261108-zaalstick-3-dingen-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261108-zaalstick-3-dingen-reel-cover.png"
+        },
+        "short": {
+          "name": "20261108-zaalstick-3-dingen-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261108-zaalstick-3-dingen-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261108-zaalstick-3-dingen-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261108-zaalstick-3-dingen-short-cover.png"
+        }
+      },
+      "fout": null,
+      "kanalen": {
+        "reels": {
+          "id": 439568308,
+          "uuid": "7262308406210481265",
+          "moment": "2026-12-04T19:30:00"
+        },
+        "shorts": {
+          "id": 439568406,
+          "uuid": "4980608745431976373",
+          "moment": "2026-12-04T19:30:00"
+        },
+        "tiktok": {
+          "id": 439568472,
+          "uuid": "2500377135193932762",
+          "moment": "2026-12-04T19:30:00"
+        }
+      }
+    },
+    "posts/20261203-geschiedenis-twee-platte-kanten": {
+      "media": {
+        "slides": [
+          {
+            "name": "20261203-geschiedenis-twee-platte-kanten-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261203-geschiedenis-twee-platte-kanten-1.png"
+          }
+        ]
+      },
+      "render": {
+        "klaar": "2026-11-30T18:09:57Z"
+      },
+      "fout": null,
+      "kanalen": {
+        "insta": {
+          "id": 444702025,
+          "uuid": "-9083972300789561567",
+          "moment": "2026-12-03T19:30:00",
+          "op": "2026-11-30T18:09:57Z"
+        }
+      }
+    },
+    "videos/20261202-duurder-niet-beter": {
+      "render": {
+        "klaar": "2026-11-29T01:08:27Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261202-duurder-niet-beter-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261202-duurder-niet-beter-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261202-duurder-niet-beter-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261202-duurder-niet-beter-reel-cover.png"
+        },
+        "short": {
+          "name": "20261202-duurder-niet-beter-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261202-duurder-niet-beter-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261202-duurder-niet-beter-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261202-duurder-niet-beter-short-cover.png"
+        },
+        "uitleg": {
+          "name": "20261202-duurder-niet-beter-youtube.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261202-duurder-niet-beter-youtube.mp4"
+        },
+        "uitlegCover": {
+          "name": "20261202-duurder-niet-beter-youtube-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261202-duurder-niet-beter-youtube-cover.png"
+        }
+      },
+      "fout": null,
+      "kanalen": {
+        "reels": {
+          "id": 445836451,
+          "uuid": "-7758903325360632843",
+          "moment": "2026-12-02T19:30:00"
+        },
+        "shorts": {
+          "id": 445837209,
+          "uuid": "1133896540088255870",
+          "moment": "2026-12-02T19:30:00"
+        },
+        "tiktok": {
+          "id": 445837486,
+          "uuid": "-753879197912381150",
+          "moment": "2026-12-02T19:30:00"
+        },
+        "youtube": {
+          "id": 445838033,
+          "uuid": "1808888438263202772",
+          "moment": "2026-12-02T17:00:00"
+        }
+      }
+    },
+    "videos/20261211-junior-zaalsticks-midbow": {
+      "render": {
+        "klaar": "2026-12-06T04:09:05Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261211-junior-zaalsticks-midbow-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261211-junior-zaalsticks-midbow-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261211-junior-zaalsticks-midbow-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261211-junior-zaalsticks-midbow-reel-cover.png"
+        },
+        "short": {
+          "name": "20261211-junior-zaalsticks-midbow-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261211-junior-zaalsticks-midbow-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261211-junior-zaalsticks-midbow-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261211-junior-zaalsticks-midbow-short-cover.png"
+        }
+      },
+      "fout": null,
+      "kanalen": {
+        "reels": {
+          "id": 445839463,
+          "uuid": "2602120435505187192",
+          "moment": "2026-12-11T19:30:00"
+        },
+        "shorts": {
+          "id": 445839778,
+          "uuid": "7450942903091478909",
+          "moment": "2026-12-11T19:30:00"
+        },
+        "tiktok": {
+          "id": 445840044,
+          "uuid": "7097412680585003473",
+          "moment": "2026-12-11T19:30:00"
+        }
+      }
+    },
+    "videos/20261209-sticks-vergelijken": {
+      "render": {
+        "klaar": "2026-12-08T12:10:19Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261209-sticks-vergelijken-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261209-sticks-vergelijken-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-reel-cover.png"
+        },
+        "short": {
+          "name": "20261209-sticks-vergelijken-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261209-sticks-vergelijken-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-short-cover.png"
+        },
+        "uitleg": {
+          "name": "20261209-sticks-vergelijken-youtube.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-youtube.mp4"
+        },
+        "uitlegCover": {
+          "name": "20261209-sticks-vergelijken-youtube-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261209-sticks-vergelijken-youtube-cover.png"
+        }
+      },
+      "kanalen": {
+        "reels": {
+          "id": 456501808,
+          "uuid": "-1869074572778386434",
+          "moment": "2026-12-09T19:30:00",
+          "op": "2026-12-08T12:10:19Z"
+        },
+        "shorts": {
+          "id": 456501829,
+          "uuid": "7955046136173576487",
+          "moment": "2026-12-09T19:30:00",
+          "op": "2026-12-08T12:10:19Z"
+        },
+        "tiktok": {
+          "id": 456501843,
+          "uuid": "-3954247823385081641",
+          "moment": "2026-12-09T19:30:00",
+          "op": "2026-12-08T12:10:19Z"
+        },
+        "youtube": {
+          "id": 456501883,
+          "uuid": "-6529041513304538047",
+          "moment": "2026-12-09T17:00:00",
+          "op": "2026-12-08T12:10:19Z"
+        }
+      },
+      "fout": "Dubbele concept-post voor 9 december (id 456502648), niet in de stand; verwijder hem in Metricool."
+    },
+    "videos/20261216-maat-niet-op-leeftijd": {
+      "render": {
+        "klaar": "2026-12-08T12:10:19Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261216-maat-niet-op-leeftijd-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261216-maat-niet-op-leeftijd-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261216-maat-niet-op-leeftijd-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261216-maat-niet-op-leeftijd-reel-cover.png"
+        },
+        "short": {
+          "name": "20261216-maat-niet-op-leeftijd-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261216-maat-niet-op-leeftijd-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261216-maat-niet-op-leeftijd-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261216-maat-niet-op-leeftijd-short-cover.png"
+        },
+        "uitleg": {
+          "name": "20261216-maat-niet-op-leeftijd-youtube.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261216-maat-niet-op-leeftijd-youtube.mp4"
+        },
+        "uitlegCover": {
+          "name": "20261216-maat-niet-op-leeftijd-youtube-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261216-maat-niet-op-leeftijd-youtube-cover.png"
+        }
+      },
+      "kanalen": {
+        "reels": {
+          "id": 456504784,
+          "uuid": "-3418604595255623032",
+          "moment": "2026-12-16T19:30:00",
+          "op": "2026-12-08T12:10:19Z",
+          "behoud": "-3418604595255623032"
+        },
+        "shorts": {
+          "id": 456505129,
+          "uuid": "2131838009291262480",
+          "moment": "2026-12-16T19:30:00",
+          "op": "2026-12-08T12:10:19Z",
+          "behoud": "2131838009291262480"
+        },
+        "tiktok": {
+          "id": 456505487,
+          "uuid": "-2010318294882105255",
+          "moment": "2026-12-16T19:30:00",
+          "op": "2026-12-08T12:10:19Z",
+          "behoud": "-2010318294882105255"
+        },
+        "youtube": {
+          "id": 456505530,
+          "uuid": "4079085379490825931",
+          "moment": "2026-12-16T17:00:00",
+          "op": "2026-12-08T12:10:19Z",
+          "behoud": "4079085379490825931"
+        }
+      },
+      "fout": "Dubbel in Metricool gevonden (8 extra posts op 4 kanalen); controleer en verwijder er één per kanaal."
+    },
+    "videos/20261218-zaal-10-cm": {
+      "render": {
+        "gestart": "2026-12-06T15:40:42Z",
+        "klaar": "2026-12-06T15:43:30Z"
+      },
+      "fout": "Was al geplaatst; intrekken kon niet meer.",
+      "media": {
+        "reel": {
+          "name": "20261218-zaal-10-cm-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261218-zaal-10-cm-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261218-zaal-10-cm-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261218-zaal-10-cm-reel-cover.png"
+        },
+        "short": {
+          "name": "20261218-zaal-10-cm-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261218-zaal-10-cm-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261218-zaal-10-cm-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261218-zaal-10-cm-short-cover.png"
+        }
+      },
+      "kanalen": {
+        "reels": {
+          "id": 456518075,
+          "uuid": "7149127343194328233",
+          "moment": "2026-12-18T19:30:00",
+          "op": "2026-12-06T15:44:00Z"
+        },
+        "shorts": {
+          "id": 456518109,
+          "uuid": "-2136412645810945228",
+          "moment": "2026-12-18T19:30:00",
+          "op": "2026-12-06T15:44:00Z"
+        },
+        "tiktok": {
+          "id": 456518118,
+          "uuid": "-86020819185417230",
+          "moment": "2026-12-18T19:30:00",
+          "op": "2026-12-06T15:44:00Z"
+        }
+      }
+    },
+    "posts/20261217-kerstcadeau-veld-of-zaal": {
+      "render": {
+        "gestart": "2026-12-06T15:27:05Z",
+        "klaar": "2026-12-06T15:40:42Z"
+      },
+      "fout": "Instagram-post staat als concept in Metricool en gaat niet vanzelf online; zet hem zelf aan. Pinterest wijkt af van het studio-item (tekst).",
+      "media": {
+        "slides": [
+          {
+            "name": "20261217-kerstcadeau-veld-of-zaal-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261217-kerstcadeau-veld-of-zaal-1.png"
+          },
+          {
+            "name": "20261217-kerstcadeau-veld-of-zaal-2.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261217-kerstcadeau-veld-of-zaal-2.png"
+          },
+          {
+            "name": "20261217-kerstcadeau-veld-of-zaal-3.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261217-kerstcadeau-veld-of-zaal-3.png"
+          },
+          {
+            "name": "20261217-kerstcadeau-veld-of-zaal-4.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261217-kerstcadeau-veld-of-zaal-4.png"
+          },
+          {
+            "name": "20261217-kerstcadeau-veld-of-zaal-5.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261217-kerstcadeau-veld-of-zaal-5.png"
+          }
+        ]
+      },
+      "kanalen": {
+        "insta": {
+          "id": 456517911,
+          "uuid": "8038452598106246868",
+          "moment": "2026-12-17T19:30:00",
+          "op": "2026-12-06T15:44:00Z"
+        },
+        "pinterest": {
+          "id": 465168078,
+          "uuid": "-1233982593130740649",
+          "moment": "2026-12-17T20:30:00",
+          "op": "2026-12-12T13:10:16.259Z"
+        }
+      }
+    },
+    "videos/20261225-drie-stickmythes": {
+      "render": {
+        "gestart": "2026-12-13T12:59:12Z",
+        "klaar": "2026-12-13T13:02:00Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261225-drie-stickmythes-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261225-drie-stickmythes-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261225-drie-stickmythes-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261225-drie-stickmythes-reel-cover.png"
+        },
+        "short": {
+          "name": "20261225-drie-stickmythes-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261225-drie-stickmythes-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261225-drie-stickmythes-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261225-drie-stickmythes-short-cover.png"
+        }
+      },
+      "kanalen": {
+        "reels": {
+          "id": 468192255,
+          "uuid": "-2152954518369320500",
+          "moment": "2026-12-25T19:30:00",
+          "op": "2026-12-13T13:02:57Z"
+        },
+        "tiktok": {
+          "id": 468193737,
+          "uuid": "-710908067023270167",
+          "moment": "2026-12-25T19:30:00",
+          "op": "2026-12-13T13:10:13Z"
+        },
+        "shorts": {
+          "id": 468193676,
+          "uuid": "-8143729865813245925",
+          "moment": "2026-12-25T19:30:00",
+          "op": "2026-12-13T13:09:40Z"
+        }
+      },
+      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen."
+    },
+    "posts/20261224-zaalschoen-non-marking": {
+      "render": {
+        "gestart": "2026-12-13T13:04:16Z",
+        "klaar": "2026-12-13T13:06:15Z"
+      },
+      "kanalen": {
+        "insta": {
+          "id": 468192227,
+          "uuid": "7240023304117701461",
+          "moment": "2026-12-22T19:30:00",
+          "op": "2026-12-13T13:08:30Z"
+        },
+        "pinterest": {
+          "id": 468214077,
+          "uuid": "2139298709658747756",
+          "moment": "2026-12-22T20:30:00",
+          "op": "2026-12-13T13:09:09Z"
+        }
+      },
+      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen.",
+      "media": {
+        "slides": [
+          {
+            "name": "20261224-zaalschoen-non-marking-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261224-zaalschoen-non-marking-1.png"
+          },
+          {
+            "name": "20261224-zaalschoen-non-marking-2.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261224-zaalschoen-non-marking-2.png"
+          },
+          {
+            "name": "20261224-zaalschoen-non-marking-3.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261224-zaalschoen-non-marking-3.png"
+          },
+          {
+            "name": "20261224-zaalschoen-non-marking-4.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261224-zaalschoen-non-marking-4.png"
+          },
+          {
+            "name": "20261224-zaalschoen-non-marking-5.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261224-zaalschoen-non-marking-5.png"
+          }
+        ]
+      }
+    },
+    "videos/20261223-waar-koop-je-stick": {
+      "render": {
+        "gestart": "2026-12-13T14:09:16Z",
+        "klaar": "2026-12-13T14:11:53Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261223-waar-koop-je-stick-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261223-waar-koop-je-stick-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261223-waar-koop-je-stick-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261223-waar-koop-je-stick-reel-cover.png"
+        },
+        "short": {
+          "name": "20261223-waar-koop-je-stick-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261223-waar-koop-je-stick-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261223-waar-koop-je-stick-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261223-waar-koop-je-stick-short-cover.png"
+        },
+        "uitleg": {
+          "name": "20261223-waar-koop-je-stick-youtube.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261223-waar-koop-je-stick-youtube.mp4"
+        },
+        "uitlegCover": {
+          "name": "20261223-waar-koop-je-stick-youtube-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261223-waar-koop-je-stick-youtube-cover.png"
+        }
+      },
+      "kanalen": {
+        "reels": {
+          "id": 468192240,
+          "uuid": "-4026152576910668166",
+          "moment": "2026-12-23T19:30:00",
+          "op": "2026-12-13T14:12:00Z"
+        },
+        "shorts": {
+          "id": 468193661,
+          "uuid": "801352160270827950",
+          "moment": "2026-12-23T19:30:00",
+          "op": "2026-12-13T14:13:27Z"
+        },
+        "tiktok": {
+          "id": 468193720,
+          "uuid": "224792378511738031",
+          "moment": "2026-12-23T19:30:00",
+          "op": "2026-12-13T14:13:27Z"
+        },
+        "youtube": {
+          "id": 468194043,
+          "uuid": "5187733366217657150",
+          "moment": "2026-12-23T17:00:00",
+          "op": "2026-12-13T14:13:27Z"
+        }
+      },
+      "fout": "Post in Metricool wijkt af van het studio-item (tekst); trek de goedkeuring in en keur opnieuw goed als je het wilt aanpassen."
+    },
+    "videos/20261224-zaalstick-kind-verplicht": {
+      "render": {
+        "gestart": "2026-12-22T20:08:16Z",
+        "klaar": "2026-12-22T20:21:27Z"
+      },
+      "fout": null,
+      "kanalen": {
+        "reels": {
+          "id": 481194922,
+          "uuid": "-1042774654373968277",
+          "moment": "2026-12-24T19:30:00",
+          "op": "2026-12-22T20:24:04Z"
+        },
+        "shorts": {
+          "id": 481196714,
+          "uuid": "-3853359049105258197",
+          "moment": "2026-12-24T19:30:00",
+          "op": "2026-12-22T20:25:02Z"
+        },
+        "tiktok": {
+          "id": 481196885,
+          "uuid": "-6324478045017780512",
+          "moment": "2026-12-24T19:30:00",
+          "op": "2026-12-22T20:25:02Z"
+        }
+      },
+      "media": {
+        "reel": {
+          "name": "20261224-zaalstick-kind-verplicht-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261224-zaalstick-kind-verplicht-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261224-zaalstick-kind-verplicht-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261224-zaalstick-kind-verplicht-reel-cover.png"
+        },
+        "short": {
+          "name": "20261224-zaalstick-kind-verplicht-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261224-zaalstick-kind-verplicht-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261224-zaalstick-kind-verplicht-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261224-zaalstick-kind-verplicht-short-cover.png"
+        }
+      }
+    },
+    "posts/20261222-stick-vervangen-check": {
+      "render": {
+        "gestart": "2026-12-21T23:19:26Z",
+        "klaar": "2026-12-22T12:11:28Z"
+      },
+      "media": {
+        "slides": [
+          {
+            "name": "20261222-stick-vervangen-check-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261222-stick-vervangen-check-1.png"
+          },
+          {
+            "name": "20261222-stick-vervangen-check-2.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261222-stick-vervangen-check-2.png"
+          },
+          {
+            "name": "20261222-stick-vervangen-check-3.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261222-stick-vervangen-check-3.png"
+          },
+          {
+            "name": "20261222-stick-vervangen-check-4.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261222-stick-vervangen-check-4.png"
+          },
+          {
+            "name": "20261222-stick-vervangen-check-5.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261222-stick-vervangen-check-5.png"
+          }
+        ]
+      },
+      "fout": "Het moment is voorbij; trek de goedkeuring in, kies een nieuwe datum en keur opnieuw goed.",
+      "kanalen": {}
+    },
+    "posts/20261229-bow-kiezen": {
+      "render": {
+        "gestart": "2026-12-22T20:08:16Z",
+        "klaar": "2026-12-22T20:21:27Z"
+      },
+      "media": {
+        "slides": [
+          {
+            "name": "20261229-bow-kiezen-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261229-bow-kiezen-1.png"
+          }
+        ]
+      },
+      "fout": null,
+      "kanalen": {
+        "insta": {
+          "id": 481197958,
+          "uuid": "-7048541014172218174",
+          "moment": "2026-12-29T19:30:00",
+          "op": "2026-12-22T20:25:50Z"
+        },
+        "pinterest": {
+          "id": 481198068,
+          "uuid": "-3930562317237467737",
+          "moment": "2026-12-29T20:30:00",
+          "op": "2026-12-22T20:25:50Z"
+        }
+      }
+    },
+    "videos/20261230-carbon-nodig": {
+      "render": {
+        "gestart": "2026-12-22T20:08:16Z",
+        "klaar": "2026-12-22T20:21:27Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261230-carbon-nodig-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261230-carbon-nodig-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261230-carbon-nodig-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261230-carbon-nodig-reel-cover.png"
+        },
+        "short": {
+          "name": "20261230-carbon-nodig-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261230-carbon-nodig-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261230-carbon-nodig-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261230-carbon-nodig-short-cover.png"
+        },
+        "uitleg": {
+          "name": "20261230-carbon-nodig-youtube.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261230-carbon-nodig-youtube.mp4"
+        },
+        "uitlegCover": {
+          "name": "20261230-carbon-nodig-youtube-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261230-carbon-nodig-youtube-cover.png"
+        }
+      },
+      "fout": null,
+      "kanalen": {
+        "reels": {
+          "id": 481199031,
+          "uuid": "-6976730915127604995",
+          "moment": "2026-12-30T19:30:00",
+          "op": "2026-12-22T20:26:48Z"
+        },
+        "shorts": {
+          "id": 481199159,
+          "uuid": "8306477197924516871",
+          "moment": "2026-12-30T19:30:00",
+          "op": "2026-12-22T20:26:48Z"
+        },
+        "tiktok": {
+          "id": 481199262,
+          "uuid": "-5564277915763718142",
+          "moment": "2026-12-30T19:30:00",
+          "op": "2026-12-22T20:26:48Z"
+        },
+        "youtube": {
+          "id": 481199381,
+          "uuid": "7822524269050285058",
+          "moment": "2026-12-30T17:00:00",
+          "op": "2026-12-22T20:26:48Z"
+        }
+      }
+    },
+    "videos/20261231-zaalstick-carbon-fout": {
+      "render": {
+        "gestart": "2026-12-22T20:08:16Z",
+        "klaar": "2026-12-22T20:21:27Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20261231-zaalstick-carbon-fout-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261231-zaalstick-carbon-fout-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20261231-zaalstick-carbon-fout-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261231-zaalstick-carbon-fout-reel-cover.png"
+        },
+        "short": {
+          "name": "20261231-zaalstick-carbon-fout-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261231-zaalstick-carbon-fout-short.mp4"
+        },
+        "shortCover": {
+          "name": "20261231-zaalstick-carbon-fout-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261231-zaalstick-carbon-fout-short-cover.png"
+        }
+      },
+      "fout": null,
+      "kanalen": {
+        "reels": {
+          "id": 481200474,
+          "uuid": "3897362077951872513",
+          "moment": "2026-12-31T19:30:00",
+          "op": "2026-12-22T20:27:37Z"
+        },
+        "shorts": {
+          "id": 481200569,
+          "uuid": "-4549891560149988673",
+          "moment": "2026-12-31T19:30:00",
+          "op": "2026-12-22T20:27:37Z"
+        },
+        "tiktok": {
+          "id": 481200650,
+          "uuid": "6686494797453672568",
+          "moment": "2026-12-31T19:30:00",
+          "op": "2026-12-22T20:27:37Z"
+        }
+      }
+    },
+    "videos/20270101-stickeisen-fih": {
+      "render": {
+        "gestart": "2026-12-22T20:08:16Z",
+        "klaar": "2026-12-22T20:21:27Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20270101-stickeisen-fih-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270101-stickeisen-fih-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20270101-stickeisen-fih-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270101-stickeisen-fih-reel-cover.png"
+        },
+        "short": {
+          "name": "20270101-stickeisen-fih-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270101-stickeisen-fih-short.mp4"
+        },
+        "shortCover": {
+          "name": "20270101-stickeisen-fih-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270101-stickeisen-fih-short-cover.png"
+        }
+      },
+      "fout": null,
+      "kanalen": {
+        "reels": {
+          "id": 481202042,
+          "uuid": "-4553157137527586063",
+          "moment": "2027-01-01T19:30:00",
+          "op": "2026-12-22T20:28:33Z"
+        },
+        "shorts": {
+          "id": 481202171,
+          "uuid": "9159314926507540722",
+          "moment": "2027-01-01T19:30:00",
+          "op": "2026-12-22T20:28:33Z"
+        },
+        "tiktok": {
+          "id": 481202277,
+          "uuid": "8965263263869978096",
+          "moment": "2027-01-01T19:30:00",
+          "op": "2026-12-22T20:28:33Z"
+        }
+      }
+    },
+    "videos/20270106-low-bow-of-mid-bow": {
+      "render": {
+        "klaar": "2026-12-24T06:09:35Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20270106-low-bow-of-mid-bow-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270106-low-bow-of-mid-bow-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20270106-low-bow-of-mid-bow-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270106-low-bow-of-mid-bow-reel-cover.png"
+        },
+        "short": {
+          "name": "20270106-low-bow-of-mid-bow-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270106-low-bow-of-mid-bow-short.mp4"
+        },
+        "shortCover": {
+          "name": "20270106-low-bow-of-mid-bow-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270106-low-bow-of-mid-bow-short-cover.png"
+        },
+        "uitleg": {
+          "name": "20270106-low-bow-of-mid-bow-youtube.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270106-low-bow-of-mid-bow-youtube.mp4"
+        },
+        "uitlegCover": {
+          "name": "20270106-low-bow-of-mid-bow-youtube-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270106-low-bow-of-mid-bow-youtube-cover.png"
+        }
+      },
+      "fout": null,
+      "kanalen": {
+        "reels": {
+          "id": 483728546,
+          "uuid": "4660906263593239933",
+          "moment": "2027-01-06T19:30:00",
+          "op": "2026-12-24T06:11:19.000Z"
+        },
+        "shorts": {
+          "id": 483729050,
+          "uuid": "5362551242514450387",
+          "moment": "2027-01-06T19:30:00",
+          "op": "2026-12-24T06:11:53.000Z"
+        },
+        "tiktok": {
+          "id": 483729457,
+          "uuid": "-5659407138583132296",
+          "moment": "2027-01-06T19:30:00",
+          "op": "2026-12-24T06:12:23.000Z"
+        },
+        "youtube": {
+          "id": 483729928,
+          "uuid": "-8094539791468441657",
+          "moment": "2027-01-06T17:00:00",
+          "op": "2026-12-24T06:12:56.000Z"
+        }
+      }
+    },
+    "posts/20270105-zaal-naar-veld": {
+      "render": {
+        "gestart": "2026-12-25T11:31:37Z",
+        "klaar": "2026-12-25T11:32:39Z"
+      },
+      "media": {
+        "slides": [
+          {
+            "name": "20270105-zaal-naar-veld-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270105-zaal-naar-veld-1.png"
+          },
+          {
+            "name": "20270105-zaal-naar-veld-2.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270105-zaal-naar-veld-2.png"
+          },
+          {
+            "name": "20270105-zaal-naar-veld-3.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270105-zaal-naar-veld-3.png"
+          },
+          {
+            "name": "20270105-zaal-naar-veld-4.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270105-zaal-naar-veld-4.png"
+          },
+          {
+            "name": "20270105-zaal-naar-veld-5.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270105-zaal-naar-veld-5.png"
+          }
+        ]
+      },
+      "fout": null,
+      "kanalen": {
+        "insta": {
+          "id": 485440209,
+          "uuid": "2205783521505070257",
+          "moment": "2027-01-05T19:30:00",
+          "op": "2026-12-25T11:34:52Z"
+        },
+        "pinterest": {
+          "id": 485440827,
+          "uuid": "6660179554890239952",
+          "moment": "2027-01-05T20:30:00",
+          "op": "2026-12-25T11:35:33Z"
+        }
+      }
+    }
+  },
+  "laatsteRun": "2026-12-25T12:10:34Z",
+  "tegoed": {
+    "maand": "2027-01",
+    "gebruikt": 14,
+    "grens": 100
+  },
+  "wijziging": "d14c57fe-319f-42e1-a79c-a28b1064a1af",
+  "resultaten": {
+    "insta/7481316443998604276": {
+      "id": "7481316443998604276",
+      "kanaal": "insta",
+      "datum": "2026-11-10",
+      "labels": {
+        "vorm": "carrousel",
+        "pagina": "/kennis/hockeyschoenen-kinderen-maat",
+        "markt": "NL",
+        "dag": "di",
+        "tijd": "19:30"
+      },
+      "waarde": 11,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "insta/7262225222097453236": {
+      "id": "7262225222097453236",
+      "kanaal": "insta",
+      "datum": "2026-11-12",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/kennis/hockeyschoenen-waterveld-zandveld",
+        "markt": "NL",
+        "dag": "do",
+        "tijd": "19:30"
+      },
+      "waarde": 7,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "insta/6750081343933336891": {
+      "id": "6750081343933336891",
+      "kanaal": "insta",
+      "datum": "2026-11-13",
+      "labels": {
+        "vorm": "carrousel",
+        "pagina": "/kennis/veldstick-zaalhockey",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": 13,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "insta/4713205353937784384": {
+      "id": "4713205353937784384",
+      "kanaal": "insta",
+      "datum": "2026-11-14",
+      "labels": {
+        "vorm": "carrousel",
+        "pagina": "/kennis/hoe-kies-je-de-juiste-hockeystick",
+        "markt": "NL",
+        "dag": "za",
+        "tijd": "19:30"
+      },
+      "waarde": 7,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "insta/4059740146155407167": {
+      "id": "4059740146155407167",
+      "kanaal": "insta",
+      "datum": "2026-11-17",
+      "labels": {
+        "vorm": "carrousel",
+        "pagina": "/kennis/low-bow-vs-mid-bow",
+        "markt": "NL",
+        "dag": "di",
+        "tijd": "19:30"
+      },
+      "waarde": 10,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "insta/5172925245144910325": {
+      "id": "5172925245144910325",
+      "kanaal": "insta",
+      "datum": "2026-11-19",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/sticks/indian-maharadja-black-spark-wood-indoor",
+        "markt": "NL",
+        "dag": "do",
+        "tijd": "19:30"
+      },
+      "waarde": 9,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "fb/7481316443998604276": {
+      "id": "7481316443998604276",
+      "kanaal": "fb",
+      "datum": "2026-11-10",
+      "labels": {
+        "vorm": "carrousel",
+        "pagina": "/kennis/hockeyschoenen-kinderen-maat",
+        "markt": "NL",
+        "dag": "di",
+        "tijd": "19:30"
+      },
+      "waarde": 0,
+      "gedeeld": 0,
+      "meting": "gemeten"
+    },
+    "fb/7262225222097453236": {
+      "id": "7262225222097453236",
+      "kanaal": "fb",
+      "datum": "2026-11-12",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/kennis/hockeyschoenen-waterveld-zandveld",
+        "markt": "NL",
+        "dag": "do",
+        "tijd": "19:30"
+      },
+      "waarde": 0,
+      "gedeeld": 0,
+      "meting": "gemeten"
+    },
+    "fb/423733727": {
+      "id": "423733727",
+      "kanaal": "fb",
+      "datum": "2026-11-13",
+      "labels": {
+        "vorm": "carrousel",
+        "pagina": "/kennis/veldstick-zaalhockey",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": 0,
+      "gedeeld": 0,
+      "meting": "gemeten"
+    },
+    "fb/423734326": {
+      "id": "423734326",
+      "kanaal": "fb",
+      "datum": "2026-11-14",
+      "labels": {
+        "vorm": "carrousel",
+        "pagina": "/kennis/hoe-kies-je-de-juiste-hockeystick",
+        "markt": "NL",
+        "dag": "za",
+        "tijd": "19:30"
+      },
+      "waarde": 0,
+      "gedeeld": 0,
+      "meting": "gemeten"
+    },
+    "fb/429129134": {
+      "id": "429129134",
+      "kanaal": "fb",
+      "datum": "2026-11-17",
+      "labels": {
+        "vorm": "carrousel",
+        "pagina": "/kennis/low-bow-vs-mid-bow",
+        "markt": "NL",
+        "dag": "di",
+        "tijd": "19:30"
+      },
+      "waarde": 0,
+      "gedeeld": 0,
+      "meting": "gemeten"
+    },
+    "fb/423734726": {
+      "id": "423734726",
+      "kanaal": "fb",
+      "datum": "2026-11-19",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/sticks/indian-maharadja-black-spark-wood-indoor",
+        "markt": "NL",
+        "dag": "do",
+        "tijd": "19:30"
+      },
+      "waarde": 1,
+      "gedeeld": 0,
+      "meting": "gemeten"
+    },
+    "reels/1276885417256634051": {
+      "id": "1276885417256634051",
+      "kanaal": "reels",
+      "datum": "2026-11-11",
+      "labels": {
+        "hook": "mythe",
+        "soort": "hockey",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": 123,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "reels/-780598427679373823": {
+      "id": "-780598427679373823",
+      "kanaal": "reels",
+      "datum": "2026-11-13",
+      "labels": {
+        "hook": "resultaat",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/hockeystick-lengte-tabel",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": 118,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "reels/-5478336064879048843": {
+      "id": "-5478336064879048843",
+      "kanaal": "reels",
+      "datum": "2026-11-16",
+      "labels": {
+        "hook": "vergelijking",
+        "soort": "lijst",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "ma",
+        "tijd": "19:30"
+      },
+      "waarde": 114,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "reels/4442223241926299202": {
+      "id": "4442223241926299202",
+      "kanaal": "reels",
+      "datum": "2026-11-18",
+      "labels": {
+        "hook": "mythe",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/zaalstick-voor-kinderen",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": 53,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "shorts/3750979919208268563": {
+      "id": "3750979919208268563",
+      "kanaal": "shorts",
+      "datum": "2026-11-11",
+      "labels": {
+        "hook": "mythe",
+        "soort": "hockey",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": 39,
+      "gedeeld": 0
+    },
+    "shorts/2802607227839596671": {
+      "id": "2802607227839596671",
+      "kanaal": "shorts",
+      "datum": "2026-11-13",
+      "labels": {
+        "hook": "resultaat",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/hockeystick-lengte-tabel",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": 3,
+      "gedeeld": 0
+    },
+    "shorts/8836199211605773539": {
+      "id": "8836199211605773539",
+      "kanaal": "shorts",
+      "datum": "2026-11-16",
+      "labels": {
+        "hook": "vergelijking",
+        "soort": "lijst",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "ma",
+        "tijd": "19:30"
+      },
+      "waarde": 10,
+      "gedeeld": 0
+    },
+    "shorts/-8176426651049507795": {
+      "id": "-8176426651049507795",
+      "kanaal": "shorts",
+      "datum": "2026-11-18",
+      "labels": {
+        "hook": "mythe",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/zaalstick-voor-kinderen",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": 26,
+      "gedeeld": 0
+    },
+    "insta/-1331423009754364848": {
+      "id": "-1331423009754364848",
+      "kanaal": "insta",
+      "datum": "2026-11-20",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "vorm": "carrousel",
+        "pagina": "/kennis/zaalstick-budget",
+        "dag": "vr"
+      },
+      "waarde": 7,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "insta/4355413803060448519": {
+      "id": "4355413803060448519",
+      "kanaal": "insta",
+      "datum": "2026-11-21",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "vorm": "carrousel",
+        "pagina": "/blog/hockeystick-kiezen-praktische-tips",
+        "dag": "za"
+      },
+      "waarde": 8,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "insta/4554228942122143631": {
+      "id": "4554228942122143631",
+      "kanaal": "insta",
+      "datum": "2026-11-24",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "vorm": "carrousel",
+        "pagina": "/blog/hockeystick-kopen",
+        "dag": "di"
+      },
+      "waarde": 9,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "insta/3773287104304267464": {
+      "id": "3773287104304267464",
+      "kanaal": "insta",
+      "datum": "2026-11-25",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "vorm": "beeld",
+        "pagina": "/kennis/hockeystick-lengte-tabel",
+        "dag": "wo"
+      },
+      "waarde": 8,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "insta/8930426838779317706": {
+      "id": "8930426838779317706",
+      "kanaal": "insta",
+      "datum": "2026-11-26",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "serie": "zaal",
+        "vorm": "carrousel",
+        "pagina": "/kennis/zaalstick-voor-kinderen",
+        "dag": "do"
+      },
+      "waarde": 8,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "fb/430388238": {
+      "id": "430388238",
+      "kanaal": "fb",
+      "datum": "2026-11-20",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "vorm": "carrousel",
+        "pagina": "/kennis/zaalstick-budget",
+        "dag": "vr"
+      },
+      "waarde": 0,
+      "gedeeld": 0,
+      "meting": "gemeten"
+    },
+    "fb/430469744": {
+      "id": "430469744",
+      "kanaal": "fb",
+      "datum": "2026-11-21",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "vorm": "carrousel",
+        "pagina": "/blog/hockeystick-kiezen-praktische-tips",
+        "dag": "za"
+      },
+      "waarde": 0,
+      "gedeeld": 0,
+      "meting": "gemeten"
+    },
+    "fb/430389822": {
+      "id": "430389822",
+      "kanaal": "fb",
+      "datum": "2026-11-24",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "vorm": "carrousel",
+        "pagina": "/blog/hockeystick-kopen",
+        "dag": "di"
+      },
+      "waarde": 0,
+      "gedeeld": 0,
+      "meting": "gemeten"
+    },
+    "fb/430407642": {
+      "id": "430407642",
+      "kanaal": "fb",
+      "datum": "2026-11-25",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "vorm": "beeld",
+        "pagina": "/kennis/hockeystick-lengte-tabel",
+        "dag": "wo"
+      },
+      "waarde": 0,
+      "gedeeld": 0,
+      "meting": "gemeten"
+    },
+    "fb/430532591": {
+      "id": "430532591",
+      "kanaal": "fb",
+      "datum": "2026-11-26",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "serie": "zaal",
+        "vorm": "carrousel",
+        "pagina": "/kennis/zaalstick-voor-kinderen",
+        "dag": "do"
+      },
+      "waarde": 1,
+      "gedeeld": 0
+    },
+    "reels/-3642801494354342450": {
+      "id": "-3642801494354342450",
+      "kanaal": "reels",
+      "datum": "2026-11-20",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "hook": "fout",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/hockeystick-kinderen-en-beginners",
+        "dag": "vr"
+      },
+      "waarde": 108,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "reels/-341610771681163544": {
+      "id": "-341610771681163544",
+      "kanaal": "reels",
+      "datum": "2026-11-23",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "hook": "vraag",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "dag": "ma"
+      },
+      "waarde": 90,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "reels/-6326328093954783273": {
+      "id": "-6326328093954783273",
+      "kanaal": "reels",
+      "datum": "2026-11-25",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "hook": "vergelijking",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/hoe-kies-je-de-juiste-hockeystick",
+        "dag": "wo"
+      },
+      "waarde": 59,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "shorts/2559234727153256569": {
+      "id": "2559234727153256569",
+      "kanaal": "shorts",
+      "datum": "2026-11-20",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "hook": "fout",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/hockeystick-kinderen-en-beginners",
+        "dag": "vr"
+      },
+      "waarde": 16,
+      "gedeeld": 0
+    },
+    "shorts/4454438350433308458": {
+      "id": "4454438350433308458",
+      "kanaal": "shorts",
+      "datum": "2026-11-23",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "hook": "vraag",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "dag": "ma"
+      },
+      "waarde": 20,
+      "gedeeld": 0
+    },
+    "shorts/8539620208179236233": {
+      "id": "8539620208179236233",
+      "kanaal": "shorts",
+      "datum": "2026-11-25",
+      "labels": {
+        "markt": "NL",
+        "tijd": "19:30",
+        "hook": "vergelijking",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/hoe-kies-je-de-juiste-hockeystick",
+        "dag": "wo"
+      },
+      "waarde": 6,
+      "gedeeld": 0
+    },
+    "insta/1191844933249027604": {
+      "id": "1191844933249027604",
+      "kanaal": "insta",
+      "datum": "2026-11-30",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/kennis/veldstick-zaalhockey",
+        "markt": "NL",
+        "dag": "ma",
+        "tijd": "19:30"
+      },
+      "waarde": 9,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "fb/433430094": {
+      "id": "433430094",
+      "kanaal": "fb",
+      "datum": "2026-11-30",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/kennis/veldstick-zaalhockey",
+        "markt": "NL",
+        "dag": "ma",
+        "tijd": "19:30"
+      },
+      "waarde": 0,
+      "gedeeld": 0,
+      "meting": "gemeten"
+    },
+    "insta/-5324752117399535049": {
+      "id": "-5324752117399535049",
+      "kanaal": "insta",
+      "datum": "2026-12-01",
+      "labels": {
+        "vorm": "carrousel",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "di",
+        "tijd": "19:30"
+      },
+      "waarde": 8,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "fb/433428082": {
+      "id": "433428082",
+      "kanaal": "fb",
+      "datum": "2026-12-01",
+      "labels": {
+        "vorm": "carrousel",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "di",
+        "tijd": "19:30"
+      },
+      "waarde": 0,
+      "gedeeld": 0,
+      "meting": "gemeten"
+    },
+    "insta/-9083972300789561567": {
+      "id": "-9083972300789561567",
+      "kanaal": "insta",
+      "datum": "2026-12-03",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "do",
+        "tijd": "19:30"
+      },
+      "waarde": 8,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "fb/444702025": {
+      "id": "444702025",
+      "kanaal": "fb",
+      "datum": "2026-12-03",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "do",
+        "tijd": "19:30"
+      },
+      "waarde": 0,
+      "gedeeld": 0,
+      "meting": "gemeten"
+    },
+    "reels/-3765608390043350676": {
+      "id": "-3765608390043350676",
+      "kanaal": "reels",
+      "datum": "2026-11-27",
+      "labels": {
+        "hook": "getal",
+        "soort": "hockey",
+        "vorm": "video",
+        "pagina": "/kennis/veldstick-zaalhockey",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": 226,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "shorts/5097022932725417546": {
+      "id": "5097022932725417546",
+      "kanaal": "shorts",
+      "datum": "2026-11-27",
+      "labels": {
+        "hook": "getal",
+        "soort": "hockey",
+        "vorm": "video",
+        "pagina": "/kennis/veldstick-zaalhockey",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": 31,
+      "gedeeld": 0
+    },
+    "reels/-7758903325360632843": {
+      "id": "-7758903325360632843",
+      "kanaal": "reels",
+      "datum": "2026-12-02",
+      "labels": {
+        "hook": "mythe",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/wat-kost-een-hockeystick",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": 73,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "shorts/1133896540088255870": {
+      "id": "1133896540088255870",
+      "kanaal": "shorts",
+      "datum": "2026-12-02",
+      "labels": {
+        "hook": "mythe",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/wat-kost-een-hockeystick",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": 5,
+      "gedeeld": 0
+    },
+    "youtube/1808888438263202772": {
+      "id": "1808888438263202772",
+      "kanaal": "youtube",
+      "datum": "2026-12-02",
+      "labels": {
+        "hook": "mythe",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/wat-kost-een-hockeystick",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "17:00"
+      },
+      "waarde": 2,
+      "gedeeld": 0
+    },
+    "reels/7262308406210481265": {
+      "id": "7262308406210481265",
+      "kanaal": "reels",
+      "datum": "2026-12-04",
+      "labels": {
+        "hook": "getal",
+        "soort": "lijst",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": 87,
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "shorts/4980608745431976373": {
+      "id": "4980608745431976373",
+      "kanaal": "shorts",
+      "datum": "2026-12-04",
+      "labels": {
+        "hook": "getal",
+        "soort": "lijst",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": 41,
+      "gedeeld": 0
+    },
+    "youtube/-5038835550795578182": {
+      "id": "-5038835550795578182",
+      "kanaal": "youtube",
+      "datum": "2026-11-25",
+      "labels": {
+        "hook": "vergelijking",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/hoe-kies-je-de-juiste-hockeystick",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "17:00"
+      },
+      "waarde": 1,
+      "gedeeld": 0
+    },
+    "insta/-2361942060607586168": {
+      "id": "-2361942060607586168",
+      "kanaal": "insta",
+      "datum": "2026-12-08",
+      "labels": {
+        "vorm": "carrousel",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "di",
+        "tijd": "19:30"
+      },
+      "waarde": 7,
+      "meting": "gemeten",
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "insta/107395425272221290": {
+      "id": "107395425272221290",
+      "kanaal": "insta",
+      "datum": "2026-12-10",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "do",
+        "tijd": "19:30"
+      },
+      "waarde": 8,
+      "meting": "gemeten",
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "fb/443549594": {
+      "id": "443549594",
+      "kanaal": "fb",
+      "datum": "2026-12-08",
+      "labels": {
+        "vorm": "carrousel",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "di",
+        "tijd": "19:30"
+      },
+      "waarde": 0,
+      "meting": "gemeten",
+      "gedeeld": 0
+    },
+    "fb/458812676": {
+      "id": "458812676",
+      "kanaal": "fb",
+      "datum": "2026-12-10",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "do",
+        "tijd": "19:30"
+      },
+      "waarde": 0,
+      "meting": "gemeten",
+      "gedeeld": 0
+    },
+    "reels/-1869074572778386434": {
+      "id": "-1869074572778386434",
+      "kanaal": "reels",
+      "datum": "2026-12-09",
+      "labels": {
+        "hook": "resultaat",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/sticks",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": 66,
+      "meting": "gemeten",
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "shorts/7955046136173576487": {
+      "id": "7955046136173576487",
+      "kanaal": "shorts",
+      "datum": "2026-12-09",
+      "labels": {
+        "hook": "resultaat",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/sticks",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": 7,
+      "meting": "gemeten",
+      "gedeeld": 0
+    },
+    "youtube/-6529041513304538047": {
+      "id": "-6529041513304538047",
+      "kanaal": "youtube",
+      "datum": "2026-12-09",
+      "labels": {
+        "hook": "resultaat",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/sticks",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "17:00"
+      },
+      "waarde": null,
+      "meting": "ontbreekt"
+    },
+    "tiktok/2936496184597364903": {
+      "id": "2936496184597364903",
+      "kanaal": "tiktok",
+      "datum": "2026-11-11",
+      "labels": {
+        "hook": "mythe",
+        "soort": "hockey",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/-4145196506843362231": {
+      "id": "-4145196506843362231",
+      "kanaal": "tiktok",
+      "datum": "2026-11-13",
+      "labels": {
+        "hook": "resultaat",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/hockeystick-lengte-tabel",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/-6833373053095100125": {
+      "id": "-6833373053095100125",
+      "kanaal": "tiktok",
+      "datum": "2026-11-16",
+      "labels": {
+        "hook": "vergelijking",
+        "soort": "lijst",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "ma",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/1384797643167059592": {
+      "id": "1384797643167059592",
+      "kanaal": "tiktok",
+      "datum": "2026-11-18",
+      "labels": {
+        "hook": "mythe",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/zaalstick-voor-kinderen",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/7150096310724086510": {
+      "id": "7150096310724086510",
+      "kanaal": "tiktok",
+      "datum": "2026-11-20",
+      "labels": {
+        "hook": "fout",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/hockeystick-kinderen-en-beginners",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/-6645801265158405668": {
+      "id": "-6645801265158405668",
+      "kanaal": "tiktok",
+      "datum": "2026-11-23",
+      "labels": {
+        "hook": "vraag",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "ma",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/-4969368842095079784": {
+      "id": "-4969368842095079784",
+      "kanaal": "tiktok",
+      "datum": "2026-11-25",
+      "labels": {
+        "hook": "vergelijking",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/hoe-kies-je-de-juiste-hockeystick",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/102773457834426593": {
+      "id": "102773457834426593",
+      "kanaal": "tiktok",
+      "datum": "2026-11-27",
+      "labels": {
+        "hook": "getal",
+        "soort": "hockey",
+        "vorm": "video",
+        "pagina": "/kennis/veldstick-zaalhockey",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/-753879197912381150": {
+      "id": "-753879197912381150",
+      "kanaal": "tiktok",
+      "datum": "2026-12-02",
+      "labels": {
+        "hook": "mythe",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/kennis/wat-kost-een-hockeystick",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/2500377135193932762": {
+      "id": "2500377135193932762",
+      "kanaal": "tiktok",
+      "datum": "2026-12-04",
+      "labels": {
+        "hook": "getal",
+        "soort": "lijst",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "tiktok/-3954247823385081641": {
+      "id": "-3954247823385081641",
+      "kanaal": "tiktok",
+      "datum": "2026-12-09",
+      "labels": {
+        "hook": "resultaat",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/sticks",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gedeeld": 0
+    },
+    "reels/2602120435505187192": {
+      "id": "2602120435505187192",
+      "kanaal": "reels",
+      "datum": "2026-12-11",
+      "labels": {
+        "hook": "vraag",
+        "soort": "lijst",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": 110,
+      "meting": "gemeten",
+      "gemetenOp": "2026-12-24",
+      "item": "videos/20261211-junior-zaalsticks-midbow",
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "shorts/7450942903091478909": {
+      "id": "7450942903091478909",
+      "kanaal": "shorts",
+      "datum": "2026-12-11",
+      "labels": {
+        "hook": "vraag",
+        "soort": "lijst",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": 24,
+      "meting": "gemeten",
+      "gemetenOp": "2026-12-24",
+      "item": "videos/20261211-junior-zaalsticks-midbow",
+      "gedeeld": 0
+    },
+    "tiktok/7097412680585003473": {
+      "id": "7097412680585003473",
+      "kanaal": "tiktok",
+      "datum": "2026-12-11",
+      "labels": {
+        "hook": "vraag",
+        "soort": "lijst",
+        "vorm": "video",
+        "pagina": "/zaalsticks",
+        "markt": "NL",
+        "dag": "vr",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gemetenOp": "2026-12-24",
+      "item": "videos/20261211-junior-zaalsticks-midbow",
+      "gedeeld": 0
+    },
+    "insta/8494852462337740520": {
+      "id": "8494852462337740520",
+      "kanaal": "insta",
+      "datum": "2026-12-15",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "di",
+        "tijd": "19:30"
+      },
+      "waarde": 8,
+      "meting": "gemeten",
+      "gemetenOp": "2026-12-24",
+      "item": "posts/20261215-geschiedenis-kunstgras-1976",
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "fb/8494852462337740520": {
+      "id": "8494852462337740520",
+      "kanaal": "fb",
+      "datum": "2026-12-15",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "di",
+        "tijd": "19:30"
+      },
+      "waarde": 0,
+      "meting": "gemeten",
+      "gemetenOp": "2026-12-24",
+      "item": "posts/20261215-geschiedenis-kunstgras-1976",
+      "gedeeld": 0
+    },
+    "pinterest/-1602952866154852714": {
+      "id": "-1602952866154852714",
+      "kanaal": "pinterest",
+      "datum": "2026-12-15",
+      "labels": {
+        "vorm": "beeld",
+        "pagina": "/blog/geschiedenis-van-de-hockeystick",
+        "markt": "NL",
+        "dag": "di",
+        "tijd": "20:30"
+      },
+      "waarde": 0,
+      "meting": "gemeten",
+      "gemetenOp": "2026-12-24",
+      "item": "posts/20261215-geschiedenis-kunstgras-1976",
+      "bewaard": 0
+    },
+    "reels/-3418604595255623032": {
+      "id": "-3418604595255623032",
+      "kanaal": "reels",
+      "datum": "2026-12-16",
+      "labels": {
+        "hook": "fout",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/stickwijzer",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": 116,
+      "meting": "gemeten",
+      "gemetenOp": "2026-12-24",
+      "item": "videos/20261216-maat-niet-op-leeftijd",
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "shorts/2131838009291262480": {
+      "id": "2131838009291262480",
+      "kanaal": "shorts",
+      "datum": "2026-12-16",
+      "labels": {
+        "hook": "fout",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/stickwijzer",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": 60,
+      "meting": "gemeten",
+      "gemetenOp": "2026-12-24",
+      "item": "videos/20261216-maat-niet-op-leeftijd",
+      "gedeeld": 0
+    },
+    "tiktok/-2010318294882105255": {
+      "id": "-2010318294882105255",
+      "kanaal": "tiktok",
+      "datum": "2026-12-16",
+      "labels": {
+        "hook": "fout",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/stickwijzer",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "19:30"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gemetenOp": "2026-12-24",
+      "item": "videos/20261216-maat-niet-op-leeftijd",
+      "gedeeld": 0
+    },
+    "youtube/4079085379490825931": {
+      "id": "4079085379490825931",
+      "kanaal": "youtube",
+      "datum": "2026-12-16",
+      "labels": {
+        "hook": "fout",
+        "soort": "kennis",
+        "vorm": "video",
+        "pagina": "/stickwijzer",
+        "markt": "NL",
+        "dag": "wo",
+        "tijd": "17:00"
+      },
+      "waarde": null,
+      "meting": "ontbreekt",
+      "gemetenOp": "2026-12-24",
+      "item": "videos/20261216-maat-niet-op-leeftijd"
+    },
+    "insta/8038452598106246868": {
+      "id": "8038452598106246868",
+      "kanaal": "insta",
+      "datum": "2026-12-17",
+      "labels": {
+        "serie": "zaal",
+        "vorm": "carrousel",
+        "pagina": "/kennis/hockeystick-cadeau",
+        "markt": "NL",
+        "dag": "do",
+        "tijd": "19:30"
+      },
+      "waarde": 7,
+      "meting": "gemeten",
+      "gemetenOp": "2026-12-24",
+      "item": "posts/20261217-kerstcadeau-veld-of-zaal",
+      "bewaard": 0,
+      "gedeeld": 0
+    },
+    "fb/8038452598106246868": {
+      "id": "8038452598106246868",
+      "kanaal": "fb",
+      "datum": "2026-12-17",
+      "labels": {
+        "serie": "zaal",
+        "vorm": "carrousel",
+        "pagina": "/kennis/hockeystick-cadeau",
+        "markt": "NL",
+        "dag": "do",
+        "tijd": "19:30"
+      },
+      "waarde": 0,
+      "meting": "gemeten",
+      "gemetenOp": "2026-12-24",
+      "item": "posts/20261217-kerstcadeau-veld-of-zaal",
+      "gedeeld": 0
+    },
+    "pinterest/-1233982593130740649": {
+      "id": "-1233982593130740649",
+      "kanaal": "pinterest",
+      "datum": "2026-12-17",
+      "labels": {
+        "serie": "zaal",
+        "vorm": "carrousel",
+        "pagina": "/kennis/hockeystick-cadeau",
+        "markt": "NL",
+        "dag": "do",
+        "tijd": "20:30"
+      },
+      "waarde": 0,
+      "meting": "gemeten",
+      "gemetenOp": "2026-12-24",
+      "item": "posts/20261217-kerstcadeau-veld-of-zaal",
+      "bewaard": 0
+    }
+  },
+  "onderzoek": {
+    "week": 52,
+    "issue": 500,
+    "voorstellen": [
+      {
+        "id": "brabo-ogeez-junior-indoor",
+        "onderwerp": "Brabo O'Geez junior zaalstick in de catalogus",
+        "pagina": "/sticks/brabo-ogeez-pink-aqua-junior-indoor",
+        "vorm": "beeld",
+        "serie": "nieuw",
+        "punten": 5,
+        "redenen": [
+          "Er is vraag: stickpagina 25 vertoningen, was 6 (Search Console #11).",
+          "Het past nu: Zaalseizoen.",
+          "Er is een pagina: /sticks/brabo-ogeez-pink-aqua-junior-indoor.",
+          "De vorm werkte eerder: beeld haalde 1,0× de mediaan over 6 posts.",
+          "De pagina had nog geen post.",
+          "Nieuw in de catalogus: hooguit één per week, de planner kiest."
+        ]
+      },
+      {
+        "id": "grays-jb8xi-composite-indoor",
+        "onderwerp": "Grays JB8Xi Composite Indoor in de catalogus",
+        "pagina": "/sticks/grays-jb8xi-composite-indoor",
+        "vorm": "beeld",
+        "serie": "nieuw",
+        "punten": 5,
+        "redenen": [
+          "Er is vraag: stickpagina 37 vertoningen, was 15, en 4 kliks; 6 weergaven deze week, nieuw (Conversie-rapport #54) (Search Console #11).",
+          "Het past nu: Zaalseizoen.",
+          "Er is een pagina: /sticks/grays-jb8xi-composite-indoor.",
+          "De vorm werkte eerder: beeld haalde 1,0× de mediaan over 6 posts.",
+          "De pagina had nog geen post.",
+          "Nieuw in de catalogus: hooguit één per week, de planner kiest."
+        ]
+      },
+      {
+        "id": "scoop-indoor-mid-bow-20-carbon",
+        "onderwerp": "Scoop Indoor Mid Bow 20% carbon in de catalogus",
+        "pagina": "/sticks/scoop-indoor-mid-bow-20-carbon",
+        "vorm": "beeld",
+        "serie": "nieuw",
+        "punten": 5,
+        "redenen": [
+          "Er is vraag: stickpagina 47 vertoningen, was 34, en 2 kliks (Search Console #11).",
+          "Het past nu: Zaalseizoen.",
+          "Er is een pagina: /sticks/scoop-indoor-mid-bow-20-carbon.",
+          "De vorm werkte eerder: beeld haalde 1,0× de mediaan over 6 posts.",
+          "De pagina had nog geen post.",
+          "Nieuw in de catalogus: hooguit één per week, de planner kiest."
+        ]
+      },
+      {
+        "id": "brabo-zaalschoenen",
+        "onderwerp": "Brabo-zaalschoenen: waar let je op?",
+        "pagina": "/hockeyschoenen",
+        "vorm": "carrousel",
+        "serie": "zaal",
+        "punten": 4,
+        "redenen": [
+          "Er is vraag: 'brabo zaalschoenen' 10 vertoningen naar /hockeyschoenen/brabo-tribute-zaal en 7 naar /hockeyschoenen/brabo-elite, nieuw (Search Console #11).",
+          "Het past nu: Zaalseizoen.",
+          "Er is een pagina: /hockeyschoenen.",
+          "De pagina had nog geen post.",
+          "Alleen feiten van de schoenpagina's; schoenen zonder bevestigde zaalclaim niet als zaalschoen noemen."
+        ]
+      },
+      {
+        "id": "hoeveel-hockeymerken",
+        "onderwerp": "Hoeveel hockeymerken zijn er?",
+        "pagina": "/merken",
+        "vorm": "beeld",
+        "serie": null,
+        "punten": 4,
+        "redenen": [
+          "Er is vraag: /merken 1 weergave, nieuw, en 1 bezoek vanuit ChatGPT, nieuw (Conversie-rapport #54).",
+          "Er is een pagina: /merken.",
+          "De vorm werkte eerder: beeld haalde 1,0× de mediaan over 6 posts.",
+          "De pagina had nog geen post."
+        ]
+      },
+      {
+        "id": "jdh-junior-mid-bow",
+        "onderwerp": "JDH Junior Mid Bow in de catalogus",
+        "pagina": "/sticks/jdh-junior-mid-bow",
+        "vorm": "beeld",
+        "serie": "nieuw",
+        "punten": 4,
+        "redenen": [
+          "Er is vraag: stickpagina 101 vertoningen, was 26; 'jdh junior hockeystick' nieuw in Bing (Bing-rapport 2026-W51) (Search Console #11).",
+          "Er is een pagina: /sticks/jdh-junior-mid-bow.",
+          "De vorm werkte eerder: beeld haalde 1,0× de mediaan over 6 posts.",
+          "De pagina had nog geen post.",
+          "Nieuw in de catalogus: hooguit één per week, de planner kiest."
+        ]
+      },
+      {
+        "id": "stick-om-te-scoopen",
+        "onderwerp": "Een stick om mee te scoopen: let op de bow",
+        "pagina": "/kennis/hoe-kies-je-de-juiste-hockeystick",
+        "vorm": "carrousel",
+        "serie": "kromming",
+        "punten": 3,
+        "redenen": [
+          "Er is vraag: 'hockeystick om goed mee te scoopen': 1 vertoning, was 0 (Bing-rapport 2026-W51).",
+          "Er is een pagina: /kennis/hoe-kies-je-de-juiste-hockeystick.",
+          "De pagina had 7 weken geen post."
+        ]
+      },
+      {
+        "id": "kinderstick-na-de-zaal",
+        "onderwerp": "Stick voor kind of beginner: waar let je op na de zaal?",
+        "pagina": "/kennis/hockeystick-kinderen-en-beginners",
+        "vorm": "carrousel",
+        "serie": null,
+        "punten": 2,
+        "redenen": [
+          "Er is een pagina: /kennis/hockeystick-kinderen-en-beginners.",
+          "De pagina had 7 weken geen post.",
+          "Contentlijn Welke hockeystick kopen, subthema Kinderen (stap speler), omgeving veld: de laatste 14 dagen geen item met dit subthema. Nieuwe invalshoek: de veldpagina voor kinderen en beginners in plaats van de zaalpagina, die op 24 december al een video had. Voor de dinsdagpost van 12 januari."
+        ],
+        "contentlijn": "welke-hockeystick-kopen",
+        "subthema": "kinderen"
+      },
+      {
+        "id": "wat-bepaalt-de-prijs",
+        "onderwerp": "Wat bepaalt de prijs van een hockeystick?",
+        "pagina": "/kennis/wat-kost-een-hockeystick",
+        "vorm": "video",
+        "serie": null,
+        "punten": 2,
+        "redenen": [
+          "Er is een pagina: /kennis/wat-kost-een-hockeystick.",
+          "De pagina had 6 weken geen post.",
+          "Contentlijn Welke hockeystick kopen, subthema Budget (stap speler), omgeving veld: laatste item 2 december. Nieuwe invalshoek: waar het prijsverschil uit bestaat, in plaats van 'duurder is niet vanzelf beter'. Voor de woensdagvideo van 13 januari; de pagina had dan 6 weken geen post."
+        ],
+        "contentlijn": "welke-hockeystick-kopen",
+        "subthema": "budget"
+      },
+      {
+        "id": "zaal-naar-veld-test",
+        "onderwerp": "Van zaal naar veld: checklist voor je spullen",
+        "pagina": "/kennis/van-zaal-naar-veld",
+        "vorm": "video",
+        "serie": null,
+        "punten": 3,
+        "redenen": [
+          "Het past nu: Zaalseizoen.",
+          "Er is een pagina: /kennis/van-zaal-naar-veld.",
+          "De pagina had nog geen post.",
+          "Gepaarde test (hooktype): dezelfde video op donderdag 14 januari (A, hook \"vraag\") en donderdag 21 januari (B, hook \"resultaat\"), beide 19:30; alleen het hooktype verschilt. Eerlijk volgens de paarcontrole. De test van vorige week (carbon) liep niet: alleen variant A is gemaakt. Deze test loopt pas als de planner beide maakt.",
+          "Nieuwe pagina, live sinds 24 december."
+        ],
+        "paar": {
+          "vraag": "hook",
+          "a": {
+            "id": "zaal-naar-veld-a",
+            "onderwerp": "Van zaal naar veld: checklist voor je spullen",
+            "datum": "2027-01-14",
+            "tijd": "19:30",
+            "labels": {
+              "hook": "vraag",
+              "soort": "kennis",
+              "vorm": "video",
+              "pagina": "/kennis/van-zaal-naar-veld",
+              "markt": "NL",
+              "dag": "do",
+              "tijd": "19:30"
+            }
+          },
+          "b": {
+            "id": "zaal-naar-veld-b",
+            "onderwerp": "Van zaal naar veld: checklist voor je spullen",
+            "datum": "2027-01-21",
+            "tijd": "19:30",
+            "labels": {
+              "hook": "resultaat",
+              "soort": "kennis",
+              "vorm": "video",
+              "pagina": "/kennis/van-zaal-naar-veld",
+              "markt": "NL",
+              "dag": "do",
+              "tijd": "19:30"
+            }
+          }
+        }
+      }
+    ],
+    "lessen": [
+      {
+        "id": "dag=wo",
+        "week": 49
+      },
+      {
+        "id": "soort=kennis",
+        "week": 50
+      },
+      {
+        "id": "vorm=video",
+        "week": 51
+      },
+      {
+        "id": "pagina=zaalsticks",
+        "week": 52
+      },
+      {
+        "id": "dag=vr",
+        "week": 52
+      }
+    ],
+    "hypothesen": [
+      {
+        "item": "videos/20270112-zaalschoen-of-veldschoen",
+        "origineel": null,
+        "hypothese": "Een opening met een keuze tussen twee schoenen die de kijker kent, houdt meer mensen vast dan een opening met een vraag over dribbelen.",
+        "status": "open",
+        "reden": "De hypothese noemt geen origineel om mee te vergelijken (leerpoort.meting.labels.origineel).",
+        "kanalen": []
+      },
+      {
+        "item": "videos/20270109-stick-te-lang-herkennen",
+        "origineel": null,
+        "hypothese": "Een opening met iets wat een ouder ziet gebeuren houdt meer kijkers vast dan een opening met een maat in inch.",
+        "status": "open",
+        "reden": "De hypothese noemt geen origineel om mee te vergelijken (leerpoort.meting.labels.origineel).",
+        "kanalen": []
+      },
+      {
+        "item": "videos/20270108-meer-carbon-beter",
+        "origineel": null,
+        "hypothese": "Een opening met wat er met de bal gebeurt houdt meer kijkers vast dan een opening die vraagt hoeveel carbon je nodig hebt.",
+        "status": "open",
+        "reden": "De hypothese noemt geen origineel om mee te vergelijken (leerpoort.meting.labels.origineel).",
+        "kanalen": []
+      },
+      {
+        "item": "videos/20270107-sticklengte-kind",
+        "origineel": null,
+        "hypothese": "Een opening met een concrete lengte en maat houdt meer ouders vast dan een opening die alleen zegt wat ze niet moeten doen.",
+        "status": "open",
+        "reden": "De hypothese noemt geen origineel om mee te vergelijken (leerpoort.meting.labels.origineel).",
+        "kanalen": []
+      },
+      {
+        "item": "videos/20270106-low-bow-of-mid-bow",
+        "origineel": "videos/20261125-bow-profielen",
+        "hypothese": "Een opening met een spelersvraag, gevolgd door vooral bewegende tekening, houdt meer kijkers vast dan de opening met drie vaktermen van het origineel.",
+        "status": "open",
+        "reden": "Er is nog geen resultaat van deze uiting bewaard.",
+        "kanalen": []
+      }
+    ],
+    "test": null,
+    "besloten": []
+  },
+  "slot": null,
+  "geweigerd": null,
+  "verwerkt": [
+    "6a6f6f8c-14a5-4f12-9a59-75adc6d085c7",
+    "a8765871-96cd-4530-8e16-b0c8e0d68621",
+    "8ff86a75-4368-4726-8cf0-d990712fbde5",
+    "c8db637f-9f10-45ad-8c1d-0ef5e48d57b1",
+    "fd2a32ba-5e7e-4622-99b3-48d593b6233d",
+    "43c9ee9e-0db2-4aa0-9fff-e4d994b21e4c",
+    "fff2c074-4857-4004-9d44-5da08057e0ee",
+    "ab9039e4-8f46-47d3-af68-f16e650f2b7a",
+    "e847c550-d028-437b-9f0e-ee42d3f3f39d",
+    "3509566f-dce8-4aaf-88b7-4fde92c2d2ba",
+    "a2e49ab4-8823-448e-9e55-433eaf42ac0a",
+    "b0b85582-804c-478f-b84a-4ea33620e08b",
+    "e3fcdcff-ba74-4c3e-9a26-569c260a1e5d",
+    "b51143e4-6154-418c-8cbc-a1ae441e81a9",
+    "8395421b-e49d-4308-8121-6499e41e72c4",
+    "0830bfa9-904f-4f5d-bc19-3f964c45ba61",
+    "32338330-a293-49ef-ba91-8929e4fa7606",
+    "95e12ed8-9ef1-42fc-803c-a7f7ad747b3a",
+    "5680e396-d9f5-402d-9882-7a31fb82ab98",
+    "740608e6-4574-4765-8966-8b69fc643785",
+    "3efa8b9f-0d53-4659-923a-b41152e3c257",
+    "bc7cab70-32b7-46ee-a138-e52c52e7638a",
+    "74bfea62-4369-4a63-8ddf-df7f2037ea80",
+    "e717a3c3-a815-4dad-b908-af689917acf0",
+    "61b672b3-5a95-4e40-bb79-982b47ae5d38",
+    "c468239a-5abb-4554-94c9-24fd8de672c9",
+    "2881efb3-1b44-41e0-8803-c797e92ccd93",
+    "9076c203-40d2-4cd9-9713-770c74ca9d94",
+    "3198d1d5-e5c4-4b3b-9769-378639936864",
+    "8f80e431-0b7c-4417-9480-0e95bb9d06d0",
+    "6bd26891-a194-48a1-8c95-f477423ae9f9",
+    "9b023dad-9e77-4b32-8aa3-f3ccca5d156e",
+    "a4bf1970-cccf-41cc-831c-1e0b964aa512",
+    "545482f6-8883-488b-8301-78d7d37029c2",
+    "e237f2e2-b6da-4989-880c-6f45e53d82b4",
+    "ce27113d-4088-4171-b3ca-5ca090083811",
+    "851a022b-f040-429e-8fc1-365bb6ce19ce",
+    "65bc8199-60b0-47bd-aac8-99616d00171b",
+    "ac30acdf-2c71-4262-9bd9-3b4264320c11",
+    "d14c57fe-319f-42e1-a79c-a28b1064a1af"
+  ]
+}

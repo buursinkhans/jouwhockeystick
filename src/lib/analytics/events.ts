@@ -1,0 +1,191 @@
+import type { AdviceRoute } from '@/advice-engine/answers';
+
+/**
+ * Keuzehulp funnel events (implementation spec §10). The spec also lists
+ * `advice_product_added_to_cart` and `advice_product_purchased`; those are
+ * left out because this site has no cart or checkout to emit them from —
+ * `retailer_click` is the closest purchase-intent signal.
+ */
+export type AdviceEventName =
+  | 'advice_started'
+  | 'route_selected'
+  | 'question_answered'
+  | 'advice_completed'
+  | 'advice_product_viewed'
+  | 'advice_feedback_submitted';
+
+export type AdviceAnalyticsEvent = {
+  name: AdviceEventName;
+  /** Random per-session id; never linked to a name, e-mail address or account. */
+  adviceSessionId: string;
+  route?: AdviceRoute;
+  questionId?: string;
+  answerKey?: string;
+  productId?: string;
+  timestamp: string;
+};
+
+export type AnalyticsEvent =
+  | {
+      name: 'quiz_start';
+      /** Absent on stickwijzer events from before 2026-11-01: those are 'stick'. No answers, ever. */
+      quiz?: 'stick' | 'schoen';
+    }
+  | {
+      name: 'quiz_complete';
+      quiz?: 'stick' | 'schoen';
+      ruleSetVersion: string;
+      hasRecommendation: boolean;
+      isUncertain: boolean;
+    }
+  | { name: 'interest_submit'; source: string; hasProductSlug: boolean }
+  | {
+      name: 'retailer_click';
+      retailer: string;
+      brand: string;
+      productName: string;
+      placement: string;
+      /** Direct product page or a search; 'actie' = a shop's action or sale page (/black-friday-hockey). */
+      linkType: 'product' | 'search' | 'actie';
+      /** In "Waar te koop": place in the sorted list (1 = top), number of shops, and whether an amount was shown. */
+      position?: number;
+      offerCount?: number;
+      priceShown?: boolean;
+    }
+  | {
+      /** The "Waar te koop" block came into view (once per page view and placement). */
+      name: 'offer_block_view';
+      placement: string;
+      offerCount: number;
+      /** Shops in the block with a current price. */
+      pricedCount: number;
+      /** In an advice: shops whose feed lists the advised length in stock (UX phase 4). */
+      inSizeCount?: number;
+    }
+  | {
+      /**
+       * The zaalstick finder on /zaalsticks: all three questions answered (or
+       * changed after that). No height: only the length it gave. Since
+       * 2026-11-09 the finder filters the list live; sizeSource says whether
+       * the length was picked ('maat') or came from a height ('lengte').
+       */
+      name: 'indoor_selection';
+      player: string;
+      budget: string;
+      sizes: string;
+      resultCount: number;
+      sizeSource?: 'maat' | 'lengte';
+    }
+  | {
+      /** The first answer in the zaalstick finder (2026-11-09): the start of the funnel. */
+      name: 'indoor_finder_start';
+      first: 'speler' | 'maat' | 'lengte' | 'budget';
+    }
+  | {
+      /**
+       * A click on a stick card that opens its page (2026-11-09). Position in
+       * the list as shown (1 = top); `filtered` = after an answer in the finder.
+       */
+      name: 'product_card_click';
+      page: 'zaalsticks';
+      position: number;
+      checked: boolean;
+      filtered: boolean;
+    }
+  | {
+      /** "Vergelijk deze stick" ticked or unticked on a card (2026-11-09); count = sticks selected after it. */
+      name: 'compare_select';
+      action: 'add' | 'remove';
+      count: number;
+    }
+  | {
+      /** A click in a homepage block under the hero, to see what it adds to the funnel. */
+      name: 'home_block_click';
+      /**
+       * 'hero' = the photo with the example reasons (2026-10-22); 'slot' = the closing call to the stickwijzer (fase 9);
+       * 'zoeken' = a category shortcut in the search block (2026-11-04);
+       * 'blackfriday' = the campaign band under the hero (2026-11-10; the search-block shortcut is 'zoeken').
+       */
+      block: 'season' | 'buying' | 'hero' | 'slot' | 'zoeken' | 'blackfriday';
+      target: string;
+    }
+  | {
+      /**
+       * A click in a content block on a catalog page (2026-10-23: the
+       * landing blocks on /sticks), like home_block_click for the homepage.
+       */
+      name: 'catalog_block_click';
+      /** 'stickpagina' = a stick's own page (fase 9: the link to the stickwijzer). */
+      page: 'sticks' | 'zaalsticks' | 'hockeyschoenen' | 'stickpagina' | 'black-friday';
+      /**
+       * 'aanbod' = the button that loads the imported PassaHockey sticks (target 'aanbod-laden');
+       * 'filters', 'modellen', 'intenties' and 'pascontrole' are on /hockeyschoenen (decision log 2026-11-01).
+       */
+      block: 'intro' | 'levels' | 'faq' | 'aanbod' | 'filters' | 'modellen' | 'intenties' | 'pascontrole' | 'stickwijzer' | 'routes' | 'advies' | 'winkels' | 'seizoen';
+      target: string;
+    }
+  | {
+      /** A choice in an explainer figure in an article (e.g. the bow profiles). */
+      name: 'figure_interaction';
+      figure: 'bow-profiles';
+      option: string;
+    }
+  | {
+      /** The folded optional questions on a stickwijzer screen were opened. */
+      name: 'optional_questions_open';
+      screen: string;
+    }
+  | {
+      /** "Deel dit advies": shared via the share sheet or copied link. */
+      name: 'advice_shared';
+      method: 'native' | 'copy';
+    }
+  | {
+      /**
+       * "Bekijk maten en prijzen" (before 2026-11-09 "Vergelijk prijzen bij N winkels") on a product card (2026-11-05): the
+       * visitor opens the comparison. A shop click from the card itself is
+       * retailer_click with the card's placement; from the comparison it has
+       * placement 'productpagina' or 'schoenpagina'.
+       */
+      name: 'offer_compare_click';
+      placement: string;
+      offerCount: number;
+    }
+  | {
+      /** The first stickwijzer question sent the visitor elsewhere: indoor selector or personal keeper advice (2026-11-08). */
+      name: 'stickwijzer_exit';
+      target: 'zaal' | 'keeper';
+    }
+  | {
+      /** The compare bar was used: two or three ticked sticks opened side by side (UX phase 2, 2026-11-08). */
+      name: 'compare_open';
+      count: number;
+    }
+  | {
+      /** "Zet ze naast elkaar" in an advice: the best match and the second pick on /vergelijk (fase 9). */
+      name: 'advice_compare_click';
+      /** Roles of the two sticks, e.g. 'best_match+safe_choice'. */
+      pair: string;
+    }
+  | {
+      /**
+       * A search on /zoeken (2026-11-04). Counts only: the typed text stays out of
+       * analytics, because a free-text field can hold anything.
+       */
+      name: 'search_results';
+      queryLength: number;
+      sticks: number;
+      shoes: number;
+    }
+  | {
+      /** A shared advice link was opened; `changed` = sticks differ since sharing. */
+      name: 'shared_advice_opened';
+      changed: boolean;
+    }
+  | {
+      /** The campaign link in the thin bar above the header, on phones (Black Friday, 2026-11-10). */
+      name: 'campaign_link_click';
+      source: 'bovenbalk';
+      target: string;
+    }
+  | AdviceAnalyticsEvent;
