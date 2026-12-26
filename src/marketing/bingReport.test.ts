@@ -3,6 +3,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   buckets,
+  crawlDate,
+  hasNoindex,
+  UrlInfoAnswer,
   dayRows,
   formatBingReport,
   growing,
@@ -134,5 +137,28 @@ describe('the key never leaks', () => {
     expect(script).toContain('process.env.BING_WEBMASTER_API_KEY');
     expect(script).not.toMatch(/console\.(log|error)\(\s*e\b/);
     expect(script.match(/reden: [^\n]*\$\{/g)?.every((l) => l.includes('redact(') || !l.includes('e.message'))).toBe(true);
+  });
+});
+
+describe('key pages', () => {
+  it('recognises noindex in the header and in a robots or bingbot meta tag', () => {
+    expect(hasNoindex('<meta name="robots" content="noindex, follow">', null)).toBe(true);
+    expect(hasNoindex('<meta content="none" name="bingbot">', null)).toBe(true);
+    expect(hasNoindex('', 'noindex')).toBe(true);
+    expect(hasNoindex('<meta name="robots" content="index"><meta name="description" content="noindex">', null)).toBe(false);
+  });
+
+  it('treats the far-past date of Bing as never crawled', () => {
+    const answer = UrlInfoAnswer.parse({ d: { HttpStatus: 0, LastCrawledDate: '/Date(-62135568000000-0800)/' } });
+    expect(crawlDate(answer.d.LastCrawledDate)).toBeNull();
+    expect(crawlDate('2026-12-14')).toBe('2026-12-14');
+  });
+
+  it('shows a blocked page and says that index status is not in the API', () => {
+    const text = formatBingReport(
+      input({ keyPages: [{ path: '/sticks', live: { ok: true, value: { status: 200, noindex: true } }, bing: { ok: false, reden: 'GetUrlInfo gaf HTTP 400.' } }] }),
+    );
+    expect(text).toContain('| /sticks | ⚠️ noindex | ontbreekt | ontbreekt |');
+    expect(text).toContain('De API zegt niet of een pagina geïndexeerd is.');
   });
 });
