@@ -1353,3 +1353,7 @@ Een schoenmerk verliest zijn pagina als de feed het laatste model schrapt (Cruyf
 **Besluit eigenaar.** De tijdzoneregel staat sinds 26 december in het testaccountfilter van het PostHog-project (instelling, geen events gewijzigd of verwijderd; terug te draaien door de regel te verwijderen). Gecontroleerd: 105 sessies met het filter aan, 2.527 uit. Nieuwe KPI GRO-02 "Betrokken sessies" (detail, niet gevalideerd). Geen wijziging aan tracking, privacytekst of robots.txt.
 
 **Controlegetal (PostHog, 1 t/m 25 december, Amsterdamse dagen):** 102 sessies, 54 betrokken, 30 organisch, 14 organisch betrokken.
+
+## 2026-12-26 — GRO-02 Betrokken sessies gevalideerd
+
+**Besluit eigenaar.** Het controlegetal voor 1 t/m 25 december (54 betrokken sessies van 102, waarvan 14 organisch) is akkoord. De dagquery uit `src/kpi/data.ts`, in PostHog uitgevoerd, gaf dezelfde uitkomst. GRO-02 (definitie v1) staat op gevalideerd en mag als cijfer in de Marketingstudio.
