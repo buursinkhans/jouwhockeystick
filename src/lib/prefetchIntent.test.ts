@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { intentPrefetchPath, type IntentLink } from './prefetchIntent';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { INTENT_DELAY_MS, intentPrefetchPath, intentTimer, type IntentLink } from './prefetchIntent';
 
 const current = { origin: 'https://jouwhockeystick.nl', pathname: '/sticks' };
 const link = (href: string, extra: Partial<IntentLink> = {}): IntentLink => ({
@@ -28,5 +28,32 @@ describe('intentPrefetchPath', () => {
     expect(intentPrefetchPath(link('mailto:info@example.nl'), current)).toBeNull();
     expect(intentPrefetchPath(link('/kennis', { target: '_blank' }), current)).toBeNull();
     expect(intentPrefetchPath(link('/kennis', { download: true }), current)).toBeNull();
+  });
+});
+
+describe('intentTimer', () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+
+  it('runs once for a link the pointer stays on', () => {
+    const run = vi.fn();
+    const timer = intentTimer(run);
+    timer.enter('/kennis');
+    vi.advanceTimersByTime(INTENT_DELAY_MS / 2);
+    timer.enter('/kennis'); // the pointer moves to a child of the same link
+    vi.advanceTimersByTime(INTENT_DELAY_MS / 2);
+    expect(run.mock.calls).toEqual([['/kennis']]);
+  });
+
+  it('does nothing for a link that is only passed, left or clicked', () => {
+    const run = vi.fn();
+    const timer = intentTimer(run);
+    timer.enter('/a');
+    timer.enter('/b');
+    timer.enter(null);
+    timer.enter('/c');
+    timer.cancel();
+    vi.advanceTimersByTime(INTENT_DELAY_MS * 2);
+    expect(run).not.toHaveBeenCalled();
   });
 });
