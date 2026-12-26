@@ -93,3 +93,21 @@ export const LEGACY_COMPARE_EVENTS = [
  * decision log. A test keeps this date and the decision log in step.
  */
 export const COMPARISON_DEFINITION_FROM = '2026-12-08';
+
+/**
+ * GRO-02 "Betrokken sessies" (decision log 2026-12-26): a session counts when it shows at least one of three
+ * things. Autocapture is left out on purpose (never a KPI, decision log 2026-12-06), and so is everything that
+ * fires by itself on a page view (impressions, `*_view`, `search_results`, `filtered_product_view`): the
+ * automated visits of December 2026 sent those too.
+ */
+export const ENGAGEMENT_ACTION_EVENTS = [
+  'retailer_click', 'product_card_click', 'brand_stick_click', 'catalog_filter', 'shoe_filter', 'shoe_brand_card_click',
+  'catalog_block_click', 'home_block_click', 'homepage_hero_cta_click', 'knowledge_to_product_click', 'length_table_click',
+  'length_calculator_used', 'length_calculator_product_click', 'size_card_share', 'figure_interaction', 'quiz_start',
+  'optional_questions_open', 'advice_shared', 'offer_compare_click', 'advice_compare_click', 'compare_select',
+  'compare_open', 'compare_page_click', 'search', 'select_search_result', 'versus_retailer_click', 'interest_submit',
+] as const;
+export const ENGAGED_MIN_PAGEVIEWS = 2;
+export const ENGAGED_MIN_SECONDS = 10;
+/** Share of the page scrolled, 0..1. */
+export const ENGAGED_MIN_SCROLL = 0.25;

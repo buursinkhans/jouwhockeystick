@@ -1345,3 +1345,11 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 ## 2026-12-25: merkpagina zonder schoenen verwijst door
 
 Een schoenmerk verliest zijn pagina als de feed het laatste model schrapt (Cruyff bij de sync van 2026-12-23), waarna het oude adres een 404 gaf. Zo'n adres verwijst nu tijdelijk (307) door naar `/hockeyschoenen`. De lijst komt uit de prijshistorie (hoogstens 8 weken terug, `src/catalog/shoes/formerBrands.ts`); komt het merk terug, dan komt de pagina terug.
+
+## 2026-12-26 — Botverkeer: zelfde bezoekersfilter in PostHog en KPI betrokken sessies
+
+**Aanleiding.** Van de 2.527 sessies van 1 tot en met 25 december kwamen er 2.311 van een geautomatiseerde golf (browsertaal `zh-CN`, een pagina per sessie). De rapporten filterden die al weg (`visitorFilter.ts`), de schermen in PostHog niet. Het ingebouwde botfilter van PostHog werkt niet bij cookieloos meten.
+
+**Besluit eigenaar.** De tijdzoneregel staat sinds 26 december in het testaccountfilter van het PostHog-project (instelling, geen events gewijzigd of verwijderd; terug te draaien door de regel te verwijderen). Gecontroleerd: 105 sessies met het filter aan, 2.527 uit. Nieuwe KPI GRO-02 "Betrokken sessies" (detail, niet gevalideerd). Geen wijziging aan tracking, privacytekst of robots.txt.
+
+**Controlegetal (PostHog, 1 t/m 25 december, Amsterdamse dagen):** 102 sessies, 54 betrokken, 30 organisch, 14 organisch betrokken.
