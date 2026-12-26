@@ -115,6 +115,12 @@ De groepen staan in `src/analytics-report/visitorFilter.ts`. Het oude filter kee
 - De tracking op de site is niet veranderd.
 - Controleer de kenmerken elk kwartaal.
 
+## Betrokken sessies en het filter in PostHog zelf (2026-12-26)
+
+- **Filter in PostHog:** onder "Filter out internal and test users" staat naast de host en de testgroep een derde regel: `$timezone` komt overeen met `^(Europe/|Arctic/Longyearbyen|Asia/(Famagusta|Nicosia)|Atlantic/(Azores|Canary|Faroe|Madeira|Reykjavik))`. Met de schakelaar "Filter test accounts" aan toont Web analytics ongeveer wat de rapporten tellen; uit toont alles. Het is de tijdzoneregel van `visitorFilter.ts`, niet de regels voor schermformaat en AI-assistenten. Wijzigt `EXTRA_EUROPEAN_ZONES`, pas dan ook deze instelling aan.
+- **GRO-02 Betrokken sessies:** een relevante sessie met minstens 2 paginaweergaven, een bewuste actie (`ENGAGEMENT_ACTION_EVENTS` in `src/kpi/definitions.ts`) of minstens 10 seconden met 25% gescrold. Autocapture en automatische weergave-events tellen niet. Per eerste pagina ook de organische en de organisch betrokken sessies, in de Marketingstudio onder KPI, Traffic. Nog niet gevalideerd: de cijfers staan tot dan alleen in de technische validatie.
+- **Waarom het ingebouwde botfilter niets doet:** in cookieloze modus zijn user agent en IP weg voordat PostHog ze kan beoordelen.
+
 ## Klant-, SEO- en managementinzicht (opdracht 04, 2026-12-06)
 
 Definities en queries voor het Intelligence Center staan in `src/kpi/registry.ts` (KPI-register), `src/kpi/definitions.ts` en `src/kpi/intelligence.ts` (kanalen, zeven funnels, elf analyses) en zijn uitgeschreven in `docs/audits/posthog-2027-phase04-handover.md`. Kort:

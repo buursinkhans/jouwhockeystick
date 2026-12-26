@@ -27,6 +27,36 @@ window.JhsRegistry = {
     "opmerking": "Controlegetal 2026-12-07: 107 relevante sessies (22 nov t/m 5 dec), onafhankelijke telling gelijk aan de dagquery. Het verkeersfilter zelf (groep visitor) is een rapportagefilter en geen bewijs van menselijke bezoekers."
    }
   },
+  "GRO-02": {
+   "id": "GRO-02",
+   "name": "Betrokken sessies",
+   "area": "groei",
+   "source": "posthog",
+   "numerator": "Relevante sessies met minstens 2 paginaweergaven, een bewuste actie (klik, filter, wijzer, zoeken, winkelknop) of minstens 10 seconden met 25% gescrold",
+   "denominator": "Relevante sessies (GRO-01)",
+   "calculation": "Aantal per dag; per eerste pagina ook organisch en organisch betrokken",
+   "trafficFilter": "Live site, groep visitor (rapportagefilter, geen bewijs van menselijke bezoekers); dezelfde filter voor teller en noemer",
+   "period": "Per periode van twee weken, een maand of een kwartaal, tegen de vorige periode",
+   "since": "2026-10-06",
+   "definitionVersion": "v1",
+   "updates": "dagelijks",
+   "limits": "Autocapture en automatische weergave-events tellen niet. Duur en scroll komen met het verlaten van de pagina; ontbreekt dat, dan telt alleen de rest. Een korte sessie is geen bewijs van een bot.",
+   "tier": "detail",
+   "availability": "beschikbaar",
+   "events": [
+    "$pageview",
+    "retailer_click",
+    "product_card_click",
+    "catalog_filter",
+    "quiz_start"
+   ],
+   "validatie": {
+    "state": "niet_gevalideerd",
+    "sinds": null,
+    "opmerking": "Nieuw (2026-12-26): nog niet door de eigenaar naast een controlegetal gelegd.",
+    "voorVersie": null
+   }
+  },
   "SEO-01": {
    "id": "SEO-01",
    "name": "Organische sessies (zoekmachines)",

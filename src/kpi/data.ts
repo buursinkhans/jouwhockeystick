@@ -18,7 +18,15 @@ import { LIVE_HOSTS, LIVE_VISITORS } from '../analytics-report/hogql';
 import { VISITOR_SEGMENT } from '../analytics-report/visitorFilter';
 import { placementComponentSql } from '../analytics-report/placements';
 import { channelSql, SOURCE as FIRST_SOURCE } from './intelligence';
-import { COMPARISON_ACTION_EVENTS, COMPARISON_DEFINITION_FROM, LEGACY_COMPARE_EVENTS } from './definitions';
+import {
+  COMPARISON_ACTION_EVENTS,
+  COMPARISON_DEFINITION_FROM,
+  ENGAGED_MIN_PAGEVIEWS,
+  ENGAGED_MIN_SCROLL,
+  ENGAGED_MIN_SECONDS,
+  ENGAGEMENT_ACTION_EVENTS,
+  LEGACY_COMPARE_EVENTS,
+} from './definitions';
 
 const TZ = 'Europe/Amsterdam';
 
@@ -94,6 +102,17 @@ export type KpiOrganicDay = z.infer<typeof KpiOrganicDay>;
 export const KpiSearchDay = z.union([z.tuple([z.string(), n, n, z.number().nonnegative()]), z.tuple([z.string(), n, n])]);
 export type KpiSearchDay = z.infer<typeof KpiSearchDay>;
 
+/** Date, engaged sessions, engaged sessions that came from a search engine. KPI GRO-02. */
+export const KpiEngagedDay = z.tuple([z.string(), n, n]);
+export type KpiEngagedDay = z.infer<typeof KpiEngagedDay>;
+
+/** Per first page of the session, over the breakdown period. `organisch` counts the organic landings. */
+export const KpiLanding = z.object({ key: z.string(), sessies: n, betrokken: n, organisch: n, organischBetrokken: n });
+export type KpiLanding = z.infer<typeof KpiLanding>;
+
+export const KpiEngaged = z.object({ dagen: z.array(KpiEngagedDay), periode: Period, paginas: z.array(KpiLanding) });
+export type KpiEngaged = z.infer<typeof KpiEngaged>;
+
 const part = <T extends z.ZodType>(value: T) =>
   z.discriminatedUnion('ok', [z.object({ ok: z.literal(true), value }), z.object({ ok: z.literal(false), reden: z.string() })]);
 
@@ -108,6 +127,8 @@ export const Kpi = z.object({
    * takes the established series down, and older files simply have no such part: missing, not zero.
    */
   organisch: part(z.object({ dagen: z.array(KpiOrganicDay) })).optional(),
+  /** Engaged sessions (GRO-02) with the organic landings per page. Optional and apart, like `organisch`. */
+  betrokken: part(KpiEngaged).optional(),
 });
 export type Kpi = z.infer<typeof Kpi>;
 
@@ -289,4 +310,57 @@ GROUP BY d ORDER BY d LIMIT ${KPI_MAX_DAYS + 10}`;
 export function parseOrganic(rows: unknown[][], dates: readonly string[]): KpiOrganicDay[] {
   const counts = new Map(rows.map((r) => [String(r[0]), int(r[1])]));
   return dates.map((date): KpiOrganicDay => [date, counts.get(date) ?? 0]);
+}
+
+/**
+ * One row per session of the visitor group with at least one page view: the day, the first page, whether it came
+ * from a search engine (same channels as organicQuery) and whether it is engaged (src/kpi/definitions.ts).
+ * The duration and scroll depth of a page arrive with the next page view or the page leave.
+ */
+function engagedSessions(start: string, end: string): string {
+  return `SELECT ${SID} AS sid, ${day('min(timestamp)')} AS d,
+    argMinIf(toString(properties.$pathname), timestamp, event = '$pageview') AS page,
+    ${channelSql(`argMinIf(${FIRST_SOURCE}, timestamp, event = '$pageview')`)} IN ('google', 'bing', 'other_search') AS organic,
+    countIf(event = '$pageview') AS pv,
+    countIf(event IN (${list(ENGAGEMENT_ACTION_EVENTS)})) AS actions,
+    max(coalesce(toFloat(properties.$prev_pageview_duration), 0)) AS seconds,
+    max(coalesce(toFloat(properties.$prev_pageview_max_scroll_percentage), 0)) AS scroll,
+    pv >= ${ENGAGED_MIN_PAGEVIEWS} OR actions > 0 OR (seconds >= ${ENGAGED_MIN_SECONDS} AND scroll >= ${ENGAGED_MIN_SCROLL}) AS engaged
+  FROM events
+  WHERE ${between(start, end)} AND ${LIVE_VISITORS} AND event IN (${list(['$pageview', '$pageleave', ...ENGAGEMENT_ACTION_EVENTS])}) AND ${SID} != ''
+  GROUP BY sid HAVING pv > 0`;
+}
+
+/** One row per day: date, engaged sessions, engaged organic sessions. */
+export function engagedDaysQuery(start: string, end: string): string {
+  return `SELECT toString(d), countIf(engaged), countIf(engaged AND organic)
+FROM (
+  ${engagedSessions(start, end)}
+)
+GROUP BY d ORDER BY d LIMIT ${KPI_MAX_DAYS + 10}`;
+}
+
+/** Per first page: sessions, engaged, organic and engaged organic. */
+export function engagedPagesQuery(start: string, end: string): string {
+  return `SELECT page, count(), countIf(engaged), countIf(organic), countIf(engaged AND organic)
+FROM (
+  ${engagedSessions(start, end)}
+)
+GROUP BY page ORDER BY count() DESC, page LIMIT ${LANDING_PAGES}`;
+}
+
+export const LANDING_PAGES = 25;
+
+export function parseEngaged(
+  days: unknown[][],
+  pages: unknown[][],
+  dates: readonly string[],
+  periode: { start: string; end: string },
+): KpiEngaged {
+  const counts = new Map(days.map((r) => [String(r[0]), r]));
+  return {
+    dagen: dates.map((date): KpiEngagedDay => [date, int(counts.get(date)?.[1]), int(counts.get(date)?.[2])]),
+    periode,
+    paginas: pages.map((r) => ({ key: String(r[0] ?? '') || 'onbekend', sessies: int(r[1]), betrokken: int(r[2]), organisch: int(r[3]), organischBetrokken: int(r[4]) })),
+  };
 }

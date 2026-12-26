@@ -22,6 +22,9 @@ import {
   clicksQuery,
   daysQuery,
   organicQuery,
+  engagedDaysQuery,
+  engagedPagesQuery,
+  parseEngaged,
   parseOrganic,
   excludedQuery,
   KPI_MAX_DAYS,
@@ -403,6 +406,22 @@ async function kpiOrganic(tot: string): Promise<NonNullable<Kpi['organisch']>> {
   }
 }
 
+/** Engaged sessions (GRO-02) and the organic landings per page, in their own try/catch like SEO-01. */
+async function kpiEngaged(tot: string): Promise<NonNullable<Kpi['betrokken']>> {
+  try {
+    const config = readPosthogConfig();
+    const oldest = shift(tot, -(KPI_MAX_DAYS - 1));
+    const first = oldest > KPI_START ? oldest : KPI_START;
+    const recent = shift(tot, -(BREAKDOWN_DAYS - 1));
+    const periode = { start: recent > KPI_START ? recent : KPI_START, end: tot };
+    const days = await hogql(config, engagedDaysQuery(first, tot), 'dagcijfers-betrokken');
+    const pages = await hogql(config, engagedPagesQuery(periode.start, periode.end), 'dagcijfers-betrokken-paginas');
+    return { ok: true, value: parseEngaged(days, pages, dateRange(first, tot), periode) };
+  } catch (e) {
+    return { ok: false, reden: `PostHog (betrokken): ${safeError(e)}` };
+  }
+}
+
 /** Search Console per day from the start of the site, up to the last day it reported. */
 async function kpiGoogle(today: string): Promise<Kpi['google']> {
   try {
@@ -452,6 +471,7 @@ async function main() {
     sessies: await kpiSessions(shift(today, -1)),
     google: await kpiGoogle(today),
     organisch: await kpiOrganic(shift(today, -1)),
+    betrokken: await kpiEngaged(shift(today, -1)),
   };
   const passphrase = process.env.VERKOOP_SLEUTEL;
   if (!passphrase) {
@@ -473,7 +493,7 @@ async function main() {
     const p = out[k];
     if (p && !p.ok) process.stderr.write(`${p.reden}\n`);
   }
-  const kpiFailed = [out.kpi.sessies, out.kpi.google, out.kpi.organisch].flatMap((p) => (p ? [p] : [])).flatMap((p) => (p.ok ? [] : [p.reden]));
+  const kpiFailed = [out.kpi.sessies, out.kpi.google, out.kpi.organisch, out.kpi.betrokken].flatMap((p) => (p ? [p] : [])).flatMap((p) => (p.ok ? [] : [p.reden]));
   for (const reden of kpiFailed) process.stderr.write(`${reden}\n`);
   // Exit code 2: written, but one or more sources failed (the workflow still saves the file).
   if (failed.length || kpiFailed.length) process.exitCode = 2;

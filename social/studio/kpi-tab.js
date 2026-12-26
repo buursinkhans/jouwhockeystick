@@ -393,6 +393,20 @@
   }
 
   /* Growth chances per landing page: Google figures and, once Q01 may be shown, the organic figures, joined on path only. */
+  /* Engaged sessions and organic landings per first page (GRO-02). Shown as figures only once validated. */
+  function engagedTable(v) {
+    const rows = v.paginas.map((r) => '<tr><td class="q">' + esc(r.key) + '</td>' + [r.sessies, r.betrokken, r.organisch, r.organischBetrokken].map((x) => '<td class="n">' + nf.format(x) + '</td>').join('') + '</tr>').join('');
+    return '<span class="sub">Eerste pagina van de sessie, ' + esc(day(v.periode.start)) + ' t/m ' + esc(day(v.periode.end)) + '. Na het bezoekersfilter.</span><table class="td-table"><thead><tr><th>Pagina</th><th class="n">Sessies</th><th class="n">Betrokken</th><th class="n">Organisch</th><th class="n">Organisch betrokken</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+  function engagedCard(c) {
+    const box = (inner) => '<div class="td-card kp-wide"><h3>Betrokken sessies en organische landingen</h3>' + inner + '</div>';
+    const part = c && c.kpi && c.kpi.betrokken;
+    if (!part) return box('<span class="sub">Nog niet opgehaald: dit deel staat nog niet in de dagcijfers.</span>');
+    if (!part.ok) return box('<span class="sub">Update mislukt: ' + esc(part.reden) + '</span>');
+    if (!O.gate('GRO-02').toont) return box('<span class="sub">Nieuwe meting, nog niet gecontroleerd. De cijfers staan in de technische validatie onderaan het Overzicht.</span>');
+    return box(engagedTable(part.value));
+  }
+
   function pagesCard(c) {
     const part = c && c.inzicht;
     const head = '<h3>Groeikansen per landingspagina</h3><span class="sub">Google-klikken zijn geen sessies in PostHog. Samengevoegd op pagina en periode, nooit op personen. Een AI-referral bewijst geen vermelding in een AI-antwoord; AI-agentverkeer is geen reguliere commerciële sessie.</span>';
@@ -459,6 +473,11 @@
       const prev = raw && raw.waarde !== null && w.prev ? K.valueRaw(m, key, w.prev.start, w.prev.end) : null;
       return '<tr><td class="q">' + esc(d.naam) + '<span class="sub">' + esc(d.registerId || (R.gateAlias && R.gateAlias[key]) || '') + '</span></td><td>' + esc(K.gateOf(key) === 'uitgevoerd' ? 'uitgevoerd, niet gecontroleerd' : 'niet gevalideerd') + '</td><td class="n">' + (raw && raw.waarde !== null ? esc(show(key, raw.waarde)) : '–') + '</td><td class="n">' + (raw && raw.teller !== null && raw.noemer !== null ? esc(nf.format(raw.teller) + ' van ' + nf.format(raw.noemer)) : '') + '</td><td class="n">' + (prev && prev.waarde !== null ? esc(show(key, prev.waarde)) : '–') + '</td><td>' + esc(w ? range({ start: w.start, end: raw && raw.tot ? raw.tot : w.end }) : '–') + '</td><td>' + esc(raw && raw.waarde === null ? raw.reden : '') + '</td></tr>';
     }).join('');
+    const eng = c && c.kpi && c.kpi.betrokken;
+    if (eng && eng.ok && !O.gate('GRO-02').toont) {
+      const total = eng.value.dagen.filter((d) => d[0] >= eng.value.periode.start).reduce((t, d) => [t[0] + d[1], t[1] + d[2]], [0, 0]);
+      tables += '<details><summary>GRO-02 Betrokken sessies · niet gevalideerd</summary><span class="sub">Betrokken in deze periode: ' + nf.format(total[0]) + ', waarvan organisch ' + nf.format(total[1]) + '.</span>' + engagedTable(eng.value) + '</details>';
+    }
     let affiliate = '';
     if (v && !O.gate('AFF-01').toont) {
       const p = O.affiliatePeriods(v, periodKind);
@@ -500,7 +519,7 @@
       h += definitions(K.PRIMARY);
     } else {
       h += kpiTable(m, p, ROWS[tab], TABS[tab]);
-      if (tab === 'traffic') h += termsCard(f.c) + pagesCard(f.c);
+      if (tab === 'traffic') h += (O ? engagedCard(f.c) : '') + termsCard(f.c) + pagesCard(f.c);
       h += panels(f.c, tab);
       if (tab === 'traffic') {
         h += '<div class="td-grid">' + groupCard('Herkomst', span, b && b.bronnen) + groupCard('Apparaat', span, b && b.apparaten) + groupCard('Eerste pagina', span, b && b.paginagroepen) + '</div>';
