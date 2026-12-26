@@ -1354,6 +1354,10 @@ Een schoenmerk verliest zijn pagina als de feed het laatste model schrapt (Cruyf
 
 **Controlegetal (PostHog, 1 t/m 25 december, Amsterdamse dagen):** 102 sessies, 54 betrokken, 30 organisch, 14 organisch betrokken.
 
+## 2026-12-26 — GRO-02 Betrokken sessies gevalideerd
+
+**Besluit eigenaar.** Het controlegetal voor 1 t/m 25 december (54 betrokken sessies van 102, waarvan 14 organisch) is akkoord. De dagquery uit `src/kpi/data.ts`, in PostHog uitgevoerd, gaf dezelfde uitkomst. GRO-02 (definitie v1) staat op gevalideerd en mag als cijfer in de Marketingstudio.
+
 ## 2026-12-26 — Bing: nooit gemelde pagina's alsnog melden, en belangrijke pagina's controleren
 
 **Aanleiding.** Een groot deel van de sitemap staat niet in de index van Bing, /sticks was op 14 december geblokkeerd volgens Bing, en tot 6 december gingen IndexNow-meldingen verloren.

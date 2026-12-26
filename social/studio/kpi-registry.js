@@ -51,10 +51,10 @@ window.JhsRegistry = {
     "quiz_start"
    ],
    "validatie": {
-    "state": "niet_gevalideerd",
-    "sinds": null,
-    "opmerking": "Nieuw (2026-12-26): nog niet door de eigenaar naast een controlegetal gelegd.",
-    "voorVersie": null
+    "state": "gevalideerd",
+    "sinds": "2026-12-26",
+    "voorVersie": "v1",
+    "opmerking": "Controlegetal 2026-12-26 (1 t/m 25 december, groep visitor): 54 betrokken sessies van 102, waarvan 14 organisch; gelijk aan de dagquery."
    }
   },
   "SEO-01": {

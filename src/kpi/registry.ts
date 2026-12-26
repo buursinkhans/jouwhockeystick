@@ -115,7 +115,8 @@ export const KPI_VALIDATION: Record<string, Validation> = {
   'CON-01': { state: 'gevalideerd', sinds: '2026-12-07', voorVersie: 'v2 (filter van 2026-12-06)', opmerking: 'Controlegetal 2026-12-07 (22 nov t/m 5 dec): 16 van de 107 relevante sessies hebben een winkelklik (15,0%), de 25 winkelklikken in die periode zijn gelijk aan de controle van WIN-02.' },
   // The studio showed Google CTR in KPI Performance (decision log 2026-11-27) with the same formula; the combined register line SEO-07 was never given a state, so it fell to not validated. CTR is split from the position and carried over like SEO-02 and SEO-06. To be confirmed by the owner (acceptance test 2026-12-07).
   'SEO-07': bestaand('v1', 'Klikken gedeeld door vertoningen uit Search Console, in gebruik sinds KPI Performance; formule ongewijzigd. Alleen de CTR; de positie is een eigen KPI (SEO-08).'),
-  'GRO-02': nog('Nieuw (2026-12-26): nog niet door de eigenaar naast een controlegetal gelegd.'),
+  // Gecontroleerd op 2026-12-26 (eigenaar akkoord): 1 t/m 25 december, Amsterdamse dagen. De dagquery uit src/kpi/data.ts, in PostHog uitgevoerd, gaf dezelfde uitkomst als het controlegetal.
+  'GRO-02': { state: 'gevalideerd', sinds: '2026-12-26', voorVersie: 'v1', opmerking: 'Controlegetal 2026-12-26 (1 t/m 25 december, groep visitor): 54 betrokken sessies van 102, waarvan 14 organisch; gelijk aan de dagquery.' },
   'SEO-09': nog('Nieuw: de zoektermanalyse draait wekelijks; de herkenning van relevante termen is nog niet inhoudelijk gecontroleerd door de eigenaar.'),
   'SEO-10': nog('Nieuw: zie SEO-09.'),
   'SEO-11': nog('Nieuw: zie SEO-09.'),

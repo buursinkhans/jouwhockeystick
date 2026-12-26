@@ -31,7 +31,7 @@ describe('engaged sessions (GRO-02)', () => {
     expect(Kpi.shape.betrokken.safeParse(undefined).success).toBe(true);
   });
 
-  it('shows no management figure until a person has checked it', () => {
-    expect(effectiveValidation('GRO-02')?.state).toBe('niet_gevalideerd');
+  it('is validated for the current definition version', () => {
+    expect(effectiveValidation('GRO-02')?.state).toBe('gevalideerd');
   });
 });
