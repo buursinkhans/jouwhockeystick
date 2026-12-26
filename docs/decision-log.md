@@ -1383,3 +1383,5 @@ Een schoenmerk verliest zijn pagina als de feed het laatste model schrapt (Cruyf
 - De drie lijsten bevatten in de HTML alleen de met de hand nagekeken sticks en de gekozen sticks. De browser voegt de feedsticks toe uit `/data/vergelijk-sticks.json` (statisch, `noindex`). Zonder JavaScript, of als laden mislukt, vraagt de link "Toon alle sticks in de lijsten" (`?alle=1`) de volledige lijsten van de server.
 - Interne links naar `/vergelijk?…` op stickpagina's, in het stickadvies en op `/vergelijk` krijgen `rel="nofollow"`. De adressen zelf en hun canonical (`/vergelijk`) blijven gelijk.
 - **Bewust niet:** geen `Disallow` in robots.txt. Een geblokkeerd adres kan niet meer worden gelezen, ook niet de canonical, en we kunnen niet aantonen dat er niets verloren gaat. Opnieuw bekijken als bots de parameteradressen na een paar weken nog veel opvragen.
+
+**Resultaatcheck.** Twee weken na livegang in het Netlify-logboek: het aantal verzoeken van Bingbot en Googlebot op `/vergelijk?` (nulmeting ongeveer 18 per dag) en de responstijd van `/vergelijk`. Verwacht: beide lager.

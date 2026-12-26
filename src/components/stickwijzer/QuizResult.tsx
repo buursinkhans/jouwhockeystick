@@ -216,6 +216,7 @@ export function QuizResult({
               <span className="font-semibold text-inkt">Twijfel je tussen de twee?</span>{' '}
               <Link
                 href={compare.href}
+                rel="nofollow"
                 onClick={() => trackEvent({ name: 'advice_compare_click', pair: compare.pair })}
                 className="font-semibold text-veld hover:underline"
               >
