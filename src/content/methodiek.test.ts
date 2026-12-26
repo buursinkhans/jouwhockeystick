@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { ROUTE_WEIGHTS } from '../advice-engine/scoring';
 import { ADVICE_VERSION, RULE_SET_VERSION } from '../advice-engine/ruleSetVersion';
@@ -7,6 +7,9 @@ import { getArticlesIncludingScheduled } from './index';
 import { stickwijzerFaq } from './landingFaqs';
 import { METHODE } from './methode';
 import { METHODIEK, methodeVersionLine } from './methodiek';
+
+// These tests cover the site with affiliate links on, so turning them back on stays safe; the live state (off) is tested in src/lib/affiliateSwitch.test.ts.
+vi.mock('@/lib/affiliateSwitch', () => ({ AFFILIATE_LINKS_ENABLED: true }));
 
 // De Jouwhockeystick-methode (decision log 2026-11-11): the name, the sentence
 // and every place that repeats it. These tests keep the text honest and keep

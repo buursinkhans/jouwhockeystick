@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { DECATHLON_ODYSSEY, DECATHLON_SHIPPING, RETAILERS, decathlonTrackingUrl, isDecathlonProductPage, shippingCostEur } from '@/lib/retailers';
 import {
   decathlonImportModel,
@@ -16,6 +16,9 @@ import {
 } from './decathlonFeed';
 import { carbonFromText } from './plutosportImport';
 import type { StickMatch } from './plutosportFeed';
+
+// These tests cover the site with affiliate links on, so turning them back on stays safe; the live state (off) is tested in src/lib/affiliateSwitch.test.ts.
+vi.mock('@/lib/affiliateSwitch', () => ({ AFFILIATE_LINKS_ENABLED: true }));
 
 // DEMO — GEEN WERKELIJKE DATA: synthetic rows in the shape of the feed read on 2026-11-26.
 const SPORT = '?utm_source=Odyssey_Partnerships&amp;utm_medium=affiliate&amp;utm_campaign=2715';

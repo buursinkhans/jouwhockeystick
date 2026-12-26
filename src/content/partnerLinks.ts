@@ -1,12 +1,30 @@
+import { AFFILIATE_LINKS_ENABLED } from '@/lib/affiliateSwitch';
+
+/**
+ * A text about the fee: the first while affiliate links are on, the second while they are off
+ * (affiliateSwitch.ts). Every sentence on the site that says whether we earn something goes through here.
+ */
+export function partnerText(on: string, off: string): string {
+  return AFFILIATE_LINKS_ENABLED ? on : off;
+}
+
 /**
  * Partner-link disclosure, in two sizes: a short label at every shop button
  * and one sentence per advice result and product page. The full
  * explanation lives on /methodiek#partnerlinks.
  */
-export const PARTNER_LINK_LABEL = 'Partnerlink';
+export const PARTNER_LINK_LABEL = partnerText('Partnerlink', 'Link zonder vergoeding');
 
-export const PARTNER_LINK_NOTE =
-  'Links naar bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports zijn partnerlinks: we kunnen een vergoeding krijgen als je via zo’n link koopt.';
+export const PARTNER_LINK_NOTE = partnerText(
+  'Links naar bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports zijn partnerlinks: we kunnen een vergoeding krijgen als je via zo’n link koopt.',
+  'Links naar bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports zijn gewone links: we krijgen geen vergoeding als je via zo’n link koopt.',
+);
+
+/** The fixed sentence in social captions; marketing/sites/jouwhockeystick.json and docs/instagram.md hold the same one (partnerMention.test.ts). */
+export const SOCIAL_SHOP_LINK_NOTE = partnerText(
+  "Op de site staan partnerlinks naar bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports. Koop je via zo'n link, dan krijgen wij een kleine vergoeding. Die speelt geen rol in ons advies.",
+  'Op de site staan links naar bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports. Wij krijgen geen vergoeding als je daar iets koopt.',
+);
 
 export const PARTNER_LINK_URL = '/methodiek#partnerlinks';
 

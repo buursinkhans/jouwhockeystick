@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import type { AdviceRoute, Goal } from '@/advice-engine/answers';
 import { feelFromCarbon } from '@/advice-engine/carbon';
 import { adviceLevel } from '@/advice-engine/adviceLevel';
@@ -60,7 +61,7 @@ export const TRANSPARENCY_NOTE =
 export function adviceSteps(candidates: number, shown: number): string[] {
   return [
     `Eerst vallen de sticks af die niet bij de maat, het niveau of het budget passen. Er ${candidates === 1 ? 'bleef er 1' : `bleven er ${candidates}`} over.`,
-    'Die wegen we op ervaring, doelen, bow-profiel en gevoel. Vergoeding, marge en winkel tellen daarbij niet mee.',
+    'Die wegen we op ervaring, doelen, bow-profiel en gevoel. ' + partnerText('Vergoeding, marge en winkel tellen daarbij niet mee.', 'Marge en winkel tellen daarbij niet mee.'),
     `${shown === 1 ? 'De stick' : `De ${shown} sticks`} met de beste aansluiting zie je hierboven, met de redenen, de afweging en wat we niet weten.`,
   ];
 }
@@ -321,7 +322,7 @@ const LEVEL_NAMES: Record<ExperienceBand, string> = {
  * read date (WhereToBuy).
  */
 export const ADVICE_TRUST_POINTS = [
-  'Vergoedingen van winkels tellen niet mee',
+  partnerText('Vergoedingen van winkels tellen niet mee', 'Geen vergoeding van winkels'),
   'Bron bij elke reden',
   'Winkelprijzen met de datum waarop we ze lazen',
 ] as const;

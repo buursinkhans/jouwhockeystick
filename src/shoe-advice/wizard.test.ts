@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import SharedShoeAdvicePage, { metadata as sharedMetadata } from '@/app/hockeyschoenen/wijzer/advies/page';
 import { metadata as wizardMetadata } from '@/app/hockeyschoenen/wijzer/page';
 import sitemap from '@/app/sitemap';
@@ -17,6 +17,9 @@ import { getShoeAdvice } from './engine';
 import { PAIN_NOTICE } from './fitNotes';
 import { SHOE_SHARE_PATH, toServerAnswers } from './share';
 import { fieldAnswers } from './testFixtures';
+
+// These tests cover the site with affiliate links on, so turning them back on stays safe; the live state (off) is tested in src/lib/affiliateSwitch.test.ts.
+vi.mock('@/lib/affiliateSwitch', () => ({ AFFILIATE_LINKS_ENABLED: true }));
 
 /** The schoenwijzer around the rules: questions, privacy of question 7, sharing and the outcome (decision log 2026-11-01). */
 const FORBIDDEN = /beste (hockey)?schoen|voorkomt (enkel)?blessures|gegarandeerd|perfecte pasvorm|\d+\s?% match|gripscore|diagnose:|geneest|corrigeert/i;
@@ -145,7 +148,7 @@ describe('privacy statement 1.5 (decision log 2026-11-01)', () => {
 
   it('describes the schoenwijzer as built: not stored, question 7 only in the browser, no answers in the statistics', () => {
     // 1.6 since 2026-11-03 (HockeyCity); the 1.5 statements stay.
-    expect(['1.5', '1.6', '1.7', '1.8', '1.9', '1.10', '1.11']).toContain(PRIVACY.version);
+    expect(['1.5', '1.6', '1.7', '1.8', '1.9', '1.10', '1.11', '1.12']).toContain(PRIVACY.version);
     expect(PRIVACY.updatedAt >= '2026-11-01').toBe(true);
     expect(text).toMatch(/We slaan ze daar niet op en koppelen ze niet aan jou/);
     expect(text).toMatch(/blijft in je browser\. Het gaat niet naar onze server, niet in de statistieken en niet in een deellink/);

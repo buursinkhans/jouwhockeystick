@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AFFILIATE_LINKS_ENABLED } from './affiliateSwitch';
 
 export const SITE_URL = 'https://jouwhockeystick.nl';
 export const SITE_NAME = 'jouwhockeystick.nl';
@@ -9,7 +10,10 @@ export const BRAND_PAYOFF = 'Eerlijk stickadvies op maat';
 export const DEFAULT_TITLE =
   'jouwhockeystick.nl — vind de hockeystick die bij je past';
 export const DEFAULT_DESCRIPTION =
-  'Advies voor een hockeystick die past bij lengte, ervaring, speelwensen en budget. Winkelvergoedingen tellen niet mee. Per stick zie je redenen en bronnen.';
+  // Not partnerText: next.config.ts loads this file, where the "@/" alias of that module does not resolve.
+  `Advies voor een hockeystick die past bij lengte, ervaring, speelwensen en budget. ${
+    AFFILIATE_LINKS_ENABLED ? 'Winkelvergoedingen tellen niet mee.' : 'Geen vergoeding van winkels.'
+  } Per stick zie je redenen en bronnen.`;
 
 /** Search results cut titles and descriptions off around these lengths. */
 const MAX_TITLE_LENGTH = 60;

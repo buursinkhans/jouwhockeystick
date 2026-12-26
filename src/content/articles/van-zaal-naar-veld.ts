@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import type { Article } from '../types';
 
 export const vanZaalNaarVeld: Article = {
@@ -76,7 +77,7 @@ export const vanZaalNaarVeld: Article = {
             'Nieuwe schoenen: de [schoenwijzer](/hockeyschoenen/wijzer) kiest op veld of zaal en de ondergrond waar je speelt. Je krijgt maximaal drie modellen, en past er geen enkel model, dan zeggen we dat eerlijk.',
           ],
         },
-        'Op de pagina van elke stick en elke schoen zie je bij welke partnerwinkels het product te koop is. De knoppen naar die winkels zijn partnerlinks: wij verkopen zelf niets, de winkel is de verkoper. Daar leggen we in [waar koop je een hockeystick?](/kennis/waar-koop-je-een-hockeystick) uit hoe de winkels verschillen.',
+        'Op de pagina van elke stick en elke schoen zie je bij welke partnerwinkels het product te koop is. ' + partnerText('De knoppen naar die winkels zijn partnerlinks: wij verkopen zelf niets, de winkel is de verkoper.', 'Wij verkopen zelf niets: de winkel is de verkoper, en we krijgen geen vergoeding als je via een knop koopt.') + ' Daar leggen we in [waar koop je een hockeystick?](/kennis/waar-koop-je-een-hockeystick) uit hoe de winkels verschillen.',
       ],
     },
     {

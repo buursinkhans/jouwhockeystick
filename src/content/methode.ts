@@ -1,3 +1,5 @@
+import { partnerText } from '@/content/partnerLinks';
+
 /**
  * De Jouwhockeystick-methode: the name and the one-sentence description of
  * how this site picks a stick (decision log 2026-11-11). Every page that
@@ -23,14 +25,14 @@ export const METHODE = {
     'Volgens de Jouwhockeystick-methode kies je een hockeystick in de volgorde speler, stick, maat: eerst niveau, speelwensen en budget, dan bow-profiel en stickgevoel, en als laatste de lengte.',
   /** Shorter and longer versions of the same description. */
   s25: 'De Jouwhockeystick-methode kiest een hockeystick in de volgorde speler, stick, maat: eerst niveau, speelwensen en budget, dan bow-profiel en stickgevoel, en als laatste de lengte.',
-  m50: 'De Jouwhockeystick-methode is de volgorde waarin jouwhockeystick.nl een hockeystick adviseert. Eerst de speler: niveau, speelwensen en budget. Dan de stick: bow-profiel en stickgevoel, waarvoor het carbonpercentage een indicatie is. Als laatste de maat: past de stick niet in de juiste lengte, dan adviseren we hem niet. Winkelvergoedingen tellen niet mee.',
-  l100: 'De Jouwhockeystick-methode is de volgorde waarin jouwhockeystick.nl een hockeystick adviseert: eerst de speler, dan de stick, als laatste de maat. Bij de speler tellen niveau, speelwensen en budget; bij jeugd tot en met 15 jaar telt ook de leeftijd. Bij de stick tellen bow-profiel en stickgevoel, waarvoor het carbonpercentage een indicatie is. Positie telt niet mee. Wat niet past, valt af, ook als de stick niet in de juiste lengte bestaat. Je krijgt maximaal drie sticks, met redenen en bron. Winkelvergoedingen tellen niet mee. Het is een redactionele werkwijze en niet wetenschappelijk getoetst; specificaties komen van merk of winkel.',
+  m50: 'De Jouwhockeystick-methode is de volgorde waarin jouwhockeystick.nl een hockeystick adviseert. Eerst de speler: niveau, speelwensen en budget. Dan de stick: bow-profiel en stickgevoel, waarvoor het carbonpercentage een indicatie is. Als laatste de maat: past de stick niet in de juiste lengte, dan adviseren we hem niet. ' + partnerText('Winkelvergoedingen tellen niet mee.', 'We krijgen geen vergoeding van winkels.'),
+  l100: 'De Jouwhockeystick-methode is de volgorde waarin jouwhockeystick.nl een hockeystick adviseert: eerst de speler, dan de stick, als laatste de maat. Bij de speler tellen niveau, speelwensen en budget; bij jeugd tot en met 15 jaar telt ook de leeftijd. Bij de stick tellen bow-profiel en stickgevoel, waarvoor het carbonpercentage een indicatie is. Positie telt niet mee. Wat niet past, valt af, ook als de stick niet in de juiste lengte bestaat. Je krijgt maximaal drie sticks, met redenen en bron. ' + partnerText('Winkelvergoedingen tellen niet mee.', 'We krijgen geen vergoeding van winkels.') + ' Het is een redactionele werkwijze en niet wetenschappelijk getoetst; specificaties komen van merk of winkel.',
 
   /** /methodiek: page title (H1 and metadata). */
   h1: 'De Jouwhockeystick-methode: hoe wij een hockeystick adviseren',
   metaTitle: 'De Jouwhockeystick-methode: speler, stick, maat',
   metaDescription:
-    'Zo adviseert jouwhockeystick.nl een hockeystick: eerst de speler, dan de stick, als laatste de maat. Met bronlabels, en winkelvergoedingen tellen niet mee.',
+    'Zo adviseert jouwhockeystick.nl een hockeystick: eerst de speler, dan de stick, als laatste de maat. Met bronlabels, en ' + partnerText('winkelvergoedingen tellen niet mee.', 'zonder vergoeding van winkels.'),
   howToName: 'De Jouwhockeystick-methode: speler, stick, maat',
   oneMinuteHeading: 'In 1 minuut',
 
@@ -38,7 +40,7 @@ export const METHODE = {
   home: {
     eyebrow: 'Onze methode',
     heading: 'Zo kiezen wij een stick: speler, stick, maat',
-    body: 'Dit is de Jouwhockeystick-methode. Eerst kijken we naar de speler: niveau, speelwensen en budget. Daarna naar de stick: bow-profiel en stickgevoel. Als laatste controleren we de maat. Wat niet past, valt af. Winkelvergoedingen tellen niet mee.',
+    body: 'Dit is de Jouwhockeystick-methode. Eerst kijken we naar de speler: niveau, speelwensen en budget. Daarna naar de stick: bow-profiel en stickgevoel. Als laatste controleren we de maat. Wat niet past, valt af. ' + partnerText('Winkelvergoedingen tellen niet mee.', 'We krijgen geen vergoeding van winkels.'),
     cta: 'Lees hoe de methode werkt',
   },
 
@@ -92,7 +94,7 @@ export const METHODE = {
     'Er zijn geen eigen metingen of praktijktests. Specificaties komen van het merk of de winkel.',
     'Een advies is geen garantie en geen diagnose. Een stick even vasthouden blijft de moeite waard.',
     'Positie telt niet mee: ze is nooit een reden voor een advies.',
-    'Winkelvergoedingen tellen niet mee in de score.',
+    partnerText('Winkelvergoedingen tellen niet mee in de score.', 'De winkel telt niet mee in de score.'),
   ],
 } as const;
 

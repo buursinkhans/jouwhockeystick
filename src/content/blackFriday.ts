@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import type { CampaignCard, CampaignEdition, PromoTiming, ShopPromo } from '@/lib/campaign';
 import type { RetailerId } from '@/lib/retailers';
 import { nlDate } from '../lib/dates';
@@ -182,7 +183,7 @@ export const BLACK_FRIDAY = {
   shops: {
     heading: 'Acties per winkel',
     intro: 'Per partnerwinkel staat hier wat de winkel zelf over zijn actie zegt en wanneer we dat hebben nagekeken. Kortingspercentages noemen we niet: dat doet de winkel op zijn eigen pagina, met de voorwaarden.',
-    order: 'Volgorde: eerst lopende acties, dan aangekondigde, dan winkels zonder of met nog niet nagekeken actie; daarbinnen op naam. De vergoeding van een winkel speelt geen rol.',
+    order: 'Volgorde: eerst lopende acties, dan aangekondigde, dan winkels zonder of met nog niet nagekeken actie; daarbinnen op naam. ' + partnerText('De vergoeding van een winkel speelt geen rol.', 'We krijgen van geen enkele winkel een vergoeding.'),
     afgelopen: `De acties van Black Friday ${year} zijn afgelopen. Volgend jaar staan de nieuwe acties hier.`,
     kindLabel: {
       'black-friday': 'Black Friday-actie',
@@ -196,7 +197,7 @@ export const BLACK_FRIDAY = {
     zaalHeading: 'Zaalhockeysticks om te vergelijken',
     shoesHeading: 'Hockeyschoenen met een actuele winkelprijs',
     intro: 'Deze sticks hebben bij minstens twee winkels een actuele prijs en zijn op voorraad. Per stick zie je de prijs inclusief verzendkosten, met de datum waarop we hem lazen. We tonen geen doorgestreepte prijzen: een betrouwbare eerdere prijs hebben we niet.',
-    selection: 'Selectie: per groep drie merken, de sticks met de meeste gegevens van het merk zelf eerst. Geen ranking, en de vergoeding van een winkel speelt geen rol.',
+    selection: 'Selectie: per groep drie merken, de sticks met de meeste gegevens van het merk zelf eerst. ' + partnerText('Geen ranking, en de vergoeding van een winkel speelt geen rol.', 'Geen ranking, en we krijgen van geen enkele winkel een vergoeding.'),
     shoesIntro: 'Hockeyschoenen met minstens één actuele winkelprijs, een per merk. De prijs staat er met de datum waarop we hem lazen.',
     empty: 'Er zijn nu geen sticks in deze groep met een actuele prijs bij meerdere winkels.',
     more: { sticks: 'Alle veldsticks', zaal: 'Alle zaalsticks', schoenen: 'Alle hockeyschoenen' },
@@ -288,7 +289,7 @@ export const BLACK_FRIDAY = {
     ],
   },
   transparency:
-    'jouwhockeystick.nl verkoopt zelf niets. We vergelijken sticks en schoenen bij zeven partnerwinkels en krijgen een vergoeding als je via onze link koopt. Die vergoeding speelt geen rol in de volgorde van de winkels, de selectie van de sticks of ons advies.',
+    'jouwhockeystick.nl verkoopt zelf niets. We vergelijken sticks en schoenen bij zeven partnerwinkels ' + partnerText('en krijgen een vergoeding als je via onze link koopt. Die vergoeding speelt geen rol in de volgorde van de winkels, de selectie van de sticks of ons advies.', 'en krijgen geen vergoeding als je via onze link koopt.'),
   campaignNote: `Black Friday is op ${nlDate(day)}: zie welke hockeywinkels een actie hebben.`,
   /** The band under the homepage hero (CampaignBand) and the links in the search block and the top bar. */
   homeBand: {

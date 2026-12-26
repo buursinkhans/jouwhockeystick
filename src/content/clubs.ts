@@ -1,3 +1,5 @@
+import { partnerText } from '@/content/partnerLinks';
+
 /**
  * Content for /clubs: a free page hockey clubs can share with parents of new
  * members. Referenced by the club-outreach agent (docs/club-outreach.md).
@@ -30,7 +32,7 @@ export const CLUBS_PAGE = {
     'Dit is een redactionele richtlijn, geen norm van de KNHB of een fabrikant. Op de grens tussen twee maten noemen we beide.',
   honestyHeading: 'Wie zijn wij',
   honesty: [
-    'jouwhockeystick.nl is een Nederlandse site die spelers en ouders helpt een passende stick te kiezen. We verkopen zelf niets. Bij de sticks linken we naar onze partnerwinkels bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports; koopt iemand via zo\'n link, dan krijgen we een vergoeding van die winkel. Die vergoeding speelt geen rol in het advies.',
+    'jouwhockeystick.nl is een Nederlandse site die spelers en ouders helpt een passende stick te kiezen. We verkopen zelf niets. Bij de sticks linken we naar onze partnerwinkels bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports; ' + partnerText('koopt iemand via zo\'n link, dan krijgen we een vergoeding van die winkel. Die vergoeding speelt geen rol in het advies.', 'koopt iemand via zo\'n link, dan krijgen we daar geen vergoeding voor.'),
     'Liever iets anders voor je club, zoals een tabel in clubkleuren of een andere tekst? Mail ons gerust.',
   ],
 } as const;

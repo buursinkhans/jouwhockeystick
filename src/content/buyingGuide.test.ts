@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import ArticlePage, { generateMetadata as articleMetadata } from '@/app/kennis/[slug]/page';
 import SticksPage, { generateMetadata as sticksMetadata } from '@/app/sticks/SticksView';
 import { getFieldProducts } from '@/catalog';
@@ -10,6 +10,9 @@ import { QUESTIONS } from './stickwijzer/questions';
 import { hockeystickKopen as blogPost } from './blogPosts/hockeystick-kopen';
 import { BUYING_INTRO } from './home';
 import { VELD, veldFaq } from './veld';
+
+// These tests cover the site with affiliate links on, so turning them back on stays safe; the live state (off) is tested in src/lib/affiliateSwitch.test.ts.
+vi.mock('@/lib/affiliateSwitch', () => ({ AFFILIATE_LINKS_ENABLED: true }));
 
 /** Owner's brief 2026-11-14: one page per search intent (decision log). */
 describe('"Welke hockeystick kopen" guide on /kennis/hoe-kies-je-de-juiste-hockeystick', () => {

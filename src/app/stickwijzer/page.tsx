@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import { absoluteUrl, pageMetadata } from '@/lib/site';
 import { FaqSection } from '@/components/article/FaqSection';
 import { stickwijzerFaq } from '@/content/landingFaqs';
@@ -53,7 +54,7 @@ export default function StickwijzerPage() {
         {[
           'Geen account, naam of e-mailadres',
           'Antwoorden niet opgeslagen bij een naam of account',
-          'Vergoedingen tellen niet mee',
+          partnerText('Vergoedingen tellen niet mee', 'Geen vergoeding van winkels'),
         ].map((item) => (
           <li key={item} className="inline-flex items-center gap-1.5 rounded-full border border-rand bg-white px-3 py-1.5 text-inkt/80">
             <CheckIcon size={14} className="shrink-0 text-veld" />

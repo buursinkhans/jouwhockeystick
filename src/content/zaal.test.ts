@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ZaalsticksPage, { metadata } from '@/app/zaalsticks/ZaalsticksView';
 import { MAX_DESCRIPTION_LENGTH } from '@/lib/site';
@@ -8,6 +8,9 @@ import { applyCatalogFilters, parseCatalogFilters } from '@/catalog/filters';
 import { getAllBrands } from '@/catalog';
 import { ZAAL } from './zaal';
 import { LENGTH_HELP } from './lengthHelp';
+
+// These tests cover the site with affiliate links on, so turning them back on stays safe; the live state (off) is tested in src/lib/affiliateSwitch.test.ts.
+vi.mock('@/lib/affiliateSwitch', () => ({ AFFILIATE_LINKS_ENABLED: true }));
 
 /** Claims the data does not support: prices are weekly, shipping is sometimes unknown (decision log 2026-10-29). */
 const OVERCLAIMS = /actuele prijs|actuele winkelprijs|altijd inclusief verzending|goedkoopst|beste prijs|korting/i;

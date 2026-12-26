@@ -1,3 +1,5 @@
+import { partnerText } from '@/content/partnerLinks';
+
 /**
  * Content for /clubs/ruilen: a free swap kit for hockey clubs and a guide for
  * parents of growing children who consider second-hand sticks, shoes and
@@ -66,5 +68,5 @@ export const CLUBS_RUILEN = {
   nextText:
     'Is er op de ruildag niets dat past, of heeft je kind een nieuwe stick nodig, dan helpt de stickwijzer je met een lengte en een richting. De winkels waar je een nieuwe koopt staan bij elk advies, met de prijs van dat moment.',
   honesty:
-    'Koop je een nieuwe stick via de links op deze site, dan kan de winkel ons een vergoeding geven. Die vergoeding speelt geen rol in het advies.',
+    'Koop je een nieuwe stick via de links op deze site, ' + partnerText('dan kan de winkel ons een vergoeding geven. Die vergoeding speelt geen rol in het advies.', 'dan krijgen wij daar geen vergoeding voor.'),
 } as const;

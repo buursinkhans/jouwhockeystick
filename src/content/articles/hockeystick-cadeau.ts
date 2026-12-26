@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import { SOFT_MAX_CARBON } from '@/advice-engine/carbon';
 import { getFieldProducts } from '@/catalog';
 import { isJuniorStick } from '@/catalog/similar';
@@ -131,7 +132,7 @@ export const hockeystickCadeau: Article = {
             'Bij twijfel over de maat: vraag het vooraf na bij de club of de trainer.',
           ],
         },
-        "Koop je via een knop op deze site, dan zijn dat partnerlinks: wij krijgen dan een kleine vergoeding van de winkel, en de winkel is de verkoper. Waar de winkels verschillen in verzending, retour en bezorging, staat in [waar koop je een hockeystick?](/kennis/waar-koop-je-een-hockeystick).",
+        partnerText("Koop je via een knop op deze site, dan zijn dat partnerlinks: wij krijgen dan een kleine vergoeding van de winkel, en de winkel is de verkoper.", "Koop je via een knop op deze site, dan is de winkel de verkoper en krijgen wij geen vergoeding.") + " Waar de winkels verschillen in verzending, retour en bezorging, staat in [waar koop je een hockeystick?](/kennis/waar-koop-je-een-hockeystick).",
       ],
     },
     {

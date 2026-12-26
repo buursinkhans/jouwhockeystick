@@ -9,7 +9,7 @@ import { NonMarkingWarning } from '@/components/shoes/NonMarkingWarning';
 import { ShoeArticleLinks } from '@/components/shoes/ShoeArticleLinks';
 import type { ShoeArticleLink } from '@/content/shoeArticles';
 import { ShareAdviceButton } from '@/components/stickwijzer/ShareAdviceButton';
-import { PARTNER_LINK_LABEL, PARTNER_LINK_URL } from '@/content/partnerLinks';
+import { PARTNER_LINK_LABEL, PARTNER_LINK_URL, partnerText } from '@/content/partnerLinks';
 import {
   ADVICE_CERTAINTY,
   CATEGORY_HEADING,
@@ -28,7 +28,10 @@ import type { ShoeAnswers } from '@/shoe-advice/answers';
 import { fitNotes, type FitParticular } from '@/shoe-advice/fitNotes';
 import type { ShoeAdvice, ShoeAdviceItem } from '@/shoe-advice/types';
 
-const SELLER_NOTE = 'De winkel is de verkoper: die levert en regelt retouren en garantie. We krijgen een vergoeding als je via een link koopt; dat verandert het advies en de volgorde niet.';
+const SELLER_NOTE = partnerText(
+  'De winkel is de verkoper: die levert en regelt retouren en garantie. We krijgen een vergoeding als je via een link koopt; dat verandert het advies en de volgorde niet.',
+  'De winkel is de verkoper: die levert en regelt retouren en garantie. We krijgen geen vergoeding als je via een link koopt.',
+);
 const DISCLAIMER =
   'Dit is een pasadvies op basis van je antwoorden en de gegevens van merken en winkels. Het is geen garantie op een goede pasvorm en geen medisch advies. We hebben de schoenen niet zelf getest.';
 

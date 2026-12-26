@@ -1,5 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { PRIVACY } from './privacy';
+
+// These tests cover the site with affiliate links on, so turning them back on stays safe; the live state (off) is tested in src/lib/affiliateSwitch.test.ts.
+vi.mock('@/lib/affiliateSwitch', () => ({ AFFILIATE_LINKS_ENABLED: true }));
 
 const all = JSON.stringify(PRIVACY);
 const thirdParties = PRIVACY.sections.find((s) => s.heading === 'Afbeeldingen en links van derden');
@@ -45,7 +48,7 @@ describe('privacy statement 1.4 (decision log 2026-10-29)', () => {
 
   it('has a new version and date, and keeps the earlier statements', () => {
     // 1.5 since 2026-11-01 (schoenwijzer), 1.6 since 2026-11-03 (HockeyCity); the 1.4 statements stay.
-    expect(['1.4', '1.5', '1.6', '1.7', '1.8', '1.9', '1.10', '1.11']).toContain(PRIVACY.version);
+    expect(['1.4', '1.5', '1.6', '1.7', '1.8', '1.9', '1.10', '1.11', '1.12']).toContain(PRIVACY.version);
     expect(PRIVACY.updatedAt >= '2026-10-29').toBe(true);
     expect(all).toMatch(/PostHog via ons eigen domein|via ons eigen domein naar PostHog/);
     expect(all).toMatch(/we plaatsen geen cookies/);

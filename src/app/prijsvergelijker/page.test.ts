@@ -8,6 +8,9 @@ import { INTRO, VERGELIJKEN } from '@/content/vergelijken';
 import type * as CatalogModule from '@/catalog';
 import type * as OffersModule from '@/catalog/offers';
 
+// These tests cover the site with affiliate links on, so turning them back on stays safe; the live state (off) is tested in src/lib/affiliateSwitch.test.ts.
+vi.mock('@/lib/affiliateSwitch', () => ({ AFFILIATE_LINKS_ENABLED: true }));
+
 // /prijsvergelijker (decision log 2026-12-01, phase 2). The page reads a made-up catalog here, so every number
 // on it has to come from data: three sticks, two shops, a known date of the last feed read.
 const today = new Date().toISOString().slice(0, 10);

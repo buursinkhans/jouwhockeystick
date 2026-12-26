@@ -4,7 +4,8 @@ import { usePathname } from 'next/navigation';
 import { useRef, type MouseEvent, type ReactNode } from 'react';
 import {
   RETAILERS,
-  RETAILER_NETWORK,
+  SHOP_LINK_REL,
+  clickNetwork,
   affiliateSubId,
   type RetailerId,
   type RetailerPlacement,
@@ -66,7 +67,7 @@ export function RetailerLink({
     productName,
     placement,
     linkType: productUrl ? 'product' : 'search',
-    network: RETAILER_NETWORK[retailer],
+    network: clickNetwork(retailer),
     page,
     offer,
     product,
@@ -111,7 +112,7 @@ export function RetailerLink({
       ref={ref}
       href={url}
       target="_blank"
-      rel="noopener noreferrer sponsored"
+      rel={SHOP_LINK_REL}
       aria-label={ariaLabel}
       className={`${variantClass} ${className}`.trim()}
       onClick={report}

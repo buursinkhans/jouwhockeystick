@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import { getOffers, isPriceFresh } from '@/catalog/offers';
 import { EXPERIENCE_LABELS, BOW_LABELS } from '@/catalog/labels';
 import { indexableSeries, seriesPath } from '@/catalog/series';
@@ -101,7 +102,7 @@ export function brandFaq(e: BrandEvaluation, now: Date = new Date()): FaqItem[] 
     {
       question: `Waar kan ik ${brand}-sticks kopen?`,
       answer: shops.length
-        ? `Bij partnerwinkels: ${dutchList(shops)}. Niet elke winkel verkoopt elke stick; op de pagina van elke stick zie je per winkel de prijs, gesorteerd op prijs inclusief verzending. De winkel is de verkoper. Wij krijgen een vergoeding als je via een link koopt; dat verandert de volgorde niet.`
+        ? `Bij partnerwinkels: ${dutchList(shops)}. Niet elke winkel verkoopt elke stick; op de pagina van elke stick zie je per winkel de prijs, gesorteerd op prijs inclusief verzending. De winkel is de verkoper. ${partnerText('Wij krijgen een vergoeding als je via een link koopt; dat verandert de volgorde niet.', 'Wij krijgen geen vergoeding als je via een link koopt.')}`
         : `We kennen op dit moment geen partnerwinkel met actuele prijzen voor deze ${brand}-sticks. Vraag ernaar bij je hockeywinkel.`,
     },
   ];

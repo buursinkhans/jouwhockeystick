@@ -3,6 +3,7 @@
  * product-specific statements stay on the product records with their own
  * sources. Everything else is labelled as our editorial reading.
  */
+import { partnerText } from '@/content/partnerLinks';
 import type { ExperienceLevel } from '@/catalog/types';
 
 export const ZAAL_SOURCES = {
@@ -46,7 +47,7 @@ export const ZAAL = {
   updatedAt: '2026-12-10',
   /** Answers the main question within the first 80 words. */
   intro:
-    'Een zaalhockeystick is gemaakt voor pushen, balcontrole en snelle acties in een kleine ruimte, binnen dezelfde maximale eisen als een veldstick. Hieronder kies je op lengte, bow en budget en zie je alle zaalsticks uit onze catalogus naast elkaar. Winkelprijzen komen van onze partnerwinkels en worden wekelijks bijgewerkt; de knoppen zijn partnerlinks. Twijfel je of je een aparte stick nodig hebt? Lees [kun je met een veldstick zaalhockeyen?](/kennis/veldstick-zaalhockey)',
+    'Een zaalhockeystick is gemaakt voor pushen, balcontrole en snelle acties in een kleine ruimte, binnen dezelfde maximale eisen als een veldstick. Hieronder kies je op lengte, bow en budget en zie je alle zaalsticks uit onze catalogus naast elkaar. Winkelprijzen komen van onze partnerwinkels en worden wekelijks bijgewerkt; ' + partnerText('de knoppen zijn partnerlinks.', 'de knoppen zijn gewone links naar de winkel.') + ' Twijfel je of je een aparte stick nodig hebt? Lees [kun je met een veldstick zaalhockeyen?](/kennis/veldstick-zaalhockey)',
   /** Under the filters. The counts come from the catalog on the page. */
   filterNotes: {
     level: (estimated: number, total: number) =>
@@ -134,7 +135,7 @@ export const ZAAL = {
       'De redactie van jouwhockeystick.nl schrijft het advies. Wie dat zijn, lees je op [over ons](/over-ons); hoe we tot een advies komen in [zo werkt ons advies](/methodiek).',
       'Productgegevens komen van de website van het merk, of van een winkel als het merk ze niet noemt. Op de pagina van elke stick staat per gegeven de bron en de datum. Sticks uit de winkelfeeds zijn nog niet met de hand gecontroleerd; zonder filter laad je ze met de knop onder de lijst.',
       'Prijzen komen uit de productfeeds van onze partnerwinkels, worden wekelijks bijgewerkt en zijn hooguit 14 dagen oud, inclusief verzendkosten als we die kennen.',
-      'We krijgen een vergoeding als je via een link koopt. Dat verandert de volgorde niet: de lijst staat op prijs, en de winkel is de verkoper. Hoe de winkels verschillen lees je in [waar koop je een hockeystick?](/kennis/waar-koop-je-een-hockeystick)',
+      partnerText('We krijgen een vergoeding als je via een link koopt. Dat verandert de volgorde niet: de lijst staat op prijs, en de winkel is de verkoper.', 'We krijgen geen vergoeding als je via een link koopt. De lijst staat op prijs, en de winkel is de verkoper.') + ' Hoe de winkels verschillen lees je in [waar koop je een hockeystick?](/kennis/waar-koop-je-een-hockeystick)',
     ],
   },
   /** Short answers to the questions people search for; details live in the linked articles. */
@@ -170,7 +171,7 @@ export const ZAAL = {
       {
         question: 'Waar kun je een zaalhockeystick kopen?',
         answer:
-          'Waar je wilt: in een hockeywinkel, de clubshop of online. Wil je de stick eerst in je handen hebben, dan is een winkel in de buurt handig. Bestel je online, neem dan de modelnaam en de lengte mee, zodat je precies dezelfde stick krijgt. Op de pagina van elke stick zie je welke van onze partnerwinkels hem verkopen; dat zijn partnerlinks en de winkel is de verkoper. Hoe de winkels verschillen in verzendkosten, retourneren en bezorging, lees je in [waar koop je een hockeystick?](/kennis/waar-koop-je-een-hockeystick).',
+          'Waar je wilt: in een hockeywinkel, de clubshop of online. Wil je de stick eerst in je handen hebben, dan is een winkel in de buurt handig. Bestel je online, neem dan de modelnaam en de lengte mee, zodat je precies dezelfde stick krijgt. Op de pagina van elke stick zie je welke van onze partnerwinkels hem verkopen; ' + partnerText('dat zijn partnerlinks en de winkel is de verkoper.', 'de winkel is de verkoper en wij krijgen geen vergoeding.') + ' Hoe de winkels verschillen in verzendkosten, retourneren en bezorging, lees je in [waar koop je een hockeystick?](/kennis/waar-koop-je-een-hockeystick).',
       },
     ],
     /** Built from the catalog on the page, so the numbers never go stale. */

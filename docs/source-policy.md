@@ -71,7 +71,7 @@ Voor content die als bron voor AI-antwoorden moet kunnen dienen:
 
 Zo werkt de site nu:
 
-- **Winkelknoppen** zijn partnerlinks en krijgen `rel="sponsored"`.
+- **Winkelknoppen** zijn sinds 2026-12-26 gewone links zonder vergoeding en krijgen `rel="nofollow"`. Staan de affiliate-links weer aan (`src/lib/affiliateSwitch.ts`), dan zijn het partnerlinks met `rel="sponsored"`.
 - **Bronlinks naar een winkel** in artikelen krijgen `nofollow`, voor de winkels op de lijst in `src/content/linkPolicy.ts`.
 - **Bronlinks naar merken en regelgevers** zijn gewone links.
 

@@ -2,6 +2,16 @@
 
 Per winkel het partnerprogramma, hoe een stick of schoen aan die winkel wordt gekoppeld en in welke bestanden dat staat. Deze tekst stond tot 2026-12-12 in `CLAUDE.md` (sectie Commerce) en is ongewijzigd hierheen verplaatst; `CLAUDE.md` houdt de regels in het kort en verwijst hierheen. Lees dit vóór je iets verandert aan een winkel, een feed of een koppeling. De algemene regels voor winkelknoppen, prijzen en de prijsvergelijking blijven in `CLAUDE.md`.
 
+## Affiliate-links uit (sinds 2026-12-26)
+
+Besluit eigenaar: de site verdient niets aan aankopen. `AFFILIATE_LINKS_ENABLED` in `src/lib/affiliateSwitch.ts` staat op `false`. Alle winkelknoppen linken daardoor rechtstreeks naar de pagina van de winkel, zonder netwerk, sub-ID of UTM-tags, en de teksten op de site zeggen dat er geen vergoeding is. Nieuwe koppelingen uit de feeds volgen dezelfde schakelaar. De trackingcode hieronder blijft bestaan, maar wordt niet gebruikt.
+
+Weer aanzetten is een besluit van de eigenaar en gaat via een pull request:
+
+1. Controleer per netwerk of de aanmelding nog loopt.
+2. Zet de schakelaar op `true`. Links, `rel="sponsored"`, het netwerk in de statistieken en alle siteteksten gaan dan mee, ook de privacyverklaring; geef die een nieuwe versie en datum.
+3. Zet `SOCIAL_SHOP_LINK_NOTE` (de zin met vergoeding, `src/content/partnerLinks.ts`) in `marketing/sites/jouwhockeystick.json` en `docs/instagram.md`, en `#partnerlink` terug in `docs/instagram.md` en `docs/marketing/social-planner.md`. `partnerMention.test.ts` faalt tot dit klopt.
+
 - jouwhockeystick.nl verkoopt zelf niets: er is geen eigen checkout, voorraad of betaalverwerking. De site verwijst door naar zeven partnerwinkels:
   - **bol.com**, via het bol.com Partnerprogramma (site ID 1547833), met een sub-ID per plek op de site;
   - **PassaHockey** (de hockeywinkel van PassaSports), via TradeTracker (campagne 39608), met de plek op de site als referentie;

@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import type { Article } from '../types';
 
 const INTERSPORT_GUIDE =
@@ -95,7 +96,7 @@ export const hockeystickKopen: Article = {
         'Dat hoeft niet uitgebreid. Begin je net met hockey, kies dan een betaalbare stick in de juiste maat en ontdek wat je leuk vindt. Bij je volgende stick weet je beter wat je anders wilt, en dan heeft testen meer zin. Waar je bij een eerste stick op let, staat in [hockeystick voor kinderen en beginners](/kennis/hockeystick-kinderen-en-beginners).',
         {
           type: 'note',
-          text: '*Wij testen sticks niet zelf. Deze tips zijn onze eigen uitgangspunten, gebaseerd op informatie van merken en hockeywinkels. Koop je via een knop op deze site, dan zijn dat partnerlinks: wij krijgen dan een kleine vergoeding van de winkel, en de winkel is de verkoper.*',
+          text: '*Wij testen sticks niet zelf. Deze tips zijn onze eigen uitgangspunten, gebaseerd op informatie van merken en hockeywinkels. ' + partnerText('Koop je via een knop op deze site, dan zijn dat partnerlinks: wij krijgen dan een kleine vergoeding van de winkel, en de winkel is de verkoper.', 'Koop je via een knop op deze site, dan is de winkel de verkoper en krijgen wij geen vergoeding.') + '*',
         },
       ],
     },

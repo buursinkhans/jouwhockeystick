@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { GET as llmsTxt } from '@/app/llms.txt/route';
 import sitemap from '@/app/sitemap';
 import { RETAILERS } from '@/lib/retailers';
@@ -10,6 +10,9 @@ import { BLACK_FRIDAY } from './blackFriday';
 import { AGE_TABLE_ROWS, CHILD_HEIGHT_SOURCE } from './childHeight';
 import { getAllArticles } from './index';
 import { KENNIS_THEMES } from './kennisThemes';
+
+// These tests cover the site with affiliate links on, so turning them back on stays safe; the live state (off) is tested in src/lib/affiliateSwitch.test.ts.
+vi.mock('@/lib/affiliateSwitch', () => ({ AFFILIATE_LINKS_ENABLED: true }));
 
 const PATH = '/kennis/hockeystick-cadeau';
 const text = JSON.stringify([article.title, article.intro, article.sections, article.metaDescription]);

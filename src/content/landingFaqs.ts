@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import { getAllProducts, getDiscipline } from '@/catalog';
 import { getCatalogStats } from '@/catalog/stats';
 import { RETAILERS } from '@/lib/retailers';
@@ -32,9 +33,9 @@ export function stickwijzerFaq(): FaqItem[] {
       answer: `${routeStepRange().replace(/^./, (c) => c.toUpperCase())}, afhankelijk van de route. Je hebt geen account nodig en we vragen geen naam of e-mailadres. We slaan je antwoorden niet op bij een naam of account.`,
     },
     {
-      question: 'Telt de winkelvergoeding mee in het advies?',
+      question: partnerText('Telt de winkelvergoeding mee in het advies?', 'Krijgen jullie een vergoeding van winkels?'),
       answer:
-        'De score van een stick hangt af van je antwoorden en de gegevens van de stick. Welke winkel hem verkoopt en wat wij daaraan verdienen, telt niet mee. Klik je door naar een winkel, dan gaat dat via een partnerlink; hoe dat werkt, staat in de [methodiek](/methodiek#partnerlinks).',
+        partnerText('De score van een stick hangt af van je antwoorden en de gegevens van de stick. Welke winkel hem verkoopt en wat wij daaraan verdienen, telt niet mee. Klik je door naar een winkel, dan gaat dat via een partnerlink; hoe dat werkt, staat in de [methodiek](/methodiek#partnerlinks).', 'Nee. De knoppen naar winkels zijn gewone links, en we krijgen niets als je via zo’n link koopt. De score van een stick hangt af van je antwoorden en de gegevens van de stick; welke winkel hem verkoopt, telt niet mee. Meer staat in de [methodiek](/methodiek#partnerlinks).'),
     },
     {
       question: METHODE.faq.question,

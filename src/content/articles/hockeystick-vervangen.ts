@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import type { Article } from '../types';
 
 export const hockeystickVervangen: Article = {
@@ -138,7 +139,7 @@ export const hockeystickVervangen: Article = {
       heading: 'Toch een nieuwe hockeystick nodig?',
       level: 2,
       body: [
-        'Was je tevreden over je oude stick? Zoek hem op via [zoeken](/zoeken). Op elke stickpagina staan vergelijkbare sticks, en je ziet bij welke partnerwinkels een stick te koop is en voor welke prijs. De knoppen naar die winkels zijn partnerlinks.',
+        'Was je tevreden over je oude stick? Zoek hem op via [zoeken](/zoeken). Op elke stickpagina staan vergelijkbare sticks, en je ziet bij welke partnerwinkels een stick te koop is en voor welke prijs. ' + partnerText('De knoppen naar die winkels zijn partnerlinks.', 'We krijgen geen vergoeding als je via een knop koopt.'),
         'Wil je iets aan je spel veranderen, of weet je niet waar je moet beginnen? De [stickwijzer](/stickwijzer) vraagt naar je maat, niveau en speelstijl en laat zien welke sticks daarbij kunnen passen.',
       ],
     },
