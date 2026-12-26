@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { notFound, redirect } from 'next/navigation';
 import { SHOES_PATH, shoePath } from '@/catalog/shoes';
 import {

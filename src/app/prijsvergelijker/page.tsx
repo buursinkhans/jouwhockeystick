@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { getAllProducts } from '@/catalog';
 import { buildComparePage } from '@/catalog/comparePage';
 import { getFeedReadDates } from '@/catalog/feedDates';

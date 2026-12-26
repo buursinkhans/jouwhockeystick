@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 
 /**
  * Buttons (redesign fase 7): one height (44 px), one radius, a slightly

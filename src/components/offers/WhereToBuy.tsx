@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { isPriceFresh, offerState, pricedOffers, sizeStock, type Offer } from '@/catalog/offers/sort';
 import { productPath } from '@/catalog/paths';
 import type { Product } from '@/catalog/types';

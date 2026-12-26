@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { HeightAdvice } from '@/components/length/HeightAdvice';
 import { LENGTH_HELP } from '@/content/lengthHelp';
 import { ZAAL } from '@/content/zaal';

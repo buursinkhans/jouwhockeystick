@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { shoePath } from '@/catalog/shoes';
 import type { LadderEntry } from '@/catalog/shoes/brands';
 import { OfferCardSummary } from '@/components/offers/OfferCardSummary';

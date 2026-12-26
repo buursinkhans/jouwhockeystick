@@ -1395,3 +1395,11 @@ Een schoenmerk verliest zijn pagina als de feed het laatste model schrapt (Cruyf
 - `npm run perf:budget` heeft een extra grens: geen pagina boven 1.200 KB ongecomprimeerde HTML.
 
 **Verwacht resultaat.** /sticks ongeveer 830 KB en de Bing-melding kleiner of weg. Controle 1 tot 2 weken na livegang in Bing Webmaster Tools → URL Inspection → /sticks. Bing noemt zelf rond 125 KB als grens; dat halen we niet zonder producten van de pagina te halen, dus de melding kan blijven staan.
+
+## 2026-12-26 — Linkpagina's pas ophalen bij aanwijzen of aanraken
+
+**Aanleiding.** next/link haalde van elke link die in beeld kwam de doelpagina alvast op. Wie over `/sticks` scrolde, deed 145 extra verzoeken (ongeveer 1 MB), tegen 80 KB voor de pagina zelf. Netlify rekent per verzoek en per GB.
+
+**Besluit (eigenaar beoordeelt de PR).** Interne links gebruiken `@/components/ui/Link` (geen ophalen in beeld, door ESLint afgedwongen). `PrefetchOnIntent` haalt een pagina op zodra de bezoeker de link aanwijst, met het toetsenbord bereikt of aanraakt. Adressen met een query (filters, vergelijken, zoeken, interesse) worden nooit vooraf opgehaald. De HTML, links, structured data en eigen events zijn gelijk.
+
+**Resultaatcheck.** 1 tot 2 weken na livegang in Netlify → Logs & metrics: verzoeken met inhoudstype `text/x-component` per dag en bandbreedte. Verwacht: duidelijk lager.

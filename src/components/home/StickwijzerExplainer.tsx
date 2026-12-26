@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode, SVGProps } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { absoluteUrl } from '@/lib/site';
 import { howToJsonLd, jsonLdHtml } from '@/lib/jsonLd';
 import type { AdviceRoute } from '@/advice-engine/answers';

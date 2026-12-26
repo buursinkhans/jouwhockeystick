@@ -1,5 +1,5 @@
 import type { RetailerPlacement } from '@/lib/retailers';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { isShoeFeedImport, shoePath } from '@/catalog/shoes';
 import { segmentOfShoe } from '@/catalog/shoes/brands';
 import type { Shoe } from '@/catalog/shoes/types';
