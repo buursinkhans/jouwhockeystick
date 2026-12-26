@@ -32,7 +32,9 @@ Waarom een Claude-taak en geen GitHub Action voor het ophalen: Netlify documente
 
 De regelmodules hebben geen imports en gebruiken alleen syntax die Node kan strippen, zodat de taak ze na een `git clone` kan draaien zonder `npm ci`.
 
-## Regels (regelset `verkeer-v1.0`)
+## Regels (regelset `verkeer-v1.1`)
+
+User-agents worden tot 512 tekens gelezen (overige verzoekgegevens tot 120), omdat de naam van een crawler vaak achteraan staat.
 
 Volgorde: eerst security, dan beschikbaarheid, dan SEO/GEO. Drempels staan in `THRESHOLDS` en zijn startwaarden; ze worden na een week meekijken bijgesteld via een PR.
 
