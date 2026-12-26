@@ -48,6 +48,28 @@ export const TrafficAnswer = z.object({
   d: z.array(z.object({ Date: MsDate, Clicks: num, Impressions: num }).passthrough()),
 });
 
+/** GetUrlInfo: Bing's crawl data for one address. It does not say whether the page is indexed. */
+export const UrlInfoAnswer = z.object({
+  d: z.object({ HttpStatus: num.optional(), LastCrawledDate: MsDate.optional() }).passthrough(),
+});
+
+export type LivePage = { status: number; noindex: boolean };
+
+/** True when the robots header or a robots/bingbot meta tag forbids indexing. */
+export function hasNoindex(html: string, robotsHeader: string | null): boolean {
+  if (/noindex|\bnone\b/i.test(robotsHeader ?? '')) return true;
+  return (html.match(/<meta\s[^>]*>/gi) ?? []).some(
+    (tag) => /name=["'](robots|bingbot)["']/i.test(tag) && /content=["'][^"']*(noindex|\bnone\b)/i.test(tag),
+  );
+}
+
+/** Bing sends a date far in the past for an address it never crawled. */
+export const crawlDate = (date: string | undefined) => (date && date >= '2000-01-01' ? date : null);
+
+export const blocked = (live: LivePage) => live.status !== 200 || live.noindex;
+
+export type KeyPage = { path: string; live: Part<LivePage>; bing: Part<{ crawled: string | null; status: number | null }> };
+
 export type StatRow = { key: string; date: string; clicks: number; impressions: number; position: number | null };
 export type DayRow = { date: string; clicks: number; impressions: number };
 
@@ -189,6 +211,7 @@ export type ReportInput = {
   pages: Part<StatRow[]>;
   /** When the AI Performance answer below was last checked (YYYY-MM-DD). */
   aiNagekeken: string;
+  keyPages?: KeyPage[];
 };
 
 const MISSING = 'ontbreekt';
@@ -256,6 +279,20 @@ export function formatBingReport(r: ReportInput): string {
       for (const x of g) lines.push(`| ${cell(x.key)} | ${nl(x.nu)} | ${nl(x.ervoor)} | ${x.nieuw ? 'nieuw' : 'groeit'} |`);
       lines.push('');
     }
+  }
+
+  // Key pages: can they be indexed, and what does Bing know about them?
+  if (r.keyPages?.length) {
+    lines.push('## Belangrijkste pagina’s', '', '| Pagina | Nu op de site | Laatste crawl door Bing | Status bij Bing |', '|---|---|---|---:|');
+    for (const p of r.keyPages) {
+      const live = !p.live.ok ? MISSING : p.live.value.status !== 200 ? `⚠️ HTTP ${p.live.value.status}` : p.live.value.noindex ? '⚠️ noindex' : 'indexeerbaar';
+      const crawled = !p.bing.ok ? MISSING : (p.bing.value.crawled ?? '⚠️ nooit');
+      const status = p.bing.ok && p.bing.value.status ? String(p.bing.value.status) : MISSING;
+      lines.push(`| ${p.path} | ${live} | ${crawled} | ${status} |`);
+    }
+    const failed = r.keyPages.find((p) => !p.bing.ok)?.bing;
+    if (failed && !failed.ok) lines.push('', `Crawlgegevens ontbreken deels: ${failed.reden}`);
+    lines.push('', 'De API zegt niet of een pagina geïndexeerd is. Controleer dat in Bing Webmaster Tools → URL Inspection.', '');
   }
 
   // AI Performance

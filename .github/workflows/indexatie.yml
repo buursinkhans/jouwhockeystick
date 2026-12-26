@@ -1,0 +1,59 @@
+# Weekly indexation check (decision log 2026-12-26): how many sitemap pages are
+# in the index of Google and Bing, and are the key pages? One issue with label
+# `indexatie`. With an alarm it is (re)opened, assigned to the owner and gets a
+# comment, which GitHub mails; without an alarm it is closed. Read-only.
+name: Indexatiecontrole
+
+on:
+  schedule:
+    - cron: '17 6 * * 1' # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Controleren
+        id: check
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+          INDEX_ALARM_FILE: alarm.md
+        run: npm run --silent seo:index > report.md
+        continue-on-error: true
+      - name: Rapport en alarm in het issue zetten
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          if [ ! -s report.md ]; then echo "Geen rapport gemaakt."; exit 1; fi
+          gh label create indexatie --color B60205 --force
+          number=$(gh issue list --label indexatie --state all --limit 1 --json number --jq '.[0].number // empty')
+          if [ -z "$number" ]; then
+            number=$(gh issue create --title "Indexatie Google en Bing" --label indexatie --body-file report.md | grep -oE '[0-9]+$')
+          else
+            gh issue edit "$number" --body-file report.md
+          fi
+          if [ -s alarm.md ]; then
+            gh issue reopen "$number" 2>/dev/null || true
+            gh issue edit "$number" --add-assignee "$OWNER"
+            { echo "@$OWNER indexatie-alarm:"; echo; cat alarm.md; } > comment.md
+            gh issue comment "$number" --body-file comment.md
+          elif [ "${{ steps.check.outcome }}" = "success" ]; then
+            gh issue close "$number" 2>/dev/null || true
+          fi
+      - name: Mislukte meting zichtbaar maken
+        if: steps.check.outcome == 'failure'
+        run: exit 1

@@ -7,6 +7,8 @@ import {
   inSitemap,
   pathForFile,
   payload,
+  reportedAfter,
+  unreported,
   urlsForFiles,
 } from './indexnow';
 
@@ -117,5 +119,18 @@ describe('key', () => {
     expect(payload([]).keyLocation).toBe(
       `https://jouwhockeystick.nl/${INDEXNOW_KEY}.txt`,
     );
+  });
+});
+
+describe('reported pages', () => {
+  const sitemap = ['https://jouwhockeystick.nl/', 'https://jouwhockeystick.nl/sticks', 'https://jouwhockeystick.nl/sticks/new'];
+
+  it('finds the sitemap pages that were never reported, ignoring a trailing slash', () => {
+    expect(unreported(sitemap, ['https://jouwhockeystick.nl', 'https://jouwhockeystick.nl/sticks/'])).toEqual([sitemap[2]]);
+    expect(unreported(sitemap, [])).toEqual(sitemap);
+  });
+
+  it('remembers what was sent and forgets pages that left the sitemap', () => {
+    expect(reportedAfter(sitemap, ['https://jouwhockeystick.nl/gone', sitemap[0]!], [sitemap[2]!])).toEqual([sitemap[0], sitemap[2]]);
   });
 });

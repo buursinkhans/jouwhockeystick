@@ -1353,3 +1353,19 @@ Een schoenmerk verliest zijn pagina als de feed het laatste model schrapt (Cruyf
 **Besluit eigenaar.** De tijdzoneregel staat sinds 26 december in het testaccountfilter van het PostHog-project (instelling, geen events gewijzigd of verwijderd; terug te draaien door de regel te verwijderen). Gecontroleerd: 105 sessies met het filter aan, 2.527 uit. Nieuwe KPI GRO-02 "Betrokken sessies" (detail, niet gevalideerd). Geen wijziging aan tracking, privacytekst of robots.txt.
 
 **Controlegetal (PostHog, 1 t/m 25 december, Amsterdamse dagen):** 102 sessies, 54 betrokken, 30 organisch, 14 organisch betrokken.
+
+## 2026-12-26 — Bing: nooit gemelde pagina's alsnog melden, en belangrijke pagina's controleren
+
+**Aanleiding.** Een groot deel van de sitemap staat niet in de index van Bing, /sticks was op 14 december geblokkeerd volgens Bing, en tot 6 december gingen IndexNow-meldingen verloren.
+
+- **IndexNow** houdt een lijst bij van gemelde pagina's (artifact `indexnow-gemeld`, 90 dagen). Elke run meldt naast de gewijzigde pagina's ook sitemappagina's die niet op de lijst staan. Na een mislukte melding blijft de lijst gelijk, dus de volgende run probeert opnieuw. Zonder lijst gaat de hele sitemap eenmaal mee.
+- **Bing-rapport** toont voor acht belangrijke pagina's of ze nu indexeerbaar zijn (status en noindex) en wanneer Bing ze crawlde. Een blokkade maakt de run rood. De API zegt niet of een pagina geïndexeerd is; dat blijft een controle in URL Inspection.
+- **Niet gewijzigd:** de publicatieworkflow, `netlify.toml`, de deployfrequentie en de site zelf.
+
+## 2026-12-26 — Indexatie meten, storingen melden en "klaar" pas na een resultaatcheck
+
+**Besluit (eigenaar, 2026-12-26).** Aanleiding: we controleerden of het melden aan Bing gebouwd was, niet of het resultaat opleverde.
+
+- **Indexatiecontrole** (`indexatie.yml`, wekelijks): Google per sitemappagina via de URL Inspection API, Bing als aantal via GetCrawlStats plus de acht belangrijkste pagina's. Alarm onder 80% van de sitemap of bij een belangrijke pagina die ontbreekt of geblokkeerd is. Het issue bevat alleen aantallen en openbare adressen.
+- **Storingsmelder** (`storingen.yml`, twee keer per dag): de laatste run op main van elke workflow; PR-controles tellen niet mee. Ook een door GitHub uitgezette planning wordt gemeld.
+- **Werkregel** in `CLAUDE.md`: klaar is pas klaar na een resultaatcheck 1 tot 2 weken na livegang.

@@ -5,19 +5,25 @@
 //   npm run indexnow -- changed <before-sha> <after-sha>   (the workflow)
 //   npm run indexnow -- all                                 (by hand, the full sitemap)
 //   add --dry-run to log without sending.
+//   add --state=<file> to keep the list of reported pages: "changed" then also
+//   sends sitemap pages that are not on it, and a successful run updates it.
 import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import {
   INDEXNOW_ENDPOINT,
   absolute,
   inSitemap,
   payload,
+  reportedAfter,
   sitemapUrls,
+  unreported,
   urlsForFiles,
 } from '../src/seo/indexnow';
 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
-const [mode, before, after] = args.filter((a) => a !== '--dry-run');
+const stateFile = args.find((a) => a.startsWith('--state='))?.slice('--state='.length);
+const [mode, before, after] = args.filter((a) => !a.startsWith('--'));
 
 function changedFiles(from: string, to: string): string[] {
   // A brand-new branch has no "before": compare with the parent commit.
@@ -44,6 +50,11 @@ async function main() {
     throw new Error(`Sitemap niet bereikbaar (HTTP ${response.status}).`);
   const sitemap = sitemapUrls(await response.text());
 
+  const reported = stateFile && existsSync(stateFile) ? readFileSync(stateFile, 'utf8').split('\n').filter(Boolean) : [];
+  const remember = (sent: readonly string[]) => {
+    if (stateFile && !dryRun) writeFileSync(stateFile, `${reportedAfter(sitemap, reported, sent).join('\n')}\n`);
+  };
+
   let urls: string[];
   if (mode === 'all') {
     urls = sitemap;
@@ -53,10 +64,16 @@ async function main() {
     const files = changedFiles(before, after);
     console.log(`Gewijzigde bestanden: ${files.length}`);
     urls = inSitemap(urlsForFiles(files), sitemap);
+    if (stateFile) {
+      const missed = unreported(sitemap, reported);
+      console.log(`Nog nooit gemeld volgens de lijst: ${missed.length}`);
+      urls = [...new Set([...urls, ...missed])];
+    }
   }
 
   if (urls.length === 0) {
     console.log('Geen pagina’s uit de sitemap gewijzigd; niets gemeld.');
+    remember([]);
     return;
   }
   console.log(
@@ -75,7 +92,9 @@ async function main() {
   if (result.status !== 200 && result.status !== 202) {
     console.log(await result.text());
     process.exitCode = 1;
+    return;
   }
+  remember(urls);
 }
 
 main().catch((error: unknown) => {
