@@ -1374,6 +1374,18 @@ Een schoenmerk verliest zijn pagina als de feed het laatste model schrapt (Cruyf
 - **Storingsmelder** (`storingen.yml`, twee keer per dag): de laatste run op main van elke workflow; PR-controles tellen niet mee. Ook een door GitHub uitgezette planning wordt gemeld.
 - **Werkregel** in `CLAUDE.md`: klaar is pas klaar na een resultaatcheck 1 tot 2 weken na livegang.
 
+## 2026-12-26 — /vergelijk lichter, parameterlinks op nofollow
+
+**Aanleiding.** Onderzoek naar de Bing-melding "HTML size is too long" (26-12). `/vergelijk` was 660 KB, waarvan het grootste deel 2.430 keuzeopties: alle sticks, drie keer. De sitemappagina's linkten naar 575 adressen `/vergelijk?a=…`, die per verzoek worden opgebouwd.
+
+**Besluit (eigenaar).** Verkleinen zonder functie te verliezen.
+
+- De drie lijsten bevatten in de HTML alleen de met de hand nagekeken sticks en de gekozen sticks. De browser voegt de feedsticks toe uit `/data/vergelijk-sticks.json` (statisch, `noindex`). Zonder JavaScript, of als laden mislukt, vraagt de link "Toon alle sticks in de lijsten" (`?alle=1`) de volledige lijsten van de server.
+- Interne links naar `/vergelijk?…` op stickpagina's, in het stickadvies en op `/vergelijk` krijgen `rel="nofollow"`. De adressen zelf en hun canonical (`/vergelijk`) blijven gelijk.
+- **Bewust niet:** geen `Disallow` in robots.txt. Een geblokkeerd adres kan niet meer worden gelezen, ook niet de canonical, en we kunnen niet aantonen dat er niets verloren gaat. Opnieuw bekijken als bots de parameteradressen na een paar weken nog veel opvragen.
+
+**Resultaatcheck.** Twee weken na livegang in het Netlify-logboek: het aantal verzoeken van Bingbot en Googlebot op `/vergelijk?` (nulmeting ongeveer 18 per dag) en de responstijd van `/vergelijk`. Verwacht: beide lager.
+
 ## 2026-12-26 — Productkaarten: opmaak als eigen klassen, iconen in CSS
 
 **Aanleiding.** Bing meldde "HTML size is too long" voor /sticks (1,4 MB). Een groot deel was opmaak: elke kaart herhaalde dezelfde lange klassenreeksen en iconen, en alles staat er door de React-gegevens twee keer in.

@@ -108,7 +108,7 @@ export default async function SeriesPage({ params }: { params: Promise<{ reeks: 
               caption={`Vergelijking van ${evaluation.members.map((m) => m.label).join(', ')}; rijen met een verschil zijn gemarkeerd`}
             />
             <p className="mt-4 text-sm">
-              <Link href={toolHref} className="font-semibold text-veld hover:underline">
+              <Link href={toolHref} rel="nofollow" className="font-semibold text-veld hover:underline">
                 Zet {toolSlugs.length === evaluation.members.length ? 'ze' : 'de eerste drie'} naast elkaar in de vergelijker
               </Link>
             </p>

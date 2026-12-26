@@ -3,7 +3,8 @@ import { PageBody, PageHeader } from '@/components/ui/PageHeader';
 
 import { pageMetadata } from '@/lib/site';
 import Link from 'next/link';
-import { getAllProducts, getCatalogProducts, getProductBySlug } from '@/catalog';
+import { getAllProducts, getCatalogProducts, isFeedImport } from '@/catalog';
+import { toStickOption } from '@/catalog/compareOptions';
 import { buildCompareTable } from '@/catalog/compare';
 import { getSimilarSticks } from '@/catalog/similar';
 import { indexableSeries, seriesPath } from '@/catalog/series';
@@ -11,7 +12,7 @@ import { seriesTitle } from '@/content/series';
 import type { Product } from '@/catalog/types';
 import { ProductImage } from '@/components/catalog/ProductImage';
 import { OfferSummary } from '@/components/offers/OfferSummary';
-import { buttonBaseClasses, buttonVariantClasses } from '@/components/ui/Button';
+import { CompareForm } from '@/components/compare/CompareForm';
 
 export const metadata = pageMetadata({
   title: 'Vergelijk hockeysticks',
@@ -21,49 +22,6 @@ export const metadata = pageMetadata({
 });
 
 const compareHref = (a: Product, b: Product) => `/vergelijk?a=${a.slug}&b=${b.slug}`;
-
-/** One select per stick, grouped by brand, so a list of hundreds stays scannable. */
-function StickSelect({
-  id,
-  label,
-  value,
-  groups,
-  optional = false,
-}: {
-  id: 'a' | 'b' | 'c';
-  label: string;
-  value: string | undefined;
-  /** The third stick is optional (UX phase 2, 2026-11-08). */
-  optional?: boolean;
-  groups: ReadonlyArray<[string, Product[]]>;
-}) {
-  return (
-    <div>
-      <label htmlFor={id} className="block text-sm font-medium">
-        {label}
-      </label>
-      <select
-        id={id}
-        name={id}
-        defaultValue={value ?? ''}
-        className="mt-1 min-h-11 w-full rounded-xl border border-rand bg-white px-3 py-2"
-      >
-        <option value="" disabled={!optional}>
-          {optional ? 'Geen derde stick' : 'Kies een stick'}
-        </option>
-        {groups.map(([brand, products]) => (
-          <optgroup key={brand} label={brand}>
-            {products.map((product) => (
-              <option key={product.slug} value={product.slug}>
-                {product.name}
-              </option>
-            ))}
-          </optgroup>
-        ))}
-      </select>
-    </div>
-  );
-}
 
 /** Links that open a comparison straight away. */
 function PairLinks({ title, pairs }: { title: string; pairs: ReadonlyArray<[Product, Product]> }) {
@@ -78,6 +36,7 @@ function PairLinks({ title, pairs }: { title: string; pairs: ReadonlyArray<[Prod
           <li key={`${a.slug}-${b.slug}`}>
             <Link
               href={compareHref(a, b)}
+              rel="nofollow"
               className="flex h-full flex-col card card-link p-4"
             >
               <span className="flex items-center gap-2" aria-hidden="true">
@@ -99,24 +58,27 @@ function PairLinks({ title, pairs }: { title: string; pairs: ReadonlyArray<[Prod
 export default async function VergelijkPage({
   searchParams,
 }: {
-  searchParams: Promise<{ a?: string; b?: string; c?: string }>;
+  searchParams: Promise<{ a?: string; b?: string; c?: string; alle?: string }>;
 }) {
   const params = await searchParams;
   const now = new Date();
   const products = getAllProducts(now, { includeImported: true });
-  const productA = params.a ? getProductBySlug(params.a) : undefined;
-  const productB = params.b ? getProductBySlug(params.b) : undefined;
-  const productC = params.c ? getProductBySlug(params.c) : undefined;
+  const bySlug = new Map(products.map((p) => [p.slug, p]));
+  const productA = params.a ? bySlug.get(params.a) : undefined;
+  const productB = params.b ? bySlug.get(params.b) : undefined;
+  const productC = params.c ? bySlug.get(params.c) : undefined;
   // Two or three sticks; the same stick twice counts once.
   const chosen = [productA, productB, productC].filter(
     (p, i, all): p is Product => p !== undefined && all.findIndex((q) => q?.slug === p.slug) === i,
   );
 
-  const byBrand = new Map<string, Product[]>();
-  for (const product of [...products].sort((x, y) => x.name.localeCompare(y.name, 'nl'))) {
-    byBrand.set(product.brand, [...(byBrand.get(product.brand) ?? []), product]);
-  }
-  const groups = [...byBrand.entries()].sort(([x], [y]) => x.localeCompare(y, 'nl'));
+  // The lists hold the hand-checked sticks and the chosen ones; the browser
+  // adds the rest (CompareForm). `alle=1` renders every stick on the server.
+  const complete = params.alle === '1';
+  const options = (complete ? products : products.filter((p) => !isFeedImport(p) || chosen.includes(p))).map(toStickOption);
+  const allParams = new URLSearchParams();
+  for (const key of ['a', 'b', 'c'] as const) if (params[key]) allParams.set(key, params[key]);
+  allParams.set('alle', '1');
 
   // With one stick chosen (from a stick page or an advice): its closest
   // matches. With none: three hand-checked sticks and their closest match.
@@ -141,16 +103,7 @@ export default async function VergelijkPage({
       </PageHeader>
 
       <PageBody>
-        <form method="get" className="card grid grid-cols-1 gap-4 p-4 sm:grid-cols-3 sm:p-5">
-          <StickSelect id="a" label="Stick 1" value={params.a} groups={groups} />
-          <StickSelect id="b" label="Stick 2" value={params.b} groups={groups} />
-          <StickSelect id="c" label="Stick 3 (optioneel)" value={params.c} groups={groups} optional />
-          <div className="sm:col-span-3">
-            <button type="submit" className={`${buttonBaseClasses} ${buttonVariantClasses.primary} min-h-11`}>
-              Vergelijk
-            </button>
-          </div>
-        </form>
+        <CompareForm options={options} selected={{ a: params.a, b: params.b, c: params.c }} complete={complete} allHref={`/vergelijk?${allParams}`} />
 
         {chosen.length >= 2 ? (
           <div className="mt-10">

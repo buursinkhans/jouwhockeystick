@@ -260,6 +260,7 @@ export function ProductDetail({ product }: { product: Product }) {
           <p className="mt-6 text-sm">
             <Link
               href={`/vergelijk?a=${product.slug}`}
+              rel="nofollow"
               className="font-semibold text-veld hover:underline"
             >
               Vergelijk deze stick met een andere
