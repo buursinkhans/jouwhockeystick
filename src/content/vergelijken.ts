@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import type { ComparePageData } from '@/catalog/comparePage';
 import { nlDate } from '../lib/dates';
 
@@ -23,7 +24,7 @@ export function listNames(names: readonly string[]): string {
 }
 
 export const vergelijkenMetaDescription = (shopCount: number) =>
-  `Bekijk in één overzicht wat jouw favoriete hockeystick kost. Vergelijk prijzen en verzendkosten van ${shopCount} partnerwinkels, zonder invloed van vergoedingen.`;
+  `Bekijk in één overzicht wat jouw favoriete hockeystick kost. Vergelijk prijzen en verzendkosten van ${shopCount} partnerwinkels, ${partnerText('zonder invloed van vergoedingen.', 'zonder vergoeding van winkels.')}`;
 
 /** 2026-12-01 → "01-12-2026" */
 export const longDate = nlDate;
@@ -72,7 +73,7 @@ export function sectionsBeforeShops(data: ComparePageData): Section[] {
       paragraphs: [
         [
           // Changed: a tie is not ordered alphabetically first; the code puts the price read most recently first (sortOffers).
-          'Op totaalprijs: stickprijs plus verzending. Bij gelijke totaalprijs staat de winkel waarvan we de prijs het laatst lazen bovenaan, daarna staan winkels alfabetisch. De vergoeding die een winkel ons betaalt speelt geen rol in de volgorde, de aanbeveling of de tekst. We tonen die vergoeding nergens.',
+          'Op totaalprijs: stickprijs plus verzending. Bij gelijke totaalprijs staat de winkel waarvan we de prijs het laatst lazen bovenaan, daarna staan winkels alfabetisch. ' + partnerText('De vergoeding die een winkel ons betaalt speelt geen rol in de volgorde, de aanbeveling of de tekst. We tonen die vergoeding nergens.', 'We krijgen van geen enkele winkel een vergoeding.'),
         ],
       ],
     },
@@ -137,10 +138,10 @@ export function sectionsAfterShops(data: ComparePageData): Section[] {
     },
     {
       id: 'verdienen',
-      heading: 'Hoe verdienen we?',
+      heading: partnerText('Hoe verdienen we?', 'Verdienen we hieraan?'),
       paragraphs: [
         [
-          'Koop je na een klik bij een van onze partnerwinkels, dan krijgen wij een vergoeding. Jij betaalt niet meer. Zulke links zijn gemarkeerd als "Partnerlink". De winkel is de verkoper.',
+          partnerText('Koop je na een klik bij een van onze partnerwinkels, dan krijgen wij een vergoeding. Jij betaalt niet meer. Zulke links zijn gemarkeerd als "Partnerlink". De winkel is de verkoper.', 'Koop je na een klik bij een winkel, dan krijgen wij daar geen vergoeding voor. De knoppen zijn gewone links naar de pagina van de winkel. De winkel is de verkoper.'),
         ],
       ],
     },

@@ -32,7 +32,7 @@ Dit handboek geldt voor iedereen die posts voor het Instagram-account van jouwho
 
 - Nederlands, *je*, helder en persoonlijk; korte zinnen. Eerste regel: de vraag of de kern, want die is zichtbaar zonder "meer".
 - Maximaal ongeveer 150 woorden. Eindig met een verwijzing: "Link in bio" (in een gewone post zijn links niet klikbaar).
-- **Partnerlinks altijd vermelden.** Linkt de post of de bronpagina naar producten bij een partnerwinkel, zet dan aan het eind: "Op de site staan partnerlinks naar bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports. Koop je via zo'n link, dan krijgen wij een kleine vergoeding. Die speelt geen rol in ons advies." en de hashtag `#partnerlink`.
+- **Winkellinks altijd toelichten.** Linkt de post of de bronpagina naar producten bij een partnerwinkel, zet dan aan het eind: "Op de site staan links naar bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports. Wij krijgen geen vergoeding als je daar iets koopt." Geen hashtag over partnerlinks: de links leveren sinds 2026-12-26 niets op (`docs/winkels.md`, Affiliate-links uit).
 - 5–10 hashtags, Nederlands en relevant (bijv. `#hockey #hockeystick #zaalhockey #jeugdhockey #hockeyouders`). Geen merknamen als hashtag.
 - Geen emoji als opsommingsteken; hooguit één of twee in de tekst.
 
@@ -73,7 +73,7 @@ Doel: organisch groeien bij ouders van jeugdspelers, (volwassen) beginners en cl
 
 - **Account:** @jouwhockeystick, persoonlijk account (de omzetting naar een zakelijk account vraagt bedrijfsverificatie; niet nodig voor de test). Geen websiteveld, dus de bio verwijst naar `jouwhockeystick.nl/tiktok`. Dat adres stuurt door naar de stickwijzer met `utm_source=tiktok&utm_medium=social&utm_campaign=bio` (`next.config.ts`).
 - **Wat:** alleen de Reels die toch voor Instagram gemaakt worden, op dezelfde dag ook op TikTok. Geen eigen TikTok-planning en geen aparte posts. Fotocarrousels zijn mogelijk, maar alleen als de eigenaar dat wil.
-- **Onderschrift:** de eerste regel van het Instagram-onderschrift + "Meer op de site: link in bio." en 3–5 hashtags. Partnerlink: schakelaar *Inhoud openbaar maken → Jouw merk* aan, en onderaan de vaste vermelding uit §4 en `#partnerlink`.
+- **Onderschrift:** de eerste regel van het Instagram-onderschrift + "Meer op de site: link in bio." en 3–5 hashtags. Schakelaar *Inhoud openbaar maken → Jouw merk* aan (de post gaat over je eigen site), en onderaan de vaste vermelding uit §4.
 - **Muziek:** eigen geluid of neutrale geluiden, geen populaire hits.
 - **Niet:** de knop *Promoten* (dat is adverteren), kinderen in beeld, duetten of stitches met video's van kinderen, gesprekken in DM's, een TikTok-pixel of koppeling met de site.
 - **Evaluatie, eind januari:** sitebezoek met `utm_source=tiktok` per Reel naast dat uit Instagram (PostHog). Ongeveer gelijk of beter: de planner neemt TikTok vast mee. Minder: stoppen. Geen volgersdoel vooraf.

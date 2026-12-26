@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import { getFieldProducts, getIndoorProducts } from '@/catalog';
 import { disciplineDifferences, disciplineTable } from '../disciplineCompare';
 import type { Article } from '../types';
@@ -73,7 +74,7 @@ export const veldstickZaalhockey: Article = {
       body: [
         'Een veldstick en een zaalstick uit onze catalogus, met de prijs die partnerwinkels nu noemen. Het zijn voorbeelden en geen advies: bekijk bij de stick zelf alle winkels, de maten en wat er op voorraad is.',
         { type: 'stickPrices' },
-        'De prijs is het laagste totaal inclusief verzending bij onze partnerwinkels, met de datum waarop we hem lazen. De winkel is de verkoper. Wij krijgen een vergoeding als je via een link koopt; dat verandert niets aan de volgorde of aan wat we zeggen.',
+        'De prijs is het laagste totaal inclusief verzending bij onze partnerwinkels, met de datum waarop we hem lazen. De winkel is de verkoper. ' + partnerText('Wij krijgen een vergoeding als je via een link koopt; dat verandert niets aan de volgorde of aan wat we zeggen.', 'Wij krijgen geen vergoeding als je via een link koopt.'),
       ],
     },
     {

@@ -14,6 +14,9 @@ import { SHIPPING, shippingCostEur } from '@/lib/retailers';
 import { SITE_URL } from '@/lib/site';
 import { HOCKEYSCHOENEN, NON_MARKING_WARNING, checksFor } from './hockeyschoenen';
 
+// These tests cover the site with affiliate links on, so turning them back on stays safe; the live state (off) is tested in src/lib/affiliateSwitch.test.ts.
+vi.mock('@/lib/affiliateSwitch', () => ({ AFFILIATE_LINKS_ENABLED: true }));
+
 /** Phase 2 of /hockeyschoenen (decision log 2026-11-01). */
 const overview = async (query: Record<string, string> = {}) =>
   renderToStaticMarkup(await HockeyschoenenPage({ searchParams: Promise.resolve(query) }));

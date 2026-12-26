@@ -1,3 +1,5 @@
+import { AFFILIATE_LINKS_ENABLED } from './affiliateSwitch';
+
 export type RetailerId = 'bolcom' | 'passasports' | 'plutosport' | 'hockeycity' | 'daka' | 'decathlon' | 'jumbosports';
 
 /** The affiliate network behind each shop, for the statistics (not a commission, only the name of the network). */
@@ -395,6 +397,11 @@ export function jumboTrackingUrl(productUrl: string, placement: string): string 
   return `https://ds1.nl/c/?${params.toString()}`;
 }
 
+/** The link to a shop's own action or sale page: tracked, or plain while affiliate links are off. */
+export function shopPageUrl(retailer: RetailerId, pageUrl: string, placement: RetailerPlacement): string | null {
+  return shopLink(shopPageTrackingUrl(retailer, pageUrl, placement), pageUrl);
+}
+
 /**
  * A tracked link to a shop's own action or sale page (not a product), for the
  * shop overview on /black-friday-hockey (decision log 2026-11-10). Same link
@@ -631,6 +638,24 @@ export type Retailer = {
   }) => string | null;
 };
 
+/**
+ * What a button links to: the tracking link, or the plain page while affiliate links are off
+ * (affiliateSwitch.ts). The tracking link is built either way, so its checks (the shop's own domain,
+ * a product page) also guard the plain link: null stays null.
+ */
+function shopLink(trackingUrl: string | null, plainUrl: string): string | null {
+  if (trackingUrl === null) return null;
+  return AFFILIATE_LINKS_ENABLED ? trackingUrl : plainUrl;
+}
+
+/** `rel` of a shop button. A plain link is not sponsored; it keeps nofollow, like a shop we cite (linkPolicy.ts). */
+export const SHOP_LINK_REL = AFFILIATE_LINKS_ENABLED ? 'noopener noreferrer sponsored' : 'noopener noreferrer nofollow';
+
+/** The network a click goes through, for the statistics; none while the links are plain. */
+export function clickNetwork(retailer: RetailerId): RetailerNetwork | undefined {
+  return AFFILIATE_LINKS_ENABLED ? RETAILER_NETWORK[retailer] : undefined;
+}
+
 export const RETAILERS: Record<RetailerId, Retailer> = {
   bolcom: {
     id: 'bolcom',
@@ -641,21 +666,13 @@ export const RETAILERS: Record<RetailerId, Retailer> = {
     // word overlap.
     getUrl: ({ productName, placement, productUrl }) => {
       if (productUrl) {
-        return bolPartnerUrl(productUrl, {
-          subid: placement,
-          name: productName,
-        });
+        return shopLink(bolPartnerUrl(productUrl, { subid: placement, name: productName }), productUrl);
       }
       const params = new URLSearchParams({
         searchtext: `${productName} hockeystick`,
       });
-      return bolPartnerUrl(
-        `https://www.bol.com/nl/nl/s/?${params.toString()}`,
-        {
-          subid: placement,
-          name: productName,
-        },
-      );
+      const searchUrl = `https://www.bol.com/nl/nl/s/?${params.toString()}`;
+      return shopLink(bolPartnerUrl(searchUrl, { subid: placement, name: productName }), searchUrl);
     },
   },
   passasports: {
@@ -663,41 +680,41 @@ export const RETAILERS: Record<RetailerId, Retailer> = {
     label: 'PassaHockey',
     // Only direct product links: we never send people to a PassaSports search.
     getUrl: ({ placement, productUrl }) =>
-      productUrl ? passaSportsTrackingUrl(productUrl, placement) : null,
+      productUrl ? shopLink(passaSportsTrackingUrl(productUrl, placement), productUrl) : null,
   },
   plutosport: {
     id: 'plutosport',
     label: 'Plutosport',
     // Only direct product links, like PassaHockey: never a Plutosport search.
     getUrl: ({ placement, productUrl }) =>
-      productUrl ? plutosportTrackingUrl(productUrl, placement) : null,
+      productUrl ? shopLink(plutosportTrackingUrl(productUrl, placement), productUrl) : null,
   },
   hockeycity: {
     id: 'hockeycity',
     label: 'HockeyCity',
     // Only direct product links, like PassaHockey: never a HockeyCity search.
     getUrl: ({ placement, productUrl }) =>
-      productUrl ? hockeyCityTrackingUrl(productUrl, placement) : null,
+      productUrl ? shopLink(hockeyCityTrackingUrl(productUrl, placement), productUrl) : null,
   },
   daka: {
     id: 'daka',
     label: 'Daka',
     // Only direct product links: never a Daka search.
     getUrl: ({ placement, productUrl }) =>
-      productUrl ? dakaTrackingUrl(productUrl, placement) : null,
+      productUrl ? shopLink(dakaTrackingUrl(productUrl, placement), productUrl) : null,
   },
   decathlon: {
     id: 'decathlon',
     label: 'Decathlon',
     // Only direct product links: never a Decathlon search.
     getUrl: ({ placement, productUrl }) =>
-      productUrl ? decathlonTrackingUrl(productUrl, placement) : null,
+      productUrl ? shopLink(decathlonTrackingUrl(productUrl, placement), productUrl) : null,
   },
   jumbosports: {
     id: 'jumbosports',
     label: 'Jumbo Sports',
     // Only direct product links: never a search on the shop's site.
     getUrl: ({ placement, productUrl }) =>
-      productUrl ? jumboTrackingUrl(productUrl, placement) : null,
+      productUrl ? shopLink(jumboTrackingUrl(productUrl, placement), productUrl) : null,
   },
 };

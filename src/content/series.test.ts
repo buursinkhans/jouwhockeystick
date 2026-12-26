@@ -1,11 +1,14 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SERIES, evaluateSeries, seriesPath } from '@/catalog/series';
 import { plainText } from '@/components/article/inlineMarkup';
 import { MAX_DESCRIPTION_LENGTH } from '@/lib/site';
 import SeriesPage, { generateMetadata, generateStaticParams } from '@/app/vergelijk/[reeks]/page';
 import { getArticleBySlug } from './index';
 import { chooseBlocks, priceOnlyNote, seriesDescription, seriesFaq, seriesIntro, seriesReadMore, seriesTitle } from './series';
+
+// These tests cover the site with affiliate links on, so turning them back on stays safe; the live state (off) is tested in src/lib/affiliateSwitch.test.ts.
+vi.mock('@/lib/affiliateSwitch', () => ({ AFFILIATE_LINKS_ENABLED: true }));
 
 const evaluations = SERIES.map((s) => evaluateSeries(s));
 const FORBIDDEN = /\b(beste|goedkoopst\w*|scherpste prijs|onafhankelijk\w*|objectief|objectieve|persoonlijk advies|korting\w*|bespaar\w*|gegarandeerd|ideaal|ideale|perfect\w*)\b/i;

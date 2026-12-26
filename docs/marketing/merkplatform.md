@@ -21,7 +21,7 @@ Gebruik deze, of een korte vorm ervan, als bewijs in een post. Ze zijn waar en c
 
 1. Elk gegeven heeft een bron en een controledatum.
 2. De maat komt uit dezelfde lengtetabel als de stickwijzer.
-3. Zeven partnerwinkels naast elkaar op totaalprijs; de vergoeding speelt geen rol.
+3. Zeven partnerwinkels naast elkaar op totaalprijs; geen vergoeding van winkels (sinds 2026-12-26).
 
 ## Pijlers
 
@@ -92,4 +92,4 @@ De vaste stroom tussen campagnes door:
 
 - Kortingsclaims, prijzen in een post, "beste", reviews, personen in beeld of AI-avatars.
 - Clickbait, medische uitspraken, uitroeptekens en gedachtestreepjes.
-- Een post zonder partnerlink-vermelding als de post naar winkels verwijst.
+- Een post zonder de vaste vermelding over winkellinks als de post naar winkels verwijst.

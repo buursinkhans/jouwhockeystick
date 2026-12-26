@@ -1,9 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { getAllProducts, getCatalogProducts } from '@/catalog';
 import { getModelYear } from '@/catalog/modelYear';
 import type { Product } from '@/catalog/types';
 import { evidenceGaps, sourceMix, sourceMixText, verdictLine } from './evidence';
 import { adviceSteps } from './stickwijzer/resultCopy';
+
+// These tests cover the site with affiliate links on, so turning them back on stays safe; the live state (off) is tested in src/lib/affiliateSwitch.test.ts.
+vi.mock('@/lib/affiliateSwitch', () => ({ AFFILIATE_LINKS_ENABLED: true }));
 
 describe('adviceSteps', () => {
   it('tells how this advice was made, with its own numbers and without fees', () => {

@@ -1,3 +1,5 @@
+import { partnerText } from '@/content/partnerLinks';
+
 /**
  * Trust copy (redesign fase 4, 2026-11-03): what we promise and how the site
  * differs from buying at one webshop. Every line is a rule the code already
@@ -10,8 +12,8 @@ export type TrustPromise = { title: string; body: string; proof: { label: string
 
 export const PROMISES: readonly TrustPromise[] = [
   {
-    title: 'De vergoeding telt nooit mee',
-    body: 'Winkels betalen ons per aankoop. Die vergoeding zit niet in de adviesscore en bepaalt niet de volgorde van de winkels: die volgt de prijs incl. verzending.',
+    title: partnerText('De vergoeding telt nooit mee', 'Geen vergoeding van winkels'),
+    body: partnerText('Winkels betalen ons per aankoop. Die vergoeding zit niet in de adviesscore en bepaalt niet de volgorde van de winkels: die volgt de prijs incl. verzending.', 'Winkels betalen ons niets als je via onze site koopt. De winkel telt ook niet mee in de adviesscore, en de volgorde van de winkels volgt de prijs incl. verzending.'),
     proof: { label: 'Zo werkt ons advies', href: '/methodiek' },
   },
   {
@@ -70,6 +72,6 @@ export const comparisonRows = (facts: { brands: number; shops: number }): Compar
   {
     topic: 'Belang',
     webshop: 'Verkoopt de stick zelf.',
-    us: 'Verkoopt niets. De vergoeding van de winkel telt niet mee in het advies.',
+    us: 'Verkoopt niets. ' + partnerText('De vergoeding van de winkel telt niet mee in het advies.', 'We krijgen geen vergoeding van de winkel.'),
   },
 ];

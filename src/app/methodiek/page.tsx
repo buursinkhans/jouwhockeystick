@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import Link from 'next/link';
 import { pageMetadata } from '@/lib/site';
 import { CATALOG_VERSION } from '@/catalog';
@@ -235,7 +236,7 @@ export default function MethodiekPage() {
         <p className="mt-3 text-inkt/80">{METHODIEK.independence}</p>
 
         <h2 id="partnerlinks" className="mt-10 scroll-mt-24 text-xl font-bold">
-          Partnerlinks
+          {partnerText('Partnerlinks', 'Links naar winkels')}
         </h2>
         <p className="mt-3 text-inkt/80">{METHODIEK.partnerLinks}</p>
         {/* How the shops and prices are compared lives on /prijsvergelijker (decision log 2026-12-01): this page points there instead of repeating it. */}

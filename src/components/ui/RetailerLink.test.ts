@@ -3,6 +3,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RetailerId } from '@/lib/retailers';
 
+// These tests cover the site with affiliate links on, so turning them back on stays safe; the live state (off) is tested in src/lib/affiliateSwitch.test.ts.
+vi.mock('@/lib/affiliateSwitch', () => ({ AFFILIATE_LINKS_ENABLED: true }));
+
 // The page the link sits on is read from the address; the tests set it here.
 let pathname: string | null = '/zaalsticks';
 vi.mock('next/navigation', () => ({ usePathname: () => pathname }));

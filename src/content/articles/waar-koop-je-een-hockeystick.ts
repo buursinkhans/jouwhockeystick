@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import { getAllProducts } from '@/catalog';
 import type { Article } from '../types';
 
@@ -68,8 +69,8 @@ export const waarKoopJeEenHockeystick: Article = {
       heading: 'Waarom noemen we bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports?',
       level: 2,
       body: [
-        'Bij deze zeven winkels kun je direct doorklikken naar precies de stick uit je advies. Het zijn partnerlinks: koop je via zo’n link, dan krijgen wij een klein bedrag van de winkel. Jij betaalt precies hetzelfde. Daarmee houden we de stickwijzer gratis en zonder reclame.',
-        'Wat we verdienen, telt niet mee in het advies, en ook niet in de volgorde van de winkels. Verkopen meer winkels dezelfde stick, dan zetten we ze op prijs inclusief verzendkosten, voor zover we die kennen. Een stick die je alleen in een andere winkel vindt, kan in het advies net zo goed bovenaan staan. Hoe dat werkt, lees je in [hoe ons advies tot stand komt](/methodiek).',
+        'Bij deze zeven winkels kun je direct doorklikken naar precies de stick uit je advies. ' + partnerText('Het zijn partnerlinks: koop je via zo’n link, dan krijgen wij een klein bedrag van de winkel. Jij betaalt precies hetzelfde. Daarmee houden we de stickwijzer gratis en zonder reclame.', 'Het zijn gewone links: koop je via zo’n link, dan krijgen wij daar geen vergoeding voor. De stickwijzer is gratis en zonder reclame.'),
+        partnerText('Wat we verdienen, telt niet mee in het advies, en ook niet in de volgorde van de winkels.', 'Welke winkel een stick verkoopt, telt niet mee in het advies.') + ' Verkopen meer winkels dezelfde stick, dan zetten we ze op prijs inclusief verzendkosten, voor zover we die kennen. Een stick die je alleen in een andere winkel vindt, kan in het advies net zo goed bovenaan staan. Hoe dat werkt, lees je in [hoe ons advies tot stand komt](/methodiek).',
       ],
     },
     {

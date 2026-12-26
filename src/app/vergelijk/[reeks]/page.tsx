@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -120,7 +121,7 @@ export default async function SeriesPage({ params }: { params: Promise<{ reeks: 
             </h2>
             <p className="mt-2 max-w-3xl text-inkt/80">
               Per stick de partnerwinkels die hem verkopen, gesorteerd op prijs inclusief verzending. De winkel is de
-              verkoper; wij krijgen een vergoeding als je via een link koopt, en dat verandert de volgorde niet.
+              verkoper; {partnerText('wij krijgen een vergoeding als je via een link koopt, en dat verandert de volgorde niet.', 'wij krijgen geen vergoeding als je via een link koopt.')}
             </p>
             <div className="grid gap-4 lg:grid-cols-2">
               {evaluation.members.map((m) => (

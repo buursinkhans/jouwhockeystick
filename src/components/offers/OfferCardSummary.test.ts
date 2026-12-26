@@ -1,9 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Offer } from '@/catalog/offers/sort';
 import { OFFER_TEXT } from '@/content/offers';
 import { OfferCardSummary } from './OfferCardSummary';
+
+// These tests cover the site with affiliate links on, so turning them back on stays safe; the live state (off) is tested in src/lib/affiliateSwitch.test.ts.
+vi.mock('@/lib/affiliateSwitch', () => ({ AFFILIATE_LINKS_ENABLED: true }));
 
 // Product card bottom (2026-11-05): the comparison first, the shop second, no claims the data does not carry.
 const today = new Date().toISOString().slice(0, 10);

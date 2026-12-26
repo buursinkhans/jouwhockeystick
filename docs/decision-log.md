@@ -1395,3 +1395,15 @@ Een schoenmerk verliest zijn pagina als de feed het laatste model schrapt (Cruyf
 - `npm run perf:budget` heeft een extra grens: geen pagina boven 1.200 KB ongecomprimeerde HTML.
 
 **Verwacht resultaat.** /sticks ongeveer 830 KB en de Bing-melding kleiner of weg. Controle 1 tot 2 weken na livegang in Bing Webmaster Tools → URL Inspection → /sticks. Bing noemt zelf rond 125 KB als grens; dat halen we niet zonder producten van de pagina te halen, dus de melding kan blijven staan.
+
+## 2026-12-26 — Affiliate-links uit
+
+**Besluit eigenaar.** De inkomsten van de site gaan uit. Alle winkelknoppen (zeven winkels, sticks, schoenen en actiepagina's) worden gewone links zonder netwerk, sub-ID of UTM-tags.
+
+- **Eén schakelaar:** `AFFILIATE_LINKS_ENABLED` in `src/lib/affiliateSwitch.ts`. Links, `rel` (`nofollow` in plaats van `sponsored`), het netwerk in de statistieken en de teksten over vergoeding volgen die waarde. Weer aanzetten: `docs/winkels.md`.
+- **Teksten:** overal waar stond dat we een vergoeding krijgen, staat nu dat we die niet krijgen. De privacyverklaring is versie 1.12: geen affiliatenetwerken en geen kenmerk in de links.
+- **Social:** de vaste zin in onderschriften en de instructies voor de planner zijn aangepast; `#partnerlink` vervalt.
+- **Blijft gelijk:** advies, volgorde van winkels, prijzen, feeds, koppelingen en de meting van winkelkliks. De verkooprapporten blijven lopen en laten nakomende transacties zien.
+- **Open:** de programma's zijn niet opgezegd. Of een winkel toestaat dat we zijn productfeed gebruiken zonder affiliate-link, is niet nagegaan; het Decathlon-contract verdient als eerste aandacht.
+
+**Resultaatcheck.** Een tot twee weken na livegang: de netwerken tonen geen nieuwe kliks meer. Transacties van kliks van voor de livegang kunnen nog binnenkomen.

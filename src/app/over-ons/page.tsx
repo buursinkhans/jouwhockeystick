@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import Image from 'next/image';
 import Link from 'next/link';
 import { pageMetadata } from '@/lib/site';
@@ -76,12 +77,12 @@ export default function OverOnsPage() {
           een passende stick uitkomt.
         </p>
 
-        <h2 className="mt-10 text-2xl font-bold">Zo verdienen we geld</h2>
+        <h2 className="mt-10 text-2xl font-bold">{partnerText('Zo verdienen we geld', 'We verdienen niets aan je aankoop')}</h2>
         <p className="mt-3 leading-relaxed text-inkt/80">
-          Koop je via een winkelknop op deze site, dan krijgen wij van die winkel
-          een vergoeding. Die vergoeding telt niet mee in het advies, en in
-          &ldquo;Waar te koop&rdquo; staan de winkels op volgorde van prijs
-          inclusief verzending, nooit op vergoeding.{' '}
+          {partnerText(
+            'Koop je via een winkelknop op deze site, dan krijgen wij van die winkel een vergoeding. Die vergoeding telt niet mee in het advies, en in “Waar te koop” staan de winkels op volgorde van prijs inclusief verzending, nooit op vergoeding.',
+            'Koop je via een winkelknop op deze site, dan krijgen wij daar geen vergoeding voor. In “Waar te koop” staan de winkels op volgorde van prijs inclusief verzending.',
+          )}{' '}
           <Link href="/methodiek" className="font-semibold text-veld hover:underline">
             Zo werkt ons advies
           </Link>

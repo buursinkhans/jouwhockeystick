@@ -6,7 +6,7 @@ import { trackEvent } from '@/lib/analytics/track';
 import { clickTypeOf, retailerContext } from '@/lib/analytics/retailerClick';
 import { useRetailerImpression } from '@/lib/analytics/useRetailerImpression';
 import { shopPageOf } from '@/lib/analytics/shopPage';
-import { RETAILERS, RETAILER_NETWORK, shopPageTrackingUrl, type RetailerId, type RetailerPlacement } from '@/lib/retailers';
+import { RETAILERS, SHOP_LINK_REL, clickNetwork, shopPageUrl, type RetailerId, type RetailerPlacement } from '@/lib/retailers';
 import { buttonBaseClasses, buttonVariantClasses } from '@/components/ui/Button';
 
 /**
@@ -34,12 +34,12 @@ export function ShopPromoLink({
     productName: `${RETAILERS[retailer].label} actiepagina`,
     placement,
     linkType: 'actie',
-    network: RETAILER_NETWORK[retailer],
+    network: clickNetwork(retailer),
     page,
     product: { productType: 'actie' },
   });
   const registerImpression = useRetailerImpression(ref, pathname ?? '', context);
-  const href = shopPageTrackingUrl(retailer, url, placement);
+  const href = shopPageUrl(retailer, url, placement);
   if (!href) return null;
 
   function report(event: MouseEvent<HTMLAnchorElement>) {
@@ -54,7 +54,7 @@ export function ShopPromoLink({
       ref={ref}
       href={href}
       target="_blank"
-      rel="noopener noreferrer sponsored"
+      rel={SHOP_LINK_REL}
       className={`${buttonBaseClasses} ${buttonVariantClasses.secondary}`}
       onClick={report}
       onAuxClick={report}

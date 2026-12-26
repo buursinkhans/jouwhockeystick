@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import Link from 'next/link';
 import { Logo, LogoIcon } from '@/components/brand/Logo';
 import { CheckIcon } from '@/components/ui/icons';
@@ -33,7 +34,7 @@ function IndependenceBar() {
   const points = [
     'Stickvergelijker met bronvermelding',
     `Prijzen van ${shops} partnerwinkels`,
-    'Vergoeding telt niet mee in het advies',
+    partnerText('Vergoeding telt niet mee in het advies', 'Geen vergoeding van winkels'),
   ];
   return (
     <div className="bg-inkt text-xs text-white/85 sm:hidden print:hidden">

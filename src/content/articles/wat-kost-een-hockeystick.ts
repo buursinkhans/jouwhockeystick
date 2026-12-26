@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import { getFieldProducts } from '@/catalog';
 import { BOW_LABELS, EXPERIENCE_LABELS } from '@/catalog/labels';
 import { isJuniorStick } from '@/catalog/similar';
@@ -169,7 +170,7 @@ export const watKostEenHockeystick: Article = {
       heading: 'Waar zie je de actuele prijs?',
       level: 2,
       body: [
-        `Op de pagina van elke stick staat bij "Waar te koop" welke van onze partnerwinkels hem verkopen, met de prijs inclusief verzending als de winkel die kent. Dat zijn partnerlinks: koop je via zo'n link, dan krijgen wij een kleine vergoeding van de winkel, en de winkel is de verkoper. De vergoeding telt niet mee in ons advies. Niet elke stick is bij bol.com te koop (${facts.notAtBol} van de ${facts.count} niet); die staan gewoon in de tabel en in de stickwijzer.`,
+        `Op de pagina van elke stick staat bij "Waar te koop" welke van onze partnerwinkels hem verkopen, met de prijs inclusief verzending als de winkel die kent. ${partnerText("Dat zijn partnerlinks: koop je via zo'n link, dan krijgen wij een kleine vergoeding van de winkel, en de winkel is de verkoper. De vergoeding telt niet mee in ons advies.", "De winkel is de verkoper. Wij krijgen geen vergoeding als je via zo'n link koopt.")} Niet elke stick is bij bol.com te koop (${facts.notAtBol} van de ${facts.count} niet); die staan gewoon in de tabel en in de stickwijzer.`,
         'De verschillen tussen de winkels in verzending, retour en bezorging vind je in [waar koop je een hockeystick?](/kennis/waar-koop-je-een-hockeystick).',
       ],
     },

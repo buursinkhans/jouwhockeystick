@@ -125,7 +125,7 @@ export function retailerContext(input: RetailerContextInput): RetailerCommercial
     productName: input.productName,
     placement: input.placement,
     linkType: input.linkType,
-    network: input.network,
+    ...(input.network && { network: input.network }),
     ...(input.page && { page: input.page }),
     ...(input.offer && {
       position: input.offer.position,

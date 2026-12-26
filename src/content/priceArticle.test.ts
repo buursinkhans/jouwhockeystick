@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { DIRECT_MIN_CARBON } from '@/advice-engine/carbon';
 import { GET as llmsTxt } from '@/app/llms.txt/route';
 import sitemap from '@/app/sitemap';
@@ -18,6 +18,9 @@ import {
 } from './articles/wat-kost-een-hockeystick';
 import { getAllArticles } from './index';
 import { KENNIS_THEMES } from './kennisThemes';
+
+// These tests cover the site with affiliate links on, so turning them back on stays safe; the live state (off) is tested in src/lib/affiliateSwitch.test.ts.
+vi.mock('@/lib/affiliateSwitch', () => ({ AFFILIATE_LINKS_ENABLED: true }));
 
 const PATH = '/kennis/wat-kost-een-hockeystick';
 const text = JSON.stringify([article.title, article.seoTitle, article.intro, article.sections, article.metaDescription]);

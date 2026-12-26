@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { getAllProducts } from '@/catalog';
 import { isPassaSportsOnly } from '@/catalog/shop';
 import {
@@ -10,6 +10,9 @@ import {
   passaSportsTrackingUrl,
   plutosportTrackingUrl,
 } from './retailers';
+
+// These tests cover the site with affiliate links on, so turning them back on stays safe; the live state (off) is tested in src/lib/affiliateSwitch.test.ts.
+vi.mock('@/lib/affiliateSwitch', () => ({ AFFILIATE_LINKS_ENABLED: true }));
 
 /** The bol.com page a partner link eventually lands on. */
 function bolTarget(url: string): URL {

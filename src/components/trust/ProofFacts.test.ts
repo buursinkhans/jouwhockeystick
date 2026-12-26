@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { getAllProducts } from '@/catalog';
@@ -6,6 +6,9 @@ import { getOffers, isComparable } from '@/catalog/offers';
 import { getTrustFacts } from '@/catalog/trustFacts';
 import { RETAILERS, type RetailerId } from '@/lib/retailers';
 import { ProofFacts } from './ProofFacts';
+
+// These tests cover the site with affiliate links on, so turning them back on stays safe; the live state (off) is tested in src/lib/affiliateSwitch.test.ts.
+vi.mock('@/lib/affiliateSwitch', () => ({ AFFILIATE_LINKS_ENABLED: true }));
 
 // The bar of counted facts on the homepage (decision log 2026-12-01): both shop numbers are counted, not typed.
 const now = new Date();

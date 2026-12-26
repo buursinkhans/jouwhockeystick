@@ -1,11 +1,14 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { getImportedShoes, shoePath } from '@/catalog/shoes';
 import { getShoeBrands, shoeBrandPath } from '@/catalog/shoes/brands';
 import { formerShoeBrandSlugs } from '@/catalog/shoes/formerBrands';
 import { generateMetadata as modelMetadata } from '@/app/hockeyschoenen/[slug]/page';
 import ShoeBrandPage from './ShoeBrandView';
 import { dynamicParams, generateMetadata, generateStaticParams } from './page';
+
+// These tests cover the site with affiliate links on, so turning them back on stays safe; the live state (off) is tested in src/lib/affiliateSwitch.test.ts.
+vi.mock('@/lib/affiliateSwitch', () => ({ AFFILIATE_LINKS_ENABLED: true }));
 
 // Brand pages (decision log 2026-12-04).
 const render = async (merk: string, query: Record<string, string> = {}) =>

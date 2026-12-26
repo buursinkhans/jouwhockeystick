@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import { getTrustFacts } from '@/catalog/trustFacts';
 import { COMPARISON_HEADING, COMPARISON_INTRO, ORDER_PROMISE, comparisonRows } from '@/content/trust';
 import { PromiseList } from '@/components/trust/PromiseList';
@@ -15,7 +16,7 @@ export function WhyUs() {
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
         <p className="eyebrow">Waarom jouwhockeystick.nl</p>
         <h2 id="waarom-heading" className="mt-3 max-w-3xl text-3xl text-inkt sm:text-[2.5rem]">
-          Advies waarin winkelvergoedingen niet meetellen, met alles om het te controleren
+          {partnerText('Advies waarin winkelvergoedingen niet meetellen, met alles om het te controleren', 'Advies zonder vergoeding van winkels, met alles om het te controleren')}
         </h2>
         <p className="mt-4 lead">{ORDER_PROMISE}</p>
 

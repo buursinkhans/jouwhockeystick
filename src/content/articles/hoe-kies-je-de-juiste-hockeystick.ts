@@ -1,3 +1,4 @@
+import { partnerText } from '@/content/partnerLinks';
 import { DIRECT_MIN_CARBON, HIGH_CARBON, SOFT_MAX_CARBON } from '@/advice-engine/carbon';
 import { BUDGET_RANGE } from '@/advice-engine/playerContext';
 import { getFieldProducts } from '@/catalog';
@@ -235,7 +236,7 @@ export const hoeKiesJeDeJuisteHockeystick: Article = {
         'De [stickwijzer](/stickwijzer) stelt je de vragen uit deze drie stappen en geeft maximaal drie sticks, elk met de redenen en de bron. Voor een eerste stick of een kind is er een korte route; wie verder is, krijgt meer vragen over acties en stickgevoel.',
         {
           type: 'note',
-          text: 'Bij de sticks staan knoppen naar partnerwinkels. Dat zijn partnerlinks: koop je via zo\'n knop, dan krijgen wij een kleine vergoeding van de winkel, en de winkel is de verkoper. Die vergoeding telt niet mee in het advies, en sticks die geen partnerwinkel verkoopt, blijven in het advies.',
+          text: 'Bij de sticks staan knoppen naar partnerwinkels. ' + partnerText('Dat zijn partnerlinks: koop je via zo\'n knop, dan krijgen wij een kleine vergoeding van de winkel, en de winkel is de verkoper. Die vergoeding telt niet mee in het advies, en sticks', 'Koop je via zo\'n knop, dan is de winkel de verkoper en krijgen wij geen vergoeding. Sticks') + ' die geen partnerwinkel verkoopt, blijven in het advies.',
         },
       ],
     },
