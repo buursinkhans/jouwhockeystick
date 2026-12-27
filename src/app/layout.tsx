@@ -46,6 +46,8 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   manifest: '/site.webmanifest',
+  // Pinterest website claim (public token). Removing it drops the claim.
+  verification: { other: { 'p:domain_verify': '063dfafff1c24f9b95f996d395260ba5' } },
   ...pageMetadata({ description: DEFAULT_DESCRIPTION, path: '/' }),
   title: {
     default: DEFAULT_TITLE,
