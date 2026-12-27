@@ -40,7 +40,7 @@ export const graysProbow923260: Product = {
   bowProfile: {
     value: 'probow',
     source: 'partner-shop',
-    sourceLabel: 'Grays plaatst dit model in de Probow-familie (zie de naam).',
+    sourceLabel: 'Kromming afgeleid uit de modelnaam (Probow) bij PassaHockey; niet op de site van Grays gecontroleerd.',
     sourceUrl: PASSA_URL,
     lastVerifiedAt: CHECKED,
   },

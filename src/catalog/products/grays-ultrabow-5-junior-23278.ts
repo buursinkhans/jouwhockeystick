@@ -40,7 +40,7 @@ export const graysUltrabow5Junior23278: Product = {
   bowProfile: {
     value: 'ultrabow',
     source: 'partner-shop',
-    sourceLabel: 'Grays plaatst dit model in de Ultrabow-familie (zie de naam).',
+    sourceLabel: 'Kromming afgeleid uit de modelnaam (Ultrabow) bij PassaHockey; niet op de site van Grays gecontroleerd.',
     sourceUrl: PASSA_URL,
     lastVerifiedAt: CHECKED,
   },

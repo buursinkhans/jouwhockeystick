@@ -40,7 +40,7 @@ export const graysAc400DynabowS23247: Product = {
   bowProfile: {
     value: 'dynabow',
     source: 'partner-shop',
-    sourceLabel: 'Grays plaatst dit model in de Dynabow-familie (zie de naam).',
+    sourceLabel: 'Kromming afgeleid uit de modelnaam (Dynabow) bij PassaHockey; niet op de site van Grays gecontroleerd.',
     sourceUrl: PASSA_URL,
     lastVerifiedAt: CHECKED,
   },

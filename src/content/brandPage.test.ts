@@ -106,7 +106,9 @@ describe('the page /merken/[merk]', () => {
   it('shows a group table only from three sticks, and says what is missing', async () => {
     const html = renderToStaticMarkup(await BrandPage({ params: Promise.resolve({ merk: 'princess' }) }));
     expect(html).toContain('Veldsticks voor kinderen en junioren');
-    expect(html).not.toContain('Veldsticks voor volwassenen');
+    expect(html).toContain('Veldsticks voor volwassenen');
+    // Princess has one indoor stick: too few for a table of its own.
+    expect(html).not.toContain('Zaalsticks voor kinderen en junioren');
     expect(html).toContain('Overige modellen');
     const grays = renderToStaticMarkup(await BrandPage({ params: Promise.resolve({ merk: 'grays' }) }));
     expect(grays).toContain('Nog niet in de tabel');

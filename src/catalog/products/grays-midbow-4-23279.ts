@@ -40,7 +40,7 @@ export const graysMidbow423279: Product = {
   bowProfile: {
     value: 'midbow',
     source: 'partner-shop',
-    sourceLabel: 'Grays plaatst dit model in de Midbow-familie (zie de naam).',
+    sourceLabel: 'Kromming afgeleid uit de modelnaam (Midbow) bij PassaHockey; niet op de site van Grays gecontroleerd.',
     sourceUrl: PASSA_URL,
     lastVerifiedAt: CHECKED,
   },
