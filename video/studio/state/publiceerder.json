@@ -1814,8 +1814,34 @@
     },
     "posts/20261231-tweedehands-check": {
       "render": {
-        "gestart": "2026-12-27T06:09:43Z"
-      }
+        "gestart": "2026-12-27T06:09:22Z",
+        "klaar": "2026-12-27T06:22:44Z"
+      },
+      "media": {
+        "slides": [
+          {
+            "name": "20261231-tweedehands-check-1.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261231-tweedehands-check-1.png"
+          },
+          {
+            "name": "20261231-tweedehands-check-2.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261231-tweedehands-check-2.png"
+          },
+          {
+            "name": "20261231-tweedehands-check-3.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261231-tweedehands-check-3.png"
+          },
+          {
+            "name": "20261231-tweedehands-check-4.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261231-tweedehands-check-4.png"
+          },
+          {
+            "name": "20261231-tweedehands-check-5.png",
+            "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20261231-tweedehands-check-5.png"
+          }
+        ]
+      },
+      "fout": null
     },
     "videos/20270107-sticklengte-kind": {
       "render": {
@@ -1834,8 +1860,28 @@
     },
     "videos/20270112-zaalschoen-of-veldschoen": {
       "render": {
-        "gestart": "2026-12-27T06:09:43Z"
-      }
+        "gestart": "2026-12-27T06:09:22Z",
+        "klaar": "2026-12-27T06:22:44Z"
+      },
+      "media": {
+        "reel": {
+          "name": "20270112-zaalschoen-of-veldschoen-reel.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270112-zaalschoen-of-veldschoen-reel.mp4"
+        },
+        "reelCover": {
+          "name": "20270112-zaalschoen-of-veldschoen-reel-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270112-zaalschoen-of-veldschoen-reel-cover.png"
+        },
+        "short": {
+          "name": "20270112-zaalschoen-of-veldschoen-short.mp4",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270112-zaalschoen-of-veldschoen-short.mp4"
+        },
+        "shortCover": {
+          "name": "20270112-zaalschoen-of-veldschoen-short-cover.png",
+          "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270112-zaalschoen-of-veldschoen-short-cover.png"
+        }
+      },
+      "fout": null
     }
   },
   "laatsteRun": "2026-12-25T12:10:34Z",
@@ -1844,7 +1890,7 @@
     "gebruikt": 14,
     "grens": 100
   },
-  "wijziging": "ce355d6a-77c4-4cc2-a67f-7684f3f2d20b",
+  "wijziging": "2c611ccc-6fc7-4f1c-8fb9-ffc78c43f9cd",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -3429,11 +3475,10 @@
   "slot": {
     "houder": "run-k7m2x9qa",
     "sinds": "2026-12-27T06:08:44.831Z",
-    "tot": "2026-12-27T06:40:20.137Z"
+    "tot": "2026-12-27T06:52:58.551Z"
   },
   "geweigerd": null,
   "verwerkt": [
-    "8ff86a75-4368-4726-8cf0-d990712fbde5",
     "c8db637f-9f10-45ad-8c1d-0ef5e48d57b1",
     "fd2a32ba-5e7e-4622-99b3-48d593b6233d",
     "43c9ee9e-0db2-4aa0-9fff-e4d994b21e4c",
@@ -3472,6 +3517,7 @@
     "ac30acdf-2c71-4262-9bd9-3b4264320c11",
     "d14c57fe-319f-42e1-a79c-a28b1064a1af",
     "daa73331-4a78-46a7-9843-5f35b9ae003f",
-    "ce355d6a-77c4-4cc2-a67f-7684f3f2d20b"
+    "ce355d6a-77c4-4cc2-a67f-7684f3f2d20b",
+    "2c611ccc-6fc7-4f1c-8fb9-ffc78c43f9cd"
   ]
 }
