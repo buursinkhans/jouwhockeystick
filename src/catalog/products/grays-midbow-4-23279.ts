@@ -4,6 +4,8 @@ import type { Product } from '../types';
 // Carbon from the feed: "Midbow 4" is 20% in Grays' numbering (docs/catalogus-aanvuller.md §4).
 // The Grays site could not be read on 2026-12-24; bow follows the Midbow name. Editorial text is
 // our own assessment. Checked 2026-12-24.
+// Feed read on FEED_READ; prices (and lengths) confirmed by the feed import on CHECKED.
+const FEED_READ = '2026-12-23';
 const CHECKED = '2026-12-24';
 const PASSA_URL = 'https://www.passasports.nl/grays-midbow-4-23279';
 
@@ -21,7 +23,7 @@ export const graysMidbow423279: Product = {
     source: 'partner-shop',
     sourceLabel: 'PassaHockey plaatst deze stick bij de veldhockeysticks.',
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   experienceLevel: {
     value: 'beginner',
@@ -42,7 +44,7 @@ export const graysMidbow423279: Product = {
     source: 'partner-shop',
     sourceLabel: 'Kromming afgeleid uit de modelnaam (Midbow) bij PassaHockey; niet op de site van Grays gecontroleerd.',
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   carbonPercentage: {
     value: 20,
@@ -50,7 +52,7 @@ export const graysMidbow423279: Product = {
     sourceLabel:
       "PassaHockey (PassaSports) vermeldt 'Carbonpercentage: 20%'; Grays noemt zelf geen percentage.",
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   lengthsInches: {
     value: [37.5],
@@ -61,7 +63,7 @@ export const graysMidbow423279: Product = {
     lastVerifiedAt: CHECKED,
   },
   priceIndicativeEur: {
-    value: 58.95,
+    value: 62.95,
     source: 'partner-shop',
     sourceLabel:
       'Laagste verkoopprijs bij PassaHockey volgens de productfeed op de controledatum.',
@@ -74,7 +76,7 @@ export const graysMidbow423279: Product = {
     sourceLabel:
       'Voorraad volgens de productfeed van PassaHockey op de controledatum.',
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   summary:
     'Veldstick van Grays met mid bow en 20% carbon. Kan passen bij spelers die een rustige, allround stick zoeken. Bij PassaHockey leverbaar in 37,5 inch.',

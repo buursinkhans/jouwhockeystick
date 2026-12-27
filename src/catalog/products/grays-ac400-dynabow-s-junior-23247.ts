@@ -4,6 +4,8 @@ import type { Product } from '../types';
 // Grays names no carbon percentage, so carbon comes from the feed (docs/catalogus-aanvuller.md §4).
 // The Grays site could not be read on 2026-12-24; bow follows the Dynabow name. Editorial text is
 // our own assessment. Checked 2026-12-24.
+// Feed read on FEED_READ; prices (and lengths) confirmed by the feed import on CHECKED.
+const FEED_READ = '2026-12-23';
 const CHECKED = '2026-12-24';
 const PASSA_URL = 'https://www.passasports.nl/grays-ac400-dynabow-s-junior-23247';
 
@@ -21,7 +23,7 @@ export const graysAc400DynabowSJunior23247: Product = {
     source: 'partner-shop',
     sourceLabel: 'PassaHockey plaatst deze stick bij de veldhockeysticks.',
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   experienceLevel: {
     value: 'gevorderd',
@@ -42,7 +44,7 @@ export const graysAc400DynabowSJunior23247: Product = {
     source: 'partner-shop',
     sourceLabel: 'Kromming afgeleid uit de modelnaam (Dynabow) bij PassaHockey; niet op de site van Grays gecontroleerd.',
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   carbonPercentage: {
     value: 40,
@@ -50,7 +52,7 @@ export const graysAc400DynabowSJunior23247: Product = {
     sourceLabel:
       "PassaHockey (PassaSports) vermeldt 'Carbonpercentage: 40%'; Grays noemt zelf geen percentage.",
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   lengthsInches: {
     value: [35],
@@ -74,7 +76,7 @@ export const graysAc400DynabowSJunior23247: Product = {
     sourceLabel:
       'Voorraad volgens de productfeed van PassaHockey op de controledatum.',
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   summary:
     'Veldstick van Grays voor jeugdspelers, met dynabow en 40% carbon. Bij PassaHockey leverbaar in 35 inch.',

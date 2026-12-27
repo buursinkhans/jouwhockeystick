@@ -3,6 +3,8 @@ import type { Product } from '../types';
 // Sources: PassaHockey (PassaSports) product feed, read 2026-12-23, for specs, price and stock.
 // The adidas product page could not be confirmed on 2026-12-24, so bow and carbon are partner-shop
 // data. Editorial text is our own assessment. Checked 2026-12-24.
+// Feed read on FEED_READ; prices (and lengths) confirmed by the feed import on CHECKED.
+const FEED_READ = '2026-12-23';
 const CHECKED = '2026-12-24';
 const PASSA_URL = 'https://www.passasports.nl/adidas-youngstar-20-km1355';
 
@@ -20,7 +22,7 @@ export const adidasYoungstar20Km1355: Product = {
     source: 'partner-shop',
     sourceLabel: 'PassaHockey plaatst deze stick bij de veldhockeysticks.',
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   experienceLevel: {
     value: 'beginner',
@@ -41,14 +43,14 @@ export const adidasYoungstar20Km1355: Product = {
     source: 'partner-shop',
     sourceLabel: 'PassaHockey vermeldt "Type kromming: MidBow".',
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   carbonPercentage: {
     value: 20,
     source: 'partner-shop',
     sourceLabel: 'PassaHockey vermeldt een carbonpercentage van 20%.',
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   lengthsInches: {
     value: [36.5],
@@ -72,7 +74,7 @@ export const adidasYoungstar20Km1355: Product = {
     sourceLabel:
       'Voorraad volgens de productfeed van PassaHockey op de controledatum.',
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   summary:
     'Veldstick van adidas met mid bow en 20% carbon. Kan passen bij spelers die een rustige, allround stick zoeken. Bij PassaHockey leverbaar in 36,5 inch.',

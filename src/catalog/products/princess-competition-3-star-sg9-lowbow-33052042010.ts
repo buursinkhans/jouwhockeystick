@@ -3,6 +3,8 @@ import type { Product } from '../types';
 // Sources: PassaHockey (PassaSports) product feed, read 2026-12-23, for specs, price and stock.
 // The Princess brand site could not be read on 2026-12-24, so no brand claims. Retailer listings
 // on bol.com give a carbon range that is not used. Editorial text is our own assessment.
+// Feed read on FEED_READ; prices (and lengths) confirmed by the feed import on CHECKED.
+const FEED_READ = '2026-12-23';
 const CHECKED = '2026-12-24';
 const PASSA_URL =
   'https://www.passasports.nl/princess-competition-3-star-sg9-lowbow-33052042010';
@@ -21,7 +23,7 @@ export const princessCompetition3StarSg9Lowbow33052042010: Product = {
     source: 'partner-shop',
     sourceLabel: 'PassaHockey plaatst deze stick bij de veldhockeysticks.',
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   experienceLevel: {
     value: 'gevorderd',
@@ -42,14 +44,14 @@ export const princessCompetition3StarSg9Lowbow33052042010: Product = {
     source: 'partner-shop',
     sourceLabel: 'PassaHockey vermeldt "Type kromming: LowBow".',
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   carbonPercentage: {
     value: 35,
     source: 'partner-shop',
     sourceLabel: 'PassaHockey vermeldt een carbonpercentage van 35%.',
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   lengthsInches: {
     value: [36.5],
@@ -73,7 +75,7 @@ export const princessCompetition3StarSg9Lowbow33052042010: Product = {
     sourceLabel:
       'Voorraad volgens de productfeed van PassaHockey op de controledatum.',
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   summary:
     'Veldstick van Princess met low bow en 35% carbon. Kan passen bij gevorderde spelers die de bal willen liften en slepen. Bij PassaHockey leverbaar in 36,5 inch.',

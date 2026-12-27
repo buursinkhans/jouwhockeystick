@@ -4,6 +4,8 @@ import type { Product } from '../types';
 // Carbon from the feed: "Ultrabow 5" is 30% in Grays' numbering (docs/catalogus-aanvuller.md §4).
 // The Grays site could not be read on 2026-12-24; bow follows the Ultrabow name. Editorial text is
 // our own assessment. Checked 2026-12-24.
+// Feed read on FEED_READ; prices (and lengths) confirmed by the feed import on CHECKED.
+const FEED_READ = '2026-12-23';
 const CHECKED = '2026-12-24';
 const PASSA_URL = 'https://www.passasports.nl/grays-ultrabow-5-junior-23278';
 
@@ -21,7 +23,7 @@ export const graysUltrabow5Junior23278: Product = {
     source: 'partner-shop',
     sourceLabel: 'PassaHockey plaatst deze stick bij de veldhockeysticks.',
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   experienceLevel: {
     value: 'gevorderd',
@@ -42,7 +44,7 @@ export const graysUltrabow5Junior23278: Product = {
     source: 'partner-shop',
     sourceLabel: 'Kromming afgeleid uit de modelnaam (Ultrabow) bij PassaHockey; niet op de site van Grays gecontroleerd.',
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   carbonPercentage: {
     value: 30,
@@ -50,7 +52,7 @@ export const graysUltrabow5Junior23278: Product = {
     sourceLabel:
       "PassaHockey (PassaSports) vermeldt 'Carbonpercentage: 30%'; Grays noemt zelf geen percentage.",
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   lengthsInches: {
     value: [32, 34, 35],
@@ -74,7 +76,7 @@ export const graysUltrabow5Junior23278: Product = {
     sourceLabel:
       'Voorraad volgens de productfeed van PassaHockey op de controledatum.',
     sourceUrl: PASSA_URL,
-    lastVerifiedAt: CHECKED,
+    lastVerifiedAt: FEED_READ,
   },
   summary:
     'Juniorstick van Grays met ultrabow en 30% carbon. Kan passen bij jeugdspelers die een gelijkmatige kromming zoeken. Bij PassaHockey leverbaar in 32, 34 en 35 inch.',
