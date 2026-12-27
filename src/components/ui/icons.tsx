@@ -177,3 +177,18 @@ export const InstagramIcon = createIcon(
     <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" />
   </>,
 );
+
+/** Generic "f" glyph for the Facebook link (no brand logo file). */
+export const FacebookIcon = createIcon(
+  <>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M15 8h-1.2c-1.1 0-1.8.7-1.8 1.8V21M9.5 13h5" />
+  </>,
+);
+
+/** Generic pin glyph for the Pinterest link (no brand logo file). */
+export const PinterestIcon = createIcon(
+  <>
+    <path d="M9 3h6M10 3v6l-3 4h10l-3-4V3M12 13v8" />
+  </>,
+);

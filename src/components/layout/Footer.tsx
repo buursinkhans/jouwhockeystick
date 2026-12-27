@@ -4,8 +4,8 @@ import { Logo } from '@/components/brand/Logo';
 import { TrackedCompareLink } from '@/components/compare/TrackedCompareLink';
 import { retailerNames } from '@/lib/retailers';
 import { CONTACT_EMAIL, SITE_NAME } from '@/lib/site';
-import { INSTAGRAM } from '@/content/social';
-import { InstagramIcon } from '@/components/ui/icons';
+import { FACEBOOK, INSTAGRAM, PINTEREST } from '@/content/social';
+import { FacebookIcon, InstagramIcon, PinterestIcon } from '@/components/ui/icons';
 
 /**
  * Footer in columns (redesign fase 4): what a visitor wants to do (kiezen),
@@ -81,6 +81,26 @@ export function Footer() {
                 <span className="font-normal text-nl-negatief">
                   @{INSTAGRAM.handle}
                 </span>
+              </a>
+              <br />
+              <a
+                href={FACEBOOK.url}
+                rel="me noopener noreferrer"
+                target="_blank"
+                className="inline-flex min-h-11 items-center gap-2 font-semibold text-white hover:underline"
+              >
+                <FacebookIcon size={22} />
+                {FACEBOOK.label}
+              </a>
+              <br />
+              <a
+                href={PINTEREST.url}
+                rel="me noopener noreferrer"
+                target="_blank"
+                className="inline-flex min-h-11 items-center gap-2 font-semibold text-white hover:underline"
+              >
+                <PinterestIcon size={22} />
+                {PINTEREST.label}
               </a>
             </p>
           </div>
