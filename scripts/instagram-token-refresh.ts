@@ -9,8 +9,10 @@ import {
   INSTAGRAM_TOKEN_KEY,
   cleanToken,
   describeToken,
+  envWrite,
   liveEnvValue,
   parseRefresh,
+  safeApiMessage,
   type NetlifyEnvValue,
   type RefreshResponse,
 } from '../src/lib/instagramToken';
@@ -41,7 +43,10 @@ async function netlify<T>(path: string, init: RequestInit = {}): Promise<T> {
     },
   });
   if (!response.ok) {
-    fail(`Netlify gaf HTTP ${response.status} op ${path.split('?')[0]}.`);
+    const reason = safeApiMessage(await response.text().catch(() => ''));
+    fail(
+      `Netlify gaf HTTP ${response.status} op ${init.method ?? 'GET'} ${path.split('?')[0]}. ${reason}`,
+    );
   }
   const text = await response.text();
   return (text ? JSON.parse(text) : {}) as T;
@@ -81,9 +86,10 @@ if ('error' in refreshed) {
   );
 }
 
+const write = envWrite(current.context, refreshed.token);
 await netlify(envPath, {
-  method: 'PATCH',
-  body: JSON.stringify({ context: current.context, value: refreshed.token }),
+  method: write.method,
+  body: JSON.stringify(write.body),
 });
 await netlify(`/sites/${siteId}/builds`, { method: 'POST' });
 

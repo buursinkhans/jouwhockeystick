@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  envWrite,
+  safeApiMessage,
   cleanToken,
   describeToken,
   liveEnvValue,
@@ -52,5 +54,30 @@ describe('cleanToken / describeToken', () => {
     expect(text).toContain('begint zoals een Instagram-token');
     expect(text).not.toContain('IGAA');
     expect(describeToken('********')).toContain('afgeschermd');
+  });
+});
+
+describe('envWrite', () => {
+  it('patches one context and replaces the shared value with PUT', () => {
+    expect(envWrite('production', 't')).toEqual({
+      method: 'PATCH',
+      body: { context: 'production', value: 't' },
+    });
+    expect(envWrite('all', 't')).toEqual({
+      method: 'PUT',
+      body: {
+        key: 'INSTAGRAM_ACCESS_TOKEN',
+        values: [{ context: 'all', value: 't' }],
+      },
+    });
+  });
+});
+
+describe('safeApiMessage', () => {
+  it('keeps the message and masks anything token-like', () => {
+    expect(
+      safeApiMessage('{"code":422,"message":"bad value IGAAabcdefghij123456"}'),
+    ).toBe('bad value ***');
+    expect(safeApiMessage('plain')).toBe('plain');
   });
 });
