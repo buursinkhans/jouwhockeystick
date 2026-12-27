@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import type { Product } from '@/catalog/types';
 import { seriesForProduct, seriesPath } from '@/catalog/series';
 import { seriesTitle } from '@/content/series';

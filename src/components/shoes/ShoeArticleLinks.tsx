@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import type { ShoeArticleLink } from '@/content/shoeArticles';
 
 /** "Meer weten over hockeyschoenen": the live shoe articles; nothing while there are none. */

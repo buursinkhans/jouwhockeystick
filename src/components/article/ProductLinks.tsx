@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { productTargetCount, productTargetHref } from '@/catalog/productLinks';
 import type { ArticleBlock } from '@/content/types';
 

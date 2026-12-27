@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { Logo, LogoIcon } from '@/components/brand/Logo';
 import { CheckIcon } from '@/components/ui/icons';
 import { getTrustFacts } from '@/catalog/trustFacts';

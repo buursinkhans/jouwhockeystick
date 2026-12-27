@@ -1,5 +1,5 @@
 import { productPath } from '@/catalog/paths';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { LENGTH_TABLE_PATH } from '@/lib/site';
 import { isPassaSportsOnly, isSoldAtBol } from '@/catalog/shop';
 import { lowestTotal, type Offer } from '@/catalog/offers/sort';

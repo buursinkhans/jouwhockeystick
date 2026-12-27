@@ -1,6 +1,6 @@
 import { absoluteUrl, pageMetadata } from '@/lib/site';
 import { itemListJsonLd, jsonLdHtml } from '@/lib/jsonLd';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { getCatalogStats } from '@/catalog/stats';
 import { brandPageOf, brandPagePath } from '@/catalog/brandPages';
 import { BRAND_PROFILES, brandAnchor } from '@/content/brands';

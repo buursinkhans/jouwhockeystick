@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { AdviceProductClick } from '@/components/catalog/CardClickTracking';
 import { OfferBlockView } from '@/components/offers/OfferBlockView';
 import { OfferRows } from '@/components/offers/OfferRows';

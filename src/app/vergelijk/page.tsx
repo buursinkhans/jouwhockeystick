@@ -2,7 +2,7 @@ import { productPath } from '@/catalog/paths';
 import { PageBody, PageHeader } from '@/components/ui/PageHeader';
 
 import { pageMetadata } from '@/lib/site';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { getAllProducts, getCatalogProducts, isFeedImport } from '@/catalog';
 import { toStickOption } from '@/catalog/compareOptions';
 import { buildCompareTable } from '@/catalog/compare';

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { filterLabels, filterQuery, type CatalogFilters } from '@/catalog/filters';
 import { LIST_TEXT } from '@/content/catalogLists';
 import type { Brand } from '@/catalog/types';

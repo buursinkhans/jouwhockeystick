@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { Logo } from '@/components/brand/Logo';
 import { TrackedCompareLink } from '@/components/compare/TrackedCompareLink';
 import { retailerNames } from '@/lib/retailers';

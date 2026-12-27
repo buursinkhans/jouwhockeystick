@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { BOW_LABELS, EXPERIENCE_LABELS } from '@/catalog/labels';
 import { CARBON_BANDS, type CarbonBandId } from '@/catalog/carbonBands';
 import { BUDGET_STEPS, hasFilters, STICK_GROUP_LABELS, STICK_GROUPS, type CatalogFilters as Filters } from '@/catalog/filters';

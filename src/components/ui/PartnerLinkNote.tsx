@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { PARTNER_LINK_NOTE, PARTNER_LINK_URL } from '@/content/partnerLinks';
 
 /** One-sentence partner-link disclosure, shown once per result or product page. */

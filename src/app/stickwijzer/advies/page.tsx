@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { adviceAnswersSchema } from '@/advice-engine/answers';
 import { getAdvice } from '@/advice-engine/engine';
 import { getAllProducts } from '@/catalog';
