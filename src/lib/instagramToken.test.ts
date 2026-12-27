@@ -1,11 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
-  accountKey,
   cleanToken,
   describeToken,
   liveEnvValue,
   parseRefresh,
-  describeResponse,
 } from './instagramToken';
 
 describe('liveEnvValue', () => {
@@ -54,26 +52,5 @@ describe('cleanToken / describeToken', () => {
     expect(text).toContain('begint zoals een Instagram-token');
     expect(text).not.toContain('IGAA');
     expect(describeToken('********')).toContain('afgeschermd');
-  });
-});
-
-describe('describeResponse', () => {
-  it('names fields without showing values', () => {
-    const text = describeResponse({ name: 'geheim', id: 'x' });
-    expect(text).toBe('Velden in het antwoord: id, name.');
-    expect(text).not.toContain('geheim');
-  });
-
-  it('recognises a list and an empty object', () => {
-    expect(describeResponse([{}, {}])).toBe('Antwoord is een lijst (2 items).');
-    expect(describeResponse({})).toBe('Antwoord is leeg.');
-  });
-});
-
-describe('accountKey', () => {
-  it('takes the id, else the slug, else nothing', () => {
-    expect(accountKey({ account_id: 'id', account_slug: 'slug' })).toBe('id');
-    expect(accountKey({ account_slug: 'slug' })).toBe('slug');
-    expect(accountKey({})).toBeNull();
   });
 });

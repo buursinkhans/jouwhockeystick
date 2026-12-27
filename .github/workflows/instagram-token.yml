@@ -24,6 +24,8 @@ jobs:
       - name: Token verversen
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          # The site ID is not a secret; fixed here so a mistyped secret cannot break the run.
+          # Team and site IDs are not secrets. The team ID is fixed because the
+          # site response has no account_id and the env API rejects the slug (401).
+          NETLIFY_ACCOUNT_ID: 6ab040c2b0540a18b93c1859
           NETLIFY_SITE_ID: f1f8d98b-f2af-40c4-833c-88e67a853fc9
         run: npm run --silent instagram:refresh

@@ -2,13 +2,12 @@
 // after 60 days). Reads the live token from Netlify, asks Instagram for a new
 // one, writes it back to Netlify and starts a new deploy so the site uses it.
 // The token is never printed. Needs NETLIFY_AUTH_TOKEN (personal access
-// token, a GitHub Secret) and NETLIFY_SITE_ID (set in the workflow).
+// token, a GitHub Secret) plus NETLIFY_SITE_ID and NETLIFY_ACCOUNT_ID (set in
+// the workflow).
 // Run with: npm run instagram:refresh
 import {
   INSTAGRAM_TOKEN_KEY,
-  accountKey,
   cleanToken,
-  describeResponse,
   describeToken,
   liveEnvValue,
   parseRefresh,
@@ -25,8 +24,11 @@ function fail(message: string): never {
 
 const netlifyToken = process.env.NETLIFY_AUTH_TOKEN;
 const siteId = process.env.NETLIFY_SITE_ID;
-if (!netlifyToken || !siteId) {
-  fail('NETLIFY_AUTH_TOKEN (GitHub Secret) of NETLIFY_SITE_ID ontbreekt.');
+const accountId = process.env.NETLIFY_ACCOUNT_ID;
+if (!netlifyToken || !siteId || !accountId) {
+  fail(
+    'NETLIFY_AUTH_TOKEN (GitHub Secret), NETLIFY_SITE_ID of NETLIFY_ACCOUNT_ID ontbreekt.',
+  );
 }
 
 async function netlify<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -45,16 +47,8 @@ async function netlify<T>(path: string, init: RequestInit = {}): Promise<T> {
   return (text ? JSON.parse(text) : {}) as T;
 }
 
-const site = await netlify<{
-  account_id?: string;
-  account_slug?: string;
-  name?: string;
-}>(`/sites/${siteId}`);
-const account = accountKey(site);
-if (!account) {
-  fail(`geen account bij de site gevonden. ${describeResponse(site)}`);
-}
-const envPath = `/accounts/${account}/env/${INSTAGRAM_TOKEN_KEY}?site_id=${siteId}`;
+const site = await netlify<{ name?: string }>(`/sites/${siteId}`);
+const envPath = `/accounts/${accountId}/env/${INSTAGRAM_TOKEN_KEY}?site_id=${siteId}`;
 
 const variable = await netlify<{
   values?: NetlifyEnvValue[];
