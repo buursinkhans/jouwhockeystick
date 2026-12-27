@@ -24,5 +24,6 @@ jobs:
       - name: Token verversen
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          # The site ID is not a secret; fixed here so a mistyped secret cannot break the run.
+          NETLIFY_SITE_ID: f1f8d98b-f2af-40c4-833c-88e67a853fc9
         run: npm run --silent instagram:refresh

@@ -4,6 +4,7 @@ import {
   describeToken,
   liveEnvValue,
   parseRefresh,
+  describeResponse,
 } from './instagramToken';
 
 describe('liveEnvValue', () => {
@@ -52,5 +53,18 @@ describe('cleanToken / describeToken', () => {
     expect(text).toContain('begint zoals een Instagram-token');
     expect(text).not.toContain('IGAA');
     expect(describeToken('********')).toContain('afgeschermd');
+  });
+});
+
+describe('describeResponse', () => {
+  it('names fields without showing values', () => {
+    const text = describeResponse({ name: 'geheim', id: 'x' });
+    expect(text).toBe('Velden in het antwoord: id, name.');
+    expect(text).not.toContain('geheim');
+  });
+
+  it('recognises a list and an empty object', () => {
+    expect(describeResponse([{}, {}])).toBe('Antwoord is een lijst (2 items).');
+    expect(describeResponse({})).toBe('Antwoord is leeg.');
   });
 });
