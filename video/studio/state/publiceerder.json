@@ -1895,7 +1895,30 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270112-zaalschoen-of-veldschoen-short-cover.png"
         }
       },
-      "fout": null
+      "fout": null,
+      "kanalen": {
+        "reels": {
+          "bezig": {
+            "sinds": "2026-12-27T06:25:25Z",
+            "houder": "run-k7m2x9qa",
+            "moment": "2027-01-12T19:30:00"
+          }
+        },
+        "shorts": {
+          "bezig": {
+            "sinds": "2026-12-27T06:25:25Z",
+            "houder": "run-k7m2x9qa",
+            "moment": "2027-01-12T19:30:00"
+          }
+        },
+        "tiktok": {
+          "bezig": {
+            "sinds": "2026-12-27T06:25:25Z",
+            "houder": "run-k7m2x9qa",
+            "moment": "2027-01-12T19:30:00"
+          }
+        }
+      }
     }
   },
   "laatsteRun": "2026-12-25T12:10:34Z",
@@ -1904,7 +1927,7 @@
     "gebruikt": 14,
     "grens": 100
   },
-  "wijziging": "71f9f465-3cf3-4bf9-8719-3e113b9aec23",
+  "wijziging": "09084b3c-ed96-4f0e-9858-4f7adbd6e92f",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -3489,11 +3512,10 @@
   "slot": {
     "houder": "run-k7m2x9qa",
     "sinds": "2026-12-27T06:08:44.831Z",
-    "tot": "2026-12-27T06:55:06.762Z"
+    "tot": "2026-12-27T06:55:38.951Z"
   },
   "geweigerd": null,
   "verwerkt": [
-    "fff2c074-4857-4004-9d44-5da08057e0ee",
     "ab9039e4-8f46-47d3-af68-f16e650f2b7a",
     "e847c550-d028-437b-9f0e-ee42d3f3f39d",
     "3509566f-dce8-4aaf-88b7-4fde92c2d2ba",
@@ -3532,6 +3554,7 @@
     "2c611ccc-6fc7-4f1c-8fb9-ffc78c43f9cd",
     "f2fe4321-ee78-4e9a-a871-bdc58bea2439",
     "3b5afdba-ab67-495b-b048-77442265149d",
-    "71f9f465-3cf3-4bf9-8719-3e113b9aec23"
+    "71f9f465-3cf3-4bf9-8719-3e113b9aec23",
+    "09084b3c-ed96-4f0e-9858-4f7adbd6e92f"
   ]
 }
