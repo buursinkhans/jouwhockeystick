@@ -1403,3 +1403,11 @@ Een schoenmerk verliest zijn pagina als de feed het laatste model schrapt (Cruyf
 **Besluit (eigenaar beoordeelt de PR).** Interne links gebruiken `@/components/ui/Link` (geen ophalen in beeld, door ESLint afgedwongen). `PrefetchOnIntent` haalt een pagina op als de muis of de toetsenbordfocus 100 ms op de link blijft. Op aanraakschermen halen we niets vooraf op: een veeg begint ook op een link, en bij een tik liep het ophalen naast de navigatie (vier verzoeken in plaats van één). Nadeel: op een traag mobiel netwerk opent een eerste tik ongeveer 1 seconde later dan voorheen. Adressen met een query (filters, vergelijken, zoeken, interesse) worden nooit vooraf opgehaald. De HTML, links, structured data en eigen events zijn gelijk.
 
 **Resultaatcheck.** 1 tot 2 weken na livegang in Netlify → Logs & metrics: verzoeken met inhoudstype `text/x-component` per dag en bandbreedte. Verwacht: duidelijk lager.
+
+## 2026-12-27 — Facebook en Pinterest in footer en sameAs
+
+**Aanleiding.** De GEO-check liet zien dat de Organization-JSON-LD alleen Instagram noemt. De eigenaar gaf de adressen van de Facebookpagina en het Pinterest-profiel door.
+
+**Besluit (eigenaar beoordeelt de PR).** De footer krijgt de links "Volg ons op Facebook" en "Volg ons op Pinterest" en `sameAs` noemt dezelfde adressen, zodat de structured data alleen beschrijft wat zichtbaar is. Er komt geen script of pixel van deze platforms op de site, dus de privacytekst verandert niet.
+
+**Resultaatcheck.** Na livegang: op de homepage staan de links in de footer en in de JSON-LD staan drie adressen onder `sameAs`. De adressen staan in `src/content/social.ts`; verandert een gebruikersnaam, dan moet dat bestand mee.

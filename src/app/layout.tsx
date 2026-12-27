@@ -7,7 +7,7 @@ import { Footer } from '@/components/layout/Footer';
 import { CompareBar } from '@/components/compare/CompareBar';
 import { FilterLinkNavigation } from '@/components/layout/FilterLinkNavigation';
 import { PrefetchOnIntent } from '@/components/layout/PrefetchOnIntent';
-import { INSTAGRAM } from '@/content/social';
+import { FACEBOOK, INSTAGRAM, PINTEREST } from '@/content/social';
 import {
   CONTACT_EMAIL,
   DEFAULT_DESCRIPTION,
@@ -67,8 +67,8 @@ const siteJsonLd = {
       description: DEFAULT_DESCRIPTION,
       // The same icon that is visible in the header.
       logo: `${SITE_URL}/icon-512.png`,
-      // Visible as a link in the footer.
-      sameAs: [INSTAGRAM.url],
+      // All visible as links in the footer.
+      sameAs: [INSTAGRAM.url, FACEBOOK.url, PINTEREST.url],
     },
     {
       '@type': 'WebSite',

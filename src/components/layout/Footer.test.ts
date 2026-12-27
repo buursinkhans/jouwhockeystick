@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { FACEBOOK, INSTAGRAM, PINTEREST } from '@/content/social';
 import { retailerNames } from '@/lib/retailers';
 import { Footer } from './Footer';
 
@@ -21,6 +22,13 @@ describe('Footer', () => {
     expect(html).toMatch(/href="\/prijsvergelijker"[^>]*>Zo vergelijken we</);
     // The existing notice is unchanged.
     expect(html).toContain('Aankopen verlopen via onze partnerwinkels bol.com, PassaHockey, Plutosport, HockeyCity, Daka, Decathlon en Jumbo Sports; de winkel is de verkoper');
+  });
+
+  it('links the social profiles the Organization structured data names in sameAs', () => {
+    const html = renderToStaticMarkup(createElement(Footer));
+    expect(html).toContain(`href="${INSTAGRAM.url}"`);
+    expect(html).toContain(`href="${FACEBOOK.url}"`);
+    expect(html).toContain(`href="${PINTEREST.url}"`);
   });
 
   it('keeps the pages that left the main menu reachable', () => {
