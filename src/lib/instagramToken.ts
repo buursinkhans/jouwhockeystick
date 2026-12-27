@@ -47,6 +47,43 @@ export function describeToken(token: string): string {
   return shape.join(', ');
 }
 
+/**
+ * The API call that stores a new token. Netlify sets one deploy context with
+ * PATCH; the value shared by all contexts is replaced with PUT on the variable.
+ */
+export function envWrite(
+  context: string,
+  token: string,
+): { method: 'PATCH' | 'PUT'; body: unknown } {
+  if (context !== 'all') {
+    return { method: 'PATCH', body: { context, value: token } };
+  }
+  return {
+    method: 'PUT',
+    body: {
+      key: INSTAGRAM_TOKEN_KEY,
+      values: [{ context, value: token }],
+    },
+  };
+}
+
+/**
+ * Netlify's own explanation of a refused call, safe for public logs: anything
+ * that could be a token or ID is masked.
+ */
+export function safeApiMessage(text: string): string {
+  let message = text;
+  try {
+    const body: unknown = JSON.parse(text);
+    if (typeof body === 'object' && body !== null && 'message' in body) {
+      message = String(body.message);
+    }
+  } catch {
+    // Not JSON: use the text as it is.
+  }
+  return message.replace(/[A-Za-z0-9_-]{16,}/g, '***').slice(0, 200);
+}
+
 export type RefreshResponse = {
   access_token?: unknown;
   expires_in?: unknown;
