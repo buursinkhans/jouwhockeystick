@@ -47,6 +47,19 @@ export function describeToken(token: string): string {
   return shape.join(', ');
 }
 
+/**
+ * The shape of an unexpected API response: field names only, never values,
+ * so it is safe for public GitHub Actions logs.
+ */
+export function describeResponse(body: unknown): string {
+  if (Array.isArray(body)) return `Antwoord is een lijst (${body.length} items).`;
+  if (typeof body !== 'object' || body === null) {
+    return `Antwoord is van het type ${typeof body}.`;
+  }
+  const keys = Object.keys(body).sort().join(', ');
+  return keys ? `Velden in het antwoord: ${keys}.` : 'Antwoord is leeg.';
+}
+
 export type RefreshResponse = {
   access_token?: unknown;
   expires_in?: unknown;
