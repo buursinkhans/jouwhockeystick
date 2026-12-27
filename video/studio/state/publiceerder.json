@@ -1844,11 +1844,10 @@
       "fout": null,
       "kanalen": {
         "insta": {
-          "bezig": {
-            "sinds": "2026-12-27T06:23:42Z",
-            "houder": "run-k7m2x9qa",
-            "moment": "2026-12-31T19:30:00"
-          }
+          "id": 487779205,
+          "uuid": "-2763209985667676862",
+          "moment": "2026-12-31T19:30:00",
+          "op": "2026-12-27T06:24:13Z"
         },
         "pinterest": {
           "bezig": {
@@ -1906,7 +1905,7 @@
     "gebruikt": 14,
     "grens": 100
   },
-  "wijziging": "f2fe4321-ee78-4e9a-a871-bdc58bea2439",
+  "wijziging": "3b5afdba-ab67-495b-b048-77442265149d",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -3491,11 +3490,10 @@
   "slot": {
     "houder": "run-k7m2x9qa",
     "sinds": "2026-12-27T06:08:44.831Z",
-    "tot": "2026-12-27T06:53:53.715Z"
+    "tot": "2026-12-27T06:54:26.399Z"
   },
   "geweigerd": null,
   "verwerkt": [
-    "fd2a32ba-5e7e-4622-99b3-48d593b6233d",
     "43c9ee9e-0db2-4aa0-9fff-e4d994b21e4c",
     "fff2c074-4857-4004-9d44-5da08057e0ee",
     "ab9039e4-8f46-47d3-af68-f16e650f2b7a",
@@ -3534,6 +3532,7 @@
     "daa73331-4a78-46a7-9843-5f35b9ae003f",
     "ce355d6a-77c4-4cc2-a67f-7684f3f2d20b",
     "2c611ccc-6fc7-4f1c-8fb9-ffc78c43f9cd",
-    "f2fe4321-ee78-4e9a-a871-bdc58bea2439"
+    "f2fe4321-ee78-4e9a-a871-bdc58bea2439",
+    "3b5afdba-ab67-495b-b048-77442265149d"
   ]
 }
