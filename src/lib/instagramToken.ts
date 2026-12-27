@@ -48,6 +48,17 @@ export function describeToken(token: string): string {
 }
 
 /**
+ * What Netlify's account endpoints take to identify the team of a site. The
+ * site response does not always carry account_id; the slug works as well.
+ */
+export function accountKey(site: {
+  account_id?: string;
+  account_slug?: string;
+}): string | null {
+  return site.account_id || site.account_slug || null;
+}
+
+/**
  * The shape of an unexpected API response: field names only, never values,
  * so it is safe for public GitHub Actions logs.
  */

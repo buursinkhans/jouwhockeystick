@@ -6,6 +6,7 @@
 // Run with: npm run instagram:refresh
 import {
   INSTAGRAM_TOKEN_KEY,
+  accountKey,
   cleanToken,
   describeResponse,
   describeToken,
@@ -44,13 +45,16 @@ async function netlify<T>(path: string, init: RequestInit = {}): Promise<T> {
   return (text ? JSON.parse(text) : {}) as T;
 }
 
-const site = await netlify<{ account_id?: string; name?: string }>(
-  `/sites/${siteId}`,
-);
-if (!site.account_id) {
-  fail(`geen account_id bij de site gevonden. ${describeResponse(site)}`);
+const site = await netlify<{
+  account_id?: string;
+  account_slug?: string;
+  name?: string;
+}>(`/sites/${siteId}`);
+const account = accountKey(site);
+if (!account) {
+  fail(`geen account bij de site gevonden. ${describeResponse(site)}`);
 }
-const envPath = `/accounts/${site.account_id}/env/${INSTAGRAM_TOKEN_KEY}?site_id=${siteId}`;
+const envPath = `/accounts/${account}/env/${INSTAGRAM_TOKEN_KEY}?site_id=${siteId}`;
 
 const variable = await netlify<{
   values?: NetlifyEnvValue[];
