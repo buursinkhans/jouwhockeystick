@@ -93,6 +93,8 @@ Vóór afronding van een wijziging:
 4. Voer build uit als routes, metadata, server code of dependencies zijn geraakt.
 5. Meld exact wat is uitgevoerd en wat niet kon worden uitgevoerd.
 
+**Klaar is pas klaar na een resultaatcheck** (besluit eigenaar 2026-12-26). Gebouwd en groen is niet hetzelfde als werkend. Bij alles wat een resultaat buiten de code moet opleveren (indexatie, meldingen, koppelingen, automatiseringen, metingen) noem je in de PR welk resultaat je verwacht en waar het te zien is, en plan je een controle 1 tot 2 weken na livegang. Meld de uitkomst aan de eigenaar; pas daarna is het werk af.
+
 ## Werkwijze
 0. Contentopdrachten (artikelen, blogs, een issue met label `content-brief`): volg `docs/content-agent.md`. De brief in het issue geldt als goedgekeurd plan; werk hem uit in een PR. Video's (issue met label `video-brief`): volg `docs/video.md`.
 1. Lees eerst relevante code en docs.

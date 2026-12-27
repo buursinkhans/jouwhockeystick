@@ -1242,6 +1242,17 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 
 **Betrokken bestanden:** `src/marketing/toepassing.ts`, `src/marketing/learning.ts`, `scripts/marketing-research.ts`, `social/studio/leerpoort.js`, `social/studio/index.html`, `social/studio/README.md`, `docs/marketing/{social-planner,onderzoeker,weekrapport,toepassing,publiceerder}.md` (+ tests).
 
+
+## 2026-12-22: Learning Gate verplicht vanaf 28 december 2026 (voorbereiding)
+
+**Besluit eigenaar.** Beoogde activering 28 december 2026, uitsluitend na succesvolle publicatie en validatie van de Studio. Peak valt buiten de operationele pilot. Weekrapport verhuist naar dinsdag.
+
+**Voorwaarde vóór merge.** De eigenaar keurt één echte uiting goed in de gepubliceerde Studio en controleert dat `leerpoortControle` met `inhoud` is bewaard. Merge deze PR pas daarna, en uiterlijk voor 28 december. Wordt de datum niet gehaald, pas dan alleen `leerpoortVerplichtVanaf` aan.
+
+**Bescherming.** Uitingen die vóór 28 december zijn goedgekeurd blijven publiceerbaar: bij ontbrekende of verouderde gate is de bevinding een advies, geen blokkade (zie de PR over gate-bescherming). Nieuwe uitingen na de datum kennen een volledige gate; een ontbrekende gate blokkeert dan.
+
+**Betrokken bestanden:** `marketing/sites/jouwhockeystick.json`.
+
 ## 2026-12-22: Negen kwaliteitsstandaarden voor video en beeld in de openbare export
 
 **Besluit (eigenaar, 2026-12-22).** De eigenaar heeft in `marketing-motor` (PR 6) negen kwaliteitsstandaarden vrijgegeven door te mergen: vijf voor alle merken (creativiteit in het concept, authenticiteit boven spektakel, realistische en correcte productvisualisaties, beweging ondersteunt de boodschap, sterke elementen bewust behouden) en vier voor jouwhockeystick (professioneel en betrouwbaar, herkenbare huisstijl met vrije opbouw, geen overdreven effecten of onrealistische sticks, echte productbeelden alleen met schriftelijk geregelde rechten). Het zijn keuzes voor vakmanschap en geen bewezen prestatieverbeteringen. `docs/marketing/optimalisatie.md` is byte voor byte de nieuwe export (dertien regels, hash `e47ea6df...2210`). Geen routine gebruikt de export automatisch; de Social-planner leest hem via `npm run --silent kennis -- selecteer`.
@@ -1326,3 +1337,69 @@ De titel en metabeschrijving van de Stickwijzer vermelden nu welke hulp je krijg
 **Bewust niet.** Geen platform, geen gegevensopslag, geen outreach naar clubs of diensten, geen nieuw analytics-event. De controlepunten bij stick en schoen komen uit onze bestaande artikelen (`hockeystick-vervangen`, `hockeyschoenen-versleten`, `hockeyschoenen-kinderen-maat`, `zaalhockeyschoenen-of-indoorschoenen`).
 
 **Meten.** Bezoeken aan beide pagina's en doorkliks vanaf het artikel naar de stickwijzer. Of een club het draaiboek gebruikt, meten we nu niet.
+
+## 2026-12-24: Proef van vier weken "minder zenden, meer vragen" in de openbare export
+
+**Besluit (eigenaar, 2026-12-24).** De eigenaar heeft in `marketing-motor` (PR 7) een werkafspraak voor een proef van vier weken vrijgegeven door te mergen: bij nieuwe uitingen op Instagram, Facebook, TikTok en YouTube, waar het inhoudelijk past, een echte vraag aan de kijker. Het is geen bewezen verbetering; de toets op reacties volgt rond 2027-01-25 en zonder nieuw besluit vervalt de afspraak. Goedgekeurde uitingen blijven ongemoeid. `docs/marketing/optimalisatie.md` is byte voor byte de nieuwe export (veertien regels, hash `8bbf51ed...2680`).
+
+## 2026-12-25: merkpagina zonder schoenen verwijst door
+
+Een schoenmerk verliest zijn pagina als de feed het laatste model schrapt (Cruyff bij de sync van 2026-12-23), waarna het oude adres een 404 gaf. Zo'n adres verwijst nu tijdelijk (307) door naar `/hockeyschoenen`. De lijst komt uit de prijshistorie (hoogstens 8 weken terug, `src/catalog/shoes/formerBrands.ts`); komt het merk terug, dan komt de pagina terug.
+
+## 2026-12-26 — Botverkeer: zelfde bezoekersfilter in PostHog en KPI betrokken sessies
+
+**Aanleiding.** Van de 2.527 sessies van 1 tot en met 25 december kwamen er 2.311 van een geautomatiseerde golf (browsertaal `zh-CN`, een pagina per sessie). De rapporten filterden die al weg (`visitorFilter.ts`), de schermen in PostHog niet. Het ingebouwde botfilter van PostHog werkt niet bij cookieloos meten.
+
+**Besluit eigenaar.** De tijdzoneregel staat sinds 26 december in het testaccountfilter van het PostHog-project (instelling, geen events gewijzigd of verwijderd; terug te draaien door de regel te verwijderen). Gecontroleerd: 105 sessies met het filter aan, 2.527 uit. Nieuwe KPI GRO-02 "Betrokken sessies" (detail, niet gevalideerd). Geen wijziging aan tracking, privacytekst of robots.txt.
+
+**Controlegetal (PostHog, 1 t/m 25 december, Amsterdamse dagen):** 102 sessies, 54 betrokken, 30 organisch, 14 organisch betrokken.
+
+## 2026-12-26 — GRO-02 Betrokken sessies gevalideerd
+
+**Besluit eigenaar.** Het controlegetal voor 1 t/m 25 december (54 betrokken sessies van 102, waarvan 14 organisch) is akkoord. De dagquery uit `src/kpi/data.ts`, in PostHog uitgevoerd, gaf dezelfde uitkomst. GRO-02 (definitie v1) staat op gevalideerd en mag als cijfer in de Marketingstudio.
+
+## 2026-12-26 — Bing: nooit gemelde pagina's alsnog melden, en belangrijke pagina's controleren
+
+**Aanleiding.** Een groot deel van de sitemap staat niet in de index van Bing, /sticks was op 14 december geblokkeerd volgens Bing, en tot 6 december gingen IndexNow-meldingen verloren.
+
+- **IndexNow** houdt een lijst bij van gemelde pagina's (artifact `indexnow-gemeld`, 90 dagen). Elke run meldt naast de gewijzigde pagina's ook sitemappagina's die niet op de lijst staan. Na een mislukte melding blijft de lijst gelijk, dus de volgende run probeert opnieuw. Zonder lijst gaat de hele sitemap eenmaal mee.
+- **Bing-rapport** toont voor acht belangrijke pagina's of ze nu indexeerbaar zijn (status en noindex) en wanneer Bing ze crawlde. Een blokkade maakt de run rood. De API zegt niet of een pagina geïndexeerd is; dat blijft een controle in URL Inspection.
+- **Niet gewijzigd:** de publicatieworkflow, `netlify.toml`, de deployfrequentie en de site zelf.
+
+## 2026-12-26 — Indexatie meten, storingen melden en "klaar" pas na een resultaatcheck
+
+**Besluit (eigenaar, 2026-12-26).** Aanleiding: we controleerden of het melden aan Bing gebouwd was, niet of het resultaat opleverde.
+
+- **Indexatiecontrole** (`indexatie.yml`, wekelijks): Google per sitemappagina via de URL Inspection API, Bing als aantal via GetCrawlStats plus de acht belangrijkste pagina's. Alarm onder 80% van de sitemap of bij een belangrijke pagina die ontbreekt of geblokkeerd is. Het issue bevat alleen aantallen en openbare adressen.
+- **Storingsmelder** (`storingen.yml`, twee keer per dag): de laatste run op main van elke workflow; PR-controles tellen niet mee. Ook een door GitHub uitgezette planning wordt gemeld.
+- **Werkregel** in `CLAUDE.md`: klaar is pas klaar na een resultaatcheck 1 tot 2 weken na livegang.
+
+## 2026-12-26 — /vergelijk lichter, parameterlinks op nofollow
+
+**Aanleiding.** Onderzoek naar de Bing-melding "HTML size is too long" (26-12). `/vergelijk` was 660 KB, waarvan het grootste deel 2.430 keuzeopties: alle sticks, drie keer. De sitemappagina's linkten naar 575 adressen `/vergelijk?a=…`, die per verzoek worden opgebouwd.
+
+**Besluit (eigenaar).** Verkleinen zonder functie te verliezen.
+
+- De drie lijsten bevatten in de HTML alleen de met de hand nagekeken sticks en de gekozen sticks. De browser voegt de feedsticks toe uit `/data/vergelijk-sticks.json` (statisch, `noindex`). Zonder JavaScript, of als laden mislukt, vraagt de link "Toon alle sticks in de lijsten" (`?alle=1`) de volledige lijsten van de server.
+- Interne links naar `/vergelijk?…` op stickpagina's, in het stickadvies en op `/vergelijk` krijgen `rel="nofollow"`. De adressen zelf en hun canonical (`/vergelijk`) blijven gelijk.
+- **Bewust niet:** geen `Disallow` in robots.txt. Een geblokkeerd adres kan niet meer worden gelezen, ook niet de canonical, en we kunnen niet aantonen dat er niets verloren gaat. Opnieuw bekijken als bots de parameteradressen na een paar weken nog veel opvragen.
+
+**Resultaatcheck.** Twee weken na livegang in het Netlify-logboek: het aantal verzoeken van Bingbot en Googlebot op `/vergelijk?` (nulmeting ongeveer 18 per dag) en de responstijd van `/vergelijk`. Verwacht: beide lager.
+
+## 2026-12-26 — Productkaarten: opmaak als eigen klassen, iconen in CSS
+
+**Aanleiding.** Bing meldde "HTML size is too long" voor /sticks (1,4 MB). Een groot deel was opmaak: elke kaart herhaalde dezelfde lange klassenreeksen en iconen, en alles staat er door de React-gegevens twee keer in.
+
+- De kaartopmaak staat als klassen `pc-*` in `src/app/cards.css` (dezelfde regels, één keer geschreven). Geldt voor stick- en schoenkaarten.
+- De vinkjes, uitroeptekens en pijlen op de kaarten zijn CSS-maskers in plaats van SVG-elementen. Beeld is gelijk; inhoud, links, structured data en tracking zijn niet gewijzigd.
+- `npm run perf:budget` heeft een extra grens: geen pagina boven 1.200 KB ongecomprimeerde HTML.
+
+**Verwacht resultaat.** /sticks ongeveer 830 KB en de Bing-melding kleiner of weg. Controle 1 tot 2 weken na livegang in Bing Webmaster Tools → URL Inspection → /sticks. Bing noemt zelf rond 125 KB als grens; dat halen we niet zonder producten van de pagina te halen, dus de melding kan blijven staan.
+
+## 2026-12-26 — Linkpagina's pas ophalen bij aanwijzen
+
+**Aanleiding.** next/link haalde van elke link die in beeld kwam de doelpagina alvast op. Wie over `/sticks` scrolde, deed 145 extra verzoeken (ongeveer 1 MB), tegen 80 KB voor de pagina zelf. Netlify rekent per verzoek en per GB.
+
+**Besluit (eigenaar beoordeelt de PR).** Interne links gebruiken `@/components/ui/Link` (geen ophalen in beeld, door ESLint afgedwongen). `PrefetchOnIntent` haalt een pagina op als de muis of de toetsenbordfocus 100 ms op de link blijft. Op aanraakschermen halen we niets vooraf op: een veeg begint ook op een link, en bij een tik liep het ophalen naast de navigatie (vier verzoeken in plaats van één). Nadeel: op een traag mobiel netwerk opent een eerste tik ongeveer 1 seconde later dan voorheen. Adressen met een query (filters, vergelijken, zoeken, interesse) worden nooit vooraf opgehaald. De HTML, links, structured data en eigen events zijn gelijk.
+
+**Resultaatcheck.** 1 tot 2 weken na livegang in Netlify → Logs & metrics: verzoeken met inhoudstype `text/x-component` per dag en bandbreedte. Verwacht: duidelijk lager.

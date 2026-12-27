@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { BOW_LABELS, EXPERIENCE_LABELS } from '@/catalog/labels';
 import { cardPrice, getOffers, isPriceFresh } from '@/catalog/offers';
 import { productPath } from '@/catalog/paths';

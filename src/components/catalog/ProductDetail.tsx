@@ -11,7 +11,7 @@ import { euro, shopCount } from '@/content/offers';
 import { OFFER_ANCHOR, WhereToBuy } from '@/components/offers/WhereToBuy';
 import { StickyCompareBar } from '@/components/offers/StickyCompareBar';
 import { pageMetadata } from '@/lib/site';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { getAllProducts, getDiscipline, isFeedImport } from '@/catalog';
 import { ProductSpecTable } from '@/components/catalog/ProductSpecTable';
 import { ProductProsAndCons } from '@/components/catalog/ProductProsAndCons';
@@ -260,6 +260,7 @@ export function ProductDetail({ product }: { product: Product }) {
           <p className="mt-6 text-sm">
             <Link
               href={`/vergelijk?a=${product.slug}`}
+              rel="nofollow"
               className="font-semibold text-veld hover:underline"
             >
               Vergelijk deze stick met een andere

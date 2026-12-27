@@ -94,6 +94,20 @@ describe('parseSnapshot', () => {
     if (parsed.ok) expect(parsed.snapshot.urls404[0]?.key.length).toBe(THRESHOLDS.maxStringLengte);
   });
 
+  it('counts crawlers whose token sits past the general string limit', () => {
+    const snapshot = calm();
+    const prefix = 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) ';
+    const ua = (token: string) => `${prefix}Chrome/150.0.0.0 Mobile Safari/537.36 (compatible; ${token}/1.0)`;
+    snapshot.userAgents = ['Googlebot', 'OAI-SearchBot', 'Applebot'].map((token) => ({ key: ua(token), count: 30 }));
+    const parsed = parseSnapshot(JSON.parse(JSON.stringify(snapshot)));
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    const crawlers = evaluate(parsed.snapshot).crawlers;
+    for (const id of ['Googlebot', 'OAI-SearchBot', 'Applebot']) {
+      expect(crawlers.find((c) => c.id === id)?.requests).toBe(30);
+    }
+  });
+
   it('refuses a snapshot where a Netlify call failed, a window over 24 hours or a bad shape', () => {
     expect(parseSnapshot({ ...calm(), callsOk: 11 })).toMatchObject({ ok: false });
     expect(parseSnapshot({ ...calm(), windowFromMs: START - 5 * HOUR })).toMatchObject({ ok: false });

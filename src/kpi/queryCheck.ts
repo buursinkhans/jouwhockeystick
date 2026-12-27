@@ -6,7 +6,7 @@
  */
 import { safeError } from '../affiliate/safeError';
 import { FUNNELS, INTELLIGENCE_QUERIES, OBSERVATION_LIST, funnelQuery } from './intelligence';
-import { organicQuery } from './data';
+import { engagedDaysQuery, engagedPagesQuery, organicQuery } from './data';
 import { SHOP_QUERIES, shopQuery } from './shopQueries';
 
 export type CheckLine = { id: string; ok: boolean; rows: number | null; ms: number; fout: string; /** Q10 only: the first and last day of each observation, no counts. */ dagen?: string[] };
@@ -19,6 +19,8 @@ export function allQueries(start: string, end: string, since: string): { id: str
   return [
     ...SHOP_QUERIES.map((q) => ({ id: q.id, query: shopQuery(q, since) })),
     { id: 'ORG', query: organicQuery(start, end) },
+    { id: 'ENG-DAG', query: engagedDaysQuery(start, end) },
+    { id: 'ENG-PAG', query: engagedPagesQuery(start, end) },
     ...FUNNELS.map((f) => ({ id: f.id, query: funnelQuery(f, start, end) })),
     ...INTELLIGENCE_QUERIES.map((q) => ({ id: q.id, query: q.build(start, end, since) })),
   ];

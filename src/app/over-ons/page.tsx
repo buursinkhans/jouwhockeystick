@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { pageMetadata } from '@/lib/site';
 import { PageBody, PageHeader } from '@/components/ui/PageHeader';
 import portret from '@/assets/over-ons/hans-buursink.jpg';

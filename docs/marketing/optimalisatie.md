@@ -1,7 +1,7 @@
 <!-- GEGENEREERD door marketing-motor (npm run kennis:export). Niet met de hand bewerken. -->
 # Optimalisatie-instructies
 
-Alleen instructies die de eigenaar heeft vrijgegeven. Aantal: 13.
+Alleen instructies die de eigenaar heeft vrijgegeven. Aantal: 14.
 
 - [alle merken | alle kanalen | alle formaten] Benoem vooraf de klantvraag, het klantgerichte en zakelijke doel, de functie binnen het 4P-ritme, één kernboodschap en één relevante vervolgstap. Maak de opening begrijpelijk zonder voorkennis. <!-- h:13cbf28e1531fee3 -->
 - [alle merken | alle kanalen | beeld, video] Leg de creativiteit in concept, storytelling, compositie en beeldgebruik, niet in het aantal effecten. Een effect staat er alleen als het de boodschap helpt. <!-- h:73be915cf9d841da -->
@@ -16,4 +16,5 @@ Alleen instructies die de eigenaar heeft vrijgegeven. Aantal: 13.
 - [jouwhockeystick | instagram, facebook, tiktok, youtube, pinterest | beeld, video] Behoud de herkenbare huisstijl: kleuren, lettertypen, logo en vaste onderdelen. Creativiteit zit in de opbouw; niet elke video hoeft dezelfde indeling te hebben. <!-- h:264cdea976942c06 -->
 - [jouwhockeystick | instagram, facebook, tiktok, youtube, pinterest | beeld, video] Vermijd overdreven effecten en onrealistische productvormen, zoals een hockeystick met een verzonnen of vervormde kromming of een onjuiste verhouding. <!-- h:2b973aa3011c4340 -->
 - [jouwhockeystick | instagram, facebook, tiktok, youtube, pinterest | beeld, video] Gebruik echte productbeelden wanneer die inhoudelijke of creatieve meerwaarde hebben en de gebruiksrechten voor dat gebruik schriftelijk zijn geregeld. Anders een eigen, juiste illustratie. <!-- h:8f02bd1995031725 -->
-<!-- export-sha256:e47ea6df484f2a77bf2204eaebc416ace655269c43b4f1ea6f539b3805072210 -->
+- [jouwhockeystick | instagram, facebook, tiktok, youtube | beeld, video] Probeer vier weken lang, alleen bij nieuwe uitingen en waar het inhoudelijk past, een vaste vraagvorm: een echte vraag aan de kijker, zoals "Welke maat heeft je kind nodig?" of een keuze tussen low bow en mid bow. Dit is een proef, geen bewezen verbetering. <!-- h:0d06e557ba2e2147 -->
+<!-- export-sha256:8bbf51ed34668e15c76cfec7adbebd5703e65e13f682d7c4421f74d17db32680 -->

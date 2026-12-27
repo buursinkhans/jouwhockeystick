@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { brandSlug, getIndexedShoeBrands, shoeBrandPath } from '@/catalog/shoes/brands';
 
 /** From a stick brand to the shoes of the same brand; nothing when that shoe page is not indexed. */

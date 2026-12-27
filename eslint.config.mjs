@@ -11,7 +11,16 @@ const eslintConfig = defineConfig([
     rules: {
       "@typescript-eslint/no-explicit-any": "error",
       "@typescript-eslint/consistent-type-imports": "warn",
+      // next/link prefetches every link in view; the site's own Link does not.
+      "no-restricted-imports": [
+        "error",
+        { paths: [{ name: "next/link", message: "Use @/components/ui/Link (no prefetch of links in view)." }] },
+      ],
     },
+  },
+  {
+    files: ["src/components/ui/Link.tsx"],
+    rules: { "no-restricted-imports": "off" },
   },
   // Override default ignores of eslint-config-next.
   globalIgnores([

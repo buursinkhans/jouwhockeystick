@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { SHOES_PATH, getCuratedShoes, getImportedShoes } from '@/catalog/shoes';
 import { brandFacts, buildLadders, catalogDeps, catalogLines, countLines, facetCounts, filterQuery, getShoeBrands, parseShoeFilters, type FilterKey } from '@/catalog/shoes/brands';
 import { ShoeFinder } from '@/components/shoes/ShoeFinder';

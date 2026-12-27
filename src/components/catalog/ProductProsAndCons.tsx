@@ -15,8 +15,9 @@ export function ProductProsAndCons({
   /** Smaller type and tighter spacing, for product cards (fase 7). */
   compact?: boolean;
 }) {
-  const label = `font-semibold uppercase tracking-[0.06em] text-lijngrijs ${compact ? 'text-[0.6875rem]' : 'text-xs'}`;
-  const item = `flex items-start gap-1.5 text-inkt/80 ${compact ? 'text-[0.8125rem] leading-snug' : 'text-sm'}`;
+  const label = compact ? 'pc-label' : 'text-xs font-semibold tracking-[0.06em] text-lijngrijs uppercase';
+  const item = compact ? 'pc-item' : 'flex items-start gap-1.5 text-sm text-inkt/80';
+  const list = compact ? 'pc-list' : 'mt-2 space-y-1.5';
   const strengths = limit
     ? product.strengths.value.slice(0, limit)
     : product.strengths.value;
@@ -32,14 +33,21 @@ export function ProductProsAndCons({
         <p className={label}>
           Sterke punten
         </p>
-        <ul className="mt-2 space-y-1.5">
+        <ul className={list}>
           {strengths.map((text) => (
             <li
               key={text}
-              className={item}
+              className={compact ? `${item} pc-yes` : item}
             >
-              <CheckIcon size={14} className="mt-0.5 shrink-0 text-veld" />
-              <span>{text}</span>
+              {/* On a card the icon is CSS (cards.css), so a list carries no SVG. */}
+              {compact ? (
+                text
+              ) : (
+                <>
+                  <CheckIcon size={14} className="mt-0.5 shrink-0 text-veld" />
+                  <span>{text}</span>
+                </>
+              )}
             </li>
           ))}
         </ul>
@@ -48,14 +56,21 @@ export function ProductProsAndCons({
         <p className={label}>
           Let op
         </p>
-        <ul className="mt-2 space-y-1.5">
+        <ul className={list}>
           {attention.map((text) => (
             <li
               key={text}
-              className={item}
+              className={compact ? `${item} pc-no` : item}
             >
-              <AlertIcon size={14} className="mt-0.5 shrink-0 text-amber-700" />
-              <span>{text}</span>
+              {/* On a card the icon is CSS (cards.css), so a list carries no SVG. */}
+              {compact ? (
+                text
+              ) : (
+                <>
+                  <AlertIcon size={14} className="mt-0.5 shrink-0 text-amber-700" />
+                  <span>{text}</span>
+                </>
+              )}
             </li>
           ))}
         </ul>

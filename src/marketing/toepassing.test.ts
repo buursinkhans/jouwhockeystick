@@ -15,15 +15,16 @@ const H = { alle: '13cbf28e1531fee3', data: 'c8804f730ff1432e', beeld: 'df0e009d
 const instructies = alleInstructies.filter((i) => Object.values(H).includes(i.h));
 
 describe('selecteer', () => {
-  it('reads the instructions of the real export: the first four and the nine video quality standards of 2026-12-22', () => {
-    expect(alleInstructies).toHaveLength(13);
+  it('reads the instructions of the real export: the first four, the nine video quality standards of 2026-12-22 and the trial of 2026-12-24', () => {
+    expect(alleInstructies).toHaveLength(14);
     expect(alleInstructies.slice(0, 0).concat(instructies).map((i) => i.h).sort()).toEqual(Object.values(H).sort());
   });
 
   it('selects the nine video quality standards where they apply, and nothing for the website or an article', () => {
     const pick = (kanaal: string, formaat: string, merk = 'jouwhockeystick') => selecteer(alleInstructies, { merk, kanaal, formaat });
     // Instagram video of this brand: the four first instructions, five generic standards and four brand standards.
-    expect(pick('instagram', 'video')).toHaveLength(13);
+    // Instagram adds the four-week trial of question forms (social channels only, not Pinterest).
+    expect(pick('instagram', 'video')).toHaveLength(14);
     expect(pick('pinterest', 'beeld')).toHaveLength(13);
     // Another brand only gets the five generic standards next to the first generic instruction.
     expect(pick('instagram', 'video', 'heldernalaten')).toHaveLength(6);
@@ -352,7 +353,7 @@ describe('laadInstructies and the commands', () => {
     expect(r.code).toBe(0);
     expect(r.out.ok).toBe(true);
     expect((r.out.kennisselectie as { exportHash: string }).exportHash).toBe(exportHash(file));
-    expect((r.out.perKanaal as { instructies: unknown[] }[]).map((p) => p.instructies.length)).toEqual([13, 8]);
+    expect((r.out.perKanaal as { instructies: unknown[] }[]).map((p) => p.instructies.length)).toEqual([14, 8]);
   });
 
   it('stops with exit 4 on a changed export, and blocks a new item', () => {

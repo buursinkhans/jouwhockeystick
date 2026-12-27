@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import type { Ladder } from '@/catalog/shoes/brands';
 import { SEGMENTS, type ShoeSegment } from '@/catalog/shoes/segments';
 import { FINDER_TEXT, SHOE_BRAND_TEXT, segmentRange } from '@/content/shoeBrands';

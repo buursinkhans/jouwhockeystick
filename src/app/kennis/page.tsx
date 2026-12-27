@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { getAllArticles } from '@/content';
 import { groupArticles, readingMinutes } from '@/content/kennisThemes';
 import { PageBody, PageHeader } from '@/components/ui/PageHeader';

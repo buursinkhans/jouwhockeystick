@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { ShoeAdviceView } from '@/components/schoenenwijzer/ShoeAdviceView';
 import { shoeArticleLinks } from '@/content/shoeArticles';
 import { shoeAnswersSchema } from '@/shoe-advice/answers';

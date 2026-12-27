@@ -7,7 +7,7 @@ describe('the manual query check', () => {
   const all = allQueries('2027-01-01', '2027-01-03', '2026-12-08');
 
   it('covers every funnel and every analysis', () => {
-    expect(all.map((q) => q.id).sort()).toEqual([...FUNNELS.map((f) => f.id), ...INTELLIGENCE_QUERIES.map((q) => q.id), ...SHOP_QUERIES.map((q) => q.id), 'ORG'].sort());
+    expect(all.map((q) => q.id).sort()).toEqual([...FUNNELS.map((f) => f.id), ...INTELLIGENCE_QUERIES.map((q) => q.id), ...SHOP_QUERIES.map((q) => q.id), 'ORG', 'ENG-DAG', 'ENG-PAG'].sort());
   });
 
   it('logs only the outcome and the row count, never a value', async () => {

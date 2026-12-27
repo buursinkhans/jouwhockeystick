@@ -6,6 +6,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CompareBar } from '@/components/compare/CompareBar';
 import { FilterLinkNavigation } from '@/components/layout/FilterLinkNavigation';
+import { PrefetchOnIntent } from '@/components/layout/PrefetchOnIntent';
 import { INSTAGRAM } from '@/content/social';
 import {
   CONTACT_EMAIL,
@@ -99,6 +100,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           Direct naar de inhoud
         </a>
         <FilterLinkNavigation />
+        <PrefetchOnIntent />
         <Header />
         <main id="inhoud" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}

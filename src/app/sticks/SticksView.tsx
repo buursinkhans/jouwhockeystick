@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { absoluteUrl, pageMetadata } from '@/lib/site';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { getAllBrands, getFieldProducts, isFeedImport } from '@/catalog';
 import { getFeedReadDates } from '@/catalog/feedDates';
 import { pickVaried } from '@/catalog/picks';

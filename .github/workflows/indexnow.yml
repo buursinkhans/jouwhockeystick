@@ -37,6 +37,7 @@ on:
 
 permissions:
   contents: read
+  actions: read # the list of reported pages from an earlier run
 
 concurrency:
   group: indexnow
@@ -77,6 +78,21 @@ jobs:
           echo "::error::Commit $sha stond na 25 minuten niet live (Netlify-build mislukt of nog bezig?). Niets gemeld; de volgende geplande publicatie meldt dezelfde pagina's opnieuw."
           exit 1
 
+      # The list of pages reported so far travels between runs as an artifact.
+      # Without one (first run, or expired) every sitemap page is sent once.
+      - name: Lijst met al gemelde pagina's ophalen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=indexnow-gemeld&per_page=1" \
+            --jq '.artifacts[0] | select(.expired | not) | .id')
+          if [ -n "$id" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > gemeld.zip
+            unzip -o gemeld.zip indexnow-gemeld.txt
+          else
+            echo "Geen eerdere lijst: alle sitemappagina's gaan mee."
+          fi
+
       - name: Gewijzigde pagina's sinds de vorige live-zetting melden
         if: inputs.after != ''
         env:
@@ -85,13 +101,21 @@ jobs:
         run: |
           before="${BEFORE:-$AFTER~1}"
           case "$BEFORE" in *[!0-9a-f]*) echo "::error::Geen geldige commit: $BEFORE"; exit 1;; esac
-          npm run --silent indexnow -- changed "$before" "$AFTER"
+          npm run --silent indexnow -- changed "$before" "$AFTER" --state=indexnow-gemeld.txt
 
       - name: Handmatig melden
         if: inputs.after == ''
         run: |
           if [ "${{ inputs.mode }}" = "all" ]; then
-            npm run --silent indexnow -- all
+            npm run --silent indexnow -- all --state=indexnow-gemeld.txt
           else
-            npm run --silent indexnow -- changed "${{ github.sha }}~1" "${{ github.sha }}"
+            npm run --silent indexnow -- changed "${{ github.sha }}~1" "${{ github.sha }}" --state=indexnow-gemeld.txt
           fi
+
+      - name: Lijst met gemelde pagina's bewaren
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: indexnow-gemeld
+          path: indexnow-gemeld.txt
+          retention-days: 90
+          if-no-files-found: ignore

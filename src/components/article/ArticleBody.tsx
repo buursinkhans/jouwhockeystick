@@ -4,7 +4,7 @@ import { StickPriceExamples } from './StickPriceExamples';
 import { InlineText } from './InlineText';
 import { ProductLinks } from './ProductLinks';
 import { LengthCalculator } from '@/components/length/LengthCalculator';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 
 /** Body text a size up on a wide screen, where the column is wider. */
 const PROSE = 'leading-relaxed text-inkt/80 lg:text-[1.0625rem]';

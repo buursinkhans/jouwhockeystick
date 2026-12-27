@@ -1,6 +1,6 @@
 import { datesInText } from '@/lib/dates';
 import { useState, type RefObject } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { ADVICE_MODE_TEXT } from '@/content/stickwijzer/quick';
 import type { AdviceAnswers } from '@/advice-engine/answers';
 import type { AdviceResult } from '@/advice-engine/types';
@@ -216,6 +216,7 @@ export function QuizResult({
               <span className="font-semibold text-inkt">Twijfel je tussen de twee?</span>{' '}
               <Link
                 href={compare.href}
+                rel="nofollow"
                 onClick={() => trackEvent({ name: 'advice_compare_click', pair: compare.pair })}
                 className="font-semibold text-veld hover:underline"
               >

@@ -1,5 +1,5 @@
 import { pageMetadata } from '@/lib/site';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { getAllBlogPosts } from '@/content/blog';
 import { nlDate } from '@/lib/dates';
 

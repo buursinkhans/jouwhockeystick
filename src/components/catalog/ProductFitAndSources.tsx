@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { EXPERIENCE_LABELS } from '@/catalog/labels';
 import type { Product } from '@/catalog/types';
 import { LESS_SUITABLE_FOR } from '@/content/stickwijzer/resultCopy';

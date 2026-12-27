@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { getImportedShoes, shoePath } from '@/catalog/shoes';
 import { getShoeBrands, shoeBrandPath } from '@/catalog/shoes/brands';
+import { formerShoeBrandSlugs } from '@/catalog/shoes/formerBrands';
 import { generateMetadata as modelMetadata } from '@/app/hockeyschoenen/[slug]/page';
 import ShoeBrandPage from './ShoeBrandView';
 import { dynamicParams, generateMetadata, generateStaticParams } from './page';
@@ -12,9 +13,17 @@ const render = async (merk: string, query: Record<string, string> = {}) =>
 
 describe('shoe brand pages', () => {
   it('exist for every brand with lines, and any other address is a 404', async () => {
-    expect(generateStaticParams().map((p) => p.merk).sort()).toEqual(getShoeBrands().map((b) => b.slug).sort());
+    expect(generateStaticParams().map((p) => p.merk).sort()).toEqual([...getShoeBrands().map((b) => b.slug), ...formerShoeBrandSlugs()].sort());
     expect(dynamicParams).toBe(false);
     await expect(ShoeBrandPage({ params: Promise.resolve({ merk: 'onbekend-merk' }), searchParams: Promise.resolve({}) })).rejects.toThrow();
+  });
+
+  it('redirect to the shoe section once a brand has no lines left', async () => {
+    const history = [{ date: '2026-01-01', lines: { 'Verdwenen Merk|model': { senior: 50 }, 'adidas|model': { senior: 60 } } }];
+    expect(formerShoeBrandSlugs(history)).toEqual(['verdwenen-merk']);
+    for (const merk of formerShoeBrandSlugs()) {
+      await expect(render(merk)).rejects.toMatchObject({ digest: expect.stringContaining('NEXT_REDIRECT;replace;/hockeyschoenen;307') });
+    }
   });
 
   it('are indexable, canonical without parameters, while a feed model page stays noindex', async () => {

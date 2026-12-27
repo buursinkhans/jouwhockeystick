@@ -93,6 +93,24 @@ export function inSitemap(
   return urls.filter((u) => allowed.has(u.replace(/\/$/, '')));
 }
 
+const trimSlash = (url: string) => url.replace(/\/$/, '');
+
+/**
+ * Sitemap pages that were never reported (decision log 2026-12-26). The file
+ * mapping above misses pages that come from shared data (feed imports, shoes),
+ * and a failed run would otherwise lose its pages for good.
+ */
+export function unreported(sitemap: readonly string[], reported: readonly string[]): string[] {
+  const known = new Set(reported.map(trimSlash));
+  return sitemap.filter((url) => !known.has(trimSlash(url)));
+}
+
+/** The list to remember after a successful run: everything reported so far that is still in the sitemap. */
+export function reportedAfter(sitemap: readonly string[], reported: readonly string[], sent: readonly string[]): string[] {
+  const known = new Set([...reported, ...sent].map(trimSlash));
+  return sitemap.filter((url) => known.has(trimSlash(url)));
+}
+
 export function sitemapUrls(xml: string): string[] {
   return [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map(
     (m) => m[1] ?? '',

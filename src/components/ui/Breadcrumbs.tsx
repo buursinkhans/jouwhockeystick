@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { absoluteUrl } from '@/lib/site';
 import { jsonLdHtml } from '@/lib/jsonLd';
 

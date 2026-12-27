@@ -1,7 +1,7 @@
 import { absoluteUrl, pageMetadata } from '@/lib/site';
 import { FaqSection } from '@/components/article/FaqSection';
 import { stickwijzerFaq } from '@/content/landingFaqs';
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { ADVICE_VERSION } from '@/advice-engine/ruleSetVersion';
 import { StickwijzerLoader } from '@/components/stickwijzer/StickwijzerLoader';
 import { QUESTIONS } from '@/content/stickwijzer/questions';

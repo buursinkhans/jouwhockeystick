@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/ui/Link';
 import { searchCatalog } from '@/catalog/search';
 import { isShoeFeedImport } from '@/catalog/shoes';
 import { CardClickTracking } from '@/components/catalog/CardClickTracking';
