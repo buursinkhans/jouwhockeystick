@@ -66,10 +66,16 @@ export type ConversionData = {
   aiLandingPages?: Count[];
   /**
    * Stickwijzer starts (`quiz_start`) per social source, from the session's entry
-   * UTM (utm_medium=social): the north star of the marketing machine
+   * UTM (utm_medium=social, of video bij YouTube): the north star of the marketing machine
    * (docs/marketing/weekrapport.md). Undefined when PostHog could not answer.
    */
   socialStarts?: Count[];
+  /** Shop clicks in social visits, per entry utm_source. */
+  socialClicks?: Count[];
+  /** Visitor-days that entered from social, per entry utm_source. */
+  socialVisits?: Count[];
+  /** Stickwijzer starts per week, all and from social. */
+  socialWeeks?: WeekStarts[];
   /**
    * Per social campaign (the session's entry utm_campaign, utm_medium=social):
    * visits (visitor-days), stickwijzer starts, visits to a comparison page and
@@ -110,6 +116,53 @@ export const THRESHOLDS = {
   /** Stick pages with at least this many views and no click to a shop. */
   stickPageViews: 30,
 };
+
+/**
+ * A visit is our own social traffic when its entry link says utm_medium=social, or utm_medium=video on a
+ * YouTube link: the /youtube channel link and the links under the videos carry `video` (next.config.ts,
+ * docs/marketing/social-planner.md). One rule for every social query in the report.
+ */
+const SOCIAL_ENTRY = `(toString(session.$entry_utm_medium) = 'social' OR (toString(session.$entry_utm_medium) = 'video' AND lower(toString(session.$entry_utm_source)) IN ('youtube', 'yt')))`;
+
+/** Weeks in the weekly series of stickwijzer starts (the graph in the Marketingstudio). */
+export const START_WEEKS = 12;
+
+/**
+ * All stickwijzer starts and those from social per week (Monday, Amsterdam time), by the same rule as the
+ * rest of the report. The graph in the Marketingstudio copies this table, so one rule covers every week.
+ */
+export function weeklyStartsQuery(since: string, visitorFilter: string): string {
+  return `SELECT toString(toMonday(toTimeZone(timestamp, 'Europe/Amsterdam'))) AS week, count() AS total, countIf(${SOCIAL_ENTRY}) AS social
+     FROM events WHERE event = 'quiz_start' AND timestamp >= toDateTime('${since}', 'Europe/Amsterdam') AND ${visitorFilter}
+     GROUP BY week ORDER BY week LIMIT 100`;
+}
+
+export type WeekStarts = { monday: string; total: number; social: number; partial: boolean };
+
+const WEEK = 7 * 86_400_000;
+
+/** Every week from the first one with a start up to the week of `today`; a week without starts is a measured zero. */
+export function fillWeeks(rows: readonly (readonly unknown[])[], today: string): WeekStarts[] {
+  const found = new Map(rows.map((r) => [String(r[0]).slice(0, 10), { total: Number(r[1]) || 0, social: Number(r[2]) || 0 }]));
+  const first = [...found.keys()].sort()[0];
+  if (!first) return [];
+  const out: WeekStarts[] = [];
+  for (let t = Date.parse(`${first}T00:00:00Z`); t <= Date.parse(`${today}T00:00:00Z`); t += WEEK) {
+    const monday = new Date(t).toISOString().slice(0, 10);
+    out.push({ monday, ...(found.get(monday) ?? { total: 0, social: 0 }), partial: t + WEEK > Date.parse(`${today}T00:00:00Z`) });
+  }
+  return out;
+}
+
+/** ISO week label ("W53") of a Monday: the week belongs to the year of its Thursday. */
+export function isoWeek(monday: string): string {
+  const thursday = Date.parse(`${monday}T00:00:00Z`) + 3 * 86_400_000;
+  const jan1 = Date.UTC(new Date(thursday).getUTCFullYear(), 0, 1);
+  return `W${String(Math.floor((thursday - jan1) / WEEK) + 1).padStart(2, '0')}`;
+}
+
+/** `value` for a social visit, else '' (the reports leave the empty key out). */
+export const socialEntrySql = (value: string) => `if(${SOCIAL_ENTRY}, ${value}, '')`;
 
 /**
  * Short utm_source values the apps add themselves (Instagram tags its bio
@@ -160,7 +213,7 @@ export function sourceLabel(key: string): string {
   if (k.startsWith('utm:')) {
     const raw = k.slice(4);
     const source = UTM_SOURCE_ALIASES[raw] ?? raw;
-    if (/tiktok|instagram|youtube|facebook/.test(source)) return `Social: ${source}`;
+    if (/tiktok|instagram|youtube|facebook|pinterest/.test(source)) return `Social: ${source}`;
     return `Campagne: ${source}`;
   }
   if (k === '' || k === '$direct') return 'Direct';
@@ -215,7 +268,28 @@ export function sourcesWithAiVisits(byReferrer: readonly Count[], aiVisits: read
 }
 
 /** Stickwijzer starts per social source; the empty key is "not from social" and stays out. */
-export function socialSection(starts: readonly Count[] | undefined): string[] {
+export function socialSection(starts: readonly Count[] | undefined, clicks?: readonly Count[], visits?: readonly Count[], weeks?: readonly WeekStarts[]): string[] {
+  return [...socialStartLines(starts), '', socialTotalLine('Bezoeken uit social', visits), '', socialTotalLine('Winkelkliks uit social', clicks), '', ...socialWeekLines(weeks)];
+}
+
+/** One total over all social visits; a question PostHog could not answer is never 0. */
+function socialTotalLine(label: string, counts: readonly Count[] | undefined): string {
+  if (!counts) return `${label}: niet beschikbaar (PostHog kon dit deze week niet beantwoorden).`;
+  const total = counts.filter((c) => c.key).reduce((a, c) => ({ now: a.now + c.now, before: a.before + c.before }), { now: 0, before: 0 });
+  return `${label}: ${total.now} deze week, ${total.before} vorige week.`;
+}
+
+function socialWeekLines(weeks: readonly WeekStarts[] | undefined): string[] {
+  if (!weeks) return ['Stickwijzer-starts per week: niet beschikbaar.'];
+  if (!weeks.length) return ['Stickwijzer-starts per week: geen starts in de laatste weken.'];
+  return [
+    '**Stickwijzer-starts per week**',
+    '',
+    table(['Week', 'Alle starts', 'Uit social'], weeks.map((w) => [`${isoWeek(w.monday)}${w.partial ? ' (nog niet compleet)' : ''}`, String(w.total), String(w.social)])),
+  ];
+}
+
+function socialStartLines(starts: readonly Count[] | undefined): string[] {
   if (!starts) return ['_PostHog kon dit deze week niet beantwoorden._'];
   const rows = starts.filter((c) => c.key);
   if (!rows.length) return ['_Geen stickwijzer-starts uit social deze week of vorige week._'];
@@ -223,7 +297,7 @@ export function socialSection(starts: readonly Count[] | undefined): string[] {
   return [
     table(['Bron', 'Deze week', 'Vorige week', 'Verschil'], countRows([...rows, total])),
     '',
-    '_Per start van de stickwijzer, toegekend aan de bron waarmee het bezoek binnenkwam (utm_medium=social). Dit is de noordster van de marketingmachine._',
+    '_Per start van de stickwijzer, toegekend aan de bron waarmee het bezoek binnenkwam (utm_medium=social, of video bij YouTube). Dit is de noordster van de marketingmachine._',
   ];
 }
 
@@ -253,7 +327,7 @@ export function campaignSection(data: { visits: Count[]; starts: Count[]; compar
       [...rows.entries()].sort((a, b) => b[1].visits.now - a[1].visits.now).map(([key, r]) => [key, both(r.visits), both(r.starts), both(r.compare), both(r.clicks)]),
     ),
     '',
-    '_Deze week, met vorige week tussen haakjes. Toegekend aan de campagne waarmee het bezoek binnenkwam (utm_medium=social). Vergelijker = bezoeken aan /sticks of /zaalsticks. Organische zoekcijfers staan in het Search Console-rapport en worden niet aan social toegeschreven._',
+    '_Deze week, met vorige week tussen haakjes. Toegekend aan de campagne waarmee het bezoek binnenkwam (utm_medium=social, of video bij YouTube). Vergelijker = bezoeken aan /sticks of /zaalsticks. Organische zoekcijfers staan in het Search Console-rapport en worden niet aan social toegeschreven._',
   ];
 }
 
@@ -573,7 +647,7 @@ export function formatReport(
     '',
     '### Stickwijzer-starts uit social',
     '',
-    ...socialSection(data.socialStarts),
+    ...socialSection(data.socialStarts, data.socialClicks, data.socialVisits, data.socialWeeks),
     '',
     '### Bezoeken uit social per campagne',
     '',

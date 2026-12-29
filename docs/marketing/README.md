@@ -2,7 +2,7 @@
 
 De marketingmachine van jouwhockeystick.nl: wat er al is, wat getest is, hoe de onderdelen samenwerken en wat nog moet gebeuren. Doel: groei in organisch verkeer, zichtbaarheid in AI-zoekmachines en relevant bereik op social media, met hooguit 15 tot 20 minuten regie van de eigenaar per week. Dat laatste is een ontwerpdoel, geen belofte.
 
-Uitgangspunten: bestaande systemen eerst, geen tweede planner of database, niets publiceren zonder goedkeuring, en alleen bouwen op toegang die bewezen is. De merkstem en de redactiecontrole staan in [merkstem.md](merkstem.md), de eerste pilot in [pilot-zaalhockey.md](pilot-zaalhockey.md). Door de eigenaar vrijgegeven optimalisatie-instructies uit de privérepo `marketing-motor` staan in [optimalisatie.md](optimalisatie.md) (gegenereerd, nu veertien instructies). Hoe ze worden geselecteerd, in de Learning Gate worden vastgelegd en gecontroleerd staat in [toepassing.md](toepassing.md); geen routine gebruikt het al.
+Uitgangspunten: bestaande systemen eerst, geen tweede planner of database, niets publiceren zonder goedkeuring, en alleen bouwen op toegang die bewezen is. De merkstem en de redactiecontrole staan in [merkstem.md](merkstem.md), de eerste pilot in [pilot-zaalhockey.md](pilot-zaalhockey.md). Door de eigenaar vrijgegeven optimalisatie-instructies uit de privérepo `marketing-motor` staan in [optimalisatie.md](optimalisatie.md) (gegenereerd, nu veertien instructies). De vaste en tijdelijke kaders van de machine staan in [kaders.md](kaders.md). Hoe de instructies worden geselecteerd, in de Learning Gate worden vastgelegd en gecontroleerd staat in [toepassing.md](toepassing.md). De Social-planner en de Publiceerder gebruiken ze via de Learning Gate, verplicht voor nieuwe uitingen sinds 2026-12-28.
 
 ## 1. Inventarisatie (stand 2026-11-09)
 
@@ -74,7 +74,7 @@ De opdracht van de Social-planner staat sinds 2026-11-09 in de repo: [social-pla
 
 ## 5. Meten
 
-**UTM-standaard** (`src/marketing/utm.ts`): `utm_source` = kanaal (instagram, facebook, youtube, tiktok), `utm_medium` = `social` (zoals de studio al doet en het Conversie-rapport leest), `utm_campaign` = campagne (`zaalhockey-2026`, `pulse-2026`), `utm_content` = content-ID (`20261121-zaalstick-kiezen`).
+**UTM-standaard** (`src/marketing/utm.ts`): `utm_source` = kanaal (instagram, facebook, youtube, tiktok), `utm_medium` = `social` (zoals de studio al doet en het Conversie-rapport leest; links op YouTube hebben `video`, en het rapport telt die ook als social), `utm_campaign` = campagne (`zaalhockey-2026`, `pulse-2026`), `utm_content` = content-ID (`20261121-zaalstick-kiezen`).
 
 Bereik, volgers, opgeslagen, gedeeld en kijkduur komen uit Metricool; bezoek en gedrag op de site uit PostHog. We kopiëren geen Metricool-data naar PostHog. Let op: links in onderschriften zijn niet klikbaar en in-app browsers geven niet altijd een referrer mee, dus een deel van het social verkeer telt als direct.
 

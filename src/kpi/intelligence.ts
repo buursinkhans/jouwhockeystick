@@ -53,7 +53,7 @@ const GOOGLE = '(^|[.])google[.]';
 const BING = '(^|[.])bing[.]';
 const OTHER_SEARCH = '(^|[.])(duckduckgo|ecosia|yahoo|brave)[.]';
 const SOCIAL = '(^|[.])(instagram|facebook|tiktok|youtube|linkedin|pinterest|twitter|whatsapp)[.]|(^|[.])(t[.]co|x[.]com)$';
-const SOCIAL_UTM = 'tiktok|instagram|youtube|facebook|^ig$|^fb$|^yt$';
+const SOCIAL_UTM = 'tiktok|instagram|youtube|facebook|pinterest|^ig$|^fb$|^yt$';
 
 /**
  * The channel of a visit from the source of its first page view: `utm:<source>` when the link carried a

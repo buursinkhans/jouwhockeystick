@@ -50,6 +50,7 @@ Alle afspraken en handboeken op één plek. Begin bij `CLAUDE.md` in de root: da
 | [`marketing/bouwplan-2.0.md`](marketing/bouwplan-2.0.md) | Bouwplan Social-machine 2.0: goedkeuren met één tik, renderen in GitHub Actions, fasen en status | De eigenaar en elke bouwsessie |
 | [`marketing/geo.md`](marketing/geo.md) | GEO: zichtbaarheid in de AI-functies van Google, bron, rekenregels en grenzen | De eigenaar en elke bouwsessie |
 | [`marketing/contentlijn-welke-hockeystick-kopen.md`](marketing/contentlijn-welke-hockeystick-kopen.md) | Contentlijn "Welke hockeystick kopen?": subthema's, seizoen, planning van vier weken, briefs en meetroutine | Social-planner, Onderzoeker, Weekrapport en de eigenaar |
+| [`marketing/kaders.md`](marketing/kaders.md) | Harde randvoorwaarden, kwaliteitsnormen, tijdelijke prioriteiten en werkhypotheses van de marketingmachine | Social-planner, Onderzoeker, Weekrapport en de eigenaar |
 | [`marketing/merkstem.md`](marketing/merkstem.md) | Merkstem per doelgroep en kanaal, en de redactiecontrole (`npm run marketing:check`) | Elke social- of campagnetekst |
 | [`marketing/pilot-zaalhockey.md`](marketing/pilot-zaalhockey.md) | Eerste campagne: tien zaalhockey-items, nog niet goedgekeurd | Goedkeuring door de eigenaar |
 | [`marketing/dagbericht.md`](marketing/dagbericht.md) | Dagcijfers (PostHog, Search Console, Bing) en het dagbericht in Agent-orkest | Geplande taak Dagbericht en de eigenaar |

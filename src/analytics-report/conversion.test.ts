@@ -1,18 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  aiAssistant,
-  aiLandingRows,
-  formatReport,
-  groupSources,
-  sourceLabel,
-  sourcesWithAiVisits,
-  routeFunnel,
-  largestDropOff,
-  questionDropOff,
-  signals,
-  type ConversionData,
-  type Count,
-} from './conversion';
+import { aiAssistant, aiLandingRows, formatReport, groupSources, sourceLabel, sourcesWithAiVisits, routeFunnel, largestDropOff, questionDropOff, signals, type ConversionData, type Count, socialEntrySql, socialSection } from './conversion';
 
 const c = (key: string, now: number, before = 0): Count => ({ key, now, before });
 
@@ -283,5 +270,26 @@ describe('AI assistants', () => {
       { key: 'ChatGPT → /kennis/hockeystick-lengte-tabel', now: 5, before: 1 },
       { key: 'Perplexity → /sticks', now: 1, before: 0 },
     ]);
+  });
+});
+
+describe('social traffic', () => {
+  it('counts social links and YouTube video links, and nothing else with medium video', () => {
+    const sql = socialEntrySql('x');
+    expect(sql).toContain("$entry_utm_medium) = 'social'");
+    expect(sql).toMatch(/= 'video' AND lower\(toString\(session\.\$entry_utm_source\)\) IN \('youtube', 'yt'\)/);
+  });
+
+  it('adds up shop clicks from social and leaves out other visits', () => {
+    const lines = socialSection([], [{ key: 'ig', now: 2, before: 1 }, { key: 'youtube', now: 1, before: 0 }, { key: '', now: 40, before: 30 }]);
+    expect(lines.join('\n')).toContain('Winkelkliks uit social: 3 deze week, 1 vorige week.');
+  });
+
+  it('never shows an unanswered question as zero clicks', () => {
+    expect(socialSection([]).join('\n')).toContain('Winkelkliks uit social: niet beschikbaar');
+  });
+
+  it('labels Pinterest as social', () => {
+    expect(sourceLabel('utm:pinterest')).toBe('Social: pinterest');
   });
 });

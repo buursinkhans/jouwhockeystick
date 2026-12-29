@@ -102,6 +102,28 @@ export function parseState(text) {
   return s;
 }
 
+/**
+ * Social performance figures never go into the public repository (docs/marketing/kaders.md). These keys are
+ * removed from results and research notes, before the patch is sent and again when it is applied.
+ */
+const PRIVE = new Set(['waarde', 'bewaard', 'gedeeld', 'blijven', 'bereik', 'weergaven', 'interacties', 'likes', 'vertoningen', 'volgers', 'kijktijd', 'kijktijdSec', 'skipPct', 'index', 'indexA', 'indexB']);
+
+export function zonderCijfers(value) {
+  if (Array.isArray(value)) return value.map(zonderCijfers);
+  if (!value || typeof value !== 'object') return value;
+  return Object.fromEntries(Object.entries(value).filter(([k]) => !PRIVE.has(k)).map(([k, v]) => [k, zonderCijfers(v)]));
+}
+
+/** The patch as it may be published: items stay as they are, results and research notes lose their figures. */
+export function openbarePatch(patch) {
+  if (!patch || typeof patch !== 'object') return patch;
+  return {
+    ...patch,
+    ...(patch.resultaten && { resultaten: zonderCijfers(patch.resultaten) }),
+    ...(patch.onderzoek && { onderzoek: zonderCijfers(patch.onderzoek) }),
+  };
+}
+
 /** A patch: whole item records per key (null removes one), results per "<kanaal>/<uuid>" (merged the same way), and optionally laatsteRun, tegoed and onderzoek. Throws on anything else. */
 export function validatePatch(patch) {
   if (!patch || typeof patch !== 'object' || Array.isArray(patch)) throw new Error('De wijziging is geen object.');
@@ -175,13 +197,14 @@ export function applyPatch(state, patch, now = new Date()) {
   const resultaten = { ...(state.resultaten ?? {}) };
   for (const [key, value] of Object.entries(patch.resultaten ?? {})) {
     if (value === null) delete resultaten[key];
-    else resultaten[key] = value;
+    // New figures are dropped; what was stored before stays until it moves to private storage.
+    else resultaten[key] = { ...resultaten[key], ...zonderCijfers(value) };
   }
   return {
     ...state,
     items,
     resultaten,
-    ...(patch.onderzoek !== undefined && { onderzoek: patch.onderzoek }),
+    ...(patch.onderzoek !== undefined && { onderzoek: zonderCijfers(patch.onderzoek) }),
     ...(patch.laatsteRun !== undefined && { laatsteRun: patch.laatsteRun }),
     ...(patch.tegoed !== undefined && { tegoed: patch.tegoed }),
     ...(held && { slot: patch.slot === 'release' ? null : { ...slot, tot: plusMinutes(now, SLOT_MINUTES) } }),
@@ -208,7 +231,8 @@ export function getState() {
 
 /** Starts social-state.yml with the patch; with wait, polls until the record shows it was applied or refused. */
 export function sendPatch(patch, { wait = false } = {}) {
-  const withId = { ...patch, id: patch.id ?? randomUUID() };
+  // Stripped before the dispatch: workflow inputs and logs of a public repository are public too.
+  const withId = openbarePatch({ ...patch, id: patch.id ?? randomUUID() });
   validatePatch(withId);
   const b64 = Buffer.from(JSON.stringify(withId)).toString('base64');
   const r = gh(['api', '-X', 'POST', `repos/${REPO}/actions/workflows/social-state.yml/dispatches`, '-f', `ref=${process.env.SOCIAL_REF || 'main'}`, '-f', `inputs[wijziging]=${b64}`]);
