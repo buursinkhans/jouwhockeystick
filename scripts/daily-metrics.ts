@@ -59,6 +59,8 @@ import { seal, unseal, type Sealed } from '../src/marketing/seal';
 import { parseSocial, SOCIAL_DAYS, socialQuery } from '../src/marketing/socialVisits';
 import { loadSiteConfig } from '../src/marketing/siteConfig';
 import { getToken, readServiceAccount } from '../src/seo/googleAuth';
+import { getAllProducts, getDiscipline } from '../src/catalog';
+import { collectGeo, geoCategory, GeoData, withRetry, type GeoQuery } from '../src/seo/geo';
 import { SeoReport } from '../src/seo/opportunities';
 import { MarktRapport } from '../src/market/report';
 
@@ -422,6 +424,63 @@ async function kpiEngaged(tot: string): Promise<NonNullable<Kpi['betrokken']>> {
   }
 }
 
+/** The `geo` part of the previous daily figures, or null: kept when today's read fails. */
+function previousGeo(): GeoData | null {
+  const path = process.env.VORIG_DAGCIJFERS;
+  const key = process.env.VERKOOP_SLEUTEL;
+  if (!path || !key || !existsSync(path)) return null;
+  try {
+    const file = JSON.parse(readFileSync(path, 'utf8')) as { versleuteld?: Sealed };
+    if (!file.versleuteld) return null;
+    const old = (unseal(file.versleuteld, key) as { geo?: { ok?: boolean; value?: unknown } }).geo;
+    const parsed = GeoData.safeParse(old?.ok ? old.value : null);
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * GEO: the generative AI figures of Google (src/seo/geo.ts), for the same property as the other Google figures.
+ * Its own source: when it fails, the figures of the last successful read travel along, marked with the reason.
+ */
+async function geo(today: string): Promise<NonNullable<Dagcijfers['geo']>> {
+  try {
+    const token = await getToken(readServiceAccount());
+    const candidates = process.env.GSC_SITE_URL ? [process.env.GSC_SITE_URL] : GSC_SITES;
+    const indoor = new Set(
+      getAllProducts(new Date(), { includeImported: true })
+        .filter((product) => getDiscipline(product) === 'zaal')
+        .map((product) => product.slug),
+    );
+    const failures: string[] = [];
+    for (const site of candidates) {
+      const query: GeoQuery = async (body) => {
+        const res = await withRetry(() =>
+          fetch(`${GSC_API}/${encodeURIComponent(site)}/searchAnalytics/query`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+          }),
+        );
+        if (!res.ok) throw new Error(`Search Console gaf HTTP ${res.status}: ${(await res.text()).slice(0, 160)}`);
+        return ((await res.json()) as { rows?: GscRow[] }).rows ?? [];
+      };
+      try {
+        const value = await collectGeo(query, today, (path) => geoCategory(path, (slug) => indoor.has(slug)), new Date().toISOString());
+        return { ok: true, value };
+      } catch (e) {
+        failures.push(why(e));
+      }
+    }
+    throw new Error(failures.join(' ') || 'Geen Search Console-property gevonden.');
+  } catch (e) {
+    const reden = `GEO: ${safeError(e)}`;
+    const old = previousGeo();
+    return old ? { ok: true, value: { ...old, fout: reden } } : { ok: false, reden };
+  }
+}
+
 /** Search Console per day from the start of the site, up to the last day it reported. */
 async function kpiGoogle(today: string): Promise<Kpi['google']> {
   try {
@@ -464,6 +523,7 @@ async function main() {
     bing: await bing(),
     conversie: await conversie(shift(today, -1)),
     social: await social(shift(today, -1)),
+    geo: await geo(today),
   };
   out.kpi = {
     versie: 1,
@@ -495,8 +555,10 @@ async function main() {
   }
   const kpiFailed = [out.kpi.sessies, out.kpi.google, out.kpi.organisch, out.kpi.betrokken].flatMap((p) => (p ? [p] : [])).flatMap((p) => (p.ok ? [] : [p.reden]));
   for (const reden of kpiFailed) process.stderr.write(`${reden}\n`);
+  const geoFailed = out.geo && (out.geo.ok ? out.geo.value.fout : out.geo.reden);
+  if (geoFailed) process.stderr.write(`${geoFailed}\n`);
   // Exit code 2: written, but one or more sources failed (the workflow still saves the file).
-  if (failed.length || kpiFailed.length) process.exitCode = 2;
+  if (failed.length || kpiFailed.length || geoFailed) process.exitCode = 2;
 }
 
 main().catch((e: unknown) => {

@@ -77,6 +77,8 @@
       pagina: paginas ? { rijen: paginas.rijen, periode: insight.periode, toont: !!O.SHOWS[queryState('GP')] } : null,
       analyses, nietVrijgegeven, kwaliteit, reviews, actions: visible(),
       markt: f && f.c && f.c.markt && f.c.markt.ok ? f.c.markt.value : null,
+      /* GEO over 14 or 90 days when that period is chosen, else over 30. */
+      geo: window.JhsGeo ? window.JhsGeo.packet(f && f.c ? f.c.geo : null, kind === 'd14' ? 14 : kind === 'd90' ? 90 : 30, new Date().toISOString()) : null,
     };
   }
   function makePacket() {
