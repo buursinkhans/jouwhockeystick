@@ -1411,3 +1411,10 @@ Een schoenmerk verliest zijn pagina als de feed het laatste model schrapt (Cruyf
 **Besluit (eigenaar beoordeelt de PR).** De footer krijgt de links "Volg ons op Facebook" en "Volg ons op Pinterest" en `sameAs` noemt dezelfde adressen, zodat de structured data alleen beschrijft wat zichtbaar is. Er komt geen script of pixel van deze platforms op de site, dus de privacytekst verandert niet.
 
 **Resultaatcheck.** Na livegang: op de homepage staan de links in de footer en in de JSON-LD staan drie adressen onder `sameAs`. De adressen staan in `src/content/social.ts`; verandert een gebruikersnaam, dan moet dat bestand mee.
+
+## 2026-12-29: GEO-rapportage in de Marketingstudio
+
+- Opdracht van de eigenaar. Het tabblad SEO krijgt bovenaan een GEO-deel met de generatieve AI-cijfers uit Search Console (`scope: "generativeAi"`), en het analysepakket voor de managementreview krijgt een deel `geo`. Zie `docs/marketing/geo.md`.
+- Geen nieuwe infrastructuur: de dagcijfers lezen elke run de hele historie opnieuw en sturen die versleuteld mee.
+- De lekcontrole van het analysepakket laat lange paginapaden van de eigen site door (kleine letters met `/` en `-`), zodat productpagina's het pakket niet blokkeren.
+- Niet in het KPI-register: GEO heeft geen targets of vrijgave per KPI.

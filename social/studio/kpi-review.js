@@ -421,7 +421,9 @@
     [/\bu_[A-Za-z0-9]{22}\b/, 'een gebruikers-id'],
     [/\b[A-Za-z0-9+/=_-]{40,}\b/, 'een lange opaque tekenreeks'],
   ];
-  function scanForLeaks(text) { return LEAKS.filter(([re]) => re.test(text)).map(([, what]) => what); }
+  /* A page address of our own site (lower-case words joined by / and -) is long but not a secret. */
+  const SITE_PATH = /"\/[a-z0-9]{1,30}(?:[\/-][a-z0-9]{1,30})*\/?"/g;
+  function scanForLeaks(text) { const t = text.replace(SITE_PATH, '""'); return LEAKS.filter(([re]) => re.test(t)).map(([, what]) => what); }
 
   /*
    * input: {
@@ -518,6 +520,7 @@
       analyses: { vrijgegeven: i.analyses || [], nietVrijgegeven: i.nietVrijgegeven || [], opmerking: 'Wekelijkse analyses hebben een eigen meetperiode (zie per analyse). Associaties zijn geen bewezen causaliteit.' },
       financieel: { opmerking: 'Alleen de vrijgegeven affiliate-KPI\'s hierboven. Geen individuele transacties. Goedgekeurd is niet uitbetaald. Een ontbrekende waarde is onbekend, nooit nul.' },
       marktEnTrends: marketPacket(i.markt || null),
+      geo: i.geo || { beschikbaar: false, reden: 'Geen GEO-gegevens meegegeven.' },
       social: { beschikbaar: false, reden: 'Nog geen gestandaardiseerde, betrouwbare socialmediagegevens in de Studio; niet opgenomen.' },
       datakwaliteit: {
         nietVrijgegevenKpis: rows.filter((r) => r.waarde === null || r.waarde === undefined).map((r) => ({ kpiId: r.id, status: r.state })),
@@ -581,6 +584,7 @@
     '- Wekelijkse analyses hebben een eigen meetperiode; presenteer ze niet alsof ze de reviewperiode dekken.',
     '- Scheid feiten (aantoonbaar uit vrijgegeven gegevens) van hypotheses (mogelijke verklaringen). Associaties zijn geen bewezen oorzaak. Houd rekening met seizoen (veld en zaal), kleine aantallen en gewijzigde definities en benoem ze.',
     '- Het pakket bevat ook marktEnTrends (Google Trends, relatieve index, geen zoekvolume) naast onze eigen Search Console-cijfers. Combineer het met de KPI\'s tot één review, niet een tweede. Noem bij elke conclusie uit marktEnTrends de betrouwbaarheid, trek geen conclusie bij "onvoldoende data" en behandel signalen als mogelijke verklaringen. Geef over alle bronnen samen hoogstens drie acties; adviseer expliciet niets te wijzigen als de aanleiding te zwak is.',
+    '- Het onderdeel geo bevat de zichtbaarheid in de generatieve AI-functies van Google. Die cijfers zijn een deel van de Google-totalen: tel ze nooit bij SEO op. Behandel in je review de ontwikkeling, de best presterende pagina\'s, commercieel tegenover informatief, opvallende veranderingen en kansen. Trek bij kleine aantallen geen stellige conclusie. Koppel een GEO-actie aan een KPI-id uit kpiIdsToegestaan.',
     '- Neem eerdere reviews en acties mee (eerdereReviews). Herhaal geen aanbeveling die is afgewezen, uitgesteld of loopt, tenzij er nieuwe feiten zijn. Beoordeel elke actie in teEvalueren in previousActionsReview.',
     '- Stel hoogstens drie nieuwe prioriteitsacties voor. Weeg impact, inspanning, kosten en meetbaarheid. Adviseer geen onnodige nieuwe tooling. Wijzig nooit de rangschikking van winkels op basis van commissie.',
     '- Leg bij elke aanbeveling uit waarom die belangrijk is, welk probleem ze oplost, welke feiten haar ondersteunen, wat nog hypothese is, welke KPI beweegt, hoe succes wordt gemeten en wanneer evaluatie zinvol is (velden why, successMeasure, evaluateWhen en bij acties reason, expectedImpact, expectedResult, evaluateOn).',

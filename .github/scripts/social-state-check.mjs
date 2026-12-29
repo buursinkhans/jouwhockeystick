@@ -12,7 +12,7 @@ const sealed = (value) =>
 /** Problems with one file; an empty list means it is fine. */
 export function problems(name, json) {
   if (name === 'dagcijfers.json') {
-    const plain = ['posthog', 'google', 'bing', 'detail'].filter((key) => key in json);
+    const plain = ['posthog', 'google', 'bing', 'detail', 'geo'].filter((key) => key in json);
     return [
       ...(json.versie === 3 ? [] : [`versie is ${json.versie}, verwacht 3`]),
       ...(sealed(json.versleuteld) ? [] : ['geen versleuteld deel']),

@@ -8,6 +8,7 @@ import { Kpi } from '../kpi/data';
 import { Inzicht } from '../kpi/insight';
 import { SeoReport } from '../seo/opportunities';
 import { MarktRapport } from '../market/report';
+import { GeoData } from '../seo/geo';
 import { Social } from './socialVisits';
 
 export const DAY_MS = 86_400_000;
@@ -137,6 +138,8 @@ export const Dagcijfers = z.object({
   inzicht: part(Inzicht).optional(),
   /** What social brings to the site (src/marketing/socialVisits.ts); optional: older files have none. */
   social: part(Social).optional(),
+  /** Visibility in Google's generative AI features (src/seo/geo.ts): a subset of the Google totals, never added to them. */
+  geo: part(GeoData).optional(),
   /** The monthly Markt & Trends report (src/market/report.ts), read from the sealed markt.json; optional until the first run. */
   markt: part(MarktRapport).optional(),
 });
