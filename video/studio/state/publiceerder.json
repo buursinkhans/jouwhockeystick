@@ -1976,7 +1976,30 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270108-meer-carbon-beter-short-cover.png"
         }
       },
-      "fout": null
+      "fout": null,
+      "kanalen": {
+        "reels": {
+          "bezig": {
+            "sinds": "2026-12-29T12:18:14Z",
+            "houder": "run-6swj50eb",
+            "moment": "2027-01-08T19:30:00"
+          }
+        },
+        "shorts": {
+          "bezig": {
+            "sinds": "2026-12-29T12:18:14Z",
+            "houder": "run-6swj50eb",
+            "moment": "2027-01-08T19:30:00"
+          }
+        },
+        "tiktok": {
+          "bezig": {
+            "sinds": "2026-12-29T12:18:14Z",
+            "houder": "run-6swj50eb",
+            "moment": "2027-01-08T19:30:00"
+          }
+        }
+      }
     },
     "videos/20270109-stick-te-lang-herkennen": {
       "render": {
@@ -2001,7 +2024,30 @@
           "url": "https://github.com/buursinkhans/jouwhockeystick/releases/download/social-media/20270109-stick-te-lang-herkennen-short-cover.png"
         }
       },
-      "fout": null
+      "fout": null,
+      "kanalen": {
+        "reels": {
+          "bezig": {
+            "sinds": "2026-12-29T12:18:14Z",
+            "houder": "run-6swj50eb",
+            "moment": "2027-01-09T19:30:00"
+          }
+        },
+        "shorts": {
+          "bezig": {
+            "sinds": "2026-12-29T12:18:14Z",
+            "houder": "run-6swj50eb",
+            "moment": "2027-01-09T19:30:00"
+          }
+        },
+        "tiktok": {
+          "bezig": {
+            "sinds": "2026-12-29T12:18:14Z",
+            "houder": "run-6swj50eb",
+            "moment": "2027-01-09T19:30:00"
+          }
+        }
+      }
     }
   },
   "laatsteRun": "2026-12-29T09:16:50.889Z",
@@ -2010,7 +2056,7 @@
     "gebruikt": 58,
     "grens": 100
   },
-  "wijziging": "5821c349-990a-4551-9ffa-f1f82120f542",
+  "wijziging": "d7fb2efd-7fad-4d83-a06e-fc7bae618869",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -3595,11 +3641,10 @@
   "slot": {
     "houder": "run-6swj50eb",
     "sinds": "2026-12-29T12:08:38.294Z",
-    "tot": "2026-12-29T12:47:29.044Z"
+    "tot": "2026-12-29T12:48:30.192Z"
   },
   "geweigerd": null,
   "verwerkt": [
-    "64d6afba-c31f-4d7d-8ade-aa55b311cac1",
     "3ad45353-932d-4818-a9ec-f61b4572074d",
     "a2f819a2-e905-4c77-b88d-c205d9fccc28",
     "c9caba5b-9c3b-458e-8567-6d36349c2e19",
@@ -3638,6 +3683,7 @@
     "d17d46d4-df1a-437c-999b-a0abaaf319bf",
     "da8957fc-fa10-45c3-87d1-6845761415fa",
     "5603cfc1-0bff-4a69-ae94-6302845e2ea4",
-    "5821c349-990a-4551-9ffa-f1f82120f542"
+    "5821c349-990a-4551-9ffa-f1f82120f542",
+    "d7fb2efd-7fad-4d83-a06e-fc7bae618869"
   ]
 }
