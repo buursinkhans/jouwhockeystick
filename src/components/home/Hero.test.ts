@@ -3,8 +3,8 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Hero } from './Hero';
 
-// The photos use next/image with static imports, which the test setup cannot size.
-vi.mock('./HeroPhotos', () => ({ HeroPhotos: () => createElement('div', null, 'foto') }));
+// The photo uses next/image with static imports, which the test setup cannot size.
+vi.mock('./HeroMedia', () => ({ HeroMedia: () => createElement('div', null, 'foto') }));
 
 const html = renderToStaticMarkup(createElement(Hero));
 const text = html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');

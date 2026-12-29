@@ -75,7 +75,7 @@ Zijmarge altijd `px-4 sm:px-6`; geen horizontaal scrollen op 360 px.
 - **Maten:** homepage-H1 2,6 rem, vanaf `sm` 6xl; sectiekoppen op de homepage 3xl, vanaf `sm` 2,5 rem; paginakop 2,125 rem, vanaf `sm` 5xl.
 - **Ritme:** homepage-secties `py-12`, vanaf `sm` `py-16` (sinds 2026-12-10); paginakop `pb-12`/`sm:pb-16`; footer `pt-16`/`sm:pt-20`.
 - **Knoppen:** 44 px hoog, label 15 px, een lichte binnenrand bovenaan, donkerder bij hover en 1 px omlaag bij indrukken (niet bij `prefers-reduced-motion`). In de header houdt de knop een compact label, zodat alles op één regel past.
-- **Hero:** geen patroon, een vlak van krijt naar wit, een staande foto (4:5) met één bijschrift erop in plaats van losse pillen.
+- **Hero:** geen patroon, een vlak van krijt naar wit, een vierkant beeld: eerst de foto, daarna de stille videomontage die blijft doorlopen, met een kleine pauzeknop rechtsonder (2026-12-29).
 - **Productkaarten en schoenkaarten:** de hele kaart is de link (de naam is over de kaart uitgerekt), de kooprij ligt erboven als eigen link. Grotere foto (176 px) die bij hover licht vergroot, de naam in 17 px, een samenvatting van twee regels en sterke punten in compacte letter onder een lijn. Onderaan staat de prijsvergelijking (`OfferCardSummary`, 2026-11-05):
   - **Prijs voorop:** het label "Prijs", de prijs groot, daaronder de verzending en de winkel, en bij twee of meer winkels met een actuele prijs de regel "Bij N winkels: [namen op alfabet]" (2026-12-01).
   - **Hoofdactie:** "Vergelijk prijzen bij N winkels", de enige blauwe knop op de kaart.

@@ -1,5 +1,4 @@
-import { HeroPhotos } from './HeroPhotos';
-import { HomeBlockLink } from './HomeBlockLink';
+import { HeroMedia } from './HeroMedia';
 import { buttonBaseClasses, buttonVariantClasses } from '@/components/ui/Button';
 import { HeroCtaLink } from './HeroCtaLink';
 import { getTrustFacts } from '@/catalog/trustFacts';
@@ -7,27 +6,6 @@ import { TrackedCompareLink } from '@/components/compare/TrackedCompareLink';
 import { listNames } from '@/content/vergelijken';
 import { retailerNames } from '@/lib/retailers';
 import { BRAND_PAYOFF } from '@/lib/site';
-
-/**
- * Photos of a youth player (see HeroPhotos). Illustrative only: no product, size or price. Reason
- * chips under the photo ("Juiste stick", "Past bij het niveau", "Binnen budget") left on 2026-12-01
- * (owner, UX review): they said nothing without a product next to them and drew dead clicks (PostHog,
- * October 2026). The whole visual leads to the stickwijzer. It repeats the stickwijzer link, so it is
- * hidden from screen readers and skipped by the keyboard.
- */
-function HeroVisual() {
-  return (
-    <HomeBlockLink
-      block="hero"
-      href="/stickwijzer"
-      aria-hidden="true"
-      tabIndex={-1}
-      className="relative mx-auto block w-full max-w-sm md:mt-2.5"
-    >
-      <HeroPhotos />
-    </HomeBlockLink>
-  );
-}
 
 /** Every text link in the hero looks the same (owner, 2026-12-02). */
 const LINK = 'inline-flex items-center font-semibold text-veld hover:underline';
@@ -39,7 +17,7 @@ export function Hero() {
   const { shops } = getTrustFacts();
   return (
     // Fase 7: a calm krijt-to-white field without the pattern, a larger title
-    // with a short lead, and the photo as the one strong image.
+    // with a short lead, and the photo (then video) as the one strong image.
     <section className="bg-gradient-to-b from-krijt to-white">
       <div className="mx-auto grid max-w-5xl items-center md:items-start gap-10 px-4 pt-8 pb-12 sm:px-6 sm:pt-12 sm:pb-12 md:grid-cols-[1.2fr_0.8fr] md:gap-14">
         <div>
@@ -83,7 +61,7 @@ export function Hero() {
             </p>
           </div>
         </div>
-        <HeroVisual />
+        <HeroMedia />
       </div>
     </section>
   );
