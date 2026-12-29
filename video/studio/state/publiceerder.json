@@ -2044,13 +2044,13 @@
       }
     }
   },
-  "laatsteRun": "2026-12-29T09:16:50.889Z",
+  "laatsteRun": "2026-12-29T12:20:49Z",
   "tegoed": {
-    "maand": "2026-12",
-    "gebruikt": 58,
+    "maand": "2027-01",
+    "gebruikt": 27,
     "grens": 100
   },
-  "wijziging": "d0db0bcc-7c4e-4ed4-9db2-0a7043c38a7c",
+  "wijziging": "632ab194-7611-46a9-a8d4-0465bc6c9b8d",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -3635,11 +3635,10 @@
   "slot": {
     "houder": "run-6swj50eb",
     "sinds": "2026-12-29T12:08:38.294Z",
-    "tot": "2026-12-29T12:50:41.193Z"
+    "tot": "2026-12-29T12:51:02.691Z"
   },
   "geweigerd": null,
   "verwerkt": [
-    "c9caba5b-9c3b-458e-8567-6d36349c2e19",
     "15f824ac-bf0f-48b8-a1b2-a152b85e7bf4",
     "eb1264dd-790f-4c2a-a790-20f561d1e8fd",
     "e6b4f56b-7eeb-4a8d-9031-45f5fd062618",
@@ -3678,6 +3677,7 @@
     "5821c349-990a-4551-9ffa-f1f82120f542",
     "d7fb2efd-7fad-4d83-a06e-fc7bae618869",
     "195ab14f-fd72-4d1c-bd7c-f1069247a01e",
-    "d0db0bcc-7c4e-4ed4-9db2-0a7043c38a7c"
+    "d0db0bcc-7c4e-4ed4-9db2-0a7043c38a7c",
+    "632ab194-7611-46a9-a8d4-0465bc6c9b8d"
   ]
 }
