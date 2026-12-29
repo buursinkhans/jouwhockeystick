@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { controleer, uitsluiting, vervolledig, type Result } from './learning';
 
@@ -17,5 +18,11 @@ describe('reach 0 that Metricool does not report', () => {
   it('never overwrites a missing value with such a zero', () => {
     const old = result('tiktok', { waarde: null, meting: 'ontbreekt' });
     expect(vervolledig({ 'tiktok/a': old }, { 'tiktok/a': result('tiktok') })).toEqual({});
+  });
+});
+
+describe('the owner\'s frames reach the routines', () => {
+  it.each(['social-planner', 'onderzoeker', 'weekrapport'])('%s.md points at kaders.md', (name) => {
+    expect(readFileSync(`docs/marketing/${name}.md`, 'utf8')).toContain('docs/marketing/kaders.md');
   });
 });
