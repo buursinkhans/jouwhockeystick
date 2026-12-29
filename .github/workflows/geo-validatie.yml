@@ -1,0 +1,25 @@
+# Temporary (removed right after one run; approved by the owner on 2026-12-29): one read-only check of the GEO
+# figures from Search Console. The output is encrypted to a one-off key: no figure is readable here.
+name: GEO-validatie (tijdelijk)
+on:
+  push:
+    branches: [claude/project-thread-lrpxum]
+    paths: [.github/workflows/geo-validatie.yml]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Uitlezen (versleuteld)
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+        run: node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/geo-validatie.ts
