@@ -10,7 +10,8 @@
  * says `meting: 'gemeten'`; older results hold unconfirmed zeros, which
  * `controleer` reports and which stay out of baselines and lessons. Partial
  * measurements (`bewaard`, `gedeeld`, `blijven`) are kept when `waarde` is
- * missing. The 5 posts and 20% are a signalling threshold, never proof.
+ * missing. Metricool returns a reach of 0 for Facebook and TikTok while the post
+ * has views: that 0 means "not reported", also when stored as measured. The 5 posts and 20% are a signalling threshold, never proof.
  */
 export const LABEL_KEYS = ['serie', 'hook', 'soort', 'vorm', 'pagina', 'markt', 'dag', 'tijd'] as const;
 export type LabelKey = (typeof LABEL_KEYS)[number];
@@ -42,7 +43,10 @@ export type Result = {
 export type Meting = 'gemeten' | 'ontbreekt' | 'onvolledig';
 
 /** Why a result stays out of baselines and lessons, or null when it counts. */
-export type Uitsluiting = 'proef' | 'waarde-ontbreekt' | 'ontbreekt-gemarkeerd' | 'onvolledig' | 'onbevestigde-nul' | 'datum-ongeldig';
+export type Uitsluiting = 'proef' | 'waarde-ontbreekt' | 'ontbreekt-gemarkeerd' | 'onvolledig' | 'onbevestigde-nul' | 'nul-niet-gemeld' | 'datum-ongeldig';
+
+/** Channels whose reach Metricool does not report: it returns 0 there (verified 2026-12-29). */
+const NO_REACH_CHANNELS: ReadonlySet<string> = new Set(['fb', 'facebook', 'tiktok']);
 
 export function uitsluiting(r: Result): Uitsluiting | null {
   if (r.herkomst === 'proef') return 'proef';
@@ -50,6 +54,7 @@ export function uitsluiting(r: Result): Uitsluiting | null {
   if (r.meting === 'ontbreekt') return 'ontbreekt-gemarkeerd';
   if (r.meting === 'onvolledig') return 'onvolledig';
   if (typeof r.waarde !== 'number' || !Number.isFinite(r.waarde) || r.waarde < 0) return 'waarde-ontbreekt';
+  if (r.waarde === 0 && NO_REACH_CHANNELS.has(r.kanaal)) return 'nul-niet-gemeld';
   if (r.waarde === 0 && r.meting !== 'gemeten') return 'onbevestigde-nul';
   return null;
 }
@@ -58,7 +63,7 @@ export const counts = (r: Result): r is Result & { waarde: number } => uitsluiti
 
 /** Report on stored results before they feed a lesson: how many count, and why the others do not. */
 export function controleer(results: readonly Result[]): { totaal: number; telt: number; uitgesloten: Record<Uitsluiting, number>; dubbel: number } {
-  const uitgesloten: Record<Uitsluiting, number> = { proef: 0, 'waarde-ontbreekt': 0, 'ontbreekt-gemarkeerd': 0, onvolledig: 0, 'onbevestigde-nul': 0, 'datum-ongeldig': 0 };
+  const uitgesloten: Record<Uitsluiting, number> = { proef: 0, 'waarde-ontbreekt': 0, 'ontbreekt-gemarkeerd': 0, onvolledig: 0, 'onbevestigde-nul': 0, 'nul-niet-gemeld': 0, 'datum-ongeldig': 0 };
   const seen = new Set<string>();
   let dubbel = 0;
   for (const r of results) {
@@ -180,7 +185,7 @@ export function vervolledig(bestaand: Readonly<Record<string, Result>>, nieuw: R
       continue;
     }
     const oldCounts = counts(old);
-    const freshCounts = counts(fresh) || (fresh.meting === 'gemeten' && typeof fresh.waarde === 'number');
+    const freshCounts = counts(fresh) || (fresh.meting === 'gemeten' && typeof fresh.waarde === 'number' && uitsluiting(fresh) !== 'nul-niet-gemeld');
     const merged: Result = { ...old };
     if (!oldCounts && freshCounts) {
       merged.waarde = fresh.waarde;

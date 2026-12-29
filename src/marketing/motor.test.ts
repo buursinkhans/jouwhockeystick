@@ -137,7 +137,7 @@ describe('KPIs', () => {
   });
 
   it('shows the social starts in the Conversie report, without the rest of the traffic', () => {
-    expect(socialSection(undefined)).toEqual(['_PostHog kon dit deze week niet beantwoorden._']);
+    expect(socialSection(undefined)[0]).toBe('_PostHog kon dit deze week niet beantwoorden._');
     const lines = socialSection([{ key: 'instagram', now: 5, before: 3 }, { key: '', now: 40, before: 38 }]).join('\n');
     expect(lines).toContain('instagram');
     expect(lines).toContain('Totaal');

@@ -74,7 +74,7 @@ De opdracht van de Social-planner staat sinds 2026-11-09 in de repo: [social-pla
 
 ## 5. Meten
 
-**UTM-standaard** (`src/marketing/utm.ts`): `utm_source` = kanaal (instagram, facebook, youtube, tiktok), `utm_medium` = `social` (zoals de studio al doet en het Conversie-rapport leest), `utm_campaign` = campagne (`zaalhockey-2026`, `pulse-2026`), `utm_content` = content-ID (`20261121-zaalstick-kiezen`).
+**UTM-standaard** (`src/marketing/utm.ts`): `utm_source` = kanaal (instagram, facebook, youtube, tiktok), `utm_medium` = `social` (zoals de studio al doet en het Conversie-rapport leest; links op YouTube hebben `video`, en het rapport telt die ook als social), `utm_campaign` = campagne (`zaalhockey-2026`, `pulse-2026`), `utm_content` = content-ID (`20261121-zaalstick-kiezen`).
 
 Bereik, volgers, opgeslagen, gedeeld en kijkduur komen uit Metricool; bezoek en gedrag op de site uit PostHog. We kopiëren geen Metricool-data naar PostHog. Let op: links in onderschriften zijn niet klikbaar en in-app browsers geven niet altijd een referrer mee, dus een deel van het social verkeer telt als direct.
 

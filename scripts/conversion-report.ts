@@ -23,6 +23,7 @@ import {
   type Count,
   type Period,
   type ScreenStep,
+  socialEntrySql,
 } from '../src/analytics-report/conversion';
 
 const DAY = 86_400_000;
@@ -67,7 +68,7 @@ async function breakdown(
 
 /** Social visits, starts, comparison visits and shop clicks per entry campaign. */
 async function socialCampaigns(config: { key: string; projectId: string }) {
-  const campaign = `if(toString(session.$entry_utm_medium) = 'social', toString(session.$entry_utm_campaign), '')`;
+  const campaign = socialEntrySql('toString(session.$entry_utm_campaign)');
   const compare = `if(toString(properties.$pathname) IN ('/sticks', '/zaalsticks'), ${campaign}, '')`;
   return {
     visits: await breakdown(config, '$pageview', campaign, 'visitors'),
@@ -258,9 +259,13 @@ async function main() {
     socialStarts: await breakdown(
       config,
       'quiz_start',
-      `if(toString(session.$entry_utm_medium) = 'social', toString(session.$entry_utm_source), '')`,
+      socialEntrySql('toString(session.$entry_utm_source)'),
     ).catch((error: unknown) => {
       console.error(`Starts uit social overgeslagen: ${error instanceof Error ? error.message : String(error)}`);
+      return undefined;
+    }),
+    socialClicks: await breakdown(config, 'retailer_click', socialEntrySql('toString(session.$entry_utm_source)')).catch((error: unknown) => {
+      console.error(`Winkelkliks uit social overgeslagen: ${error instanceof Error ? error.message : String(error)}`);
       return undefined;
     }),
     // Per social campaign, for the content lines in the Weekrapport (docs/marketing/weekrapport.md).

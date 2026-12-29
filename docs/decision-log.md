@@ -1418,3 +1418,10 @@ Een schoenmerk verliest zijn pagina als de feed het laatste model schrapt (Cruyf
 - Geen nieuwe infrastructuur: de dagcijfers lezen elke run de hele historie opnieuw en sturen die versleuteld mee.
 - De lekcontrole van het analysepakket laat lange paginapaden van de eigen site door (kleine letters met `/` en `-`), zodat productpagina's het pakket niet blokkeren.
 - Niet in het KPI-register: GEO heeft geen targets of vrijgave per KPI.
+
+## 2026-12-29 — Social Performance Intelligence, stap 1 (herstellen)
+
+- Akkoord eigenaar op vier stappen (Herstellen, Meten, Tonen, Leren), elk pas na validatie en vrijgave van de vorige. Voorwaarden onder meer: geen niet-openbare socialcijfers onversleuteld in de openbare repo, geen extra kosten, niets mergen of deployen zonder akkoord.
+- Het Conversie-rapport telt een bezoek als social bij `utm_medium=social`, en bij `utm_medium=video` van YouTube. De links zelf zijn niet aangepast. Pinterest geldt in de kanaalindeling nu ook als social.
+- Een bereik van 0 bij Facebook en TikTok is "niet gemeld". Zulke resultaten tellen niet mee in basislijnen en lessen, ook niet als ze eerder als gemeten zijn opgeslagen.
+- Kijktijd en skip rate staan alleen in de Marketingstudio (privé), niet in het openbare Weekrapport-issue.

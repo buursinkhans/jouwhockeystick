@@ -112,7 +112,7 @@ describe('learning from incomplete measurements', () => {
 
   it('reports the stored results before they feed a lesson', () => {
     const list = [r('a', '2026-10-01', 100), r('b', '2026-10-02', 0), r('c', '2026-10-03', null), r('d', '2026-10-04', 80, { meting: 'onvolledig' }), r('a', '2026-10-01', 100)];
-    expect(controleer(list)).toEqual({ totaal: 5, telt: 2, uitgesloten: { proef: 0, 'waarde-ontbreekt': 1, 'ontbreekt-gemarkeerd': 0, onvolledig: 1, 'onbevestigde-nul': 1, 'datum-ongeldig': 0 }, dubbel: 1 });
+    expect(controleer(list)).toEqual({ totaal: 5, telt: 2, uitgesloten: { proef: 0, 'waarde-ontbreekt': 1, 'ontbreekt-gemarkeerd': 0, onvolledig: 1, 'onbevestigde-nul': 1, 'nul-niet-gemeld': 0, 'datum-ongeldig': 0 }, dubbel: 1 });
   });
 
   it('fills in later: a measured result replaces a weaker one and never the other way round', () => {

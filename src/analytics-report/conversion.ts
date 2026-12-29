@@ -66,10 +66,12 @@ export type ConversionData = {
   aiLandingPages?: Count[];
   /**
    * Stickwijzer starts (`quiz_start`) per social source, from the session's entry
-   * UTM (utm_medium=social): the north star of the marketing machine
+   * UTM (utm_medium=social, of video bij YouTube): the north star of the marketing machine
    * (docs/marketing/weekrapport.md). Undefined when PostHog could not answer.
    */
   socialStarts?: Count[];
+  /** Shop clicks in social visits, per entry utm_source. */
+  socialClicks?: Count[];
   /**
    * Per social campaign (the session's entry utm_campaign, utm_medium=social):
    * visits (visitor-days), stickwijzer starts, visits to a comparison page and
@@ -110,6 +112,16 @@ export const THRESHOLDS = {
   /** Stick pages with at least this many views and no click to a shop. */
   stickPageViews: 30,
 };
+
+/**
+ * A visit is our own social traffic when its entry link says utm_medium=social, or utm_medium=video on a
+ * YouTube link: the /youtube channel link and the links under the videos carry `video` (next.config.ts,
+ * docs/marketing/social-planner.md). One rule for every social query in the report.
+ */
+const SOCIAL_ENTRY = `(toString(session.$entry_utm_medium) = 'social' OR (toString(session.$entry_utm_medium) = 'video' AND lower(toString(session.$entry_utm_source)) IN ('youtube', 'yt')))`;
+
+/** `value` for a social visit, else '' (the reports leave the empty key out). */
+export const socialEntrySql = (value: string) => `if(${SOCIAL_ENTRY}, ${value}, '')`;
 
 /**
  * Short utm_source values the apps add themselves (Instagram tags its bio
@@ -160,7 +172,7 @@ export function sourceLabel(key: string): string {
   if (k.startsWith('utm:')) {
     const raw = k.slice(4);
     const source = UTM_SOURCE_ALIASES[raw] ?? raw;
-    if (/tiktok|instagram|youtube|facebook/.test(source)) return `Social: ${source}`;
+    if (/tiktok|instagram|youtube|facebook|pinterest/.test(source)) return `Social: ${source}`;
     return `Campagne: ${source}`;
   }
   if (k === '' || k === '$direct') return 'Direct';
@@ -215,7 +227,18 @@ export function sourcesWithAiVisits(byReferrer: readonly Count[], aiVisits: read
 }
 
 /** Stickwijzer starts per social source; the empty key is "not from social" and stays out. */
-export function socialSection(starts: readonly Count[] | undefined): string[] {
+export function socialSection(starts: readonly Count[] | undefined, clicks?: readonly Count[]): string[] {
+  return [...socialStartLines(starts), '', socialClickLine(clicks)];
+}
+
+/** One line with all shop clicks in social visits; a question PostHog could not answer is never 0. */
+function socialClickLine(clicks: readonly Count[] | undefined): string {
+  if (!clicks) return 'Winkelkliks uit social: niet beschikbaar (PostHog kon dit deze week niet beantwoorden).';
+  const total = clicks.filter((c) => c.key).reduce((a, c) => ({ now: a.now + c.now, before: a.before + c.before }), { now: 0, before: 0 });
+  return `Winkelkliks uit social: ${total.now} deze week, ${total.before} vorige week.`;
+}
+
+function socialStartLines(starts: readonly Count[] | undefined): string[] {
   if (!starts) return ['_PostHog kon dit deze week niet beantwoorden._'];
   const rows = starts.filter((c) => c.key);
   if (!rows.length) return ['_Geen stickwijzer-starts uit social deze week of vorige week._'];
@@ -223,7 +246,7 @@ export function socialSection(starts: readonly Count[] | undefined): string[] {
   return [
     table(['Bron', 'Deze week', 'Vorige week', 'Verschil'], countRows([...rows, total])),
     '',
-    '_Per start van de stickwijzer, toegekend aan de bron waarmee het bezoek binnenkwam (utm_medium=social). Dit is de noordster van de marketingmachine._',
+    '_Per start van de stickwijzer, toegekend aan de bron waarmee het bezoek binnenkwam (utm_medium=social, of video bij YouTube). Dit is de noordster van de marketingmachine._',
   ];
 }
 
@@ -253,7 +276,7 @@ export function campaignSection(data: { visits: Count[]; starts: Count[]; compar
       [...rows.entries()].sort((a, b) => b[1].visits.now - a[1].visits.now).map(([key, r]) => [key, both(r.visits), both(r.starts), both(r.compare), both(r.clicks)]),
     ),
     '',
-    '_Deze week, met vorige week tussen haakjes. Toegekend aan de campagne waarmee het bezoek binnenkwam (utm_medium=social). Vergelijker = bezoeken aan /sticks of /zaalsticks. Organische zoekcijfers staan in het Search Console-rapport en worden niet aan social toegeschreven._',
+    '_Deze week, met vorige week tussen haakjes. Toegekend aan de campagne waarmee het bezoek binnenkwam (utm_medium=social, of video bij YouTube). Vergelijker = bezoeken aan /sticks of /zaalsticks. Organische zoekcijfers staan in het Search Console-rapport en worden niet aan social toegeschreven._',
   ];
 }
 
@@ -573,7 +596,7 @@ export function formatReport(
     '',
     '### Stickwijzer-starts uit social',
     '',
-    ...socialSection(data.socialStarts),
+    ...socialSection(data.socialStarts, data.socialClicks),
     '',
     '### Bezoeken uit social per campagne',
     '',
