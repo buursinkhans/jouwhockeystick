@@ -3527,7 +3527,10 @@
     "sinds": "2026-12-29T09:12:10.646Z",
     "tot": "2026-12-29T09:42:10.646Z"
   },
-  "geweigerd": null,
+  "geweigerd": {
+    "id": "4f96f9b4-6899-4590-a53e-d495ee846899",
+    "reden": "Het slot is van een andere run (tot 2026-12-29T09:42:10.646Z)."
+  },
   "verwerkt": [
     "65bc8199-60b0-47bd-aac8-99616d00171b",
     "ac30acdf-2c71-4262-9bd9-3b4264320c11",
