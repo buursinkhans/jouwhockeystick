@@ -57,7 +57,7 @@ export function scoreIdea(f: IdeaFacts, config: SiteConfig): Score {
   const worked = !!f.vorm && f.vorm.posts >= MIN_POSTS && f.vorm.index >= 1;
   point(
     worked,
-    `De vorm werkte eerder: ${f.vorm?.naam} haalde ${f.vorm?.index.toFixed(1).replace('.', ',')}× de mediaan over ${f.vorm?.posts} posts.`,
+    `De vorm werkte eerder: ${f.vorm?.naam} deed het niet slechter dan gewoonlijk, over ${f.vorm?.posts} posts.`,
     f.vorm && f.vorm.posts < MIN_POSTS ? `Van ${f.vorm.naam} zijn nog te weinig posts (${f.vorm.posts} van ${MIN_POSTS}).` : 'De vorm deed het eerder niet beter dan gewoonlijk.',
   );
 

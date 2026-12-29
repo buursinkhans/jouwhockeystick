@@ -15,7 +15,7 @@ export type WeekNumbers = {
   bereik: number | null;
   bewaard: number | null;
   gedeeld: number | null;
-  /** PostHog, from the Conversie report: visits with utm_medium=social, and the north-star event from them (`noordster` in the site configuration). */
+  /** PostHog, from the Conversie report: visits from our social links (utm_medium=social, or video on YouTube), and the north-star event from them (`noordster` in the site configuration). */
   sitebezoekSocial: number | null;
   noordsterSocial: number | null;
   /** Shop clicks and orders after a social visit; counts only. */

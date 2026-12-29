@@ -26,7 +26,7 @@ describe('scoreIdea', () => {
       'Er is vraag: "zaalhockeystick lengte" 120 vertoningen (Search Console).',
       'Het past nu: Zaalseizoen.',
       'Er is een pagina: /zaalsticks.',
-      'De vorm werkte eerder: carrousel haalde 1,3× de mediaan over 6 posts.',
+      'De vorm werkte eerder: carrousel deed het niet slechter dan gewoonlijk, over 6 posts.',
       'De pagina had 11 weken geen post.',
     ]);
   });
@@ -81,7 +81,7 @@ describe('learning', () => {
     ];
     const ls = lessons(posts, '2026-10-30');
     expect(ls.map((l) => l.id)).toEqual(['hook=vraag']);
-    expect(ls[0]!.tekst).toMatch(/^Hooktype "vraag" doet het \d+% beter dan gewoonlijk, over 5 posts\.$/);
+    expect(ls[0]!.tekst).toMatch(/^Hooktype "vraag" doet het beter dan gewoonlijk, over 5 posts\.$/);
   });
 });
 

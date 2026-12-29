@@ -4,6 +4,7 @@
  *   kalender <van> <tot> <markt>      per week (Monday): moments, Push block and phase (pulse/push)
  * The site comes from MARKETING_SITE, else marketing/sites/standaard.txt.
  *   score <ideeen.json>               the ten best ideas with points and reasons
+ *   openbaar <tekst.md>              refuses a public text with social figures (exit 3)
  *   lessen <resultaten.json> <vandaag> lesson candidates (at least 5 posts per variant)
  *   paar <paar.json>                  is a paired test fair? {vraag, a, b}
  *   issue <week> <voorstellen.json> <lessen.json>  the body of the proposals issue
@@ -25,6 +26,7 @@ import { controleer, hypotheseUitkomsten, lessons, vergelijkPaar, vervolledig, t
 import { rankIdeas, type IdeaFacts } from '../src/marketing/research';
 import { buildIssueBody, parseTicks } from '../src/marketing/voorstellenIssue';
 import { plannerHints } from '../src/market/socialSignals';
+import { privateLines } from '../src/marketing/openbaar';
 
 const [cmd, a, b, c, d] = process.argv.slice(2);
 const json = (file: string | undefined) => JSON.parse(readFileSync(file ?? '', 'utf8')) as unknown;
@@ -86,6 +88,11 @@ try {
       return { markt: m, week: own.at(-1), vergelijking: weekComparison(own, config.noordster.naam) };
     });
     console.log(JSON.stringify(out, null, 2));
+  } else if (cmd === 'openbaar') {
+    // Before a public issue is created: no social performance figures (docs/marketing/kaders.md).
+    const lines = privateLines(readFileSync(a ?? '', 'utf8'));
+    console.log(JSON.stringify({ openbaar: lines.length === 0, regels: lines }, null, 2));
+    if (lines.length) process.exit(3);
   } else if (cmd === 'vinkjes') {
     console.log(JSON.stringify(parseTicks(readFileSync(a ?? '', 'utf8'))));
   } else if (cmd === 'lijn') {
@@ -104,7 +111,7 @@ try {
     }
     console.log(JSON.stringify(input === null ? { geldig: false, reden: 'Geen signaalbestand gevonden; plan zonder marktsignaal.' } : plannerHints(input, b!, json(c) as string[]), null, 2));
   } else {
-    throw new Error('Gebruik: kalender | score | lessen | controle | vervolledig | paarresultaat | hypothesen | paar | issue | vinkjes | kpi | lijn | markt');
+    throw new Error('Gebruik: kalender | score | lessen | controle | vervolledig | paarresultaat | hypothesen | paar | issue | vinkjes | kpi | lijn | markt | openbaar');
   }
 } catch (e) {
   console.error(e instanceof Error ? e.message : String(e));

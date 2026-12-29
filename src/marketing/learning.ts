@@ -133,7 +133,6 @@ export type Lesson = {
 };
 
 const LABEL_NAME: Record<LabelKey, string> = { serie: 'Serie', hook: 'Hooktype', soort: 'Soort', vorm: 'Vorm', pagina: 'Pagina', markt: 'Markt', dag: 'Dag', tijd: 'Tijd' };
-const pct = (x: number) => `${Math.round(Math.abs(x - 1) * 100)}%`;
 
 /**
  * Lessons: per label variant with at least 5 ripe posts, its median index.
@@ -162,7 +161,8 @@ export function lessons(results: readonly Result[], today: string, { threshold =
         posts: indices.length,
         index: Math.round(m * 100) / 100,
         niveau: 'signaal',
-        tekst: `${LABEL_NAME[label]} "${variant}" doet het ${pct(m)} ${m > 1 ? 'beter' : 'minder goed'} dan gewoonlijk, over ${indices.length} posts.`,
+        // No performance figure: this sentence goes into a public issue (docs/marketing/kaders.md).
+        tekst: `${LABEL_NAME[label]} "${variant}" doet het ${m > 1 ? 'beter' : 'minder goed'} dan gewoonlijk, over ${indices.length} posts.`,
       });
     }
   }

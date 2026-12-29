@@ -1425,3 +1425,5 @@ Een schoenmerk verliest zijn pagina als de feed het laatste model schrapt (Cruyf
 - Het Conversie-rapport telt een bezoek als social bij `utm_medium=social`, en bij `utm_medium=video` van YouTube. De links zelf zijn niet aangepast. Pinterest geldt in de kanaalindeling nu ook als social.
 - Een bereik van 0 bij Facebook en TikTok is "niet gemeld". Zulke resultaten tellen niet mee in basislijnen en lessen, ook niet als ze eerder als gemeten zijn opgeslagen.
 - Kijktijd en skip rate staan alleen in de Marketingstudio (privé), niet in het openbare Weekrapport-issue.
+- Aanvulling vóór de merge (eigenaar 2026-12-29): routines schrijven geen nieuwe socialcijfers meer naar de openbare repo. `social-state.mjs` haalt ze uit elke wijziging, het Weekrapport en de voorstellen gaan langs `marketing:research -- openbaar`, en lessen noemen geen percentages meer. De eerder opgeslagen cijfers verhuizen in stap 2.
+- De weekreeks van de noordstergrafiek komt uit het Conversie-rapport, met dezelfde social-regel als de rest van het rapport.

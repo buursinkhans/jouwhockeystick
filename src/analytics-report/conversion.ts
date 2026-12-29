@@ -72,6 +72,10 @@ export type ConversionData = {
   socialStarts?: Count[];
   /** Shop clicks in social visits, per entry utm_source. */
   socialClicks?: Count[];
+  /** Visitor-days that entered from social, per entry utm_source. */
+  socialVisits?: Count[];
+  /** Stickwijzer starts per week, all and from social. */
+  socialWeeks?: WeekStarts[];
   /**
    * Per social campaign (the session's entry utm_campaign, utm_medium=social):
    * visits (visitor-days), stickwijzer starts, visits to a comparison page and
@@ -119,6 +123,43 @@ export const THRESHOLDS = {
  * docs/marketing/social-planner.md). One rule for every social query in the report.
  */
 const SOCIAL_ENTRY = `(toString(session.$entry_utm_medium) = 'social' OR (toString(session.$entry_utm_medium) = 'video' AND lower(toString(session.$entry_utm_source)) IN ('youtube', 'yt')))`;
+
+/** Weeks in the weekly series of stickwijzer starts (the graph in the Marketingstudio). */
+export const START_WEEKS = 12;
+
+/**
+ * All stickwijzer starts and those from social per week (Monday, Amsterdam time), by the same rule as the
+ * rest of the report. The graph in the Marketingstudio copies this table, so one rule covers every week.
+ */
+export function weeklyStartsQuery(since: string, visitorFilter: string): string {
+  return `SELECT toString(toMonday(toTimeZone(timestamp, 'Europe/Amsterdam'))) AS week, count() AS total, countIf(${SOCIAL_ENTRY}) AS social
+     FROM events WHERE event = 'quiz_start' AND timestamp >= toDateTime('${since}', 'Europe/Amsterdam') AND ${visitorFilter}
+     GROUP BY week ORDER BY week LIMIT 100`;
+}
+
+export type WeekStarts = { monday: string; total: number; social: number; partial: boolean };
+
+const WEEK = 7 * 86_400_000;
+
+/** Every week from the first one with a start up to the week of `today`; a week without starts is a measured zero. */
+export function fillWeeks(rows: readonly (readonly unknown[])[], today: string): WeekStarts[] {
+  const found = new Map(rows.map((r) => [String(r[0]).slice(0, 10), { total: Number(r[1]) || 0, social: Number(r[2]) || 0 }]));
+  const first = [...found.keys()].sort()[0];
+  if (!first) return [];
+  const out: WeekStarts[] = [];
+  for (let t = Date.parse(`${first}T00:00:00Z`); t <= Date.parse(`${today}T00:00:00Z`); t += WEEK) {
+    const monday = new Date(t).toISOString().slice(0, 10);
+    out.push({ monday, ...(found.get(monday) ?? { total: 0, social: 0 }), partial: t + WEEK > Date.parse(`${today}T00:00:00Z`) });
+  }
+  return out;
+}
+
+/** ISO week label ("W53") of a Monday: the week belongs to the year of its Thursday. */
+export function isoWeek(monday: string): string {
+  const thursday = Date.parse(`${monday}T00:00:00Z`) + 3 * 86_400_000;
+  const jan1 = Date.UTC(new Date(thursday).getUTCFullYear(), 0, 1);
+  return `W${String(Math.floor((thursday - jan1) / WEEK) + 1).padStart(2, '0')}`;
+}
 
 /** `value` for a social visit, else '' (the reports leave the empty key out). */
 export const socialEntrySql = (value: string) => `if(${SOCIAL_ENTRY}, ${value}, '')`;
@@ -227,15 +268,25 @@ export function sourcesWithAiVisits(byReferrer: readonly Count[], aiVisits: read
 }
 
 /** Stickwijzer starts per social source; the empty key is "not from social" and stays out. */
-export function socialSection(starts: readonly Count[] | undefined, clicks?: readonly Count[]): string[] {
-  return [...socialStartLines(starts), '', socialClickLine(clicks)];
+export function socialSection(starts: readonly Count[] | undefined, clicks?: readonly Count[], visits?: readonly Count[], weeks?: readonly WeekStarts[]): string[] {
+  return [...socialStartLines(starts), '', socialTotalLine('Bezoeken uit social', visits), '', socialTotalLine('Winkelkliks uit social', clicks), '', ...socialWeekLines(weeks)];
 }
 
-/** One line with all shop clicks in social visits; a question PostHog could not answer is never 0. */
-function socialClickLine(clicks: readonly Count[] | undefined): string {
-  if (!clicks) return 'Winkelkliks uit social: niet beschikbaar (PostHog kon dit deze week niet beantwoorden).';
-  const total = clicks.filter((c) => c.key).reduce((a, c) => ({ now: a.now + c.now, before: a.before + c.before }), { now: 0, before: 0 });
-  return `Winkelkliks uit social: ${total.now} deze week, ${total.before} vorige week.`;
+/** One total over all social visits; a question PostHog could not answer is never 0. */
+function socialTotalLine(label: string, counts: readonly Count[] | undefined): string {
+  if (!counts) return `${label}: niet beschikbaar (PostHog kon dit deze week niet beantwoorden).`;
+  const total = counts.filter((c) => c.key).reduce((a, c) => ({ now: a.now + c.now, before: a.before + c.before }), { now: 0, before: 0 });
+  return `${label}: ${total.now} deze week, ${total.before} vorige week.`;
+}
+
+function socialWeekLines(weeks: readonly WeekStarts[] | undefined): string[] {
+  if (!weeks) return ['Stickwijzer-starts per week: niet beschikbaar.'];
+  if (!weeks.length) return ['Stickwijzer-starts per week: geen starts in de laatste weken.'];
+  return [
+    '**Stickwijzer-starts per week**',
+    '',
+    table(['Week', 'Alle starts', 'Uit social'], weeks.map((w) => [`${isoWeek(w.monday)}${w.partial ? ' (nog niet compleet)' : ''}`, String(w.total), String(w.social)])),
+  ];
 }
 
 function socialStartLines(starts: readonly Count[] | undefined): string[] {
@@ -596,7 +647,7 @@ export function formatReport(
     '',
     '### Stickwijzer-starts uit social',
     '',
-    ...socialSection(data.socialStarts, data.socialClicks),
+    ...socialSection(data.socialStarts, data.socialClicks, data.socialVisits, data.socialWeeks),
     '',
     '### Bezoeken uit social per campagne',
     '',

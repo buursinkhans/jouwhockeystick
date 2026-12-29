@@ -23,7 +23,10 @@ import {
   type Count,
   type Period,
   type ScreenStep,
+  fillWeeks,
   socialEntrySql,
+  START_WEEKS,
+  weeklyStartsQuery,
 } from '../src/analytics-report/conversion';
 
 const DAY = 86_400_000;
@@ -264,6 +267,17 @@ async function main() {
       console.error(`Starts uit social overgeslagen: ${error instanceof Error ? error.message : String(error)}`);
       return undefined;
     }),
+    socialVisits: await breakdown(config, '$pageview', socialEntrySql('toString(session.$entry_utm_source)'), 'visitors').catch((error: unknown) => {
+      console.error(`Bezoeken uit social overgeslagen: ${error instanceof Error ? error.message : String(error)}`);
+      return undefined;
+    }),
+    // Twelve weeks, Monday to Sunday: the series behind the graph in the Marketingstudio.
+    socialWeeks: await hogql(config, weeklyStartsQuery(isoDate(end - (START_WEEKS * 7 + ((new Date(end).getUTCDay() + 6) % 7)) * DAY), LIVE_VISITORS))
+      .then((rows) => fillWeeks(rows, isoDate(end)))
+      .catch((error: unknown) => {
+        console.error(`Starts per week overgeslagen: ${error instanceof Error ? error.message : String(error)}`);
+        return undefined;
+      }),
     socialClicks: await breakdown(config, 'retailer_click', socialEntrySql('toString(session.$entry_utm_source)')).catch((error: unknown) => {
       console.error(`Winkelkliks uit social overgeslagen: ${error instanceof Error ? error.message : String(error)}`);
       return undefined;
