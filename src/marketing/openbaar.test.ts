@@ -22,6 +22,7 @@ describe('social figures stay out of the public repository', () => {
 
   it('names lines and a week block with figures, and lets site and search figures pass', () => {
     expect(privateLines('Bereik: 301 deze week')).toHaveLength(1);
+    expect(privateLines('Beeld haalde 1,3× de mediaan.')).toHaveLength(1);
     expect(privateLines('<!-- weekcijfers [{"week":"2026-W53","bereik":301}] -->')).toHaveLength(1);
     expect(privateLines([
       'Bereik: zie Marketingstudio (2026-W53).',

@@ -3,7 +3,7 @@
  * figures stay private. It names every line that puts a number next to a social measure, and a
  * weekcijfers block that still carries them. Search figures (Google, Bing) are not social and pass.
  */
-const SOCIAL_MEASURE = /\b(bereik|bewaard|gedeeld|weergaven|vertoningen|volgers|interacties|likes|kijktijd|kijkduur|kijkers|skip ?rate)\b/i;
+const SOCIAL_MEASURE = /\b(bereik|bewaard|gedeeld|weergaven|vertoningen|volgers|interacties|likes|kijktijd|kijkduur|kijkers|skip ?rate|mediaan)\b/i;
 const SEARCH = /\b(bing|search console|zoekvraag|zoekprestatie|google|copilot)\b/i;
 const BLOCK = /<!--\s*weekcijfers\s+(.*?)\s*-->/;
 
