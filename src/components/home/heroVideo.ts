@@ -36,12 +36,11 @@ export function mayLoadHeroVideo(env: {
   return !SLOW_CONNECTIONS.includes(env.connection?.effectiveType ?? '');
 }
 
-/** Whether the video should be running right now. It plays once: after the end it stays put. */
+/** Whether the looping video should be running right now. */
 export function shouldPlayHeroVideo(state: {
   inView: boolean;
   tabHidden: boolean;
   pausedByUser: boolean;
-  ended: boolean;
 }): boolean {
-  return state.inView && !state.tabHidden && !state.pausedByUser && !state.ended;
+  return state.inView && !state.tabHidden && !state.pausedByUser;
 }

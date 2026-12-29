@@ -1431,7 +1431,7 @@ Een schoenmerk verliest zijn pagina als de feed het laatste model schrapt (Cruyf
 ## 2026-12-29: homepagevideo in de hero
 
 - Opdracht van de eigenaar: de twee wisselende hero-foto's vervangen door een goedgekeurde stille montage van 15,9 seconden (`public/video/`, 640 px voor desktop, 480 px voor mobiel, niet bewerkt). Dit vervangt het besluit van 2026-10-19 over de fotowissel.
-- De foto blijft de eerste weergave en de fallback. De video wordt pas opgevraagd na het laden van de pagina en als het beeld minstens half zichtbaar is; niet bij minder beweging, databesparing of 2g/3g. Eén keer afspelen, laatste beeld blijft staan, pauze buiten beeld en op een inactief tabblad, pauzeknop buiten de herolink.
+- De foto blijft de eerste weergave en de fallback. De video wordt pas opgevraagd na het laden van de pagina en als het beeld minstens half zichtbaar is; niet bij minder beweging, databesparing of 2g/3g. De montage herhaalt zich (eigenaar 2026-12-29, was: één keer afspelen), pauze buiten beeld en op een inactief tabblad, pauzeknop buiten de herolink.
 - Het beeld is nu vierkant (was 4:5), zodat de montage niet wordt afgesneden.
 - Geen VideoObject-markup: de video is decoratie. Geen nieuwe events.
 - De tweede foto (`hero-speelster-slag.jpg`) is verwijderd.

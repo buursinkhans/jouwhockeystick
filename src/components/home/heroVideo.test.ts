@@ -31,13 +31,12 @@ describe('hero video rules', () => {
     }
   });
 
-  it('plays only when visible, in an active tab, not paused and not finished', () => {
-    const playing = { inView: true, tabHidden: false, pausedByUser: false, ended: false };
+  it('plays only when visible, in an active tab and not paused by the visitor', () => {
+    const playing = { inView: true, tabHidden: false, pausedByUser: false };
     expect(shouldPlayHeroVideo(playing)).toBe(true);
     expect(shouldPlayHeroVideo({ ...playing, inView: false })).toBe(false);
     expect(shouldPlayHeroVideo({ ...playing, tabHidden: true })).toBe(false);
     expect(shouldPlayHeroVideo({ ...playing, pausedByUser: true })).toBe(false);
-    expect(shouldPlayHeroVideo({ ...playing, ended: true })).toBe(false);
   });
 });
 
@@ -47,6 +46,7 @@ describe('HeroMedia in the server rendered page', () => {
   it('starts with the photo and asks for no video', () => {
     expect(html).toContain('alt="Jeugdspeelster dribbelt met de bal op een kunstgrasveld"');
     expect(html).toContain('preload="none"');
+    expect(html).toContain('loop=""');
     expect(html).not.toContain('.mp4');
     expect(html).not.toContain('<button');
   });

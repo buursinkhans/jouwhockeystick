@@ -17,18 +17,16 @@ import {
 /** How much of the visual must be on screen before the video loads or keeps playing. */
 const VISIBLE_RATIO = 0.5;
 
-type Playback = 'off' | 'playing' | 'paused' | 'ended';
+type Playback = 'off' | 'playing' | 'paused';
 
 const BUTTON_LABEL: Record<Exclude<Playback, 'off'>, string> = {
   playing: 'Pauzeer video',
   paused: 'Speel video af',
-  ended: 'Speel video opnieuw af',
 };
 
 const ICON_PATH: Record<Exclude<Playback, 'off'>, string> = {
   playing: 'M7 5h3v14H7zM14 5h3v14h-3z',
   paused: 'M8 5v14l11-7z',
-  ended: 'M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z',
 };
 
 /**
@@ -38,9 +36,9 @@ const ICON_PATH: Record<Exclude<Playback, 'off'>, string> = {
  *
  * The photo is the page's first paint. The video is requested only after the
  * window has loaded and the visual is on screen, in one size only, and never
- * with reduced motion, data saving or a slow connection. It plays once and
- * keeps its last frame (decision log 2026-12-29). The visual leads to the
- * stickwijzer; the play button sits next to that link, never inside it.
+ * with reduced motion, data saving or a slow connection. It keeps looping,
+ * with a pause button (decision log 2026-12-29). The visual leads to the
+ * stickwijzer; the button sits next to that link, never inside it.
  */
 export function HeroMedia() {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -78,7 +76,6 @@ export function HeroMedia() {
         inView,
         tabHidden: document.hidden,
         pausedByUser: pausedByUser.current,
-        ended: video.ended,
       });
       if (!play) {
         video.pause();
@@ -93,7 +90,7 @@ export function HeroMedia() {
       // Refused autoplay (for example iOS low power mode): the photo stays, with a play button.
       video.play().catch(() => {
         // A file that failed to load has already put the photo back, without a button.
-        if (!video.error) setPlayback(video.ended ? 'ended' : 'paused');
+        if (!video.error) setPlayback('paused');
       });
     };
     sync.current = update;
@@ -141,7 +138,6 @@ export function HeroMedia() {
       return;
     }
     pausedByUser.current = false;
-    if (video.ended) video.currentTime = 0;
     sync.current();
   };
 
@@ -164,6 +160,7 @@ export function HeroMedia() {
           <video
             ref={videoRef}
             muted
+            loop
             playsInline
             preload="none"
             disablePictureInPicture
@@ -174,12 +171,7 @@ export function HeroMedia() {
               setRevealed(true);
               setPlayback('playing');
             }}
-            // A video that reaches its end also fires "pause".
-            onPause={(e) => {
-              const { ended } = e.currentTarget;
-              setPlayback((now) => (now === 'off' ? now : ended ? 'ended' : 'paused'));
-            }}
-            onEnded={() => setPlayback('ended')}
+            onPause={() => setPlayback((now) => (now === 'off' ? now : 'paused'))}
             onError={() => {
               setRevealed(false);
               setPlayback('off');
