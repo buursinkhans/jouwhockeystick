@@ -1427,3 +1427,11 @@ Een schoenmerk verliest zijn pagina als de feed het laatste model schrapt (Cruyf
 - Kijktijd en skip rate staan alleen in de Marketingstudio (privé), niet in het openbare Weekrapport-issue.
 - Aanvulling vóór de merge (eigenaar 2026-12-29): routines schrijven geen nieuwe socialcijfers meer naar de openbare repo. `social-state.mjs` haalt ze uit elke wijziging, het Weekrapport en de voorstellen gaan langs `marketing:research -- openbaar`, en lessen noemen geen percentages meer. De eerder opgeslagen cijfers verhuizen in stap 2.
 - De weekreeks van de noordstergrafiek komt uit het Conversie-rapport, met dezelfde social-regel als de rest van het rapport.
+
+## 2026-12-29: homepagevideo in de hero
+
+- Opdracht van de eigenaar: de twee wisselende hero-foto's vervangen door een goedgekeurde stille montage van 15,9 seconden (`public/video/`, 640 px voor desktop, 480 px voor mobiel, niet bewerkt). Dit vervangt het besluit van 2026-10-19 over de fotowissel.
+- De foto blijft de eerste weergave en de fallback. De video wordt pas opgevraagd na het laden van de pagina en als het beeld minstens half zichtbaar is; niet bij minder beweging, databesparing of 2g/3g. Eén keer afspelen, laatste beeld blijft staan, pauze buiten beeld en op een inactief tabblad, pauzeknop buiten de herolink.
+- Het beeld is nu vierkant (was 4:5), zodat de montage niet wordt afgesneden.
+- Geen VideoObject-markup: de video is decoratie. Geen nieuwe events.
+- De tweede foto (`hero-speelster-slag.jpg`) is verwijderd.
