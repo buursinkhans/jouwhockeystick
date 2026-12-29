@@ -3528,8 +3528,8 @@
     "tot": "2026-12-29T09:42:10.646Z"
   },
   "geweigerd": {
-    "id": "bfd2c79b-1b26-4c5f-98f6-2e527a39d05d",
-    "reden": "Het slot is van een andere run (tot 2026-12-29T09:42:10.646Z)."
+    "id": "cc675a90-94da-4121-892f-06a8a0b417db",
+    "reden": "Een wijziging van de stand vraagt een houder van het slot."
   },
   "verwerkt": [
     "65bc8199-60b0-47bd-aac8-99616d00171b",
