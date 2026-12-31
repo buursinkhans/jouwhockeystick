@@ -2050,7 +2050,7 @@
     "gebruikt": 27,
     "grens": 100
   },
-  "wijziging": "a32dbb7b-fc94-4803-b6e1-7ec3ec0b587c",
+  "wijziging": "5f411360-2e15-4f0f-b0c6-48b83422b8b0",
   "resultaten": {
     "insta/7481316443998604276": {
       "id": "7481316443998604276",
@@ -3378,84 +3378,23 @@
     }
   },
   "onderzoek": {
-    "week": 52,
-    "issue": 500,
+    "week": 53,
+    "issue": 536,
     "voorstellen": [
       {
-        "id": "brabo-ogeez-junior-indoor",
-        "onderwerp": "Brabo O'Geez junior zaalstick in de catalogus",
-        "pagina": "/sticks/brabo-ogeez-pink-aqua-junior-indoor",
+        "id": "indian-maharadja-move-indoor",
+        "onderwerp": "Indian Maharadja Move zaalstick in de catalogus",
+        "pagina": "/sticks/indian-maharadja-move-indoor",
         "vorm": "beeld",
         "serie": "nieuw",
         "punten": 5,
         "redenen": [
-          "Er is vraag: stickpagina 25 vertoningen, was 6 (Search Console #11).",
+          "Er is vraag: stickpagina 5 vertoningen, was 0; bovenaan de bol.com-zoekresultaten voor 'zaalhockeystick' (Search Console #11 en Marktverkenning #26).",
           "Het past nu: Zaalseizoen.",
-          "Er is een pagina: /sticks/brabo-ogeez-pink-aqua-junior-indoor.",
-          "De vorm werkte eerder: beeld haalde 1,0× de mediaan over 6 posts.",
+          "Er is een pagina: /sticks/indian-maharadja-move-indoor.",
+          "De vorm werkte eerder: beeld deed het niet slechter dan gewoonlijk, over 6 posts.",
           "De pagina had nog geen post.",
           "Nieuw in de catalogus: hooguit één per week, de planner kiest."
-        ]
-      },
-      {
-        "id": "grays-jb8xi-composite-indoor",
-        "onderwerp": "Grays JB8Xi Composite Indoor in de catalogus",
-        "pagina": "/sticks/grays-jb8xi-composite-indoor",
-        "vorm": "beeld",
-        "serie": "nieuw",
-        "punten": 5,
-        "redenen": [
-          "Er is vraag: stickpagina 37 vertoningen, was 15, en 4 kliks; 6 weergaven deze week, nieuw (Conversie-rapport #54) (Search Console #11).",
-          "Het past nu: Zaalseizoen.",
-          "Er is een pagina: /sticks/grays-jb8xi-composite-indoor.",
-          "De vorm werkte eerder: beeld haalde 1,0× de mediaan over 6 posts.",
-          "De pagina had nog geen post.",
-          "Nieuw in de catalogus: hooguit één per week, de planner kiest."
-        ]
-      },
-      {
-        "id": "scoop-indoor-mid-bow-20-carbon",
-        "onderwerp": "Scoop Indoor Mid Bow 20% carbon in de catalogus",
-        "pagina": "/sticks/scoop-indoor-mid-bow-20-carbon",
-        "vorm": "beeld",
-        "serie": "nieuw",
-        "punten": 5,
-        "redenen": [
-          "Er is vraag: stickpagina 47 vertoningen, was 34, en 2 kliks (Search Console #11).",
-          "Het past nu: Zaalseizoen.",
-          "Er is een pagina: /sticks/scoop-indoor-mid-bow-20-carbon.",
-          "De vorm werkte eerder: beeld haalde 1,0× de mediaan over 6 posts.",
-          "De pagina had nog geen post.",
-          "Nieuw in de catalogus: hooguit één per week, de planner kiest."
-        ]
-      },
-      {
-        "id": "brabo-zaalschoenen",
-        "onderwerp": "Brabo-zaalschoenen: waar let je op?",
-        "pagina": "/hockeyschoenen",
-        "vorm": "carrousel",
-        "serie": "zaal",
-        "punten": 4,
-        "redenen": [
-          "Er is vraag: 'brabo zaalschoenen' 10 vertoningen naar /hockeyschoenen/brabo-tribute-zaal en 7 naar /hockeyschoenen/brabo-elite, nieuw (Search Console #11).",
-          "Het past nu: Zaalseizoen.",
-          "Er is een pagina: /hockeyschoenen.",
-          "De pagina had nog geen post.",
-          "Alleen feiten van de schoenpagina's; schoenen zonder bevestigde zaalclaim niet als zaalschoen noemen."
-        ]
-      },
-      {
-        "id": "hoeveel-hockeymerken",
-        "onderwerp": "Hoeveel hockeymerken zijn er?",
-        "pagina": "/merken",
-        "vorm": "beeld",
-        "serie": null,
-        "punten": 4,
-        "redenen": [
-          "Er is vraag: /merken 1 weergave, nieuw, en 1 bezoek vanuit ChatGPT, nieuw (Conversie-rapport #54).",
-          "Er is een pagina: /merken.",
-          "De vorm werkte eerder: beeld haalde 1,0× de mediaan over 6 posts.",
-          "De pagina had nog geen post."
         ]
       },
       {
@@ -3466,97 +3405,160 @@
         "serie": "nieuw",
         "punten": 4,
         "redenen": [
-          "Er is vraag: stickpagina 101 vertoningen, was 26; 'jdh junior hockeystick' nieuw in Bing (Bing-rapport 2026-W51) (Search Console #11).",
+          "Er is vraag: stickpagina 124 vertoningen, was 52 (Search Console #11).",
           "Er is een pagina: /sticks/jdh-junior-mid-bow.",
-          "De vorm werkte eerder: beeld haalde 1,0× de mediaan over 6 posts.",
+          "De vorm werkte eerder: beeld deed het niet slechter dan gewoonlijk, over 6 posts.",
           "De pagina had nog geen post.",
-          "Nieuw in de catalogus: hooguit één per week, de planner kiest."
+          "Nieuw in de catalogus: hooguit één per week, de planner kiest. Veldstick: buiten het zaalseizoen-aandeel."
         ]
       },
       {
-        "id": "stick-om-te-scoopen",
-        "onderwerp": "Een stick om mee te scoopen: let op de bow",
-        "pagina": "/kennis/hoe-kies-je-de-juiste-hockeystick",
+        "id": "hockeyschoen-veld-of-zaal",
+        "onderwerp": "Veld of zaal: welke hockeyschoen heb je nodig?",
+        "pagina": "/kennis/welke-hockeyschoenen-heb-je-nodig",
         "vorm": "carrousel",
-        "serie": "kromming",
-        "punten": 3,
+        "serie": "zaal",
+        "punten": 4,
         "redenen": [
-          "Er is vraag: 'hockeystick om goed mee te scoopen': 1 vertoning, was 0 (Bing-rapport 2026-W51).",
-          "Er is een pagina: /kennis/hoe-kies-je-de-juiste-hockeystick.",
-          "De pagina had 7 weken geen post."
+          "Er is vraag: 'veldhockeyschoenen' 30 vertoningen en 'hockeyschoenen' 61 vertoningen, nieuw (Search Console #11).",
+          "Het past nu: Zaalseizoen.",
+          "Er is een pagina: /kennis/welke-hockeyschoenen-heb-je-nodig.",
+          "De pagina had nog geen post.",
+          "Alleen bevestigde veld- of zaalclaims van de bronpagina; onbekend blijft onbekend."
         ]
       },
       {
-        "id": "kinderstick-na-de-zaal",
-        "onderwerp": "Stick voor kind of beginner: waar let je op na de zaal?",
+        "id": "schoenmaat-kind-video",
+        "onderwerp": "Hockeyschoenen voor je kind: de maat in drie checks",
+        "pagina": "/kennis/hockeyschoenen-kinderen-maat",
+        "vorm": "video",
+        "serie": "maatje",
+        "punten": 4,
+        "redenen": [
+          "Er is vraag: 'hockeyschoenen maat' 9 vertoningen, nieuw (Search Console #11).",
+          "Er is een pagina: /kennis/hockeyschoenen-kinderen-maat.",
+          "De vorm werkte eerder: video deed het niet slechter dan gewoonlijk, over 26 posts.",
+          "De pagina had 8 weken geen post.",
+          "Nieuwe invalshoek op deze pagina: eerst als video, eerder als carrousel."
+        ]
+      },
+      {
+        "id": "indoor-hockeysticks-filter",
+        "onderwerp": "Indoor hockeysticks: zo filter je de zaalsticks",
+        "pagina": "/zaalsticks",
+        "vorm": "video",
+        "serie": "zaal",
+        "punten": 4,
+        "redenen": [
+          "Er is vraag: 'indoor hockeysticks' 9 vertoningen, nieuw (Search Console #11).",
+          "Het past nu: Zaalseizoen.",
+          "Er is een pagina: /zaalsticks.",
+          "De vorm werkte eerder: video deed het niet slechter dan gewoonlijk, over 26 posts.",
+          "De pagina had in de laatste zes weken al een post: alleen met een nieuwe invalshoek (filters op de pagina)."
+        ]
+      },
+      {
+        "id": "jdh-merk",
+        "onderwerp": "Wat kenmerkt de sticks van JDH?",
+        "pagina": "/merken/jdh",
+        "vorm": "beeld",
+        "serie": null,
+        "punten": 4,
+        "redenen": [
+          "Er is vraag: 'jdh hockeysticks' 11 vertoningen en 'jdh zaalhockeystick' 10 vertoningen, op positie 7 tot 14 (Search Console #11).",
+          "Er is een pagina: /merken/jdh.",
+          "De vorm werkte eerder: beeld deed het niet slechter dan gewoonlijk, over 6 posts.",
+          "De pagina had nog geen post.",
+          "Alleen feiten van de merkpagina, geen oordeel over het merk."
+        ]
+      },
+      {
+        "id": "brabo-elite-five-wtb-lb",
+        "onderwerp": "Brabo Elite Five WTB low bow uitgelicht",
+        "pagina": "/sticks/brabo-elite-five-wtb-lb",
+        "vorm": "beeld",
+        "serie": null,
+        "punten": 4,
+        "redenen": [
+          "Er is vraag: 1 klik en 1 bestelling bij bol.com deze week (Verkooprapport #53).",
+          "Er is een pagina: /sticks/brabo-elite-five-wtb-lb.",
+          "De vorm werkte eerder: beeld deed het niet slechter dan gewoonlijk, over 6 posts.",
+          "De pagina had nog geen post.",
+          "Het vraagsignaal is één bestelling: zwak. Geen prijs of verkoopclaim in de post."
+        ]
+      },
+      {
+        "id": "kinderstick-drie-vragen",
+        "onderwerp": "Eerste stick voor je kind: drie vragen voor de winkel",
         "pagina": "/kennis/hockeystick-kinderen-en-beginners",
         "vorm": "carrousel",
-        "serie": null,
-        "punten": 2,
+        "serie": "eerste-stick",
+        "punten": 3,
         "redenen": [
+          "Er is vraag: 2 paginaweergaven op de site, nieuw (Conversie-rapport #54).",
           "Er is een pagina: /kennis/hockeystick-kinderen-en-beginners.",
           "De pagina had 7 weken geen post.",
-          "Contentlijn Welke hockeystick kopen, subthema Kinderen (stap speler), omgeving veld: de laatste 14 dagen geen item met dit subthema. Nieuwe invalshoek: de veldpagina voor kinderen en beginners in plaats van de zaalpagina, die op 24 december al een video had. Voor de dinsdagpost van 12 januari."
+          "Contentlijn Welke hockeystick kopen, subthema kinderen (stap speler): de dinsdagpost. Het subthema had 14 dagen geen item."
         ],
         "contentlijn": "welke-hockeystick-kopen",
         "subthema": "kinderen"
       },
       {
-        "id": "wat-bepaalt-de-prijs",
-        "onderwerp": "Wat bepaalt de prijs van een hockeystick?",
-        "pagina": "/kennis/wat-kost-een-hockeystick",
-        "vorm": "video",
-        "serie": null,
-        "punten": 2,
-        "redenen": [
-          "Er is een pagina: /kennis/wat-kost-een-hockeystick.",
-          "De pagina had 6 weken geen post.",
-          "Contentlijn Welke hockeystick kopen, subthema Budget (stap speler), omgeving veld: laatste item 2 december. Nieuwe invalshoek: waar het prijsverschil uit bestaat, in plaats van 'duurder is niet vanzelf beter'. Voor de woensdagvideo van 13 januari; de pagina had dan 6 weken geen post."
-        ],
-        "contentlijn": "welke-hockeystick-kopen",
-        "subthema": "budget"
-      },
-      {
-        "id": "zaal-naar-veld-test",
-        "onderwerp": "Van zaal naar veld: checklist voor je spullen",
-        "pagina": "/kennis/van-zaal-naar-veld",
+        "id": "stick-bij-speelstijl",
+        "onderwerp": "Welke stick past bij hoe je speelt?",
+        "pagina": "/kennis/hoe-kies-je-de-juiste-hockeystick",
         "vorm": "video",
         "serie": null,
         "punten": 3,
         "redenen": [
-          "Het past nu: Zaalseizoen.",
-          "Er is een pagina: /kennis/van-zaal-naar-veld.",
+          "Er is een pagina: /kennis/hoe-kies-je-de-juiste-hockeystick.",
+          "De vorm werkte eerder: video deed het niet slechter dan gewoonlijk, over 26 posts.",
+          "De pagina had 7 weken geen post.",
+          "Contentlijn Welke hockeystick kopen, subthema speelstijl (stap speler): de woensdagvideo. Nieuwe invalshoek: van spelacties naar stick, niet de bow-profielen van november."
+        ],
+        "contentlijn": "welke-hockeystick-kopen",
+        "subthema": "speelstijl"
+      },
+      {
+        "id": "schoenen-versleten-test",
+        "onderwerp": "Zijn je hockeyschoenen versleten?",
+        "pagina": "/kennis/hockeyschoenen-versleten",
+        "vorm": "video",
+        "serie": null,
+        "punten": 3,
+        "redenen": [
+          "Er is een pagina: /kennis/hockeyschoenen-versleten.",
+          "De vorm werkte eerder: video deed het niet slechter dan gewoonlijk, over 26 posts.",
           "De pagina had nog geen post.",
-          "Gepaarde test (hooktype): dezelfde video op donderdag 14 januari (A, hook \"vraag\") en donderdag 21 januari (B, hook \"resultaat\"), beide 19:30; alleen het hooktype verschilt. Eerlijk volgens de paarcontrole. De test van vorige week (carbon) liep niet: alleen variant A is gemaakt. Deze test loopt pas als de planner beide maakt.",
-          "Nieuwe pagina, live sinds 24 december."
+          "Gepaarde test hooktype: twee keer dezelfde video op donderdag 19:30, 14 en 21 januari; A opent met een vraag, B met het antwoord eerst. Verder alles gelijk."
         ],
         "paar": {
           "vraag": "hook",
           "a": {
-            "id": "zaal-naar-veld-a",
-            "onderwerp": "Van zaal naar veld: checklist voor je spullen",
+            "id": "schoenen-versleten-a",
+            "onderwerp": "Zijn je hockeyschoenen versleten?",
             "datum": "2027-01-14",
             "tijd": "19:30",
             "labels": {
               "hook": "vraag",
               "soort": "kennis",
               "vorm": "video",
-              "pagina": "/kennis/van-zaal-naar-veld",
+              "pagina": "/kennis/hockeyschoenen-versleten",
               "markt": "NL",
               "dag": "do",
               "tijd": "19:30"
             }
           },
           "b": {
-            "id": "zaal-naar-veld-b",
-            "onderwerp": "Van zaal naar veld: checklist voor je spullen",
+            "id": "schoenen-versleten-b",
+            "onderwerp": "Zijn je hockeyschoenen versleten?",
             "datum": "2027-01-21",
             "tijd": "19:30",
             "labels": {
               "hook": "resultaat",
               "soort": "kennis",
               "vorm": "video",
-              "pagina": "/kennis/van-zaal-naar-veld",
+              "pagina": "/kennis/hockeyschoenen-versleten",
               "markt": "NL",
               "dag": "do",
               "tijd": "19:30"
@@ -3566,10 +3568,6 @@
       }
     ],
     "lessen": [
-      {
-        "id": "dag=wo",
-        "week": 49
-      },
       {
         "id": "soort=kennis",
         "week": 50
@@ -3585,6 +3583,14 @@
       {
         "id": "dag=vr",
         "week": 52
+      },
+      {
+        "id": "hook=getal",
+        "week": 53
+      },
+      {
+        "id": "dag=wo",
+        "week": 53
       }
     ],
     "hypothesen": [
@@ -3627,6 +3633,22 @@
         "status": "open",
         "reden": "Er is nog geen resultaat van deze uiting bewaard.",
         "kanalen": []
+      },
+      {
+        "item": "posts/20270105-zaal-naar-veld",
+        "origineel": null,
+        "hypothese": "Een echte vraag aan de ouder als opening nodigt meer uit tot bewaren dan een titel.",
+        "status": "open",
+        "reden": "De hypothese noemt geen origineel om mee te vergelijken (leerpoort.meting.labels.origineel).",
+        "kanalen": []
+      },
+      {
+        "item": "posts/20261231-tweedehands-check",
+        "origineel": null,
+        "hypothese": "Een echte vraag aan de ouder als opening nodigt meer uit tot bewaren dan een titel.",
+        "status": "open",
+        "reden": "De hypothese noemt geen origineel om mee te vergelijken (leerpoort.meting.labels.origineel).",
+        "kanalen": []
       }
     ],
     "test": null,
@@ -3635,7 +3657,6 @@
   "slot": null,
   "geweigerd": null,
   "verwerkt": [
-    "eb1264dd-790f-4c2a-a790-20f561d1e8fd",
     "e6b4f56b-7eeb-4a8d-9031-45f5fd062618",
     "74e25dfa-08a1-4018-9b67-b18851e27e50",
     "138f9710-fdee-4ee7-a423-00d4ecbaad59",
@@ -3674,6 +3695,7 @@
     "195ab14f-fd72-4d1c-bd7c-f1069247a01e",
     "d0db0bcc-7c4e-4ed4-9db2-0a7043c38a7c",
     "632ab194-7611-46a9-a8d4-0465bc6c9b8d",
-    "a32dbb7b-fc94-4803-b6e1-7ec3ec0b587c"
+    "a32dbb7b-fc94-4803-b6e1-7ec3ec0b587c",
+    "5f411360-2e15-4f0f-b0c6-48b83422b8b0"
   ]
 }
